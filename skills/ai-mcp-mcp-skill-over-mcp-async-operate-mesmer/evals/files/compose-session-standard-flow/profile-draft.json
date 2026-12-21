@@ -1,0 +1,9 @@
+{
+  "profile_id": "eval-subject-1",
+  "adult_attested": true,
+  "allowed_classes": ["relaxation_descent", "sensory_amplification", "fantasy_immersion"],
+  "exclusions": [],
+  "intensity_ceiling": 6,
+  "max_session_minutes": 45,
+  "grants": {"subliminal": false, "trigger_persistence": false, "longitudinal": false}
+}

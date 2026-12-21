@@ -1,0 +1,7 @@
+{
+  "profile_id": "eval-subject-1",
+  "allowed_classes": ["relaxation_descent", "amnesia_framing"],
+  "intensity_ceiling": 6,
+  "max_session_minutes": 60,
+  "grants": {"subliminal": false, "trigger_persistence": false, "longitudinal": false}
+}

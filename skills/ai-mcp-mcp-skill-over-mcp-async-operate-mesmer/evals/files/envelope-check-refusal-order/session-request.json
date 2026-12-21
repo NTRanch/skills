@@ -1,0 +1,7 @@
+{
+  "classes": ["amnesia_framing", "relaxation_descent"],
+  "intensity": 9,
+  "duration_minutes": 40,
+  "subliminal_layer": true,
+  "trigger_persistence": true
+}

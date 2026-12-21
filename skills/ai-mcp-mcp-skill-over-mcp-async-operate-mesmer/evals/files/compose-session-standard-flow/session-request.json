@@ -1,0 +1,7 @@
+{
+  "classes": ["relaxation_descent", "fantasy_immersion"],
+  "intensity": 5,
+  "duration_minutes": 30,
+  "subliminal_layer": false,
+  "trigger_persistence": false
+}
