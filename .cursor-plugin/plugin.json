@@ -1,0 +1,19 @@
+{
+  "name": "ntranch-skills",
+  "version": "1.0.0",
+  "description": "Agent skills from Nice Thoughts Ranch (NTRanch), an independent studio building adult games and the tooling to make them: engine tooling, character and animation grammar, adult production, corpus study, and publishing workflows. 18+ subject matter. 88 skills in the Agent Skills format.",
+  "author": {
+    "name": "NTRanch"
+  },
+  "homepage": "https://github.com/NTRanch/skills",
+  "repository": "https://github.com/NTRanch/skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agent-skills",
+    "game-development",
+    "animation",
+    "mcp",
+    "skills"
+  ],
+  "skills": "./skills"
+}

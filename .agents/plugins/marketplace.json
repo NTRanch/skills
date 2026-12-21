@@ -1,0 +1,20 @@
+{
+  "name": "ntranch",
+  "interface": {
+    "displayName": "Nice Thoughts Ranch Skills"
+  },
+  "plugins": [
+    {
+      "name": "ntranch-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

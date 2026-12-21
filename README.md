@@ -40,6 +40,25 @@ and others). Those tools are published in their own repositories under
 this studio's account; the skills describe their installed surfaces and
 contracts.
 
+## Use as a plugin
+
+The repository is also a plugin marketplace. Agents with a plugin system
+can add it once and install the whole collection as a single plugin:
+
+- **Claude Code** — `claude plugin marketplace add NTRanch/skills`, then
+  `claude plugin install ntranch-skills@ntranch`
+- **Codex and ChatGPT** — `codex plugin marketplace add NTRanch/skills`
+  (repo marketplace at `.agents/plugins/marketplace.json`)
+- **Cursor** — add the repository as a plugin marketplace
+  (`.cursor-plugin/marketplace.json`)
+- **GitHub Copilot CLI** — `copilot plugin marketplace add NTRanch/skills`
+- **Gemini CLI** — `gemini extensions install https://github.com/NTRanch/skills`
+
+Agents without a plugin system — Windsurf, OpenCode, Cline, Goose, and the
+other agents listed on [skills.sh](https://skills.sh) — read the same
+`skills/` directory directly: install with `npx skills add NTRanch/skills`
+or copy any skill folder into the agent's skills directory.
+
 ## Licence
 
 Apache License 2.0 — see [LICENSE](LICENSE). A few skills carry their own
