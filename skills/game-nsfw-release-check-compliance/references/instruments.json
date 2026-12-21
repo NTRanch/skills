@@ -1,0 +1,182 @@
+{
+ "format": "compliance-instruments/1",
+ "note": "Dated starting points for a scoping question. They are not legal advice and not the full text of any law. Open the source again before relying on one.",
+ "instruments": [
+  {
+   "id": "us-state-age-checks",
+   "name": "US state age-check laws",
+   "question": "Can a person in one of these states open adult material on a site we run?",
+   "hosts": [
+    "legis.la.gov",
+    "capitol.texas.gov",
+    "statutes.capitol.texas.gov",
+    "supremecourt.gov",
+    "leginfo.legislature.ca.gov",
+    "congress.gov"
+   ],
+   "facts": [
+    {
+     "fact": "The US Supreme Court upheld the Texas law in June 2025. Trackers count about 27 states with such a law in 2026, and they disagree by one or two.",
+     "source": "https://www.supremecourt.gov/opinions/24pdf/23-1122_3e04.pdf",
+     "checked": "2026-12-17",
+     "how": "read from the official page as reported by a web search on this date; open the page before relying on it"
+    },
+    {
+     "fact": "Most laws start at one third of the site being adult material; at least one starts at a quarter. Read the law of each state served.",
+     "source": "https://statutes.capitol.texas.gov/Docs/CP/htm/CP.129B.htm",
+     "checked": "2026-12-17",
+     "how": "read from the official page as reported by a web search on this date; open the page before relying on it"
+    }
+   ]
+  },
+  {
+   "id": "uk-online-safety",
+   "name": "UK Online Safety Act",
+   "question": "Can people in the UK open adult material that we publish?",
+   "hosts": [
+    "ofcom.org.uk",
+    "legislation.gov.uk"
+   ],
+   "facts": [
+    {
+     "fact": "A publisher of its own adult material needs highly effective age checks and a written record of them. Ofcom has fined companies since December 2025.",
+     "source": "https://www.ofcom.org.uk/online-safety/protecting-children/age-assurance",
+     "checked": "2026-12-17",
+     "how": "read from the official page as reported by a web search on this date; open the page before relying on it"
+    }
+   ]
+  },
+  {
+   "id": "us-2257",
+   "name": "US performer records, 18 U.S.C. 2257 and 2257A",
+   "question": "Does any picture or film show a real person?",
+   "hosts": [
+    "ecfr.gov",
+    "govinfo.gov",
+    "justice.gov",
+    "law.cornell.edu"
+   ],
+   "facts": [
+    {
+     "fact": "Real performers need age records and a statement on the work. The Justice Department's guide says drawn or computer-made images that show no real person are outside it.",
+     "source": "https://www.ecfr.gov/current/title-28/chapter-I/part-75",
+     "checked": "2026-12-17",
+     "how": "read from the official page as reported by a web search on this date; open the page before relying on it"
+    },
+    {
+     "fact": "A real face, body or photo used as a source can bring a real person back into the work. That question goes to counsel.",
+     "source": "https://www.ecfr.gov/current/title-28/chapter-I/part-75",
+     "checked": "2026-12-17",
+     "how": "a caution, not a ruling"
+    }
+   ]
+  },
+  {
+   "id": "take-it-down",
+   "name": "US TAKE IT DOWN Act",
+   "question": "Could a work show a real, identifiable person, or can users upload pictures to us?",
+   "hosts": [
+    "ftc.gov",
+    "congress.gov"
+   ],
+   "facts": [
+    {
+     "fact": "Since 19 May 2026 a platform with user uploads must remove a reported intimate image, real or made by AI, within 48 hours, with known identical copies.",
+     "source": "https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act",
+     "checked": "2026-12-17",
+     "how": "read from the official page as reported by a web search on this date; open the page before relying on it"
+    }
+   ]
+  },
+  {
+   "id": "gdpr-sexual-data",
+   "name": "GDPR, data about a person's sex life",
+   "question": "Do we keep anything that shows what a person in the EU bought, played or prefers?",
+   "hosts": [
+    "eur-lex.europa.eu",
+    "europa.eu",
+    "edpb.europa.eu"
+   ],
+   "facts": [
+    {
+     "fact": "Data about a person's sex life or orientation is a special category. An ordinary legal basis is not enough: an Article 9 exception is needed too.",
+     "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+     "checked": "2026-12-17",
+     "how": "taken from the audited candidate's cited official source; open the page before relying on it"
+    }
+   ]
+  },
+  {
+   "id": "us-state-sexual-data",
+   "name": "US state privacy laws on sexual data",
+   "question": "Do we keep anything that shows a US visitor's sexual interests?",
+   "hosts": [
+    "cppa.ca.gov",
+    "oag.ca.gov",
+    "leginfo.legislature.ca.gov",
+    "app.leg.wa.gov"
+   ],
+   "facts": [
+    {
+     "fact": "California lists a person's sex life and orientation as sensitive personal information.",
+     "source": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.140.",
+     "checked": "2026-12-17",
+     "how": "from general knowledge of the statute; open the page before relying on it"
+    }
+   ]
+  },
+  {
+   "id": "eu-ai-labels",
+   "name": "EU AI Act labels on made or altered media",
+   "question": "Is any picture, voice or film made by AI and offered in the EU?",
+   "hosts": [
+    "eur-lex.europa.eu",
+    "europa.eu"
+   ],
+   "facts": [
+    {
+     "fact": "Article 50 asks for a machine-readable mark on AI output and a notice on realistic fakes. Most transparency duties were not delayed in 2026. Check which date applies to each.",
+     "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+     "checked": "2026-12-17",
+     "how": "read from the official page as reported by a web search on this date; open the page before relying on it"
+    }
+   ]
+  },
+  {
+   "id": "card-networks",
+   "name": "Card network and payment rules for adult sales",
+   "question": "Who takes the money, and have they agreed in writing to adult goods?",
+   "hosts": [
+    "mastercard.us",
+    "mastercard.com",
+    "visa.com"
+   ],
+   "facts": [
+    {
+     "fact": "Adult sales are a special class for the card networks. The payment company's own terms can be stricter than the law.",
+     "source": "https://www.mastercard.com/",
+     "checked": "2026-12-17",
+     "how": "from general knowledge; the signed terms decide"
+    }
+   ]
+  },
+  {
+   "id": "store-terms",
+   "name": "The rules of the store or host",
+   "question": "Which store, host or payment page will carry this title, and what does it refuse?",
+   "hosts": [
+    "itch.io",
+    "gumroad.com",
+    "steampowered.com"
+   ],
+   "facts": [
+    {
+     "fact": "Stores change their adult rules at short notice. Read the live page on the day of release.",
+     "source": "https://itch.io/docs/creators/getting-started",
+     "checked": "2026-12-17",
+     "how": "from general knowledge; read the live page"
+    }
+   ]
+  }
+ ]
+}

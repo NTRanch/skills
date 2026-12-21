@@ -1,0 +1,2018 @@
+{
+ "input": "~/data",
+ "threshold": 0.995,
+ "rank_cap": 8,
+ "rank_floor": 4,
+ "modules": [
+  {
+   "module": "lora_unet_blocks_0_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 110.35173034667969,
+   "energy": 62.571407318115234,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_0_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 110.35173034667969,
+   "energy": 125.52603912353516,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_0_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 127.23464965820312,
+   "energy": 460.8398742675781,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 66,
+   "energy_captured": 0.938770055770874,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_0_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 127.23464965820312,
+   "energy": 178.6385040283203,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 51,
+   "energy_captured": 0.929404616355896,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_10_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 103.75626373291016,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_10_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 469.6827392578125,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_10_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 531.2752075195312,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 52,
+   "energy_captured": 0.9676222801208496,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_10_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 153.4357452392578,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 88,
+   "energy_captured": 0.9395074248313904,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_11_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 127.50675964355469,
+   "energy": 111.80084228515625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_11_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 127.50675964355469,
+   "energy": 298.8239440917969,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_11_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 123.49726104736328,
+   "energy": 517.1508178710938,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 55,
+   "energy_captured": 0.9676795601844788,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_11_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 123.49726104736328,
+   "energy": 269.00750732421875,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 59,
+   "energy_captured": 0.9700206518173218,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_12_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 126.4868392944336,
+   "energy": 159.2689666748047,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_12_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 126.4868392944336,
+   "energy": 695.2374877929688,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_12_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 97.54310607910156,
+   "energy": 292.90667724609375,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 57,
+   "energy_captured": 0.9664328694343567,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_12_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 97.54310607910156,
+   "energy": 125.09935760498047,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 69,
+   "energy_captured": 0.9594643712043762,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_13_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 125.71170806884766,
+   "energy": 103.8463363647461,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_13_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 125.71170806884766,
+   "energy": 476.1679382324219,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_13_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 104.89315795898438,
+   "energy": 435.63836669921875,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 44,
+   "energy_captured": 0.976701557636261,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_13_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 104.89315795898438,
+   "energy": 206.7980194091797,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 54,
+   "energy_captured": 0.9755042195320129,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_14_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 124.00519561767578,
+   "energy": 127.41930389404297,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_14_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 124.00519561767578,
+   "energy": 225.9053192138672,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_14_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 473.601806640625,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 59,
+   "energy_captured": 0.961693525314331,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_14_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 174.62937927246094,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 77,
+   "energy_captured": 0.9535987377166748,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_15_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 116.52664184570312,
+   "energy": 77.76438903808594,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_15_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 116.52664184570312,
+   "energy": 548.203857421875,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_15_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 125.43785858154297,
+   "energy": 761.5370483398438,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 34,
+   "energy_captured": 0.9828214049339294,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_15_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 125.43785858154297,
+   "energy": 190.0904998779297,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 72,
+   "energy_captured": 0.9541571140289307,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_16_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 99.03243255615234,
+   "energy": 73.52964782714844,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_16_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 99.03243255615234,
+   "energy": 639.0396728515625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_16_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 117.5069580078125,
+   "energy": 780.2990112304688,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 27,
+   "energy_captured": 0.985538899898529,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_16_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 117.5069580078125,
+   "energy": 135.41262817382812,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 78,
+   "energy_captured": 0.9518225193023682,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_17_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 121.94804382324219,
+   "energy": 142.83059692382812,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_17_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 121.94804382324219,
+   "energy": 772.8456420898438,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_17_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 106.91552734375,
+   "energy": 541.9810180664062,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 41,
+   "energy_captured": 0.9778819680213928,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_17_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 106.91552734375,
+   "energy": 155.4521026611328,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 59,
+   "energy_captured": 0.9637094140052795,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_18_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 119.39575958251953,
+   "energy": 140.70545959472656,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_18_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 119.39575958251953,
+   "energy": 650.611572265625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_18_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 117.31260681152344,
+   "energy": 557.8543701171875,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 45,
+   "energy_captured": 0.9754663109779358,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_18_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 117.31260681152344,
+   "energy": 99.5841293334961,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 89,
+   "energy_captured": 0.9061799049377441,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_19_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 124.54559326171875,
+   "energy": 96.22468566894531,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_19_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 124.54559326171875,
+   "energy": 289.0150146484375,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_19_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 105.3084945678711,
+   "energy": 319.5216369628906,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 66,
+   "energy_captured": 0.9531965255737305,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_19_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 105.3084945678711,
+   "energy": 60.441497802734375,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 101,
+   "energy_captured": 0.8538623452186584,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_1_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 124.69916534423828,
+   "energy": 43.744873046875,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_1_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 124.69916534423828,
+   "energy": 78.38226318359375,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_1_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 124.65253448486328,
+   "energy": 142.52838134765625,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 111,
+   "energy_captured": 0.8129274845123291,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_1_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 124.65253448486328,
+   "energy": 261.8838195800781,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 49,
+   "energy_captured": 0.9596948027610779,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_20_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 125.20006561279297,
+   "energy": 71.51224517822266,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_20_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 125.20006561279297,
+   "energy": 319.3915100097656,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_20_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 94.85307312011719,
+   "energy": 491.7121887207031,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 32,
+   "energy_captured": 0.9844917058944702,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_20_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 94.85307312011719,
+   "energy": 37.9482421875,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 108,
+   "energy_captured": 0.8098777532577515,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_21_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 123.90811920166016,
+   "energy": 91.36910247802734,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_21_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 123.90811920166016,
+   "energy": 236.31500244140625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_21_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 408.3805847167969,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 78,
+   "energy_captured": 0.9438543915748596,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_21_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 68.53411102294922,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 109,
+   "energy_captured": 0.7761440277099609,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_22_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 124.97113800048828,
+   "energy": 98.12918090820312,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_22_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 124.97113800048828,
+   "energy": 319.81256103515625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_22_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 94.85250854492188,
+   "energy": 387.8083801269531,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 51,
+   "energy_captured": 0.9727409482002258,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_22_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 94.85250854492188,
+   "energy": 39.764896392822266,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 109,
+   "energy_captured": 0.7824690341949463,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_23_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 106.7755355834961,
+   "energy": 97.15047454833984,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_23_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 106.7755355834961,
+   "energy": 248.1013641357422,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_23_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 103.69192504882812,
+   "energy": 265.9583435058594,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 81,
+   "energy_captured": 0.9335328340530396,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_23_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 103.69192504882812,
+   "energy": 52.087711334228516,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 105,
+   "energy_captured": 0.8055179119110107,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_24_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 94.00334167480469,
+   "energy": 390.0657043457031,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_24_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 94.00334167480469,
+   "energy": 756.77734375,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_24_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 105.56900787353516,
+   "energy": 2030.315673828125,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 26,
+   "energy_captured": 0.9693776369094849,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_24_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 105.56900787353516,
+   "energy": 627.9024047851562,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 42,
+   "energy_captured": 0.9330014586448669,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_25_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 87.73763275146484,
+   "energy": 291.2823791503906,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_25_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 87.73763275146484,
+   "energy": 1049.9664306640625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_25_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 101.08619689941406,
+   "energy": 3073.548828125,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 17,
+   "energy_captured": 0.9865517616271973,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_25_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 101.08619689941406,
+   "energy": 690.8272705078125,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 36,
+   "energy_captured": 0.9445013403892517,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_26_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 127.94711303710938,
+   "energy": 571.66455078125,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_26_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 127.94711303710938,
+   "energy": 1744.5111083984375,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_26_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 105.27940368652344,
+   "energy": 1587.549072265625,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 35,
+   "energy_captured": 0.9610762000083923,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_26_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 105.27940368652344,
+   "energy": 798.2025146484375,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 35,
+   "energy_captured": 0.948817789554596,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_27_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 124.11444091796875,
+   "energy": 491.7468566894531,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_27_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 124.11444091796875,
+   "energy": 1632.173095703125,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_27_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 114.9006576538086,
+   "energy": 1296.29638671875,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 45,
+   "energy_captured": 0.9119752645492554,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_27_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 114.9006576538086,
+   "energy": 965.7238159179688,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 32,
+   "energy_captured": 0.950888454914093,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_28_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 124.00836181640625,
+   "energy": 343.9914855957031,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_28_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 124.00836181640625,
+   "energy": 1007.3082885742188,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_28_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 120.56277465820312,
+   "energy": 1669.5869140625,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 40,
+   "energy_captured": 0.9345664978027344,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_28_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 120.56277465820312,
+   "energy": 795.3388061523438,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 37,
+   "energy_captured": 0.9131687879562378,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_29_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 123.44263458251953,
+   "energy": 321.4750671386719,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_29_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 123.44263458251953,
+   "energy": 953.7327880859375,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_29_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 100.227783203125,
+   "energy": 1241.592041015625,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 37,
+   "energy_captured": 0.9498552083969116,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_29_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 100.227783203125,
+   "energy": 945.7100219726562,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 29,
+   "energy_captured": 0.9654397368431091,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_2_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 98.89845275878906,
+   "energy": 40.915035247802734,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_2_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 98.89845275878906,
+   "energy": 90.9586181640625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_2_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 255.90281677246094,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 93,
+   "energy_captured": 0.8756918907165527,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_2_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 145.0159912109375,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 80,
+   "energy_captured": 0.9281896352767944,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_30_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 108.30378723144531,
+   "energy": 205.46925354003906,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_30_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 108.30378723144531,
+   "energy": 442.5076904296875,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_30_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 1615.75732421875,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 46,
+   "energy_captured": 0.8997768759727478,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_30_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 918.8929443359375,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 40,
+   "energy_captured": 0.8965342044830322,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_31_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 102.92655181884766,
+   "energy": 212.12420654296875,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_31_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 102.92655181884766,
+   "energy": 363.6520080566406,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_31_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 104.59622192382812,
+   "energy": 1207.0496826171875,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 49,
+   "energy_captured": 0.9069303870201111,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_31_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 104.59622192382812,
+   "energy": 551.7041015625,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 44,
+   "energy_captured": 0.9003724455833435,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_32_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 101.5749282836914,
+   "energy": 175.89268493652344,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_32_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 101.5749282836914,
+   "energy": 444.00225830078125,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_32_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 99.16297149658203,
+   "energy": 1037.18701171875,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 53,
+   "energy_captured": 0.8804470896720886,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_32_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 99.16297149658203,
+   "energy": 578.5790405273438,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 43,
+   "energy_captured": 0.9133359789848328,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_33_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 119.8866958618164,
+   "energy": 231.75991821289062,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_33_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 119.8866958618164,
+   "energy": 408.55059814453125,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_33_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 124.4991683959961,
+   "energy": 1429.2137451171875,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 58,
+   "energy_captured": 0.8376079201698303,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_33_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 124.4991683959961,
+   "energy": 698.7966918945312,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 49,
+   "energy_captured": 0.8565813302993774,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_34_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 99.16297149658203,
+   "energy": 165.7351837158203,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_34_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 99.16297149658203,
+   "energy": 326.235107421875,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_34_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 118.5853271484375,
+   "energy": 1220.2484130859375,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 63,
+   "energy_captured": 0.852009654045105,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_34_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 118.5853271484375,
+   "energy": 687.19921875,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 48,
+   "energy_captured": 0.9115840792655945,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_35_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 112.15336608886719,
+   "energy": 180.9300537109375,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_35_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 112.15336608886719,
+   "energy": 365.2900390625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_35_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 124.26814270019531,
+   "energy": 1106.8179931640625,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 70,
+   "energy_captured": 0.8609877228736877,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_35_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 124.26814270019531,
+   "energy": 525.6503295898438,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 50,
+   "energy_captured": 0.9059315323829651,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_36_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 114.9006576538086,
+   "energy": 127.7024154663086,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_36_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 114.9006576538086,
+   "energy": 447.97125244140625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_36_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 109.92514038085938,
+   "energy": 701.2796630859375,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 73,
+   "energy_captured": 0.8478058576583862,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_36_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 109.92514038085938,
+   "energy": 449.9057922363281,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 47,
+   "energy_captured": 0.9296987652778625,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_37_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 164.44078063964844,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_37_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 557.9799194335938,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_37_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 849.1734619140625,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 78,
+   "energy_captured": 0.8238296508789062,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_37_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 613.5112915039062,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 47,
+   "energy_captured": 0.9221475124359131,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_38_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 173.98965454101562,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_38_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 480.4832763671875,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_38_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 99.62932586669922,
+   "energy": 707.3618774414062,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 65,
+   "energy_captured": 0.8973089456558228,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_38_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 99.62932586669922,
+   "energy": 436.3656311035156,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 43,
+   "energy_captured": 0.9383599162101746,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_39_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 113.40420532226562,
+   "energy": 151.51023864746094,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_39_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 113.40420532226562,
+   "energy": 360.8094482421875,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_39_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 113.956787109375,
+   "energy": 864.7354736328125,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 65,
+   "energy_captured": 0.8632943034172058,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_39_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 113.956787109375,
+   "energy": 490.908447265625,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 50,
+   "energy_captured": 0.8901470899581909,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_3_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 123.37431335449219,
+   "energy": 84.73561096191406,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_3_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 123.37431335449219,
+   "energy": 145.2511444091797,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_3_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 115.08147430419922,
+   "energy": 355.28167724609375,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 71,
+   "energy_captured": 0.9482354521751404,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_3_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 115.08147430419922,
+   "energy": 111.96062469482422,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 86,
+   "energy_captured": 0.9113106727600098,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_40_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 123.3884506225586,
+   "energy": 190.0879669189453,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_40_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 123.3884506225586,
+   "energy": 455.81549072265625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_40_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 103.28473663330078,
+   "energy": 618.3054809570312,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 73,
+   "energy_captured": 0.8503252267837524,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_40_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 103.28473663330078,
+   "energy": 395.6817626953125,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 50,
+   "energy_captured": 0.8943598866462708,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_41_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 118.20775604248047,
+   "energy": 173.57223510742188,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_41_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 118.20775604248047,
+   "energy": 467.47125244140625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_41_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 113.96184539794922,
+   "energy": 676.4041748046875,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 77,
+   "energy_captured": 0.832383930683136,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_41_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 113.96184539794922,
+   "energy": 529.4862060546875,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 45,
+   "energy_captured": 0.9241815209388733,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_42_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 189.3529510498047,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_42_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 581.1365966796875,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_42_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 114.51466369628906,
+   "energy": 545.1859741210938,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 83,
+   "energy_captured": 0.8292319178581238,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_42_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 114.51466369628906,
+   "energy": 338.6853942871094,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 55,
+   "energy_captured": 0.8863537311553955,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_43_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 122.8798828125,
+   "energy": 155.7728729248047,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_43_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 122.8798828125,
+   "energy": 420.3875427246094,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_43_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 95.49430847167969,
+   "energy": 369.32098388671875,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 85,
+   "energy_captured": 0.7916747331619263,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_43_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 95.49430847167969,
+   "energy": 259.3112487792969,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 59,
+   "energy_captured": 0.9100882411003113,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_44_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 114.92552185058594,
+   "energy": 90.6246337890625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_44_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 114.92552185058594,
+   "energy": 520.5753784179688,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_44_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 85.30652618408203,
+   "energy": 292.5563049316406,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 89,
+   "energy_captured": 0.7657464742660522,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_44_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 85.30652618408203,
+   "energy": 149.0374298095703,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 77,
+   "energy_captured": 0.8113939166069031,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_45_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 96.23948669433594,
+   "energy": 66.0357666015625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_45_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 96.23948669433594,
+   "energy": 314.7212219238281,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_45_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 104.29964447021484,
+   "energy": 458.62579345703125,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 88,
+   "energy_captured": 0.7525060772895813,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_45_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 104.29964447021484,
+   "energy": 250.73373413085938,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 82,
+   "energy_captured": 0.7866265773773193,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_46_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 123.9439697265625,
+   "energy": 103.84423828125,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_46_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 123.9439697265625,
+   "energy": 365.0902404785156,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_46_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 105.75057220458984,
+   "energy": 355.4491882324219,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 101,
+   "energy_captured": 0.7045208215713501,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_46_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 105.75057220458984,
+   "energy": 231.48516845703125,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 97,
+   "energy_captured": 0.7072410583496094,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_47_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 113.79855346679688,
+   "energy": 87.76122283935547,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_47_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 113.79855346679688,
+   "energy": 325.5098876953125,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_47_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 109.66706085205078,
+   "energy": 467.2017517089844,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 97,
+   "energy_captured": 0.7923328280448914,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_47_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 109.66706085205078,
+   "energy": 264.64617919921875,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 101,
+   "energy_captured": 0.6990024447441101,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_48_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 123.39550018310547,
+   "energy": 85.88888549804688,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_48_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 123.39550018310547,
+   "energy": 615.7283935546875,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_48_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 118.41301727294922,
+   "energy": 591.4083862304688,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 101,
+   "energy_captured": 0.7367327213287354,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_48_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 118.41301727294922,
+   "energy": 285.84130859375,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 108,
+   "energy_captured": 0.6238452196121216,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_49_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 118.01078796386719,
+   "energy": 109.23194122314453,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_49_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 118.01078796386719,
+   "energy": 485.2744140625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_49_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 123.76654052734375,
+   "energy": 560.67041015625,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 114,
+   "energy_captured": 0.613176167011261,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_49_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 123.76654052734375,
+   "energy": 366.33331298828125,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 87,
+   "energy_captured": 0.7696132063865662,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_4_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 114.17138671875,
+   "energy": 89.05726623535156,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_4_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 114.17138671875,
+   "energy": 606.302978515625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_4_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 574.70849609375,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 52,
+   "energy_captured": 0.9675650596618652,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_4_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 155.2509002685547,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 83,
+   "energy_captured": 0.9313863515853882,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_5_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 101.70989227294922,
+   "energy": 47.829219818115234,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_5_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 101.70989227294922,
+   "energy": 183.58993530273438,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_5_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 107.2768325805664,
+   "energy": 271.1924133300781,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 76,
+   "energy_captured": 0.9429571032524109,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_5_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 107.2768325805664,
+   "energy": 99.65304565429688,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 84,
+   "energy_captured": 0.9319791197776794,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_6_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 115.09986877441406,
+   "energy": 98.4686508178711,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_6_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 115.09986877441406,
+   "energy": 271.0928955078125,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_6_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 87.83653259277344,
+   "energy": 122.4659423828125,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 96,
+   "energy_captured": 0.8749790191650391,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_6_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 87.83653259277344,
+   "energy": 75.88987731933594,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 87,
+   "energy_captured": 0.9300059080123901,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_7_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 106.79180145263672,
+   "energy": 61.788978576660156,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_7_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 106.79180145263672,
+   "energy": 269.23291015625,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_7_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 485.0521545410156,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 68,
+   "energy_captured": 0.955345094203949,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_7_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 104.07877349853516,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 100,
+   "energy_captured": 0.8923193216323853,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_8_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 112.77548217773438,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_8_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 278.9883117675781,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_8_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 507.3895263671875,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 59,
+   "energy_captured": 0.9670042991638184,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_8_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 128.0,
+   "energy": 237.7802734375,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 71,
+   "energy_captured": 0.9584506154060364,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_9_attn_out_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 108.30378723144531,
+   "energy": 86.20948028564453,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_9_attn_qkv_proj",
+   "category": "attn",
+   "old_rank": 128,
+   "alpha": 108.30378723144531,
+   "energy": 234.0885772705078,
+   "action": "dropped"
+  },
+  {
+   "module": "lora_unet_blocks_9_mlp_fc1",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 96.67330932617188,
+   "energy": 348.5160217285156,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 45,
+   "energy_captured": 0.9752844572067261,
+   "new_alpha": 8.0
+  },
+  {
+   "module": "lora_unet_blocks_9_mlp_fc2",
+   "category": "mlp",
+   "old_rank": 128,
+   "alpha": 96.67330932617188,
+   "energy": 122.7054443359375,
+   "action": "kept",
+   "new_rank": 8,
+   "k_needed_uncapped": 73,
+   "energy_captured": 0.9574577212333679,
+   "new_alpha": 8.0
+  }
+ ],
+ "cat_energy_orig": {
+  "attn": 32041.58501815796,
+  "mlp": 53969.94792175293
+ },
+ "cat_energy_kept": {
+  "mlp": 48962.54871787683
+ },
+ "total_energy_orig": 86011.53293991089,
+ "total_energy_kept": 48962.54871787683,
+ "overall_capture": 0.5692556224068567
+}
