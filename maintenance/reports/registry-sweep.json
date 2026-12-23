@@ -1,0 +1,4272 @@
+{
+  "tool": "skill_maint 0.1.0",
+  "run_at": "2026-12-23T15:57:40Z",
+  "repo": "NTRanch/skills",
+  "status": "FINDINGS",
+  "info": {
+    "actual_count": 88,
+    "registry_path": "/home/phaedrus/.local/share/skills/fleet-skill-trust-record/registry.json",
+    "registry_entries": 692,
+    "unregistered": [
+      "game-nsfw-character-build-parametric"
+    ],
+    "missing_on_disk": [
+      "a2a-agent-cards-author",
+      "agent-browser",
+      "agents-sdk",
+      "ai-mcp-mcp-app-async-author-app-surfaces",
+      "ai-mcp-mcp-client-async-maintain-sf-client",
+      "ai-mcp-mcp-skill-async-apply-tiger-style",
+      "ai-mcp-mcp-skill-async-author-server-instructions",
+      "ai-mcp-mcp-skill-async-develop-bacchetta",
+      "ai-mcp-mcp-skill-async-develop-glass",
+      "ai-mcp-mcp-skill-async-develop-meister",
+      "ai-mcp-mcp-skill-async-develop-periscope",
+      "ai-mcp-mcp-skill-async-develop-phlow",
+      "ai-mcp-mcp-skill-async-develop-twilight",
+      "ai-mcp-mcp-skill-async-govern-extensions",
+      "ai-mcp-mcp-skill-async-run-lifecycle",
+      "ai-mcp-mcp-skill-async-serve-skills",
+      "ai-mcp-mcp-skill-async-validate-server-contract",
+      "ai-mcp-mcp-skill-async-verify-publish",
+      "ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-art-media",
+      "ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-ghidra-functions",
+      "ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-javascript",
+      "ai-mcp-mcp-skill-over-mcp-async-annotate-fathom-ghidra",
+      "ai-mcp-mcp-skill-over-mcp-async-apply-fathom-patchscripts",
+      "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-functions",
+      "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types",
+      "ai-mcp-mcp-skill-over-mcp-async-carve-fathom-fmod-banks",
+      "ai-mcp-mcp-skill-over-mcp-async-census-fathom-pgmmv-data",
+      "ai-mcp-mcp-skill-over-mcp-async-census-fathom-shaders",
+      "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-2d-rigs",
+      "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-animator",
+      "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple",
+      "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core",
+      "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-games",
+      "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-ghidra-names",
+      "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-projects",
+      "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity",
+      "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unreal",
+      "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-web-games",
+      "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-wwise",
+      "ai-mcp-mcp-skill-over-mcp-async-convert-fathom-rpgmaker",
+      "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio",
+      "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata",
+      "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-protected-unity",
+      "ai-mcp-mcp-skill-over-mcp-async-decrypt-fathom-game-artefacts",
+      "ai-mcp-mcp-skill-over-mcp-async-decrypt-fathom-pgmmv",
+      "ai-mcp-mcp-skill-over-mcp-async-dissect-fathom-processes",
+      "ai-mcp-mcp-skill-over-mcp-async-dissect-fathom-structures",
+      "ai-mcp-mcp-skill-over-mcp-async-document-fathom-ghidra",
+      "ai-mcp-mcp-skill-over-mcp-async-drive-cheatengine",
+      "ai-mcp-mcp-skill-over-mcp-async-drive-fathom",
+      "ai-mcp-mcp-skill-over-mcp-async-drive-lumen",
+      "ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sfw-pipes",
+      "ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sprite-to-3d",
+      "ai-mcp-mcp-skill-over-mcp-async-enrol-boudoir-templates",
+      "ai-mcp-mcp-skill-over-mcp-async-expand-fathom-scoped-monobehaviours",
+      "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-dialogue",
+      "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-game-assets",
+      "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games",
+      "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-rpgmaker",
+      "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-srpg-studio",
+      "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-unreal-assets",
+      "ai-mcp-mcp-skill-over-mcp-async-extract-unity-mono-full",
+      "ai-mcp-mcp-skill-over-mcp-async-ingest-fathom-video",
+      "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-archives",
+      "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-binary-layout",
+      "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-firmware",
+      "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-gamemaker",
+      "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types",
+      "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code",
+      "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-meshes",
+      "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-processes",
+      "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-runtime",
+      "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-specialist",
+      "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-system4",
+      "ai-mcp-mcp-skill-over-mcp-async-measure-fathom-animation",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-bloch",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-broadside",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-decepticon",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-android",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-cri",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-ghidra-projects",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-godot",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-intake",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-vn-engines",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-ghost",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-maglia",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-netorare",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-ontrack",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-qonfig",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-qudit",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-qxet",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-seahawk",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-slipway",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-tackle",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-theodolite",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-vongola",
+      "ai-mcp-mcp-skill-over-mcp-async-operate-wannier",
+      "ai-mcp-mcp-skill-over-mcp-async-prove-with-fathom",
+      "ai-mcp-mcp-skill-over-mcp-async-run-fathom-artefact-gates",
+      "ai-mcp-mcp-skill-over-mcp-async-run-fathom-async-tasks",
+      "ai-mcp-mcp-skill-over-mcp-async-run-fathom-dynamic-census",
+      "ai-mcp-mcp-skill-over-mcp-async-run-fathom-game-pipeline",
+      "ai-mcp-mcp-skill-over-mcp-async-run-fathom-ghidra-il2cpp",
+      "ai-mcp-mcp-skill-over-mcp-async-run-fathom-memory-scans",
+      "ai-mcp-mcp-skill-over-mcp-async-run-fathom-pointer-scans",
+      "ai-mcp-mcp-skill-over-mcp-async-run-godot-pipeline",
+      "ai-mcp-mcp-skill-over-mcp-async-scan-fathom-memory",
+      "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra",
+      "ai-mcp-mcp-skill-over-mcp-async-tag-fathom-ghidra-functions",
+      "ai-mcp-mcp-skill-over-mcp-async-trace-fathom-ghidra-xrefs",
+      "ai-mcp-mcp-skill-over-mcp-async-trace-fathom-pointer-chains",
+      "ai-mcp-mcp-task-async-author-task-surfaces",
+      "ai-mcp-mcp-tool-async-profile-annotations",
+      "ai-mcp-mcp-tool-async-serve-luarocks-lifecycle",
+      "api-and-interface-design",
+      "azure-diagnostics",
+      "bespoke-registry-operate",
+      "build-frame-part-sprite-mods",
+      "build-targets-ship",
+      "bunker-binary-cache-operate",
+      "business-advertising-run",
+      "business-briefs-produce",
+      "business-finance-reconcile",
+      "business-outreach-run",
+      "business-store-operate",
+      "comms-email-manage",
+      "comms-messaging-send",
+      "comms-plain-repitch-run",
+      "comms-social-analyse",
+      "comms-social-publish",
+      "compliance-azure-verify-baseline",
+      "compliance-calendar-run",
+      "compliance-entra-build-baseline",
+      "compliance-hipaa-gate-skills-serving",
+      "compliance-hipaa-run-risk-assessment",
+      "compliance-onboarding-verify-first-weeks",
+      "compliance-overlays-apply",
+      "compliance-pentest-run-programme",
+      "compliance-scoping-determine",
+      "crypto-pq-migrate-audit",
+      "data-postgresql-operate",
+      "data-postgresql-provision-read-role",
+      "decision-fresh-verdict-run",
+      "design-ai-surfaces-evaluate",
+      "design-dna-capture",
+      "design-drift-check",
+      "design-forms-design",
+      "design-gestures-apply-physics",
+      "design-lock-write",
+      "design-screens-write-contract",
+      "design-ui-motion-audit",
+      "design-ui-motion-review",
+      "design-usability-audit",
+      "dev-agentscript-agentforce-author-agents",
+      "dev-apex-tiger-style-apply-tiger-style",
+      "dev-astro-tiger-style-apply-tiger-style",
+      "dev-awk-tiger-style-apply-tiger-style",
+      "dev-bash-tiger-style-apply-tiger-style",
+      "dev-c-tiger-style-apply-tiger-style",
+      "dev-cmake-tiger-style-apply-tiger-style",
+      "dev-cpp-opengl-apply-tiger-style",
+      "dev-cpp-tiger-style-apply-tiger-style",
+      "dev-cpp-vulkan-apply-tiger-style",
+      "dev-csharp-tiger-style-apply-tiger-style",
+      "dev-csharp-unity-apply-tiger-style",
+      "dev-css-tiger-style-apply-tiger-style",
+      "dev-cuda-cccl-use-libraries",
+      "dev-cuda-compute-sanitizer-diagnose-bugs",
+      "dev-cuda-tiger-style-apply-tiger-style",
+      "dev-d-tiger-style-apply-tiger-style",
+      "dev-dockerfile-tiger-style-apply-tiger-style",
+      "dev-elixir-tiger-style-apply-tiger-style",
+      "dev-firestore-rules-firebase-audit-rules",
+      "dev-firestore-rules-firebase-author-rules",
+      "dev-fish-tiger-style-apply-tiger-style",
+      "dev-gdscript-godot-apply-tiger-style",
+      "dev-gdscript-tiger-style-apply-tiger-style",
+      "dev-glsl-studies-reference-techniques",
+      "dev-glsl-tiger-style-apply-tiger-style",
+      "dev-go-tiger-style-apply-tiger-style",
+      "dev-graphql-tiger-style-apply-tiger-style",
+      "dev-groovy-tiger-style-apply-tiger-style",
+      "dev-hcl-terraform-apply-tiger-style",
+      "dev-hcl-tiger-style-apply-tiger-style",
+      "dev-hlsl-tiger-style-apply-tiger-style",
+      "dev-html-tiger-style-apply-tiger-style",
+      "dev-isometric-figure-build-figures",
+      "dev-java-tiger-style-apply-tiger-style",
+      "dev-json-tiger-style-apply-tiger-style",
+      "dev-julia-tiger-style-apply-tiger-style",
+      "dev-just-tiger-style-apply-tiger-style",
+      "dev-kotlin-tiger-style-apply-tiger-style",
+      "dev-lua-ai-agent-assess-threats",
+      "dev-lua-ai-agent-defend-against-malware",
+      "dev-lua-artex-operate",
+      "dev-lua-aseprite-apply-tiger-style",
+      "dev-lua-autonomous-agent-defend",
+      "dev-lua-interpreter-defend-against-abuse",
+      "dev-lua-love2d-build-games",
+      "dev-lua-love2d-evaluate-artefacts",
+      "dev-lua-luacats-write-contracts",
+      "dev-lua-luamake-debug-builds",
+      "dev-lua-luarocks-manage-lifecycle",
+      "dev-lua-luarocks-upload-packages",
+      "dev-lua-memory-analysis-defend",
+      "dev-lua-moonwalk-debug",
+      "dev-lua-neovim-write-config",
+      "dev-lua-pentest-script-engagements",
+      "dev-lua-rose-nvim-develop",
+      "dev-lua-stylua-format",
+      "dev-lua-tiger-style-apply-tiger-style",
+      "dev-mdx-tiger-style-apply-tiger-style",
+      "dev-minimal-change-apply",
+      "dev-mojo-tiger-style-apply-tiger-style",
+      "dev-nginx-tiger-style-apply-tiger-style",
+      "dev-nix-flake-bump-inputs",
+      "dev-nix-flake-foundry-scaffold",
+      "dev-nix-tiger-style-apply-tiger-style",
+      "dev-odin-tiger-style-apply-tiger-style",
+      "dev-php-tiger-style-apply-tiger-style",
+      "dev-powershell-tiger-style-apply-tiger-style",
+      "dev-proto-tiger-style-apply-tiger-style",
+      "dev-python-blender-apply-tiger-style",
+      "dev-python-cuda-core-write-gpu-code",
+      "dev-python-pytorch-adopt-cuda-graphs",
+      "dev-python-pytorch-offload-to-cpu",
+      "dev-python-pytorch-optimize-moe",
+      "dev-python-pytorch-pack-sequences",
+      "dev-python-pytorch-tune-memory",
+      "dev-python-tiger-style-apply-tiger-style",
+      "dev-python-unreal-apply-tiger-style",
+      "dev-python-uv-release-package",
+      "dev-r-tiger-style-apply-tiger-style",
+      "dev-rego-tiger-style-apply-tiger-style",
+      "dev-ron-tiger-style-apply-tiger-style",
+      "dev-ruby-tiger-style-apply-tiger-style",
+      "dev-rust-actix-work-on",
+      "dev-rust-axum-work-on",
+      "dev-rust-bevy-work-on",
+      "dev-rust-cargo-fuzz-fuzz-crates",
+      "dev-rust-cargo-fuzz-write-harnesses",
+      "dev-rust-cargo-publish-crates",
+      "dev-rust-cargo-secure-manifest",
+      "dev-rust-clap-work-on",
+      "dev-rust-clippy-burn-down",
+      "dev-rust-constant-time-audit-code",
+      "dev-rust-dioxus-work-on",
+      "dev-rust-egui-work-on",
+      "dev-rust-embassy-work-on",
+      "dev-rust-fintech-build-money-handling",
+      "dev-rust-frameworks-choose",
+      "dev-rust-fyrox-work-on",
+      "dev-rust-gpui-work-on",
+      "dev-rust-iced-work-on",
+      "dev-rust-javascript-port-code",
+      "dev-rust-leptos-work-on",
+      "dev-rust-loco-work-on",
+      "dev-rust-macroquad-work-on",
+      "dev-rust-outbound-http-write-client",
+      "dev-rust-poem-work-on",
+      "dev-rust-public-api-probe-compatibility",
+      "dev-rust-python-port-code",
+      "dev-rust-ratatui-work-on",
+      "dev-rust-relm4-work-on",
+      "dev-rust-rocket-work-on",
+      "dev-rust-rtic-work-on",
+      "dev-rust-rust-analyzer-navigate-code",
+      "dev-rust-salvo-work-on",
+      "dev-rust-security-review-code",
+      "dev-rust-slint-work-on",
+      "dev-rust-sycamore-work-on",
+      "dev-rust-tauri-work-on",
+      "dev-rust-tdd-drive-development",
+      "dev-rust-testing-write-tests",
+      "dev-rust-tiger-style-apply-tiger-style",
+      "dev-rust-tokio-apply-async-patterns",
+      "dev-rust-uniffi-work-on",
+      "dev-rust-warp-work-on",
+      "dev-rust-yew-work-on",
+      "dev-rust-zeroize-audit-code",
+      "dev-scala-tiger-style-apply-tiger-style",
+      "dev-slang-tiger-style-apply-tiger-style",
+      "dev-slint-tiger-style-apply-tiger-style",
+      "dev-soql-tiger-style-apply-tiger-style",
+      "dev-spirv-tiger-style-apply-tiger-style",
+      "dev-sql-tiger-style-apply-tiger-style",
+      "dev-starlark-tiger-style-apply-tiger-style",
+      "dev-swift-tiger-style-apply-tiger-style",
+      "dev-systemd-tiger-style-apply-tiger-style",
+      "dev-tdd-run",
+      "dev-toml-tiger-style-apply-tiger-style",
+      "dev-triton-tiger-style-apply-tiger-style",
+      "dev-typescript-changesets-declare-changes",
+      "dev-typescript-tiger-style-apply-tiger-style",
+      "dev-typst-tiger-style-apply-tiger-style",
+      "dev-verse-tiger-style-apply-tiger-style",
+      "dev-vim-tiger-style-apply-tiger-style",
+      "dev-vimdoc-tiger-style-apply-tiger-style",
+      "dev-visualforce-tiger-style-apply-tiger-style",
+      "dev-wgsl-bevy-write-shaders",
+      "dev-wgsl-tiger-style-apply-tiger-style",
+      "dev-yaml-tiger-style-apply-tiger-style",
+      "dev-zig-tiger-style-apply-tiger-style",
+      "diver-acp-maintain",
+      "diver-docs-query",
+      "diver-lsp-regenerate-configs",
+      "diver-terminal-render-sprites",
+      "docs-context7-fetch-library-docs",
+      "domain-modeling",
+      "domains-availability-check",
+      "extract-unity-rijndael-bundle-store",
+      "files-hosting-share",
+      "finance-mortgages-compare",
+      "finance-plans-build",
+      "find-skills",
+      "firebase-ai-logic-integrate",
+      "firebase-cli-setup",
+      "firebase-firestore-manage",
+      "fleet-agent-authority-record",
+      "fleet-agent-cli-design",
+      "fleet-agent-profiles-write",
+      "fleet-brainstorm-elicit-design",
+      "fleet-census-reconcile",
+      "fleet-change-assess-blast-radius",
+      "fleet-connector-leads-query",
+      "fleet-engineering-apply-workflows",
+      "fleet-ethos-frame-task",
+      "fleet-gate-stack-audit",
+      "fleet-git-wip-guard",
+      "fleet-hyperfine-benchmark",
+      "fleet-integrations-custody",
+      "fleet-job-guards-apply",
+      "fleet-lane-audit-run",
+      "fleet-lane-recovery-run",
+      "fleet-live-measurement-gate",
+      "fleet-mate-ladder-govern",
+      "fleet-memory-curate",
+      "fleet-memory-forget",
+      "fleet-model-route-pin",
+      "fleet-p3-run-unit",
+      "fleet-plans-write",
+      "fleet-primo-dispatch-worker",
+      "fleet-primo-heavy-broker-operate",
+      "fleet-record-gate-check",
+      "fleet-repo-apply-standard",
+      "fleet-review-receive",
+      "fleet-self-ground-answers",
+      "fleet-sessions-diagnose",
+      "fleet-skill-cards-generate",
+      "fleet-skill-finder-search",
+      "fleet-skill-router-scope",
+      "fleet-skill-search-nominate",
+      "fleet-skill-trust-record",
+      "fleet-skills-evaluate",
+      "fleet-skills-generate-formal-verification",
+      "fleet-skills-generate-verification",
+      "fleet-skills-maintain-formal-verification",
+      "fleet-skills-maintain-verification",
+      "fleet-skills-write",
+      "fleet-state-verify",
+      "fleet-tiger-style-maintain",
+      "fleet-verified-move-apply",
+      "food-groceries-shop",
+      "food-orders-place",
+      "food-restaurants-reserve",
+      "game-2d-assemble-sprite-sheets",
+      "game-2d-author-pixelcore",
+      "game-2d-author-pixelfx",
+      "game-2d-build-mesh-avatar",
+      "game-2d-direct-sprite-acting",
+      "game-2d-enforce-palette-budgets",
+      "game-2d-operate-sprite-motion",
+      "game-2d-prepare-keeper-gates",
+      "game-2d-specify-pixel-post-chain",
+      "game-2d-specify-sprite-sets",
+      "game-2d-time-terminal-loops",
+      "game-3d-drive-blender-authoring-loop",
+      "game-3d-fit-character-anatomy",
+      "game-3d-rigify-blender",
+      "game-3d-sculpt-first",
+      "game-3d-voxel-apply-tiger-style",
+      "game-ai-design-agents",
+      "game-authoring-animate-a-character",
+      "game-authoring-author-animation",
+      "game-authoring-generate-companion-idle-animation",
+      "game-authoring-run-mocap-pipeline",
+      "game-authoring-run-opentoonz-host",
+      "game-authoring-run-scenario-workflows",
+      "game-authoring-turn-video-to-rig-animation",
+      "game-character-groom-cloth-first",
+      "game-character-produce-character-art",
+      "game-character-record-headhack",
+      "game-corpus-admit-ntr",
+      "game-corpus-build-doujin",
+      "game-corpus-night-school-study",
+      "game-design-apply-hotel-tales-grammar",
+      "game-design-construct-level",
+      "game-design-find-style-recipe",
+      "game-design-structure-threejs-game-pack",
+      "game-engine-architect-godot-signals",
+      "game-engine-author-godot-shaders",
+      "game-engine-build-godot-party-game",
+      "game-engine-build-godot-survival-game",
+      "game-engine-build-godot-tower-defense",
+      "game-engine-capture-traps",
+      "game-engine-compose-godot-entities",
+      "game-engine-optimize-godot-performance",
+      "game-engine-read-godot-resources",
+      "game-env-animate-living-plates",
+      "game-env-author-ocean-water",
+      "game-env-author-polar-landscape",
+      "game-env-author-underwater-god-rays",
+      "game-env-build-environments",
+      "game-env-build-weather-system",
+      "game-env-build-weather-systems",
+      "game-face-measure-face-state",
+      "game-face-plausibility-gate",
+      "game-level-design-gates",
+      "game-light-show-publish",
+      "game-mechanism-curse-depth-ladder",
+      "game-motion-add-game-feel-juice",
+      "game-motion-animate-kinetic-ui",
+      "game-motion-apply-design",
+      "game-motion-apply-timeline-semantics",
+      "game-motion-attribute-residual-field",
+      "game-motion-census-grammar",
+      "game-motion-freeze-recorded-motion",
+      "game-motion-grow-library",
+      "game-music-generate-midi",
+      "game-nsfw-character-build-fleet-parametric",
+      "game-nsfw-library-govern-opennsfw",
+      "game-perf-measure-frames",
+      "game-physics-tune-rigid",
+      "game-playthrough-seahawk-end-to-end",
+      "game-production-game-lessons-harvest",
+      "game-production-studio-brainstorm",
+      "game-production-studio-close-story",
+      "game-production-studio-create-epics",
+      "game-production-studio-create-stories",
+      "game-production-studio-design-system",
+      "game-production-studio-execute-story",
+      "game-production-studio-gate-check",
+      "game-production-studio-playtest-report",
+      "game-production-studio-start",
+      "game-re-census-bepinex-install",
+      "game-re-census-cubism-moc3-legacy",
+      "game-re-census-gumroad-containers",
+      "game-re-census-source-mdl",
+      "game-re-extract-rpgmaker-mv",
+      "game-re-extract-rpgmaker-mz",
+      "game-re-intake",
+      "game-re-label-evidence",
+      "game-re-modder-recon",
+      "game-re-mvmz-decrypt-rung",
+      "game-re-playable-mv-rebuild",
+      "game-re-port-mechanism-core",
+      "game-re-read-bundle-native",
+      "game-re-read-iostore",
+      "game-re-read-mhy1-payload",
+      "game-re-recover-shader-effects",
+      "game-re-run-assetripper-rung",
+      "game-re-run-cleanroom",
+      "game-re-run-il2cpp-native-rung",
+      "game-re-run-pipeline",
+      "game-re-verify-tiers",
+      "game-re_credit-held-sfx_ledger-handle",
+      "game-re_extract_il2cpp-monobehaviour-values",
+      "game-re_recover_password-encrypted-scenario",
+      "game-re_vanim-callsite_census",
+      "game-rpg-design-numbers",
+      "game-scene-animate-ambient-life",
+      "game-scene-author-falling-leaves",
+      "game-scene-author-paper-cinder-transition",
+      "game-scene-build-dream-transitions",
+      "game-sfw-sfx-voice-ftune",
+      "game-source-fetch-kenney-kits",
+      "game-title-author-versemend",
+      "game-title-build-moondeep-plate-packages",
+      "game-title-develop-desperado",
+      "game-ui-design-hud",
+      "game-vfx-author-fire",
+      "game-vfx-author-ice",
+      "game-vfx-author-lightning",
+      "game-vfx-author-water-crystal",
+      "game-vfx-emit-distance-trails",
+      "github-personal",
+      "grill-me",
+      "grill-with-docs",
+      "grilling",
+      "gunsmith-registry-operate",
+      "health-fitness-track",
+      "health-records-review",
+      "health-workouts-plan",
+      "home-devices-control",
+      "home-listings-search",
+      "inspect-agent-skills",
+      "knowledge-calendar-schedule",
+      "knowledge-device-data-read",
+      "knowledge-documents-manage",
+      "knowledge-markdown-format-tables",
+      "knowledge-meetings-follow-up",
+      "knowledge-notes-organise",
+      "knowledge-semantic-search-run",
+      "knowledge-tasks-manage",
+      "knowledge-translation-translate",
+      "learn-srs-manage-cards",
+      "learning-codebase-teach",
+      "learning-course-teach",
+      "learning-linkedin-study",
+      "learning-owner-teach",
+      "lupin-revenue-run-pipeline",
+      "media-animation-author-expression-peaks",
+      "media-art-direction-run-loop",
+      "media-capture-frame-exact",
+      "media-f3d-render-verdicts",
+      "media-ffmpeg-apply-tiger-style",
+      "media-images-search",
+      "media-img2video-produce",
+      "media-mesh-check-repairability",
+      "media-music-discover",
+      "media-openverse-source",
+      "media-particles-dissolve",
+      "media-photos-search",
+      "media-podcasts-produce",
+      "media-polyhaven-source",
+      "media-pose-grids-build",
+      "media-product-photos-polish",
+      "media-qa-run-gate",
+      "media-readme-refresh",
+      "media-scan-reveal-topology",
+      "media-scene-build-layers",
+      "media-section-tours-build",
+      "media-topography-build",
+      "media-transcription-transcribe",
+      "media-video-census",
+      "media-video-corpus-acquire",
+      "media-voice-add-features",
+      "media-voice-debug",
+      "media-voice-speak",
+      "models-adapters-build",
+      "models-benchmark-gate-accuracy",
+      "models-benchmark-measure-performance",
+      "models-datasets-design",
+      "models-eval-analyse-results",
+      "models-eval-profile-rewards",
+      "models-eval-run-babysat",
+      "models-gate-run",
+      "models-gguf-radar-scan",
+      "models-nim-benchmark",
+      "models-nim-tune",
+      "models-rl-run-research-loop",
+      "models-rose-comprehend-decompiled-code",
+      "models-serving-preflight",
+      "mojo-gpu-fundamentals",
+      "mojo-python-interop",
+      "mojo-syntax",
+      "nanolize-freeze-run",
+      "network-unifi-design",
+      "ontrack-release-publish",
+      "phlow-patterns-consult",
+      "release-fdroid-publish",
+      "repo-gated-intake-plan-run",
+      "research-signal-diff",
+      "research-wide-run",
+      "rose-runtime-operate",
+      "salesforce-code-analyzer-scan",
+      "salesforce-org-run-workflows",
+      "sam3rs-segmentation-operate",
+      "security-agent-guard-commands",
+      "security-asvs-commission-review",
+      "security-engagement-govern-run",
+      "security-file-intake-screen",
+      "security-redteam-hackerone-run",
+      "security-skills-audit-content",
+      "security-source-first-audit-run",
+      "security-wstg-run-checklist",
+      "shopping-live-pages-check",
+      "shopping-marketplaces-trade",
+      "shopping-products-remember",
+      "shopping-products-search",
+      "signet-tooling-develop",
+      "spina-transcoder-drive",
+      "tao-artifacts-keep",
+      "tao-dataset-validate-format",
+      "tao-finetune-run-model",
+      "tao-launch-run-workflow",
+      "tao-recipe-validate-transfer",
+      "tao-token-execution-run",
+      "tao-virtualenv-run-job",
+      "travel-events-book",
+      "travel-experiences-book",
+      "travel-flights-book",
+      "travel-flights-track",
+      "travel-hotels-book",
+      "travel-places-discover",
+      "travel-transport-arrange",
+      "travel-trips-plan",
+      "verify-session-evidence",
+      "web-api-generate-client",
+      "write-a-skill",
+      "writing-for-agents",
+      "writing-owner-voice-draft",
+      "zzprobe-flat-check"
+    ],
+    "renames": [],
+    "listing_counts": {
+      "package.json": [
+        88
+      ],
+      "plugin.json": [
+        88
+      ],
+      "gemini-extension.json": [
+        88
+      ],
+      "README.md": []
+    }
+  },
+  "findings": [
+    {
+      "code": "PUBLISHED_UNREGISTERED",
+      "detail": "published skill 'game-nsfw-character-build-parametric' has no registry entry",
+      "location": "skills/game-nsfw-character-build-parametric",
+      "severity": "finding"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'a2a-agent-cards-author' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'agent-browser' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'agents-sdk' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-app-async-author-app-surfaces' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-client-async-maintain-sf-client' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-async-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-async-author-server-instructions' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-async-develop-bacchetta' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-async-develop-glass' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-async-develop-meister' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-async-develop-periscope' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-async-develop-phlow' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-async-develop-twilight' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-async-govern-extensions' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-async-run-lifecycle' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-async-serve-skills' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-async-validate-server-contract' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-async-verify-publish' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-art-media' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-ghidra-functions' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-javascript' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-annotate-fathom-ghidra' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-apply-fathom-patchscripts' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-functions' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-carve-fathom-fmod-banks' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-census-fathom-pgmmv-data' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-census-fathom-shaders' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-2d-rigs' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-animator' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-games' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-ghidra-names' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-projects' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unreal' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-web-games' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-wwise' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-convert-fathom-rpgmaker' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-decode-fathom-protected-unity' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-decrypt-fathom-game-artefacts' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-decrypt-fathom-pgmmv' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-dissect-fathom-processes' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-dissect-fathom-structures' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-document-fathom-ghidra' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-drive-cheatengine' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-drive-fathom' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-drive-lumen' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sfw-pipes' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sprite-to-3d' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-enrol-boudoir-templates' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-expand-fathom-scoped-monobehaviours' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-extract-fathom-dialogue' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-extract-fathom-game-assets' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-extract-fathom-rpgmaker' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-extract-fathom-srpg-studio' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-extract-fathom-unreal-assets' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-extract-unity-mono-full' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-ingest-fathom-video' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-archives' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-binary-layout' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-firmware' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-gamemaker' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-meshes' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-processes' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-runtime' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-specialist' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-system4' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-measure-fathom-animation' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-bloch' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-broadside' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-decepticon' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-fathom-android' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-fathom-cri' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-fathom-ghidra-projects' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-fathom-godot' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-fathom-intake' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-fathom-vn-engines' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-ghost' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-maglia' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-netorare' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-ontrack' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-qonfig' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-qudit' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-qxet' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-seahawk' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-slipway' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-tackle' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-theodolite' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-vongola' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-operate-wannier' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-prove-with-fathom' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-run-fathom-artefact-gates' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-run-fathom-async-tasks' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-run-fathom-dynamic-census' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-run-fathom-game-pipeline' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-run-fathom-ghidra-il2cpp' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-run-fathom-memory-scans' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-run-fathom-pointer-scans' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-run-godot-pipeline' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-scan-fathom-memory' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-tag-fathom-ghidra-functions' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-trace-fathom-ghidra-xrefs' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-skill-over-mcp-async-trace-fathom-pointer-chains' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-task-async-author-task-surfaces' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-tool-async-profile-annotations' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ai-mcp-mcp-tool-async-serve-luarocks-lifecycle' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'api-and-interface-design' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'azure-diagnostics' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'bespoke-registry-operate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'build-frame-part-sprite-mods' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'build-targets-ship' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'bunker-binary-cache-operate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'business-advertising-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'business-briefs-produce' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'business-finance-reconcile' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'business-outreach-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'business-store-operate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'comms-email-manage' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'comms-messaging-send' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'comms-plain-repitch-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'comms-social-analyse' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'comms-social-publish' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'compliance-azure-verify-baseline' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'compliance-calendar-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'compliance-entra-build-baseline' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'compliance-hipaa-gate-skills-serving' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'compliance-hipaa-run-risk-assessment' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'compliance-onboarding-verify-first-weeks' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'compliance-overlays-apply' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'compliance-pentest-run-programme' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'compliance-scoping-determine' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'crypto-pq-migrate-audit' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'data-postgresql-operate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'data-postgresql-provision-read-role' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'decision-fresh-verdict-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'design-ai-surfaces-evaluate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'design-dna-capture' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'design-drift-check' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'design-forms-design' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'design-gestures-apply-physics' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'design-lock-write' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'design-screens-write-contract' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'design-ui-motion-audit' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'design-ui-motion-review' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'design-usability-audit' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-agentscript-agentforce-author-agents' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-apex-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-astro-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-awk-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-bash-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-c-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-cmake-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-cpp-opengl-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-cpp-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-cpp-vulkan-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-csharp-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-csharp-unity-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-css-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-cuda-cccl-use-libraries' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-cuda-compute-sanitizer-diagnose-bugs' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-cuda-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-d-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-dockerfile-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-elixir-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-firestore-rules-firebase-audit-rules' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-firestore-rules-firebase-author-rules' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-fish-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-gdscript-godot-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-gdscript-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-glsl-studies-reference-techniques' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-glsl-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-go-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-graphql-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-groovy-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-hcl-terraform-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-hcl-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-hlsl-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-html-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-isometric-figure-build-figures' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-java-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-json-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-julia-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-just-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-kotlin-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-ai-agent-assess-threats' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-ai-agent-defend-against-malware' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-artex-operate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-aseprite-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-autonomous-agent-defend' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-interpreter-defend-against-abuse' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-love2d-build-games' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-love2d-evaluate-artefacts' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-luacats-write-contracts' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-luamake-debug-builds' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-luarocks-manage-lifecycle' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-luarocks-upload-packages' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-memory-analysis-defend' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-moonwalk-debug' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-neovim-write-config' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-pentest-script-engagements' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-rose-nvim-develop' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-stylua-format' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-lua-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-mdx-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-minimal-change-apply' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-mojo-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-nginx-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-nix-flake-bump-inputs' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-nix-flake-foundry-scaffold' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-nix-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-odin-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-php-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-powershell-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-proto-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-python-blender-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-python-cuda-core-write-gpu-code' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-python-pytorch-adopt-cuda-graphs' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-python-pytorch-offload-to-cpu' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-python-pytorch-optimize-moe' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-python-pytorch-pack-sequences' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-python-pytorch-tune-memory' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-python-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-python-unreal-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-python-uv-release-package' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-r-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rego-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-ron-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-ruby-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-actix-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-axum-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-bevy-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-cargo-fuzz-fuzz-crates' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-cargo-fuzz-write-harnesses' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-cargo-publish-crates' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-cargo-secure-manifest' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-clap-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-clippy-burn-down' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-constant-time-audit-code' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-dioxus-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-egui-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-embassy-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-fintech-build-money-handling' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-frameworks-choose' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-fyrox-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-gpui-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-iced-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-javascript-port-code' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-leptos-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-loco-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-macroquad-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-outbound-http-write-client' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-poem-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-public-api-probe-compatibility' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-python-port-code' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-ratatui-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-relm4-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-rocket-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-rtic-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-rust-analyzer-navigate-code' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-salvo-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-security-review-code' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-slint-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-sycamore-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-tauri-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-tdd-drive-development' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-testing-write-tests' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-tokio-apply-async-patterns' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-uniffi-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-warp-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-yew-work-on' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-rust-zeroize-audit-code' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-scala-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-slang-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-slint-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-soql-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-spirv-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-sql-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-starlark-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-swift-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-systemd-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-tdd-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-toml-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-triton-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-typescript-changesets-declare-changes' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-typescript-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-typst-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-verse-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-vim-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-vimdoc-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-visualforce-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-wgsl-bevy-write-shaders' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-wgsl-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-yaml-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'dev-zig-tiger-style-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'diver-acp-maintain' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'diver-docs-query' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'diver-lsp-regenerate-configs' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'diver-terminal-render-sprites' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'docs-context7-fetch-library-docs' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'domain-modeling' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'domains-availability-check' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'extract-unity-rijndael-bundle-store' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'files-hosting-share' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'finance-mortgages-compare' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'finance-plans-build' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'find-skills' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'firebase-ai-logic-integrate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'firebase-cli-setup' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'firebase-firestore-manage' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-agent-authority-record' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-agent-cli-design' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-agent-profiles-write' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-brainstorm-elicit-design' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-census-reconcile' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-change-assess-blast-radius' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-connector-leads-query' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-engineering-apply-workflows' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-ethos-frame-task' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-gate-stack-audit' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-git-wip-guard' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-hyperfine-benchmark' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-integrations-custody' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-job-guards-apply' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-lane-audit-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-lane-recovery-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-live-measurement-gate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-mate-ladder-govern' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-memory-curate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-memory-forget' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-model-route-pin' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-p3-run-unit' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-plans-write' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-primo-dispatch-worker' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-primo-heavy-broker-operate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-record-gate-check' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-repo-apply-standard' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-review-receive' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-self-ground-answers' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-sessions-diagnose' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-skill-cards-generate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-skill-finder-search' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-skill-router-scope' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-skill-search-nominate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-skill-trust-record' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-skills-evaluate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-skills-generate-formal-verification' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-skills-generate-verification' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-skills-maintain-formal-verification' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-skills-maintain-verification' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-skills-write' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-state-verify' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-tiger-style-maintain' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'fleet-verified-move-apply' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'food-groceries-shop' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'food-orders-place' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'food-restaurants-reserve' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-2d-assemble-sprite-sheets' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-2d-author-pixelcore' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-2d-author-pixelfx' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-2d-build-mesh-avatar' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-2d-direct-sprite-acting' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-2d-enforce-palette-budgets' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-2d-operate-sprite-motion' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-2d-prepare-keeper-gates' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-2d-specify-pixel-post-chain' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-2d-specify-sprite-sets' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-2d-time-terminal-loops' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-3d-drive-blender-authoring-loop' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-3d-fit-character-anatomy' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-3d-rigify-blender' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-3d-sculpt-first' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-3d-voxel-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-ai-design-agents' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-authoring-animate-a-character' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-authoring-author-animation' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-authoring-generate-companion-idle-animation' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-authoring-run-mocap-pipeline' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-authoring-run-opentoonz-host' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-authoring-run-scenario-workflows' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-authoring-turn-video-to-rig-animation' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-character-groom-cloth-first' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-character-produce-character-art' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-character-record-headhack' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-corpus-admit-ntr' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-corpus-build-doujin' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-corpus-night-school-study' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-design-apply-hotel-tales-grammar' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-design-construct-level' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-design-find-style-recipe' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-design-structure-threejs-game-pack' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-engine-architect-godot-signals' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-engine-author-godot-shaders' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-engine-build-godot-party-game' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-engine-build-godot-survival-game' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-engine-build-godot-tower-defense' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-engine-capture-traps' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-engine-compose-godot-entities' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-engine-optimize-godot-performance' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-engine-read-godot-resources' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-env-animate-living-plates' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-env-author-ocean-water' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-env-author-polar-landscape' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-env-author-underwater-god-rays' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-env-build-environments' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-env-build-weather-system' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-env-build-weather-systems' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-face-measure-face-state' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-face-plausibility-gate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-level-design-gates' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-light-show-publish' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-mechanism-curse-depth-ladder' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-motion-add-game-feel-juice' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-motion-animate-kinetic-ui' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-motion-apply-design' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-motion-apply-timeline-semantics' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-motion-attribute-residual-field' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-motion-census-grammar' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-motion-freeze-recorded-motion' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-motion-grow-library' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-music-generate-midi' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-nsfw-character-build-fleet-parametric' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-nsfw-library-govern-opennsfw' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-perf-measure-frames' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-physics-tune-rigid' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-playthrough-seahawk-end-to-end' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-production-game-lessons-harvest' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-production-studio-brainstorm' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-production-studio-close-story' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-production-studio-create-epics' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-production-studio-create-stories' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-production-studio-design-system' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-production-studio-execute-story' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-production-studio-gate-check' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-production-studio-playtest-report' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-production-studio-start' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-census-bepinex-install' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-census-cubism-moc3-legacy' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-census-gumroad-containers' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-census-source-mdl' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-extract-rpgmaker-mv' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-extract-rpgmaker-mz' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-intake' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-label-evidence' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-modder-recon' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-mvmz-decrypt-rung' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-playable-mv-rebuild' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-port-mechanism-core' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-read-bundle-native' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-read-iostore' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-read-mhy1-payload' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-recover-shader-effects' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-run-assetripper-rung' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-run-cleanroom' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-run-il2cpp-native-rung' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-run-pipeline' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re-verify-tiers' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re_credit-held-sfx_ledger-handle' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re_extract_il2cpp-monobehaviour-values' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re_recover_password-encrypted-scenario' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-re_vanim-callsite_census' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-rpg-design-numbers' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-scene-animate-ambient-life' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-scene-author-falling-leaves' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-scene-author-paper-cinder-transition' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-scene-build-dream-transitions' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-sfw-sfx-voice-ftune' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-source-fetch-kenney-kits' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-title-author-versemend' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-title-build-moondeep-plate-packages' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-title-develop-desperado' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-ui-design-hud' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-vfx-author-fire' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-vfx-author-ice' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-vfx-author-lightning' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-vfx-author-water-crystal' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-vfx-emit-distance-trails' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'github-personal' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'grill-me' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'grill-with-docs' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'grilling' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'gunsmith-registry-operate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'health-fitness-track' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'health-records-review' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'health-workouts-plan' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'home-devices-control' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'home-listings-search' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'inspect-agent-skills' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'knowledge-calendar-schedule' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'knowledge-device-data-read' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'knowledge-documents-manage' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'knowledge-markdown-format-tables' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'knowledge-meetings-follow-up' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'knowledge-notes-organise' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'knowledge-semantic-search-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'knowledge-tasks-manage' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'knowledge-translation-translate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'learn-srs-manage-cards' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'learning-codebase-teach' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'learning-course-teach' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'learning-linkedin-study' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'learning-owner-teach' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'lupin-revenue-run-pipeline' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-animation-author-expression-peaks' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-art-direction-run-loop' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-capture-frame-exact' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-f3d-render-verdicts' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-ffmpeg-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-images-search' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-img2video-produce' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-mesh-check-repairability' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-music-discover' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-openverse-source' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-particles-dissolve' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-photos-search' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-podcasts-produce' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-polyhaven-source' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-pose-grids-build' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-product-photos-polish' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-qa-run-gate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-readme-refresh' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-scan-reveal-topology' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-scene-build-layers' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-section-tours-build' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-topography-build' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-transcription-transcribe' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-video-census' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-video-corpus-acquire' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-voice-add-features' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-voice-debug' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-voice-speak' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'models-adapters-build' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'models-benchmark-gate-accuracy' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'models-benchmark-measure-performance' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'models-datasets-design' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'models-eval-analyse-results' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'models-eval-profile-rewards' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'models-eval-run-babysat' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'models-gate-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'models-gguf-radar-scan' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'models-nim-benchmark' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'models-nim-tune' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'models-rl-run-research-loop' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'models-rose-comprehend-decompiled-code' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'models-serving-preflight' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'mojo-gpu-fundamentals' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'mojo-python-interop' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'mojo-syntax' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'nanolize-freeze-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'network-unifi-design' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'ontrack-release-publish' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'phlow-patterns-consult' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'release-fdroid-publish' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'repo-gated-intake-plan-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'research-signal-diff' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'research-wide-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'rose-runtime-operate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'salesforce-code-analyzer-scan' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'salesforce-org-run-workflows' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'sam3rs-segmentation-operate' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'security-agent-guard-commands' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'security-asvs-commission-review' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'security-engagement-govern-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'security-file-intake-screen' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'security-redteam-hackerone-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'security-skills-audit-content' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'security-source-first-audit-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'security-wstg-run-checklist' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'shopping-live-pages-check' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'shopping-marketplaces-trade' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'shopping-products-remember' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'shopping-products-search' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'signet-tooling-develop' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'spina-transcoder-drive' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'tao-artifacts-keep' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'tao-dataset-validate-format' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'tao-finetune-run-model' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'tao-launch-run-workflow' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'tao-recipe-validate-transfer' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'tao-token-execution-run' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'tao-virtualenv-run-job' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'travel-events-book' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'travel-experiences-book' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'travel-flights-book' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'travel-flights-track' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'travel-hotels-book' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'travel-places-discover' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'travel-transport-arrange' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'travel-trips-plan' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'verify-session-evidence' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'web-api-generate-client' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'write-a-skill' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'writing-for-agents' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'writing-owner-voice-draft' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'zzprobe-flat-check' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    }
+  ]
+}

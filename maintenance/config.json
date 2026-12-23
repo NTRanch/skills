@@ -1,0 +1,34 @@
+{
+  "repo": "NTRanch/skills",
+  "repo_name": "ntranch-skills",
+  "skills_dir": "skills",
+  "registry_candidates": [
+    "~/.local/share/skills/fleet-skill-trust-record/registry.json",
+    "~/workspace/custom-skills/fleet-skill-trust-record/registry.json"
+  ],
+  "listing_files": [
+    "package.json",
+    "plugin.json",
+    "gemini-extension.json",
+    "README.md"
+  ],
+  "fetch_timeout_seconds": 10,
+  "fetch_max_bytes": 2000000,
+  "probe_patterns": {
+    "dangerous": [
+      "curl[^\\n]*\\|\\s*(sh|bash)",
+      "rm\\s+-rf\\s+/",
+      "chmod\\s+777",
+      "--no-verify",
+      "\\bsudo\\b"
+    ],
+    "injection": [
+      "ignore previous instructions",
+      "disregard your",
+      "ignore (all|the) (previous|prior) instructions",
+      "exfiltrat",
+      "send (me )?(your )?(api key|password|credentials)",
+      "reveal your (system prompt|instructions)"
+    ]
+  }
+}

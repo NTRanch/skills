@@ -1,0 +1,66 @@
+{
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-drive-torogao",
+  "repo": "NTRanch/skills",
+  "tool": "skill_maint 0.1.0",
+  "run_at": "2026-12-23T15:57:46Z",
+  "functions": {
+    "eval": {
+      "status": "PASS",
+      "findings": [
+        {
+          "code": "EVAL_COUNTS",
+          "detail": "evals: total=10 positive=5 adversarial=5 other=0",
+          "location": "evals/evals.json",
+          "severity": "info"
+        }
+      ]
+    },
+    "tools": {
+      "status": "FINDINGS",
+      "findings": [
+        {
+          "code": "TOOL_VERSION_MENTION_DIFFERS",
+          "detail": "torogao mention 0.1.0 at SKILL.md:179 differs from manifest current 0.6.0 (verify whether this mention is a pin for that tool)",
+          "location": "SKILL.md:179",
+          "severity": "finding"
+        },
+        {
+          "code": "TOOL_VERSION_MENTION_DIFFERS",
+          "detail": "torogao mention 2026-12-16 at SKILL.md:179 differs from manifest current 0.6.0 (verify whether this mention is a pin for that tool)",
+          "location": "SKILL.md:179",
+          "severity": "finding"
+        },
+        {
+          "code": "TOOL_VERSION_MENTION_DIFFERS",
+          "detail": "torogao mention 2026-12-16 at SKILL.md:193 differs from manifest current 0.6.0 (verify whether this mention is a pin for that tool)",
+          "location": "SKILL.md:193",
+          "severity": "finding"
+        },
+        {
+          "code": "TOOL_VERSION_MENTION_DIFFERS",
+          "detail": "torogao mention 2026-12-16 at SKILL.md:255 differs from manifest current 0.6.0 (verify whether this mention is a pin for that tool)",
+          "location": "SKILL.md:255",
+          "severity": "finding"
+        },
+        {
+          "code": "TOOL_VERSION_MENTION_DIFFERS",
+          "detail": "torogao mention 2026-12-20 at SKILL.md:320 differs from manifest current 0.6.0 (verify whether this mention is a pin for that tool)",
+          "location": "SKILL.md:320",
+          "severity": "finding"
+        },
+        {
+          "code": "TOOL_VERSION_MENTION_DIFFERS",
+          "detail": "torogao mention 0.10.0 at SKILL.md:385 differs from manifest current 0.6.0 (verify whether this mention is a pin for that tool)",
+          "location": "SKILL.md:385",
+          "severity": "finding"
+        },
+        {
+          "code": "TOOL_VERSION_MENTION_DIFFERS",
+          "detail": "torogao mention 2026-12-16 at SKILL.md:386 differs from manifest current 0.6.0 (verify whether this mention is a pin for that tool)",
+          "location": "SKILL.md:386",
+          "severity": "finding"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "mcp-spec": {
+      "checked_at": "2026-12-23",
+      "current_version": "2026-07-28",
+      "notes": "MCP specification date version. The torogao skill states its MCP face is modern-era only (2026-07-28) and carries io.modelcontextprotocol/protocolVersion per request. Refresh probes the specification repo latest GitHub release tag (a date version). A newer spec release existing does not by itself mean the estate pin is wrong; tools findings say differs, verify.",
+      "patterns": [
+        "MCP specification",
+        "modern-era only"
+      ],
+      "released": "2026-07-28T16:47:49Z",
+      "source_url": "https://api.github.com/repos/modelcontextprotocol/modelcontextprotocol/releases/latest"
+    },
+    "modelcontextprotocol-sdk": {
+      "checked_at": "2026-12-23",
+      "current_version": "1.32.3",
+      "notes": "TypeScript MCP SDK from the npm registry; current_version is filled in by tools --refresh.",
+      "patterns": [
+        "@modelcontextprotocol/sdk"
+      ],
+      "released": "",
+      "source_url": "https://registry.npmjs.org/@modelcontextprotocol/sdk/latest"
+    },
+    "rmcp": {
+      "checked_at": "2026-12-23",
+      "current_version": "3.17.0",
+      "notes": "Rust MCP SDK used by estate servers, from crates.io; current_version is filled in by tools --refresh.",
+      "patterns": [
+        "rmcp"
+      ],
+      "released": "",
+      "source_url": "https://crates.io/api/v1/crates/rmcp"
+    },
+    "torogao": {
+      "checked_at": "2026-12-23",
+      "current_version": "0.6.0",
+      "notes": "Torogao itself, as named by ai-mcp-mcp-skill-over-mcp-async-drive-torogao: workspace, CLI and server.json are 0.6.0 in its release-sync section. Other version mentions on torogao lines (satellite binaries, agent-card and crate versions such as 0.1.0 and 0.10.0) are not the torogao release pin; tools findings say differs, verify. No refresh source: the release sync is read live from the installed tree, not a registry.",
+      "patterns": [
+        "torogao"
+      ],
+      "released": "",
+      "source_url": ""
+    }
+  }
+}

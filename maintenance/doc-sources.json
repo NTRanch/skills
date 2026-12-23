@@ -1,0 +1,18 @@
+{
+  "skills": {
+    "game-authoring-author-cubism-inochi2d": [
+      {
+        "note": "Inochi2D upstream documentation, the production route the skill teaches (Inochi2D in production, INP format). Baseline recorded with docs --record during pilot.",
+        "recorded_at": "2026-12-23",
+        "recorded_sha256": "c0644dc6c4ad0cafba859dc2c9a71664a248070cf744debcfb99d1e528f99434",
+        "url": "https://docs.inochi2d.com/en/latest/"
+      },
+      {
+        "note": "Live2D Cubism Editor manual, the study-only side the skill names (Live2D/Cubism studied read-only). First seed attempt used a guessed CubismNativeSDK raw README URL which returned 404; this is the official Live2D documentation site instead. Baseline recorded with docs --record during pilot.",
+        "recorded_at": "2026-12-23",
+        "recorded_sha256": "823305408385ee7d2736666415cefe64a5a099057ebe89842f461757c80d6c3e",
+        "url": "https://docs.live2d.com/en/cubism-editor-manual/top/"
+      }
+    ]
+  }
+}
