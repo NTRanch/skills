@@ -57,6 +57,34 @@ keep an adult character herself across every render.
   rules, and the mature proportion language are estate work with no
   counterpart in the source.
 
+## 0.1 Route of record (fold-in, 2026-12-24)
+
+- **Native route of record: torogao's cel mode** (torogao-render3d
+  0.7.0 — `cel.glsl` + `CelSpec` + `render3d-cel-still`), authored
+  through **ardor's scene-building cel stack** (ardor 0.5.0 —
+  `cel-stage` scaffold, `validate()` cel findings,
+  `runtime_export()`, the `scene_cel_census` tool). The cel law in
+  this skill (thresholds, ratios, gain discipline, hard
+  terminators, §9 gate) is implemented there as frozen spec data.
+  The end-to-end loop — ardor-authored scene → torogao cel render
+  → census — is proven in hatch
+  `~/workspace/cel-capability-torogao-ardor-20261223/RECORD.md`
+  (fold-in chapter).
+- The Blender procedure in this skill is retained as the
+  **oracle/reference route**: study, comparison, and the fallback
+  where the native route cannot yet express a scene. Blender is
+  never the production home (native-tooling doctrine).
+- **Gate note (open, named):** ardor's `scene_cel_census`
+  predicts band colours as linear base×ratio bytes. Torogao's
+  renderer delivers frames through its filmic display transform,
+  so against torogao frames the ardor census reports
+  `cel_census_band_missing` while its distinct-value and top-8
+  legs pass. Until the ardor expectation-space cure lands
+  (recorded in the fold-in record), the §9 verdict of record for
+  a torogao cel frame is torogao's own census — expectations
+  through the renderer's display mirror. Do not read the ardor
+  band-missing finding on a torogao frame as a render defect.
+
 ## 1. Character canon (binds before any shading)
 
 1. **Identity lock at intake.** A character enters the pipeline with a
