@@ -1,8 +1,8 @@
 {
   "tool": "skill_maint 0.1.0",
-  "run_at": "2026-12-24T16:05:45Z",
+  "run_at": "2026-12-24T16:08:54Z",
   "repo": "NTRanch/skills",
-  "status": "FINDINGS",
+  "status": "PASS",
   "info": {
     "actual_count": 95,
     "registry_path": "/home/phaedrus/.local/share/skills/fleet-skill-trust-record/registry.json",
@@ -621,36 +621,18 @@
     "renames": [],
     "listing_counts": {
       "package.json": [
-        88
+        95
       ],
       "plugin.json": [
-        88
+        95
       ],
       "gemini-extension.json": [
-        88
+        95
       ],
       "README.md": []
     }
   },
   "findings": [
-    {
-      "code": "LISTING_COUNT_DRIFT",
-      "detail": "package.json says 88 skills, actual 95",
-      "location": "package.json",
-      "severity": "finding"
-    },
-    {
-      "code": "LISTING_COUNT_DRIFT",
-      "detail": "plugin.json says 88 skills, actual 95",
-      "location": "plugin.json",
-      "severity": "finding"
-    },
-    {
-      "code": "LISTING_COUNT_DRIFT",
-      "detail": "gemini-extension.json says 88 skills, actual 95",
-      "location": "gemini-extension.json",
-      "severity": "finding"
-    },
     {
       "code": "REGISTRY_DIR_NOT_PUBLISHED",
       "detail": "registry dir 'a2a-agent-cards-author' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",

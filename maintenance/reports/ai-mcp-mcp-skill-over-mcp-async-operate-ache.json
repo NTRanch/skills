@@ -1,0 +1,19 @@
+{
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-operate-ache",
+  "repo": "NTRanch/skills",
+  "tool": "skill_maint 0.1.0",
+  "run_at": "2026-12-24T16:09:32Z",
+  "functions": {
+    "eval": {
+      "status": "PASS",
+      "findings": [
+        {
+          "code": "EVAL_COUNTS",
+          "detail": "evals: total=7 positive=5 adversarial=2 other=0",
+          "location": "evals/evals.json",
+          "severity": "info"
+        }
+      ]
+    }
+  }
+}

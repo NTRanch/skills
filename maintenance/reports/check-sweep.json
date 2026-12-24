@@ -1,33 +1,17 @@
 {
   "tool": "skill_maint 0.1.0",
-  "run_at": "2026-12-24T16:01:12Z",
+  "run_at": "2026-12-24T16:08:53Z",
   "repo": "NTRanch/skills",
   "total_skills": 95,
-  "skills_with_findings": 3,
+  "skills_with_findings": 1,
   "finding_counts_by_code": {
-    "SKILL_TOO_LONG": 3
+    "SKILL_TOO_LONG": 1
   },
   "findings": {
-    "ai-mcp-mcp-skill-over-mcp-async-operate-ache": [
-      {
-        "code": "SKILL_TOO_LONG",
-        "detail": "SKILL.md is 536 lines, spec recommends under 500",
-        "location": "SKILL.md",
-        "severity": "advisory"
-      }
-    ],
     "ai-mcp-mcp-skill-over-mcp-async-operate-ardor": [
       {
         "code": "SKILL_TOO_LONG",
         "detail": "SKILL.md is 585 lines, spec recommends under 500",
-        "location": "SKILL.md",
-        "severity": "advisory"
-      }
-    ],
-    "game-motion-extract-grammar-atlas": [
-      {
-        "code": "SKILL_TOO_LONG",
-        "detail": "SKILL.md is 746 lines, spec recommends under 500",
         "location": "SKILL.md",
         "severity": "advisory"
       }

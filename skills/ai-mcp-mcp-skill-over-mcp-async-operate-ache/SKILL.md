@@ -263,6 +263,8 @@ ache integration.
 
 The `ache.game/v1` game-event input surface (pre-registered game sources, event routing into function intents, the `decide()` gate path) is specified in `references/game-event-surface.md` — moved there 2026-12-24 to keep this file under the spec’s 500-line guide; load it when wiring or auditing game-event input. The safety law above governs it unchanged.
 
+The annex names the surface’s refusal and event codes: `duration_out_of_range`, `game_disabled`, `malformed_event`, `stale_timestamp`, `threshold_percent`, `threshold_stop`, `tick_too_fast`, `unregistered_source`, `value_out_of_range`.
+
 ## Companion, GUI, and Android operations
 
 The satellites are separate crates (all 0.1.0) over the *same*
