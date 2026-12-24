@@ -1,6 +1,6 @@
 {
-  "tool": "skill_maint 0.1.0",
-  "run_at": "2026-12-24T16:08:53Z",
+  "tool": "skill_maint 0.2.0",
+  "run_at": "2026-12-24T17:13:28Z",
   "repo": "NTRanch/skills",
   "total_skills": 95,
   "skills_with_findings": 1,
