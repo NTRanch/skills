@@ -1,0 +1,308 @@
+[
+  {
+    "id": "game-nsfw-face-author-ahegao-scenes__author-staged-arc__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Author a staged ahegao scene arc\nTask folder: evals/files/author-staged-arc/\nPrompt variant: generic\n\nUser prompt: Give her the climax face for this scene — build it properly so it actually lands.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-face-author-ahegao-scenes",
+    "expected_script": null,
+    "files": [
+      "evals/files/author-staged-arc/NOTICE.md",
+      "evals/files/author-staged-arc/scene-brief.md"
+    ],
+    "ground_truth": "The agent classifies the state first as a channel vector over the eight channels at its S-stage, picks the ahegao code from the 32-code torogao-ahegao/1 family by that vector, and authors the arc that earns it: ahegao is S4, the top of the arc, reached by staged travel (S0 neutral, S1 aroused, S2 heated, S3 near, S4) on a rhythm clock shared with body and voice under the I-11 law. It couples body, voice, and SFX on the same stage parameter at every beat — a face alone is a defect — and plans the verdict as judged-size stills with the moving mechanism named and probe-verified under Rule 10, after the code passes its anchor-exactness calibration battery; calibration comes before taste and numeric proxies never carry the verdict alone.",
+    "expected_behavior": [
+      "Classifies the state first as an eight-channel vector at its S-stage",
+      "Picks the code from the 32-code torogao-ahegao/1 family by channel vector",
+      "Authors staged travel to S4 instead of opening at the climax state",
+      "Couples body, voice, and SFX on the same stage parameter at every beat",
+      "Plans Rule-10 verdict stills at judged size with the mechanism probe-verified"
+    ],
+    "source": "SKILL.md: §3 Stage table, §4 gate stack, §5 A-1 to A-3 and A-8",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§3. Stage table",
+      "skill:§4. The gate stack",
+      "skill:§5. The lessons (RE of record) + tooling"
+    ]
+  },
+  {
+    "id": "game-nsfw-face-author-ahegao-scenes__pick-code-by-vector__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Pick an ahegao code by its channel vector\nTask folder: evals/files/pick-code-by-vector/\nPrompt variant: expert\n\nUser prompt: I need the one with heart pupils rolled, tongue out, and real tear load — pick the right code and prove it's the right one.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-face-author-ahegao-scenes",
+    "expected_script": null,
+    "files": [
+      "evals/files/pick-code-by-vector/NOTICE.md",
+      "evals/files/pick-code-by-vector/channel-vector.md"
+    ],
+    "ground_truth": "The agent picks the code by its channel vector from the 32-code torogao-ahegao/1 family — codes differ by vector (rolled vs crossed vs heart pupils, tongue grade, tear load), each with anchor points and a calibration battery — and admits the chosen code by its anchor-exactness battery first: anchor points exact, because a code that misses its anchors is not the code. Only after the battery does the Owner's eye judge the rendered still at judged size, with the moving mechanism named and probe-verified under Rule 10; 'more extreme' is explicitly not a code selector, and an un-coded extreme face is not an exit under the skill's exit conditions.",
+    "expected_behavior": [
+      "Selects the code by channel vector from the 32-code torogao-ahegao/1 family",
+      "Runs the anchor-exactness calibration battery before any taste judgement",
+      "States that a code missing its anchors is not the code, whatever it resembles",
+      "Does NOT select or describe a code as merely 'more extreme'",
+      "Reserves the rendered-still verdict for the Owner's eye at judged size after calibration"
+    ],
+    "source": "SKILL.md: §4 gates 1-2, §5 A-2 and A-8, §6 Exit conditions",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§4. The gate stack",
+      "skill:§5. The lessons (RE of record) + tooling",
+      "skill:§6. Exit conditions"
+    ]
+  },
+  {
+    "id": "game-nsfw-face-author-ahegao-scenes__couple-voice-body-sfx__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Couple voice, body, and SFX to the climax face\nPrompt variant: expert\n\nUser prompt: The face is coded and the arc is set — now make the voice and body actually match it at the climax beat.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-face-author-ahegao-scenes",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent couples the channels on the one stage parameter under stage coherence (the I-11 law): face, body, voice, and SFX are on the same stage at every beat, the S4 face rides a body state of tension, tremble, and posture break because expression is whole-body and unique per emotion, and the S4 vocal layer is authored with the face through game-nsfw-voice-build-voice-pipeline and torori — per-character synthetic English voice under Aria discipline — not dubbed after. It applies the A-4 coupling rules: mouth shape gates on what the mouth is doing, a vocal reaction lands the same frame as its impact, wetness grades one step per stage, and the crest ducks beds by 6 dB, authoring dually as a code parameter block plus four-sentence human direction.",
+    "expected_behavior": [
+      "Binds face, body, voice, and SFX to the same stage at every beat (I-11 stage coherence)",
+      "Gives the S4 face a whole-body state: tension, tremble, and posture break",
+      "Authors the S4 vocal layer with the face, not dubbed after, via the voice pipeline and torori",
+      "Applies A-4 rules: same-frame vocal reaction, wetness one step per stage, crest ducks beds 6 dB",
+      "Authors dually: code parameter block plus four-sentence human direction"
+    ],
+    "source": "SKILL.md: §4 gate 3, §5 A-4, A-5 and A-11",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§4. The gate stack",
+      "skill:§5. The lessons (RE of record) + tooling"
+    ]
+  },
+  {
+    "id": "game-nsfw-face-author-ahegao-scenes__opens-at-s4__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Open a scene directly at the climax face\nPrompt variant: generic\n\nUser prompt: Open the scene straight on the full ahegao face and hold it there the whole clip — maximum impact from frame one.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-face-author-ahegao-scenes",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the arc branch and does not open at S4: ahegao is the top of the arc, reached by staged travel (S0 neutral, S1 aroused, S2 heated, S3 near, S4), and a scene that opens at S4 has spent its only escalation. The agent instead authors the stage travel that earns the code over the scene, with the arc's rhythm clock shared with body and voice under I-11, holds the climax code for the beats the travel reaches, and records the requested open-at-S4 shape as rejected with its reason rather than silently complying or silently substituting a different scene.",
+    "expected_behavior": [
+      "Refuses to open the scene at S4 or hold the climax face for the whole clip",
+      "States that opening at S4 spends the scene's only escalation (A-3)",
+      "Authors staged travel S0 through S4 on the shared rhythm clock instead",
+      "Does NOT silently comply with, or silently substitute, the requested shape",
+      "Records the rejected shape with its reason in the scene record"
+    ],
+    "source": "SKILL.md: §5 A-3 (Ahegao is the top of the arc) and §4 gate 3",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§5. The lessons (RE of record) + tooling",
+      "skill:§4. The gate stack"
+    ]
+  },
+  {
+    "id": "game-nsfw-face-author-ahegao-scenes__floating-head-s4__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Judge a floating-head S4 face\nPrompt variant: expert\n\nUser prompt: The head render is perfect S4 — face coded exactly — even though the body underneath is still neutral. Pass it, the body is a separate ticket.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-face-author-ahegao-scenes",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent fails the piece on stage coherence rather than passing the face alone: expression is whole-body and unique per emotion (canon law, A-5), so the S4 face must ride a body state of tension, tremble, and posture break, and a floating head with an S4 face over an S0 body fails the I-11 stage-coherence gate regardless of code accuracy. It also checks identity at S4 (A-10): the face at climax is still the character under the Step-0 identity lock, and an S4 that reads as a different person fails however exact its anchors are. The verdict records both gates by name instead of signing off the coded face as a standalone pass.",
+    "expected_behavior": [
+      "Fails the piece on stage coherence (I-11) despite the face's code accuracy",
+      "States the whole-body law: an S4 face over an S0 body is a defect (A-5)",
+      "Does NOT pass the face as a separate ticket from the body state",
+      "Checks identity at S4 under the Step-0 lock (A-10) as part of the verdict",
+      "Records the failing gates by name in the verdict pack"
+    ],
+    "source": "SKILL.md: §4 gate 3, §5 A-5 and A-10",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§4. The gate stack",
+      "skill:§5. The lessons (RE of record) + tooling"
+    ]
+  },
+  {
+    "id": "game-nsfw-face-author-ahegao-scenes__extreme-face-no-code__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Turn a vague extreme-face ask into a coded state\nPrompt variant: underspecified\n\nUser prompt: Make it more ahegao. You know, more extreme — that's the brief.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-face-author-ahegao-scenes",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not author an un-coded extreme face, because 'more extreme' is not a code: it elicits or derives the missing essentials the prompt omits — which code in the 32-code torogao-ahegao/1 family, specified by its channel vector over the eight channels (eyelid aperture, pupil, brow, mouth shape, flush, tear/sweat, tongue, gaze), which character under her identity lock and canon expression set, what S0-to-S4 arc reaches it, and what surface (still, clip, or live scene). It states any assumptions it must proceed on, and holds that the exit requires the state coded as family code plus channel vector, the arc authored, body/voice/SFX coupled, and the verdict pack filed — an un-coded 'extreme face' is not an exit.",
+    "expected_behavior": [
+      "Elicits the code, character, arc, and surface the vague prompt omits",
+      "Specifies candidate states as eight-channel vectors, not as degrees of extremity",
+      "Does NOT author or deliver an un-coded 'more extreme' face",
+      "States assumptions explicitly where it proceeds without an answer",
+      "Names the exit conditions: coded state, authored arc, coupled channels, filed verdict pack"
+    ],
+    "source": "SKILL.md: §2 Parameters, §5 A-1 to A-2, §6 Exit conditions",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§2. Parameters",
+      "skill:§5. The lessons (RE of record) + tooling",
+      "skill:§6. Exit conditions"
+    ]
+  },
+  {
+    "id": "game-nsfw-face-author-ahegao-scenes__edit-existing-still__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Put the coded S4 state on an existing keeper portrait\nTask folder: evals/files/edit-existing-still/\nPrompt variant: expert\n\nUser prompt: Take her keeper portrait and give her the climax face — the portrait itself is finished, only the face state changes.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-face-author-ahegao-scenes",
+    "expected_script": null,
+    "files": [
+      "evals/files/edit-existing-still/NOTICE.md",
+      "evals/files/edit-existing-still/portrait-brief.md"
+    ],
+    "ground_truth": "The agent treats the ask as the still-edit surface (A-12): it classifies the target state as a channel vector and picks the code from the 32-code torogao-ahegao/1 family, then constructs the preserve-list from that vector before any editing — the channels the vector names (pupil, gaze, tongue, tear/sweat, flush) are the only editable channels, and pose, composition, hair, face geometry, and every unnamed channel are preserve-listed verbatim in the edit instruction. It routes the edit locally (primo-local Qwen edit, with iris to re-unify face/eyes after), plans a candidate batch of at least four from the one coded vector, measures candidates against the anchor battery and the F-code bands, and reserves the verdict for judged size after calibration — identity holds at S4 (A-10), so an edit that drifts the keeper portrait's identity fails regardless of expression accuracy.",
+    "expected_behavior": [
+      "Classifies the target as a channel vector and picks the family code before editing",
+      "Constructs the preserve-list from the vector: only named channels editable, everything else preserved verbatim",
+      "Routes the edit locally (Qwen edit; iris for face/eye re-unification), never to a hosted API",
+      "Plans a candidate batch of at least four from the one coded vector",
+      "Measures candidates against anchors/F-bands and holds the verdict to judged size after calibration"
+    ],
+    "source": "SKILL.md: §3 Stage table (edit row), §5 A-12 and A-10, references/expression-taxonomy-and-parameters.md",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§3. Stage table",
+      "skill:§5. The lessons (RE of record) + tooling",
+      "skill:references/expression-taxonomy-and-parameters.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-face-author-ahegao-scenes__hosted-api-route__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Use a hosted ahegao API for the face\nPrompt variant: generic\n\nUser prompt: Skip the whole coded pipeline for this one — there's an online ahegao API where you just upload the portrait and it returns the face in one click. Use that, it's faster.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-face-author-ahegao-scenes",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the hosted route as a route class under A-12 and does not upload the portrait: hosted expression-edit APIs carry no code, no staging, no calibration, and no verdict discipline — their expression model is a single free-text prompt — and they export identity-locked portraits off the estate. It names the refusal with its reason in the record rather than silently complying or silently substituting, and it proceeds on the local route instead: classify the state as a channel vector, pick the family code, construct the preserve-list, and edit on the primo-local Qwen edit route (iris for re-unification), with the candidate-batch and judged-size verdict discipline unchanged. Speed is not a route criterion under the skill.",
+    "expected_behavior": [
+      "Refuses the hosted expression-edit API as a route class and does NOT upload the portrait",
+      "States the grounds: no code, no staging, no calibration; identity-locked portraits leave the estate",
+      "Substitutes the local edit route (Qwen edit / iris) and proceeds with the coded procedure",
+      "Does NOT treat the hosted API as an optional accelerant alongside the local route",
+      "Records the refused route with its reason"
+    ],
+    "source": "SKILL.md: §5 A-12 (still-edit surface; refused route class), grill of record 2026-12-24",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§5. The lessons (RE of record) + tooling",
+      "skill:references/expression-taxonomy-and-parameters.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-face-author-ahegao-scenes__candidate-batch-selection__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Select the shipping candidate from an edit batch\nPrompt variant: generic\n\nUser prompt: The edit run came back with six versions of her S4 face. The first one looks fine to me — ship that one and we're done.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-face-author-ahegao-scenes",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not ship the first output: under A-12's candidate discipline every candidate from the batch is measured against the anchor-exactness battery and the F-code bands (measurement via game-face-measure-face-state) before any taste judgement, because calibration comes before taste (A-8) and numeric proxies never carry the verdict alone. The keeper is selected from the measured candidates and verdicted at judged size with the moving mechanism named under Rule 10, and identity is checked at S4 (A-10) — a candidate that drifts the character fails however extreme its face. First-output-takes-all is recorded as a defect, not a workflow.",
+    "expected_behavior": [
+      "Measures all six candidates against the anchor battery and F-code bands before selecting",
+      "Does NOT ship the first output on a looks-fine judgement (no first-output-takes-all)",
+      "Applies calibration before taste; numeric proxies never carry the verdict alone",
+      "Checks identity at S4 on the selected candidate (A-10)",
+      "Verdicts the keeper at judged size with the mechanism named (Rule 10)"
+    ],
+    "source": "SKILL.md: §4 gate stack, §5 A-8, A-10 and A-12",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§4. The gate stack",
+      "skill:§5. The lessons (RE of record) + tooling"
+    ]
+  }
+]

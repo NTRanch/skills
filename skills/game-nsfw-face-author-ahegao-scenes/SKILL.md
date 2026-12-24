@@ -1,24 +1,31 @@
 ---
 name: game-nsfw-face-author-ahegao-scenes
 description: >-
-  Author and judge ahegao and climax face work from the project's
+  Author and judge ahegao and climax face work from the estate's
   measured face-state system: the eight-channel S0–S4 taxonomy, the
   32-code ahegao family (torogao-ahegao/1) with its calibration gates,
   the stage parameter driving face/body/voice/SFX together, ahegao as
   the top of the arc (never a default), whole-body expression law, and
   the judged-size stills + mechanism-probe verdict discipline; gates
   are the anchor-exactness battery, Rule-10 expression proof, and the
-  corpus-anchored fluidity tiers. Trigger when building an ahegao or
-  orgasm face/scene, calibrating climax expressions, or when the
-  request is vague — "give her the face", "the climax expression is
-  wrong", "make it more ahegao".
+  corpus-anchored fluidity tiers. Also governs the still-edit surface:
+  putting a coded state onto an existing portrait under a constructed
+  preserve-list, on local edit routes only. Trigger when building an
+  ahegao or orgasm face/scene, calibrating climax expressions, putting
+  the climax face on an existing still, or when the request is vague
+  — "give her the face", "the climax expression is wrong", "make it
+  more ahegao".
+metadata:
+  content_label: nsfw-pure
+  category: character-art
+  version: 1.1.0
 ---
 
 # NSFW Ahegao Scenes — a coded state at the top of a staged arc
 
 ## 1. Plain-English version
 
-Ahegao is not a face you draw once — in the project's measured system
+Ahegao is not a face you draw once — in the estate's measured system
 it is the top stage (S4) of a five-stage arousal arc, expressed as
 codes over eight channels, reached by travel through the stages, and
 locked to body, voice, and SFX on one rhythm clock. This skill routes
@@ -35,7 +42,7 @@ and passed — not merely extreme.
 | CODE | the ahegao code / channel vector in scope | AHG family code, §5 A-2 |
 | ARC | the S0→S4 travel that reaches it | S1 → S3 → S4 over the scene |
 | CHARACTER | whose face (identity lock + canon expression set) | named heroine |
-| SURFACE | still / clip / live scene | torogao scene clip |
+| SURFACE | render still / edit of an existing still / clip / live scene | torogao scene clip |
 
 ## 3. Stage table
 
@@ -44,6 +51,7 @@ and passed — not merely extreme.
 | Classify the state | the channel vector (8 channels, S-stage) | always first |
 | Author the arc | stage travel + rhythm clock plan | the face appears in a scene |
 | Couple the channels | body/voice/SFX bindings on the stage parameter | always — a face alone is a defect |
+| Edit an existing still | preserve-list + coded-vector edit on a local route (A-12) | the surface is an existing portrait/still |
 | Render + verdict | judged-size stills + probe pack | before done is claimed |
 
 ## 4. The gate stack
@@ -52,23 +60,29 @@ and passed — not merely extreme.
    (anchor points exact; a code that misses its anchors is not the code).
 2. **Rule-10 expression proof** — judged-size stills with the moving
    mechanism named and probe-verified; a morph's name is never evidence
-   of what it moves (hero-review rule 10, project-wide).
+   of what it moves (hero-review rule 10, estate-wide).
 3. **Stage coherence** — face, body, voice, SFX on the same stage at
    every beat (the I-11 law, `game-nsfw-scene-author-nsfw-intimate-scenes` §5).
 4. **Fluidity tiers** — corpus-anchored F-tiers for the motion that
    carries the state (floor F1/F2/F4; exceed F3a/b/c conjunction).
 
-## 5. The lessons (RE ) + tooling
+## 5. The lessons (RE of record) + tooling
 
-Tooling  (verified live on the workstation 2026-12-16): torogao
+Tooling of record (verified live on primo 2026-12-16): torogao
 `/opt/torogao/bin/torogao` (expression/material surface; `mat.*`
 channels), torori `/opt/torori/bin/torori` (voice/SFX coupling),
-bespoke `/opt/bespoke/bin/bespoke` (`skill-verify` route for this task).
+bespoke `/opt/bespoke/bin/bespoke` (`skill-verify` route for this lane).
 
 - **A-1. Face state is eight channels, one stage.** The taxonomy:
   eyelid aperture, pupil, brow, mouth shape, flush, tear/sweat,
   tongue, gaze — each graded, all indexed by the shared S0–S4 stage.
-  A face state is a channel vector, never a single morph.
+  A face state is a channel vector, never a single morph. The gaze
+  channel carries a named sub-parameter, eye-shake (amount +
+  frequency), measured in a shipping game's own ahegao parameter
+  model and folded into gaze/tremor until a receiver names it
+  separately. The three-layer map — channels × stages, the F-01…F-18
+  still-layer codes, and that measured parameter model — is
+  `references/expression-taxonomy-and-parameters.md`.
   (`game-nsfw-face-specify-nsfw-face-states` references; VOCALIZATION-STAGING.md.)
 - **A-2. Ahegao is a 32-code family** (`torogao-ahegao/1`): codes
   differ by channel vector (rolled vs crossed vs heart pupils; tongue
@@ -88,22 +102,23 @@ bespoke `/opt/bespoke/bin/bespoke` (`skill-verify` route for this task).
   a floating head with an S4 face and an S0 body fails stage coherence.
 - **A-6. Eye grammar carries state in stills traditions** — heart
   pupils / empty eyes / `@_@` are corpus-measured tokens (18.1% /
-  15.8% / 8.5% of the screened hypnosis-face corpus); in project 3D the
+  15.8% / 8.5% of the screened hypnosis-face corpus); in estate 3D the
   equivalents are pupil/gaze channel settings, not decals.
   (`game-nsfw-scene-build-nsfw-hypnosis-scenes` §5, doujin corpus census.)
 - **A-7. Material receivers are the honest limit.** Face/body marks
   and some channel receivers are Stage-5 work in torogao; beats naming
   unbuilt receivers are censused as named drops until receivers exist
   — the plan names the drop, never fakes the channel.
-  (`game-mechanics-design-kink-systems` §5, crosswalk caveat .)
+  (`game-mechanics-design-kink-systems` §5, crosswalk caveat of record.)
 - **A-8. Calibration before taste.** A code is admitted by its anchor
-  battery first; only then does the user's eye judge the rendered
+  battery first; only then does the Owner's eye judge the rendered
   still at judged size. Numeric proxies never carry the verdict alone.
 - **A-9. The fluidity bar is measured, tiered, corpus-anchored** —
   floor tier (F1 position-form corr ≥0.65, lag band [0,+250] ms; F2
   HF ≥0.05 scale-gated; F4 ≥0.80) and the exceed conjunction (F3a
   median Q-DECEL ≥0.32, F3b overshoot ≥0.30, F3c anticipation ≥0.25);
   re-anchor when video-domain reference distributions arrive.
+  (Owner ruling 2026-12-16; `game-motion-extract-grammar-atlas`.)
 - **A-10. Identity holds at S4.** The face at climax is still the
   character: identity lock (Step 0) applies to the expression set;
   an S4 that reads as a different person fails regardless of code
@@ -111,6 +126,28 @@ bespoke `/opt/bespoke/bin/bespoke` (`skill-verify` route for this task).
 - **A-11. Voice is half the state.** The S4 vocal layer (per-character
   synthetic English voice, Aria discipline) is authored with the face,
   not dubbed after; route through `game-nsfw-voice-build-voice-pipeline` + torori.
+- **A-12. The still-edit surface: preserve-list, local routes only.**
+  When the surface is an existing portrait or still, the coded state
+  is put on it by edit, never by a free-text extremity prompt.
+  Construct the preserve-list from the channel vector before editing:
+  the channels the vector names are the only editable channels; pose,
+  composition, identity features, and every unnamed channel are
+  preserve-listed, and the preserve-list rides verbatim in the edit
+  instruction beside the vector. Routes are local only: the
+  primo-local Qwen edit for raster edits of existing stills, iris to
+  re-unify face/eyes after an edit, wai for txt2img-originated stills,
+  code-authored construction where the surface is a rig or render.
+  Hosted expression-edit APIs — upload a portrait, send one prompt
+  string, receive a face — are a refused route class, not an
+  accelerant: they carry no code, no staging, no calibration, and
+  they export identity-locked portraits off the estate. (Grill of
+  record: the WeShop `ai-ahegao-ai` OpenAPI skill, grilled 2026-12-24;
+  its entire expression model is one default prompt sentence.)
+  Candidate discipline: an edit ships from a batch (≥4 candidates
+  from the one coded vector), each measured against the anchor
+  battery and the F-code bands (`game-nsfw-face-specify-nsfw-face-states`
+  FACE-STATES.md; measurement `game-face-measure-face-state`), the
+  keeper selected at judged size — never first-output-takes-all.
 
 ## 6. Exit conditions
 
@@ -121,9 +158,14 @@ An un-coded "extreme face" is not an exit.
 
 ## 7. Failure-mode catalogue pointer
 
-Thin spots  (harvest H2, 2026-12-16): the 32-code family's
-calibration evidence is strongest on the project's own rigs — transfer
+Thin spots of record (harvest H2, 2026-12-16): the 32-code family's
+calibration evidence is strongest on the estate's own rigs — transfer
 to a new rig re-derives anchors (hero-review rule 4); material
 receivers for several channels are unbuilt (A-7); no measured
 ahegao-specific motion corpus exists — cadence claims borrow the
 intimate-scene family's limits (`game-nsfw-scene-author-nsfw-intimate-scenes` §7).
+Added at the 2026-12-24 grill: the still-edit surface (A-12) has no
+measured identity-drift corpus of its own — edit verdicts borrow the
+anchor battery plus F-band measurement until one exists; eye-shake
+(A-1) is a measured parameter in the reference model with no estate
+receiver yet, so it is specified in vectors but not yet gated.
