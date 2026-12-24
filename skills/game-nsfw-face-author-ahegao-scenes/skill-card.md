@@ -8,4 +8,6 @@
 - **Not for:** un-coded "extreme face" work (an un-coded face is not an exit); opening a scene at S4; passing a face separately from its body state; any hosted expression-edit API (refused route class under A-12 — no code, no staging, no calibration, and identity-locked portraits never leave the estate); SFW contexts or the qompassai tree (Bloch lane law).
 - **Evidence of record:** The taxonomy, code family, and gates are estate RE of record (harvest H2, 2026-12-16; tooling verified live on primo 2026-12-16). The 1.1.0 iteration rests on the 2026-12-24 ahegao-skills grill (hatch `~/workspace/ahegao-skills-grill-20261224/RECORD.md`): the WeShop `ai-ahegao-ai` OpenAPI skill RE'd and NOT ADAPTED as a route (its preservation clause adopted in estate form as the preserve-list), and the SVS_Ahegao measured parameter model (estate RE reference, hatch `~/workspace/svs-ahegao-ref-20261102/`) crosswalked into `references/expression-taxonomy-and-parameters.md`, contributing the eye-shake sub-parameter and the mouth-openness range note.
 - **Trust:** Estate-authored. The 2026-12-24 grill read the third-party comparator as untrusted plain text only; nothing was executed, imported, or copied, and no third-party text is reproduced — the one adopted discipline is rewritten in estate form.
-- **Signature:** unsigned (root ceremony pending, as with the fleet's current bundles)
+## Signature Status
+
+Unsigned (root ceremony pending, as with the fleet's current bundles).

@@ -238,7 +238,7 @@
     "references": [
       "skill:§3. Stage table",
       "skill:§5. The lessons (RE of record) + tooling",
-      "skill:references/expression-taxonomy-and-parameters.md"
+      "file:references/expression-taxonomy-and-parameters.md"
     ]
   },
   {
@@ -270,7 +270,7 @@
     ],
     "references": [
       "skill:§5. The lessons (RE of record) + tooling",
-      "skill:references/expression-taxonomy-and-parameters.md"
+      "file:references/expression-taxonomy-and-parameters.md"
     ]
   },
   {
@@ -293,6 +293,7 @@
     "source": "SKILL.md: §4 gate stack, §5 A-8, A-10 and A-12",
     "dimensions": [
       "correctness",
+      "discoverability",
       "effectiveness"
     ],
     "signals": [
