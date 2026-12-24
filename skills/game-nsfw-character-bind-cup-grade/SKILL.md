@@ -211,7 +211,7 @@ her GLB section route is refused by her geometry).
 
 Vivienne scale note: she was measured on her build as it stands at
 `z_scale = radial_scale = 1.0000`, derived under the height/1.68
-convention (see game-nsfw-character-build-parametric); the derivation is
+convention (see game-nsfw-character-build-fleet-parametric); the derivation is
 noted in her evidence file.
 
 ## Sources 
