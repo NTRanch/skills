@@ -1,24 +1,20 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-operate-ardor
 description: >-
-  Operate/develop ardor, NTRanch's game/app maker MCP server (156 tools,
-  21 contract groups, 0.3.0 — census re-derived 2026-12-19 from the /opt
-  agent-card tool list, which matches main's src/contracts.rs name-for-name):
-  new projects, Genesis defaults and name clearance, project creation with
-  the age-gate invariant, cast and canon, canon census, scenes, dialogue and
-  safety surfaces, portrait-lock registration, keeper-chain registry ops,
-  media-instrument groups 11-16 (colour, sheet, clip verify, rig, verdict
-  pack, paint, vector), VN/investigation group 17, game-system pattern
-  evaluators group 18, editor-session brokering group 20, localization
-  group 21, release handoff to 47 channels, and channel credential
-  references. Use for any ardor tool call, any new NTRanch title's
-  scaffolding, or any refusal from its write gate (secret_value_refused,
-  auth_kind_mismatch, canon_unverified, census_stale). Trigger keywords:
-  ardor, create_project, record_default_ruling, record_clearance_sheet,
-  run_canon_census, register_portrait, lock_portrait, register_chain,
-  prepare_handoff, publish_preflight, colour_sample, sheet_build,
-  verdict_pack_build, loc_census, editor_session_execute, vn_case_mode,
-  declare_battle_table.
+  Operate/develop ardor, NTRanch's game/app maker MCP server (169 tools, 22
+  contract groups, 0.4.0; census of 2026-12-21, gunsmith-agree): new projects
+  (Genesis defaults, name clearance, age-gate-invariant creation), cast and
+  canon census, scenes, dialogue and safety surfaces, portrait-lock
+  registration, keeper-chain ops, media-instrument groups 11-16 (colour,
+  sheet, clip verify, rig, verdict pack, paint, vector), VN/investigation
+  group 17, pattern evaluators group 18, editor-session brokering group 20,
+  localization group 21, release handoff (47 channels), channel credential
+  references. Use for any ardor tool call, new NTRanch title scaffolding, or
+  write-gate refusals (secret_value_refused, auth_kind_mismatch,
+  canon_unverified, census_stale). Trigger keywords: ardor, create_project,
+  run_canon_census, register_portrait, lock_portrait, prepare_handoff,
+  publish_preflight, colour_sample, sheet_build, verdict_pack_build,
+  loc_census, editor_session_execute, vn_case_mode, declare_battle_table.
 ---
 
 # Ardor — game/app maker, gated
