@@ -28,38 +28,38 @@ are that same cycle wearing a different face. This skill owns the
 medium's *construction* — how the puppet is built and how its
 clips are put together. The loop's measured cadence signature is
 `game-nsfw-grammar-author-tweened-puppet-loops` (N-3); performance layering for flat
-sprites is `an external guide`. Neither owns this construction.
+sprites is `game-2d-direct-sprite-acting`. Neither owns this construction.
 
 Value tags used throughout: **[EW]** = measured on the Elven
 Watcher reference implementation (canon pin, §0). **[project]** =
 project doctrine or default, not measured there.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = sfw`. The
-  mechanisms are pass-neutral fundamentals, codified **once** in
+- `origin_lane = ntranch-study` · `content_label = sfw`. The
+  mechanisms are lane-neutral fundamentals, codified **once** in
   the shared animation tooling for both SFW and NSFW workflows
   (the NS10 loop-grammar precedent). No NSFW worked examples in
-  this skill; worked examples stay in-pass.
-- **Canon pin (evidence ):** the Elven Watcher teardown,
-  2026-11-29, the workstation `~/app`:
+  this skill; worked examples stay in-lane.
+- **Canon pin (evidence of record):** the Elven Watcher teardown,
+  2026-11-29, on the workstation `~/app`:
   `elfqueen-dump.txt` (full skeleton/animation dump, 1,124 lines),
   `elfqueen-detail.txt` (keyframe-level timelines the tables below
   are read from), `Elf_Queen.atlas.txt` (atlas page + region
-  census). The skeleton was parsed with its own shipped
+  census). The skeleton was parsed with the game's own shipped
   `spine-csharp.dll` under mono — the same code the game loads it
-  with, so the numbers are its, not an extractor's guess.
+  with, so the numbers are the game's, not an extractor's guess.
   Source: *Elven Watcher Demo v0.2* (Sand Traveler), Unity
   2021.3.23f1 Mono build; heroine model `Elf_Queen`, Spine 4.1.21
   binary skeleton.
 - Clean-room: measured grammar and method only. No Spine asset,
-  file, or code ships in any project artefact (); the native
+  file, or code ships in any project artefact; the native
   mapping is [references/native-mapping.md](references/native-mapping.md).
 - **Built status (2026-11-29):** this grammar is no longer
   paper-only on the native side — weighted skinning and part-set
   collections were built in `torogao-rig` and proven against §8
   (Tasks A+B, branch `main`, tip
-  `7947c33`; no push/merge — landing is an user ruling). See §6
+  `7947c33`; no push/merge — landing is a user ruling). See §6
   and the mapping doc for the built shape and what remains
   paper-only.
 
@@ -128,7 +128,7 @@ other because they are skinned, not because layers translate.
    motion parameters; parts/drawables → candidate part
    inventory. Every part in the census also records its
    **bone-local pivot/origin** — a part whose pivot is not
-   recorded cannot be re-posed by a later pass, only admired.
+   recorded cannot be re-posed by a later lane, only admired.
    The analogy is named as analogy (project
    terminology discipline): an ArtMesh is *like* a weighted
    mesh region, a Cubism Part is *like* a swap group — the
@@ -149,7 +149,7 @@ three mechanisms apply. All three were adapted clean-room
 from a mechanism-level review of GenielabsOpenSource/
 spine-animation-ai (PolyForm Noncommercial 1.0 — no code,
 text, or assets taken; register:
-`records/`).
+`ADAPTATION-REGISTER.md`).
 They are **proposers and evidence instruments**: nothing they
 emit is admitted without the §8 gates.
 
@@ -164,7 +164,7 @@ for matching fall back to alpha-masked template matching
 over a **bounded scale range derived from the accepted
 parts' median scale** (±20%) — never an open scale search.
 A part that matches nowhere is a named failure, not a guess.
-Control  (2026-12-07, the source repo's own
+Control of record (2026-12-07, the source repo's own
 sombrero example, parts cropped from its atlas): feature
 matching placed 5/10 parts at a consistent ~0.32 scale with
 plausible rotations; the upstream template fallback then
@@ -276,7 +276,7 @@ incommensurate cycles). The cycle's content [EW]:
   a long idle is cycle + sparse baked events (blinks, a look, a
   gesture), each one authored, none procedural. [EW + project]
 - Contrast, so the doctrines don't blur: flat sprites blink by
-  timer (`an external guide`); N-3 puppets layer a blink cycle
+  timer (`game-2d-direct-sprite-acting`); N-3 puppets layer a blink cycle
   at an incommensurate rate. The baked pulse belongs to this
   medium's commensurate-cycle construction.
 
@@ -335,7 +335,7 @@ The shape of it:
 - **Built status (2026-11-29):** the weighted-mesh puppet build
   (Tasks A+B) landed on torogao branch
   `main` (tip `7947c33`). No push,
-  no merge — landing remains an user ruling. The mapping doc's
+  no merge — landing remains a user ruling. The mapping doc's
   rows 2, 4, and 5 and its gap note A were updated the same day
   to the built reality; this summary matches them.
 - **Puppet runtime:** torogao's 2D puppet route (`torogao-rig`,
@@ -343,11 +343,11 @@ The shape of it:
   a bone solver surface — bones are ordinary nodes in the
   existing tree, FK is node-tree absolute-transform
   accumulation, and two-bone IK is the G1 constraint pass — plus
-  weighted skinning (the `~/app` v1
+  weighted skinning (the `ai.qompass.torogao.skinning` v1
   extension; bind pose captured at `Evaluator::new`; skinned
   vertices are `Σ w·(abs·inv_bind)·(v+deform)`, post-constraint)
   and part-set collections over swap groups (the
-  `~/app` v1 extension; completeness
+  `ai.qompass.torogao.part-sets` v1 extension; completeness
   enforced at import; claimed groups driven by the collection).
   Parameter-driven deformation remains the route for unskinned
   parts.
@@ -361,8 +361,7 @@ The shape of it:
   stepped clip channel — the two are complementary, not rivals.
 - **Spine itself: NOT ADOPTED.** The Spine runtime and editor
   are proprietary-licensed (Esoteric Software); the project's
-  formats are native and its shipped animation is code
-  (). What transfers is the measured grammar, never the
+  formats are native and its shipped animation is code. What transfers is the measured grammar, never the
   toolchain, the file formats, or the assets. Spine import
   remains NO TRANSFER by licence, permanently.
 
@@ -379,7 +378,7 @@ The shape of it:
   there one drawing is never replaced and only small cycles
   move. Here the drawing is a skinned mesh of ~90 parts and the
   whole figure is the rig.
-- **Don't** reach for `an external guide`'s transform tricks
+- **Don't** reach for `game-2d-direct-sprite-acting`'s transform tricks
   (whole-sprite bob, breath scale, blink timers): on a weighted
   mesh they read as a sliding cutout wearing a costume. This
   medium's life is distributed — many small channels, no single
@@ -420,8 +419,8 @@ The shape of it:
   **G-EMU-T** (§5) — performed transition spans inside the
   settle 28–36f / peak 13–19f / settle-after 20–28f bands,
   with flat/instant behaviour failing all three.
-- **Freeze + twin criterion** () and the umbrella gate
-  stack in `an external guide` apply unchanged.
+- **Freeze + twin criterion** and the umbrella gate
+  stack in `game-authoring-animate-a-character` apply unchanged.
 
 ## 9. Freeze-hash admission — how a clip becomes performable (added 2026-12-01, audit U7)
 
@@ -458,3 +457,9 @@ admission workflow, as practised on the MoonDeep routes:
    bytes refuses admission (G-I1's planted control,
    EMULATION-RESTAGE §3) — a freeze hash that cannot refuse
    a tampered clip is not a gate.
+
+## Intake addendum 2026-12-24 — Machine-split parts intake (for §2A)
+
+Technique adapted clean-room from Keshin2D-Unlimited (sa2kiryo; code MIT, fork of rotejin/Keshin2D; bundled sample characters carry separate art terms — no sample art is used), licence verified firsthand 2026-12-24, link intake 2026-12-24. Record: link intake 2026-12-24.
+
+**Machine-split parts intake.** When parts arrive split from one flat illustration by a generator, treat every part as unregistered until proven otherwise. (1) Solve each part's scale, rotation, and translation against the source illustration independently — expect per-part scale spread, not one global factor; record the solved transform per part in the model data. (2) Verify by overlay: composite the registered parts and diff against the source; a part whose composite error stays high after the solve gets a landmark solve (named feature points, least squares) or is rejected — never nudged by eye. (3) Treat generator-completed occluded regions as suspect by default: they are invented pixels; mark them in the part record and keep them out of any identity-bearing zone (face, hands) unless the user's reference confirms them. (4) Registration lives in image coordinates, so deformers written against image coordinates survive re-registration unchanged; a rig that breaks when a part is re-registered was written against the wrong frame.
