@@ -4,12 +4,12 @@ description: >-
   Author, convert and validate the scene-matched audio programme's
   three published formats: scene-timeline/1 (who does what, when, how
   hard — character actions/reactions, machine-checkable),
-  audio-scene-spec/1 (per-beat voice performance with  contour
+  audio-scene-spec/1 (per-beat voice performance with contour
   targets, SFX cues and music cues bound to timeline events, the
   timeline cited by content hash), and scene-params/1 (every tool's
   tunable surface as versioned, hashable data, cited by specs and
   stamped onto renders). Includes the atlas-draft converter and the
-   measurement command (per-second RMS, hole census, crest,
+  measurement command (per-second RMS, hole census, crest,
   contour correlation). Use when a scene needs its audio specified
   before any driver renders it, when a timeline or spec must be
   checked (a spec that does not validate does not render), when
@@ -22,18 +22,18 @@ description: >-
 # Audio Scene Formats — the spec layer every scene render stands on
 
 Built 2026-12-17 by the scene-matched audio build programme
-(the authoring machine `records/`; record there).
+(audio-scene build programme, 2026-12-17; record there).
 The formats are the interface between scene knowledge and audio
-rendering: the harness pass consumes them as its input surface,
+rendering: the harness lane consumes them as its input surface,
 and the driver tranches (voice, SFX, music, assembler) render
 only what a valid spec says.
 
 ## The tools
 
-Workspace: the authoring machine `records/`
-(`scene-core` = format law + validators +  measurement;
+Workspace: the audio-scene build tools directory
+(`scene-core` = format law + validators + measurement;
 `scene-cli` = the hand surface). Build:
-`cargo build --workspace` (the authoring machine: `PATH="$HOME/.cargo/bin:$PATH"`,
+`cargo build --workspace` (workstation: `PATH="$HOME/.cargo/bin:$PATH"`,
 `RUSTC_WRAPPER=`). Binary: `tools/target/debug/scene-cli`.
 
 - `scene timeline validate <file>` — every timeline defect, named.
@@ -46,10 +46,10 @@ Workspace: the authoring machine `records/`
 - `scene spec validate <spec> --timeline <file>
   [--taxonomy tools/data/taxonomy-ids.json]` — full validation:
   timeline defects, hash citation, bindings, taxonomy membership
-  (49 `vox.*` + 35 `sfx.*` ids ), contour law.
+  (49 `vox.*` + 35 `sfx.*` ids of record), contour law.
 - `scene params hash <set.json>` / `scene params check <spec>
   --dir <dir>` — parameter-set identity and citation checking.
-- `scene measure <wav> [--floor 0.004]` — the  report as JSON.
+- `scene measure <wav> [--floor 0.004]` — the measurement report as JSON.
 
 ## The law
 
@@ -68,20 +68,26 @@ Workspace: the authoring machine `records/`
   set hashes + rendered_by). If a change needs a code edit, it is
   a new tool version, not a tuning.
 - **Formats are published and stable.** Any change is a named
-  event in the programme record; the harness pass hears about it
+  event in the programme record; the harness lane hears about it
   there, never by silent edit.
 - Vocabulary is the project's own: stages S0–S4, `vox.*` / `sfx.*`
   taxonomy ids (TAXONOMY.md / TAXONOMY-SFX.md in
-  the authoring machine `records/`),  measurement.
+  the torogao-vocalization workdir).
   Do not invent parallel names.
 
 ## Worked example
 
-the authoring machine `records/` holds a full
-pair transcribed from the Prima V1 arc cue sheet :
+The audio-scene build fixtures directory holds a full
+pair transcribed from the Prima V1 arc cue sheet of record:
 `prima-v1.timeline.json` (11 hand events over 42.176 s) +
 `prima-v1.spec.json` (11 beats, real taxonomy ids, a crest
 contour, one parameter citation) +
 `voice-driver-baseline-1.json` (the cited set). Validate the
 pair before authoring your own; mutate one field at a time to
 learn the defect codes.
+
+## Intake addendum 2026-12-24 — Driving-channel taxonomy (parity mirror)
+
+Technique adapted clean-room from EasyVtuber's input-channel design (MIT), link intake 2026-12-24; SFW counterpart in `game-authoring-run-mocap-pipeline`. Record: link intake 2026-12-24.
+
+Scene performances driven from capture use the same normalised channel vector the SFW mocap skill defines — head pitch/yaw/roll, eye openness L/R, gaze X/Y, mouth open, mouth form, brow L/R — with the same source fallback ladder (structured-light phone capture → webcam landmarks → audio amplitude → pointer). A scene spec names channels, never a capture device: the source used is recorded in the run record, and the recorded channel stream is the performance — replaying it through any estimator reproduces the scene identically.
