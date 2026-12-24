@@ -1,7 +1,7 @@
 # B1-4 Tweened panel motion — measured evidence
 
-Per-member digest from the WS1 RE sheets (the workstation
-`~/app<id>.md`). Palette bins
+Per-member digest from the WS1 RE sheets (workstation
+`~/app`). Palette bins
 are 16-wide channel bins on a 3 px sampling grid. Dark-run
 percentiles are 25th/50th/75th over 1–12 px runs with mean channel
 value < 70 and ≥ 24 levels of contrast on both sides. Seam MAE is

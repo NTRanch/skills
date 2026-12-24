@@ -20,16 +20,16 @@ drawing substitution — while the beats are carried by a graphic
 layer (panel, icon, exposure state) timed independently of the
 motion underneath.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Members (provenance post IDs only): 8926342, 8927034, 9099617.
-- Evidence: WS1 RE sheets `RE-<id>.md`, the workstation
+- Evidence: WS1 RE sheets `RE-<id>.md`, on the workstation
   `~/app`; family document
   `FAMILY-tweened-panel-motion.md` in the same workdir; D2 pack copy
-  at `records/`.
+  at `families/batch1/` in the D2 pack (2026-11-23).
 - Clean-room: measured grammar and method only; no source frames,
   layouts, or audio reproduced. Original project work only.
 
@@ -85,7 +85,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 2. **Design the graphic layer as a separate score.** Panel states,
    a recurring icon/accent, exposure/dim states, blackouts — each
    with its own timing, written into the scene spec as its own
-   track ().
+   track.
 3. **Place the graphic beats against the motion, not on it.** A
    held graphic beat over moving foreground (family reference:
    ~1.6 s), a blackout that separates setup from changed state, a
@@ -114,7 +114,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 - **Do** keep exposure/dim as a full-frame layer over continuing
   motion; **don't** bake dimming into the foreground art.
 - **Don't** claim a local period for a long member without an
-  autocorrelation pass at the task's threshold (r ≥ 0.50) — two of
+  autocorrelation pass at the lane's threshold (r ≥ 0.50) — two of
   three members have none.
 - **Don't** move the camera; all members are fixed-frame.
 
@@ -131,4 +131,10 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 - Audio sync check (where audio exists): dropout/cue times match
   the graphic beats they mirror within ~0.15 s (member reference:
   8.1 s dropout vs 7.97 s dim).
-- Deterministic double-render, byte-identical ().
+- Deterministic double-render, byte-identical.
+
+## Intake addendum 2026-12-24 — Stagger distribution across panel elements
+
+Technique adapted clean-room from anime.js's stagger primitive (MIT; engine-independent), link intake 2026-12-24; SFW counterpart in `game-motion-apply-design`. Record: link intake 2026-12-24.
+
+When a panel beat moves a set of like elements together — repeated motifs, strand groups, letterforms, particle dressing — distribute the motion, never key the set in unison and never hand-key each element. Name the origin (first, last, centre, or a named index) in the beat record: centre-out reads as bloom or impact, end-in as gathering. Distribute one parameter only — delay, or one value such as rotation or scale — evenly from the origin, with the per-step increment derived from the beat's duration budget. Every element keeps the beat's easing curve; per-element curves dissolve the gesture. Gate at half speed: if the origin and direction of travel cannot be named by eye, fix the distribution, not the elements.
