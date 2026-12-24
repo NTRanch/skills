@@ -1,11 +1,5 @@
 {
   "tool": "skill_maint 0.1.0",
-  "run_at": "2026-12-23T15:57:40Z",
-  "proposals": [
-    {
-      "dir": "game-nsfw-character-build-parametric",
-      "name": "game-nsfw-character-build-parametric",
-      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
-    }
-  ]
+  "run_at": "2026-12-24T16:05:45Z",
+  "proposals": []
 }

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ntranch-skills",
   "version": "1.0.0",
-  "description": "Agent skills from Nice Thoughts Ranch (NTRanch), an independent studio building adult games and the tooling to make them: engine tooling, character and animation grammar, adult production, corpus study, and publishing workflows. 18+ subject matter. 88 skills in the Agent Skills format.",
+  "description": "Agent skills from Nice Thoughts Ranch (NTRanch), an independent studio building adult games and the tooling to make them: engine tooling, character and animation grammar, adult production, corpus study, and publishing workflows. 18+ subject matter. 95 skills in the Agent Skills format.",
   "author": {
     "name": "NTRanch"
   },

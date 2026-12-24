@@ -1,15 +1,13 @@
 {
   "tool": "skill_maint 0.1.0",
-  "run_at": "2026-12-23T15:57:40Z",
+  "run_at": "2026-12-24T16:05:45Z",
   "repo": "NTRanch/skills",
   "status": "FINDINGS",
   "info": {
-    "actual_count": 88,
+    "actual_count": 95,
     "registry_path": "/home/phaedrus/.local/share/skills/fleet-skill-trust-record/registry.json",
-    "registry_entries": 692,
-    "unregistered": [
-      "game-nsfw-character-build-parametric"
-    ],
+    "registry_entries": 703,
+    "unregistered": [],
     "missing_on_disk": [
       "a2a-agent-cards-author",
       "agent-browser",
@@ -379,6 +377,7 @@
       "food-orders-place",
       "food-restaurants-reserve",
       "game-2d-assemble-sprite-sheets",
+      "game-2d-author-cel-character-animation",
       "game-2d-author-pixelcore",
       "game-2d-author-pixelfx",
       "game-2d-build-mesh-avatar",
@@ -389,6 +388,7 @@
       "game-2d-specify-pixel-post-chain",
       "game-2d-specify-sprite-sets",
       "game-2d-time-terminal-loops",
+      "game-3d-blender-cel-shading",
       "game-3d-drive-blender-authoring-loop",
       "game-3d-fit-character-anatomy",
       "game-3d-rigify-blender",
@@ -442,7 +442,6 @@
       "game-motion-freeze-recorded-motion",
       "game-motion-grow-library",
       "game-music-generate-midi",
-      "game-nsfw-character-build-fleet-parametric",
       "game-nsfw-library-govern-opennsfw",
       "game-perf-measure-frames",
       "game-physics-tune-rigid",
@@ -525,10 +524,12 @@
       "learning-owner-teach",
       "lupin-revenue-run-pipeline",
       "media-animation-author-expression-peaks",
+      "media-animation-produce-anime",
       "media-art-direction-run-loop",
       "media-capture-frame-exact",
       "media-f3d-render-verdicts",
       "media-ffmpeg-apply-tiger-style",
+      "media-image-generate-anime-avatars",
       "media-images-search",
       "media-img2video-produce",
       "media-mesh-check-repairability",
@@ -633,9 +634,21 @@
   },
   "findings": [
     {
-      "code": "PUBLISHED_UNREGISTERED",
-      "detail": "published skill 'game-nsfw-character-build-parametric' has no registry entry",
-      "location": "skills/game-nsfw-character-build-parametric",
+      "code": "LISTING_COUNT_DRIFT",
+      "detail": "package.json says 88 skills, actual 95",
+      "location": "package.json",
+      "severity": "finding"
+    },
+    {
+      "code": "LISTING_COUNT_DRIFT",
+      "detail": "plugin.json says 88 skills, actual 95",
+      "location": "plugin.json",
+      "severity": "finding"
+    },
+    {
+      "code": "LISTING_COUNT_DRIFT",
+      "detail": "gemini-extension.json says 88 skills, actual 95",
+      "location": "gemini-extension.json",
       "severity": "finding"
     },
     {
@@ -2848,6 +2861,12 @@
     },
     {
       "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-2d-author-cel-character-animation' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
       "detail": "registry dir 'game-2d-author-pixelcore' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
       "location": "",
       "severity": "info"
@@ -2903,6 +2922,12 @@
     {
       "code": "REGISTRY_DIR_NOT_PUBLISHED",
       "detail": "registry dir 'game-2d-time-terminal-loops' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'game-3d-blender-cel-shading' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
       "location": "",
       "severity": "info"
     },
@@ -3221,12 +3246,6 @@
     {
       "code": "REGISTRY_DIR_NOT_PUBLISHED",
       "detail": "registry dir 'game-music-generate-midi' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
-      "location": "",
-      "severity": "info"
-    },
-    {
-      "code": "REGISTRY_DIR_NOT_PUBLISHED",
-      "detail": "registry dir 'game-nsfw-character-build-fleet-parametric' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
       "location": "",
       "severity": "info"
     },
@@ -3724,6 +3743,12 @@
     },
     {
       "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-animation-produce-anime' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
       "detail": "registry dir 'media-art-direction-run-loop' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
       "location": "",
       "severity": "info"
@@ -3743,6 +3768,12 @@
     {
       "code": "REGISTRY_DIR_NOT_PUBLISHED",
       "detail": "registry dir 'media-ffmpeg-apply-tiger-style' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
+      "location": "",
+      "severity": "info"
+    },
+    {
+      "code": "REGISTRY_DIR_NOT_PUBLISHED",
+      "detail": "registry dir 'media-image-generate-anime-avatars' not published in this repo (informational: withheld/tabled skills are legitimately unpublished)",
       "location": "",
       "severity": "info"
     },
