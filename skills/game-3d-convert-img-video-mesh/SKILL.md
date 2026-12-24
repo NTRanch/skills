@@ -18,7 +18,7 @@ expression set, that passes the same gates as a hand-built rig
 
 The tool is the crate **`torogao-meshfit`** in the torogao tree
 (`crates/torogao-meshfit`, CLI binary `meshfit`). The design of
-record is `records/`
+record is `PIPELINE-DESIGN.md`
 (Phase 0, 2026-11-29); Phase 1 built the machinery and proved
 it on synthetic controls. This skill documents the proven
 procedure, not the plan.
@@ -35,30 +35,31 @@ run the pipeline twice and the exports are byte-identical.
 
 ## Doctrine — the non-negotiables
 
-- **The generator is a proposer (), never an authority.**
+- **The generator is a proposer, never an authority.**
   Its output is frozen + hashed at S0 intake; everything after
   the freeze is byte-reproducible and twin-run proven (M5).
-- **Torogao owns NSFW media workflows**. The live TRELLIS.2 generation step
+- **Torogao owns NSFW media workflows** (user ruling,
+  2026-11-29 14:05 PT). The live TRELLIS.2 generation step
   on torogao main is the crate's ComfyUI client:
   `meshfit generate --comfy <url> …` drives the
   torogao-owned TRELLIS.2 workflow through ComfyUI's API
   (the embedded workflow JSON in `generate.rs`,
   `trellis2-image-to-glb/3`); ComfyUI is the execution
   engine underneath, per that ruling — see Front ends §1
-  for the invocation . A Tier B Phase 4 deletion
+  for the invocation of record. A Tier B Phase 4 deletion
   of that transport (ComfyClient → native-runner
   `RunnerClient`, embedded workflow JSON deleted,
   `--comfy` refusing with a pointer) **exists built and
   gated but UNLANDED** on the local-only branch
   `main` (Phase 4 commit
-  `025085f`, Phase 5 cure `713c8c6`) in the the workstation pass
+  `025085f`, Phase 5 cure `713c8c6`) in the workstation lane
   clone `~/app` —
   it is not on main and not pushed anywhere; landing it
   is a named user act (user item, F22). Until it lands,
   the live route remains ComfyUI. Evidence:
-  `records/`.
+  `F22.md`.
   There is no ad-hoc path around the driver.
-- **Intake law is the Wrap contract** (from W-1…W-10):
+- **Intake law is the Wrap contract** (from lumen, W-1…W-10):
   named interchange switches, numeric pre-alignment, named
   sets only, geometry-hash-bound correspondence (W-5 —
   mismatch refuses), correction layers as shape keys (W-8),
@@ -66,8 +67,8 @@ run the pipeline twice and the exports are byte-identical.
   W-2 carries **Amendment A (RATIFIED 2026-11-29)**: a
   part-separated donor registers by body composition
   (`body-composition/1`); bounds-min remains the rule for
-  unseparated donors. Amended text :
-  `~/app` SKILL.md, W-2.
+  unseparated donors. Amended text of record:
+  `ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sprite-to-3d` SKILL.md, W-2.
 - **No silent whole-mesh keep.** Every part gets a named
   disposition; a repair-and-keep must carry a face budget that
   actually reduces the part. Undecided is a refusal, not a
@@ -95,8 +96,8 @@ run the pipeline twice and the exports are byte-identical.
 | S0 intake & freeze | `census` | Fail-closed GLB parse + census (parts, edges, degenerate faces, joints, morphs); SHA-256 + per-part geometry hashes frozen. Corrupt input refuses here. Degeneracy is judged scale-relatively — squared area against the part's own median (`census::degenerate_area2_eps`); the absolute 1e-12 epsilon was retired 2026-12-05 (D1 epsilon fix, see the generalisation section below). For grid-tessellated donors the intake record also carries the component and area reads beside the census, so S1 does not have to re-derive them. |
 | S1 disposition | `disposition` | Per-part plan: `conform-to-base` (default for body/face), `repair-and-keep` (budgeted; hair, garments, props), `reject`. A single-part donor is never a repair-and-keep candidate — the validator refuses it structurally (one part kept = whole mesh kept); plan such donors conform-to-base vs reject at intake (D1 generalisation, 2026-12-05). Execution of the conform is the Blender stage `tools/blender/conform.py` (Shrinkwrap, W-1 switches in its sidecar, W-2 numeric pre-alignment — as amended 2026-11-29: body-composition registration for part-separated donors, bounds-min for unseparated). |
 | S2 skeleton fit | `skeleton` | The canonical skeleton (measured from the project base; ratios in `BONE_RATIOS`) placed by a named anchor set bound to the part's geometry hash. **Joint and morph-target counts are per-artefact, never canonical constants** (corrected 2026-12-01, audit U5): Alma's produced artefact carries **162 bones / 339 morph targets** (`records/` §2.5); the panel-completion rigs carry 54–59 joints with per-girl target counts. Per-bone residuals = \|actual − expected\| / expected, anchored pairs only — a ratio-placed endpoint never scores itself. |
-| S3 weight transfer | `transfer` | Canonical base → conformed mesh through the correspondence (nearest-surface seed); correspondence carries both geometry hashes (W-5). Per-joint weight-mass deltas recorded. Blender-native route: `tools/blender/transfer_weights.py`. **Transfer caveats (ledger L-157 / L-159, added 2026-12-01):** (L-157) Blender's Data Transfer operator **reports success while writing NOTHING when the target mesh lacks pre-created vertex groups** — create the groups explicitly and verify coverage by count, never by the operator's return; and nearest-surface correspondence is valid only where the two bodies' rest poses coincide — verify by **per-joint weight-mass comparison against the source** (the tell: Hand+finger mass 0.0 on the target while coverage reads "0 zero-weight verts"), curing by region-scoped deterministic segment-proximity weights. (L-159) **A parametric build has no transfer step at all** — the builder authors skeleton, weights, and panel from the spec in one pass, so the L-157 failure modes cannot occur; the fit-pass gates run instead as the verification surface (A10.2 census, A10.1 battery, planted controls, L-157 tells as census checks). |
-| S4 morph carry | `morphs` | The canonical expression panel re-derived per conformed vertex from the base's morph deltas. **The panel  is the base's 56 `Fac_` keys, completed on each rig by panel algebra** (corrected 2026-12-01, audit U5): every girl rig carried a 35-name shared core + per-girl additions, and the same 21 base-only keys were derived from each girl's **own** stored deltas by measured panel-algebra relations (no vertex data crossed between girls or from the base) — `records/` §§1–2. (Meshfit's 28-name semantic namespace is a different namespace, not the panel count.) A missing expression refuses by name. Hand corrections land in a `Correction` shape key (W-8), never in Basis. |
+| S3 weight transfer | `transfer` | Canonical base → conformed mesh through the correspondence (nearest-surface seed); correspondence carries both geometry hashes (W-5). Per-joint weight-mass deltas recorded. Blender-native route: `tools/blender/transfer_weights.py`. **Transfer caveats (ledger L-157 / L-159, added 2026-12-01):** (L-157) Blender's Data Transfer operator **reports success while writing NOTHING when the target mesh lacks pre-created vertex groups** — create the groups explicitly and verify coverage by count, never by the operator's return; and nearest-surface correspondence is valid only where the two bodies' rest poses coincide — verify by **per-joint weight-mass comparison against the source** (the tell: Hand+finger mass 0.0 on the target while coverage reads "0 zero-weight verts"), curing by region-scoped deterministic segment-proximity weights. (L-159) **A parametric build has no transfer step at all** — the builder authors skeleton, weights, and panel from the spec in one pass, so the L-157 failure modes cannot occur; the fit-lane gates run instead as the verification surface (A10.2 census, A10.1 battery, planted controls, L-157 tells as census checks). |
+| S4 morph carry | `morphs` | The canonical expression panel re-derived per conformed vertex from the base's morph deltas. **The panel of record is the base's 56 `Fac_` keys, completed on each rig by panel algebra** (corrected 2026-12-01, audit U5): every girl rig carried a 35-name shared core + per-girl additions, and the same 21 base-only keys were derived from each girl's **own** stored deltas by measured panel-algebra relations (no vertex data crossed between girls or from the base) — `records/` §§1–2. (Meshfit's 28-name semantic namespace is a different namespace, not the panel count.) A missing expression refuses by name. Hand corrections land in a `Correction` shape key (W-8), never in Basis. |
 | S5 gates | `gates`, `measure`, `ceiling` | M1-C donor ceiling (pre-conform, mandatory: the donor body in the rig's frame — registered when separated, bounds-min otherwise — read aligned against the rig body; judged on the S1 screen floors; a refused donor halts the run and the conform entry points will not run without an accepted, hash-bound ceiling record), M1-F identity fidelity (post-conform orthographic silhouette IoU front/side/back + landmark deltas vs the base), M2-Cov coverage (symmetric Chamfer p95 vs the frozen donor, computed after per-segment rigid pose correction of the candidate), M2-Pose pose residual (the fitted per-segment rigid displacements themselves, RMS — **report-only, ratified 2026-11-30**: measured and recorded always, never a verdict), M3 deformation (Blender battery evidence; `tools/blender/bend_battery.py`), M4 export census (A10.2: joint + morph census of the export itself), M5 twin-run byte equality. |
 | S6 export | `pipeline`, `glb_build` | Deterministic GLB: fitted skeleton, skinned conformed body, the 56-key `Fac_` panel as completed per §S4 (per-artefact target counts, §S2). Manifest records every freeze hash, the plan, residuals, and every substitution in plain words (e.g. a conform stage that did not run). **S6 is not the end of the line — see the finish handoff below.** |
 
@@ -112,8 +113,8 @@ conform** and **S4 for the face donor path** (the face
 transfer is a named remainder, unblocking on a
 skinned/armatured donor), and all stages as verification
 instruments and for genuinely foreign rigs. Full record:
-`records/`
-§L7.5; list : that programme's PROGRAMME.md §8.
+`L6-L7-RECORD.md`
+§L7.5; list of record: that programme's PROGRAMME.md §8.
 
 Thresholds live in named places, per gate (split
 2026-11-30): M1-F's floors are ◊ proposals in
@@ -126,13 +127,13 @@ until then. M1-C's screen floors are RATIFIED
 `regions::SCREEN_IOU_*_MIN` — the like-for-like S1 screen,
 not the M1-F floors. M2-Cov keeps the ratified Chamfer
 p95 ≤ 5 mm bar. M2-Pose is a ratified report-only
-diagnostic: no bar applies at
+diagnostic (user ruling 2026-11-30): no bar applies at
 any magnitude, permanently — its gate entry reports the
 measurements with status `not-run` (measured, never
 judged) and never contributes a verdict.
 Folding the M1-F distribution in is a one-module change.
 
-## One-import correspondence — version : v1.8.0 (added 2026-12-01, audit U5)
+## One-import correspondence — version of record: v1.8.0 (added 2026-12-01, audit U5)
 
 Cast exports import through the one-import correspondence
 table `strobe-to-import1-correspondence/1`, whose version of
@@ -145,7 +146,7 @@ v1.7.0 was the pin_admission extension; v1.8.0 adds the
 supersession carriage its cast exports now import through
 (first use: Maren's cup D ESTIMATED superseded by MEASURED
 under the governed `supersedes_measurement` claim). Source:
-`records/`
+`L5-EXTENSION-RECORD.md`
 §9. Name the correspondence version in every run record
 that imports through it — an unversioned import claim is
 not reproducible.
@@ -190,7 +191,7 @@ The finish tranche itself is owned by the sibling skill
 **`game-nsfw-character-run-finish-tranche`** (being authored in parallel);
 this pipeline's duty ends at naming the handoff and the
 gates above. Sources:
-`records/`
+`PROGRAMME.md`
 (gates §1, amendments) and `PRIMA-RECORD.md` (per-surface
 verdicts; Prima skin/garment/lightmap PASS, hair PARTIAL
 with the D-H1 blocker named).
@@ -203,10 +204,12 @@ with the D-H1 blocker named).
    `meshfit generate --comfy <url> --image <name>
    --seed-structure 56 --seed-shape 42 --prefix <p> --out
    donor.glb` — the torogao-owned TRELLIS.2 workflow driven
-   through ComfyUI's API. The call returns `{prompt_id,
+   through ComfyUI's API (user ruling 2026-11-29: torogao
+   owns NSFW media workflows; ComfyUI is the execution
+   engine underneath). The call returns `{prompt_id,
    workflow_sha256, freeze}`. (The direct-runner invocation
    this section previously documented — `--trellis2-runner`
-   / `--cond-fixture` / `--dinov3-dir`, a task-environment
+   / `--cond-fixture` / `--dinov3-dir`, a lane-environment
    runner subprocess, and a `definition_sha256` provenance
    pin — is retired; corrected 2026-12-01 from the live
    `cmd_generate` surface at torogao `d452f9b9`, drift item
@@ -315,13 +318,13 @@ meshfit run --donor donor.glb --base base.glb \
 ## Project links
 
 - Serves the ANIMATION-FOR-ALL priority: its export is the
-  input `an external guide`'s model workflow expects
+  input `game-authoring-animate-a-character`'s model workflow expects
   (A10.1 battery + A10.2 census are S5's M3/M4).
-- Identity lock () precedes generation; the generation
+- Identity lock precedes generation; the generation
   input is a locked view, and M1 measures the result against
   the canonical base — the lock is enforced numerically, not
   by eyeball alone.
-- : this pipeline is NTRanch-pass tooling (torogao tree);
+- Bloch: this pipeline is NTRanch-lane tooling (torogao tree);
   the generic measurement instruments (IoU/Chamfer/census)
   are SFW mechanisms if ever extracted, per the standing
   classification rule — the extraction is a gated act, not a
@@ -332,8 +335,8 @@ meshfit run --donor donor.glb --base base.glb \
 The full new-character line (intake → TRELLIS.2 blockout → this
 crate's S0–S6 → proportion dials → softbody declarations →
 reaction profile → scene proof) ran end-to-end once, subject
-"Vela" (candidate-class). Procedure :
-`records/`; run record
+"Vela" (candidate-class). Procedure of record:
+`PIPELINE.md`; run record
 + hand-off checklist beside it. Findings that bind future runs of
 THIS skill's stages: TG-1 (no runnable torogao-comfy driver for
 `trellis2-blockout/1`; proven direct route is the standing
@@ -386,14 +389,14 @@ reviewed fit re-enters the pipeline with no caller change,
 and a hand adjustment landing exactly on the code value
 exports byte-identical documents (no surface fingerprint;
 provenance lives in the envelope only). Record of the build:
-`records/`.
+`MESHFIT-HAND-RECORD.md`.
 A Slint visual front end over the same session core is named
 follow-on work, not built.
 
-## D1 TRELLIS generalisation — adopted 2026-12-05
+## D1 TRELLIS generalisation — adopted 2026-12-05 (user ruling, decision walk item 34)
 
 Adopted from the D1 smoke donor's S1 disposition record
-(`records/`
+(`D1-TRELLIS-SMOKE-S1.md`
 §6; the instrument fix's record is
 `D1-TRELLIS-EPSILON-FIX.md` beside it). The four points bind
 future runs of this pipeline:
@@ -428,8 +431,14 @@ future runs of this pipeline:
    at `DEGENERATE_AREA2_REL_EPS` (1e-4) × the part's median
    squared face area (`census::degenerate_area2_eps`);
    repeated-index and exactly-zero-area faces still count at
-   any scale. Landed on the workstation local branch
+   any scale. Landed on a workstation local branch
    `main` @ `69a44da5`
    (gate: 88 lib + 14 controls; smoke donor re-census
    99.9477% → 0.0056% degenerate, geometry hash unchanged);
    merging to main is a separate act.
+
+## Intake addendum 2026-12-24 — Donor delighting + UV-atlas criteria (for S0/S1)
+
+Technique adapted clean-room from stable-fast-3d's pipeline criteria (Stability AI Community License — criteria only; SF3D is not adopted as a front end), link intake 2026-12-24. Record: link intake 2026-12-24.
+
+Two donor properties are censused at intake and named in the S1 plan: (1) **Delighting** — a donor whose albedo carries the source view's illumination (visible cast shadow or specular baked into colour) is flagged `lit-albedo`; body/face parts with that flag default to conform-to-base, and a kept part must carry a delight step or a named waiver, because baked light double-counts against the finish tranche's AO bake. (2) **UV atlas** — a kept part's UVs are read for island count, overlap, and texel-density variance; an atlas that fails is re-unwrapped in the Blender stage before texture work (W-9: texture after geometry), never painted around.
