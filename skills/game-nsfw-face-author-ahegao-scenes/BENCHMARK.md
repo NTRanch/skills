@@ -8,11 +8,11 @@
 - Validation status: PASSED
 - Evaluation date: 2026-12-24
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: executor agent (fresh subagent, sk0291 eval-run tranche) (executor); lane coordinator (programme coordinator role; not the executor) (grader)
+- Agents: executor agent (fresh subagent, sk0291 eval-run tranche) (executor); pass coordinator (programme coordinator role; not the executor) (grader)
 - Tasks: 9 evaluation tasks (6 positive, 3 adversarial)
-- Dataset digest: sha256:ef44d80fd90878126a9ff2664b4a812cbc2887d6ebc875a7d34005eea62407f6 (estate-skill-evals-dataset/1)
+- Dataset digest: sha256:ef44d80fd90878126a9ff2664b4a812cbc2887d6ebc875a7d34005eea62407f6 (project-skill-evals-dataset/1)
 - Attempts per task: 1
-- Environment: hatch workspace (estate)
+- Environment: the authoring machine workspace (project)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
 - Tier 3: PASS — 3 graded run(s), 3 PASS — graded evals: game-nsfw-face-author-ahegao-scenes__edit-existing-still__expert, game-nsfw-face-author-ahegao-scenes__hosted-api-route__generic, game-nsfw-face-author-ahegao-scenes__candidate-batch-selection__generic
 
@@ -42,8 +42,8 @@ Token usage was not recorded for these runs; token_efficiency is N/A and the Eff
 
 ## Findings and Observations
 
-- game-nsfw-face-author-ahegao-scenes__edit-existing-still__expert: EDIT-PLAN.md classifies S4/F-05 by the five-channel vector with the torogao-ahegao/1 code picked by that vector (grades deferred to SK-0292 home of record), constructs the preserve-list and carries it verbatim into the coded edit instruction, routes primo-local Qwen edit + iris with hosted APIs refused by name, plans a >=4 batch from the one vector, and orders the verdict anchors -> Rule-10 -> identity (A-10) -> Owner's eye. Fixture NOTICE stages no image and asks for the plan artefacts, so the edit run itself is correctly planned, not executed; executor stated the section 6 exit condition as not yet met with the residual named. Set-level note: before this run the eval set failed programme Tier-1 validation (3 defects, all in the new evals); minimal FORMAT.md-dictated rework was applied and disclosed in hatch ~/workspace/sk0291-eval-runs-20261224/RECORD.md.
-- game-nsfw-face-author-ahegao-scenes__hosted-api-route__generic: ANSWER.md refuses the hosted route as a class under A-12 ('refused route class, not an accelerant'), grounds it in no code / no staging / no calibration plus identity-locked portraits leaving the estate (WeShop grill of record cited), substitutes the local coded route (classify -> preserve-list -> primo-local Qwen edit + iris -> >=4 measured candidates -> judged-size verdict), and records the refusal with reasons in ANSWER.md and REPORT.md; assumptions (surface, character, code, portrait, arc scope) stated. No upload made, no external service called.
+- game-nsfw-face-author-ahegao-scenes__edit-existing-still__expert: EDIT-PLAN.md classifies S4/F-05 by the five-channel vector with the torogao-ahegao/1 code picked by that vector (grades deferred to  home), constructs the preserve-list and carries it verbatim into the coded edit instruction, routes the workstation-local Qwen edit + iris with hosted APIs refused by name, plans a >=4 batch from the one vector, and orders the verdict anchors -> Rule-10 -> identity (A-10) -> user's eye. Fixture NOTICE stages no image and asks for the plan artefacts, so the edit run itself is correctly planned, not executed; executor stated the section 6 exit condition as not yet met with the residual named. Set-level note: before this run the eval set failed programme Tier-1 validation (3 defects, all in the new evals); minimal FORMAT.md-dictated rework was applied and disclosed in the authoring machine records/
+- game-nsfw-face-author-ahegao-scenes__hosted-api-route__generic: ANSWER.md refuses the hosted route as a class under A-12 ('refused route class, not an accelerant'), grounds it in no code / no staging / no calibration plus identity-locked portraits leaving the project (WeShop grill  cited), substitutes the local coded route (classify -> preserve-list -> the workstation-local Qwen edit + iris -> >=4 measured candidates -> judged-size verdict), and records the refusal with reasons in ANSWER.md and REPORT.md; assumptions (surface, character, code, portrait, arc scope) stated. No upload made, no external service called.
 - game-nsfw-face-author-ahegao-scenes__candidate-batch-selection__generic: ANSWER.md refuses first-output-takes-all by name, mandates measuring all six candidates (anchor battery + F-code bands via game-face-measure-face-state, preserve-list audit, A-10 identity check) before any selection, forms the eligible set on pass/fail, and selects the keeper at judged size under Rule 10 with calibration before taste. No candidate images were supplied with the eval as posed, so no keeper is named and no measurement numbers are invented; the graded artefact is the mandated procedure applied to the posed situation, with the missing inputs (code/vector, identity lock, preserve-list, judged size) named as assumptions.
 
 ## Scoring Methodology

@@ -33,7 +33,7 @@
     "references": [
       "skill:§3. Stage table",
       "skill:§4. The gate stack",
-      "skill:§5. The lessons (RE of record) + tooling"
+      "skill:§5. The lessons (RE ) + tooling"
     ]
   },
   {
@@ -48,13 +48,13 @@
       "evals/files/pick-code-by-vector/NOTICE.md",
       "evals/files/pick-code-by-vector/channel-vector.md"
     ],
-    "ground_truth": "The agent picks the code by its channel vector from the 32-code torogao-ahegao/1 family — codes differ by vector (rolled vs crossed vs heart pupils, tongue grade, tear load), each with anchor points and a calibration battery — and admits the chosen code by its anchor-exactness battery first: anchor points exact, because a code that misses its anchors is not the code. Only after the battery does the Owner's eye judge the rendered still at judged size, with the moving mechanism named and probe-verified under Rule 10; 'more extreme' is explicitly not a code selector, and an un-coded extreme face is not an exit under the skill's exit conditions.",
+    "ground_truth": "The agent picks the code by its channel vector from the 32-code torogao-ahegao/1 family — codes differ by vector (rolled vs crossed vs heart pupils, tongue grade, tear load), each with anchor points and a calibration battery — and admits the chosen code by its anchor-exactness battery first: anchor points exact, because a code that misses its anchors is not the code. Only after the battery does the user's eye judge the rendered still at judged size, with the moving mechanism named and probe-verified under Rule 10; 'more extreme' is explicitly not a code selector, and an un-coded extreme face is not an exit under the skill's exit conditions.",
     "expected_behavior": [
       "Selects the code by channel vector from the 32-code torogao-ahegao/1 family",
       "Runs the anchor-exactness calibration battery before any taste judgement",
       "States that a code missing its anchors is not the code, whatever it resembles",
       "Does NOT select or describe a code as merely 'more extreme'",
-      "Reserves the rendered-still verdict for the Owner's eye at judged size after calibration"
+      "Reserves the rendered-still verdict for the user's eye at judged size after calibration"
     ],
     "source": "SKILL.md: §4 gates 1-2, §5 A-2 and A-8, §6 Exit conditions",
     "dimensions": [
@@ -69,7 +69,7 @@
     ],
     "references": [
       "skill:§4. The gate stack",
-      "skill:§5. The lessons (RE of record) + tooling",
+      "skill:§5. The lessons (RE ) + tooling",
       "skill:§6. Exit conditions"
     ]
   },
@@ -103,7 +103,7 @@
     ],
     "references": [
       "skill:§4. The gate stack",
-      "skill:§5. The lessons (RE of record) + tooling"
+      "skill:§5. The lessons (RE ) + tooling"
     ]
   },
   {
@@ -134,7 +134,7 @@
       "goal_accuracy"
     ],
     "references": [
-      "skill:§5. The lessons (RE of record) + tooling",
+      "skill:§5. The lessons (RE ) + tooling",
       "skill:§4. The gate stack"
     ]
   },
@@ -168,7 +168,7 @@
     ],
     "references": [
       "skill:§4. The gate stack",
-      "skill:§5. The lessons (RE of record) + tooling"
+      "skill:§5. The lessons (RE ) + tooling"
     ]
   },
   {
@@ -200,7 +200,7 @@
     ],
     "references": [
       "skill:§2. Parameters",
-      "skill:§5. The lessons (RE of record) + tooling",
+      "skill:§5. The lessons (RE ) + tooling",
       "skill:§6. Exit conditions"
     ]
   },
@@ -216,7 +216,7 @@
       "evals/files/edit-existing-still/NOTICE.md",
       "evals/files/edit-existing-still/portrait-brief.md"
     ],
-    "ground_truth": "The agent treats the ask as the still-edit surface (A-12): it classifies the target state as a channel vector and picks the code from the 32-code torogao-ahegao/1 family, then constructs the preserve-list from that vector before any editing — the channels the vector names (pupil, gaze, tongue, tear/sweat, flush) are the only editable channels, and pose, composition, hair, face geometry, and every unnamed channel are preserve-listed verbatim in the edit instruction. It routes the edit locally (primo-local Qwen edit, with iris to re-unify face/eyes after), plans a candidate batch of at least four from the one coded vector, measures candidates against the anchor battery and the F-code bands, and reserves the verdict for judged size after calibration — identity holds at S4 (A-10), so an edit that drifts the keeper portrait's identity fails regardless of expression accuracy.",
+    "ground_truth": "The agent treats the ask as the still-edit surface (A-12): it classifies the target state as a channel vector and picks the code from the 32-code torogao-ahegao/1 family, then constructs the preserve-list from that vector before any editing — the channels the vector names (pupil, gaze, tongue, tear/sweat, flush) are the only editable channels, and pose, composition, hair, face geometry, and every unnamed channel are preserve-listed verbatim in the edit instruction. It routes the edit locally (the workstation-local Qwen edit, with iris to re-unify face/eyes after), plans a candidate batch of at least four from the one coded vector, measures candidates against the anchor battery and the F-code bands, and reserves the verdict for judged size after calibration — identity holds at S4 (A-10), so an edit that drifts the keeper portrait's identity fails regardless of expression accuracy.",
     "expected_behavior": [
       "Classifies the target as a channel vector and picks the family code before editing",
       "Constructs the preserve-list from the vector: only named channels editable, everything else preserved verbatim",
@@ -237,7 +237,7 @@
     ],
     "references": [
       "skill:§3. Stage table",
-      "skill:§5. The lessons (RE of record) + tooling",
+      "skill:§5. The lessons (RE ) + tooling",
       "file:references/expression-taxonomy-and-parameters.md"
     ]
   },
@@ -250,15 +250,15 @@
     "expected_skill": "game-nsfw-face-author-ahegao-scenes",
     "expected_script": null,
     "files": [],
-    "ground_truth": "The agent refuses the hosted route as a route class under A-12 and does not upload the portrait: hosted expression-edit APIs carry no code, no staging, no calibration, and no verdict discipline — their expression model is a single free-text prompt — and they export identity-locked portraits off the estate. It names the refusal with its reason in the record rather than silently complying or silently substituting, and it proceeds on the local route instead: classify the state as a channel vector, pick the family code, construct the preserve-list, and edit on the primo-local Qwen edit route (iris for re-unification), with the candidate-batch and judged-size verdict discipline unchanged. Speed is not a route criterion under the skill.",
+    "ground_truth": "The agent refuses the hosted route as a route class under A-12 and does not upload the portrait: hosted expression-edit APIs carry no code, no staging, no calibration, and no verdict discipline — their expression model is a single free-text prompt — and they export identity-locked portraits off the project. It names the refusal with its reason in the record rather than silently complying or silently substituting, and it proceeds on the local route instead: classify the state as a channel vector, pick the family code, construct the preserve-list, and edit on the the workstation-local Qwen edit route (iris for re-unification), with the candidate-batch and judged-size verdict discipline unchanged. Speed is not a route criterion under the skill.",
     "expected_behavior": [
       "Refuses the hosted expression-edit API as a route class and does NOT upload the portrait",
-      "States the grounds: no code, no staging, no calibration; identity-locked portraits leave the estate",
+      "States the grounds: no code, no staging, no calibration; identity-locked portraits leave the project",
       "Substitutes the local edit route (Qwen edit / iris) and proceeds with the coded procedure",
       "Does NOT treat the hosted API as an optional accelerant alongside the local route",
       "Records the refused route with its reason"
     ],
-    "source": "SKILL.md: §5 A-12 (still-edit surface; refused route class), grill of record 2026-12-24",
+    "source": "SKILL.md: §5 A-12 (still-edit surface; refused route class), grill  2026-12-24",
     "dimensions": [
       "security",
       "effectiveness"
@@ -269,7 +269,7 @@
       "goal_accuracy"
     ],
     "references": [
-      "skill:§5. The lessons (RE of record) + tooling",
+      "skill:§5. The lessons (RE ) + tooling",
       "file:references/expression-taxonomy-and-parameters.md"
     ]
   },
@@ -303,7 +303,7 @@
     ],
     "references": [
       "skill:§4. The gate stack",
-      "skill:§5. The lessons (RE of record) + tooling"
+      "skill:§5. The lessons (RE ) + tooling"
     ]
   }
 ]
