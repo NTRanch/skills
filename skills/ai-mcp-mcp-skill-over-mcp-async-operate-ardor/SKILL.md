@@ -1,8 +1,8 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-operate-ardor
 description: >-
-  Operate/develop ardor, NTRanch's game/app maker MCP server (169 tools, 22
-  contract groups, 0.4.0; census of 2026-12-21, gunsmith-agree): new projects
+  Operate/develop ardor, NTRanch's game/app maker MCP server (170 tools, 22
+  contract groups, 0.5.0; census of 2026-12-25, card ↔ live agree): new projects
   (Genesis defaults, name clearance, age-gate-invariant creation), cast and
   canon census, scenes, dialogue and safety surfaces, portrait-lock
   registration, keeper-chain ops, media-instrument groups 11-16 (colour,
@@ -34,33 +34,40 @@ routing/provenance, deterministic playtest QA, release handoffs to 47 verified
 channels, and channel credential *references* (never values). Tagline: *Works of
 passion for passionate people.* Licensed Apache-2.0.
 
-- **Version of record: 0.4.0, development register** — the deployed /opt specs pair
-  (`/opt/ardor/specs/server.json` + `agent-card.json`) both carry 0.4.0 (probed on
-  primo, 2026-12-21) and govern. Superseded: the 2026-12-19 statement that
-  `ardor/Cargo.toml`, root `server.json`, and `.well-known/agent-card.json` all agree
-  at 0.3.0 — main's `ardor/Cargo.toml` and root `server.json` still read 0.3.0
-  (probed 2026-12-21), a version-file lag on main. (crates.io carries an earlier
+- **Version of record: 0.5.0, development register** — the deployed /opt specs pair
+  (`/opt/ardor/specs/server.json` + `agent-card.json`) both carry 0.5.0 (probed on
+  primo, 2026-12-25) and govern; the card's `generatedFrom` names the deployed
+  source commit `d2b765f` (gunsmith 0.16.0, 2026-12-24). Superseded: 0.4.0
+  (2026-12-21 census), and with it the version-file lag then reported — main's
+  `ardor/Cargo.toml` and root `server.json` both read 0.5.0 now (probed 2026-12-25,
+  at the deployed commit and at main's tip). (crates.io carries an earlier
   0.1.0 / 1.0.0–1.2.0 line as published history; the next publish follows the dev
   register.)
 - **Tool census of record: `ardor/src/contracts.rs`** — the single-source contract
   table (name + description + schema per tool). `server::tool_definitions` projects
   it into `tools/list`; `tools::dispatch` validates argument keys against the same
-  table; parity is gated by `ardor/tests/contract_parity.rs`. **169 tools** on the
-  live surface (census refreshed 2026-12-21: the tool list in primo
-  `/opt/ardor/specs/agent-card.json` carries 169 names and `gunsmith verify ardor`
-  agrees card ↔ live server; main's `contracts.rs` derives **167 tools / 22 groups**
-  by the repo's own `tools/check_tool_census.py` logic, and the installed build adds
-  `sprite_get` + `sprite_register` on top of main's set — main has nothing the card
-  lacks). The groups are 1–18 plus 7b, 20 (editor sessions), 21 (localization), and
-  **22 (scene building 3D)** — there is **no group 19**; group 22 is live (the
-  2026-12-19 census's "no group 22" is superseded). Superseded figures from the
-  2026-12-19 census: 156 tools / 21 groups, the set-for-set match at main `f496f07`,
-  and the stale-prose warnings about the /opt pair's `versionNote` ("138 tools in 20
-  groups") and `generatedFrom` (`02abd29`) — the current /opt pair carries neither
-  field. Read the table, not the notes.
+  table; parity is gated by `ardor/tests/contract_parity.rs`. **170 tools** on the
+  live surface (census refreshed 2026-12-25: a `tools/list` probe against the
+  installed server returns 170 names, the tool list in primo
+  `/opt/ardor/specs/agent-card.json` carries the identical 170, and main's
+  `contracts.rs` derives **170 tools / 22 groups** by the repo's own
+  `tools/check_tool_census.py` logic — at the deployed commit `d2b765f` and at
+  main's tip alike, name-for-name equal to the live surface; there are no
+  installed-build extras). The groups are 1–18 plus 7b, 20 (editor sessions),
+  21 (localization), and **22 (scene building 3D)** — there is **no group 19**;
+  group 22 is live (the 2026-12-19 census's "no group 22" is superseded).
+  Superseded figures: the 2026-12-21 census's 169 tools (card) / 167 (main) with
+  `sprite_get` + `sprite_register` as installed-build extras — both are group-22
+  contracts on main now — and the 2026-12-19 census's 156 tools / 21 groups.
+  Read the table, not the notes.
 - **Protocol: modern MCP era only (`2026-07-28`)**, rmcp 3.8. Legacy `initialize` is
   refused at the stdio front door with `-32022`. State rides on explicit arguments,
-  never on protocol-session affinity.
+  never on protocol-session affinity. (Probe note, 2026-12-25: `initialize` answers
+  `-32022` even when the requested version is the supported `2026-07-28` — the
+  error's `supported` list names it; the working probe route is per-request
+  `_meta` carrying `io.modelcontextprotocol/protocolVersion` and
+  `io.modelcontextprotocol/clientCapabilities`, under which `tools/list` answers
+  normally.)
 - **Home:** one directory per project plus the studio-level channel-account document.
   Defaults to `$ARDOR_HOME`, else `$HOME/.local/share/ardor`. Run:
   `./target/release/ardor [--home <dir>]` (Rust pin in `rust-toolchain.toml`,
@@ -91,7 +98,7 @@ Discipline:
   and chain activations all require a recorded ruling reference — an attestation the
   caller supplies, never a value the agent fabricates.
 
-## The 22 groups (from `contracts.rs` on main, matching the /opt card; refreshed 2026-12-21)
+## The 22 groups (from `contracts.rs` on main, matching the /opt card; refreshed 2026-12-25)
 
 | # | Group | Tools |
 | --- | --- | --- |
@@ -116,15 +123,18 @@ Discipline:
 | 18 | Game-system pattern evaluators | `photo_score_submission`, `exploration_economy_plan`, `race_run_sequence`, `conversion_plan`, `minigame_autoclear` |
 | 20 | Editor session brokering | `editor_session_describe`, `editor_session_query`, `editor_session_execute`, `editor_session_undo`, `editor_session_redo`, `editor_session_stack` |
 | 21 | Localization | `loc_open`, `loc_intake_cue`, `loc_intake_scan`, `loc_census`, `loc_inventory_import`, `loc_inventory`, `loc_glossary_set`, `loc_glossary_check`, `loc_translate_job`, `loc_job_status`, `loc_job_result`, `loc_translation_set`, `loc_translations_import`, `loc_ocr_image`, `loc_image_pipeline_job`, `loc_artifact_register`, `loc_pack_xunity`, `loc_coverage` |
-| 22 | Scene building (3D) | `scene_build_open`, `scene_build_apply`, `scene_build_check`, `scene_build_job`, `scene_build_job_status`, `scene_build_job_result`, `avatar_transfer`, `sprite_preset_dump`, `sprite_clip_sample`, `sprite_guide_eval`, `sprite_clip_inspect` |
+| 22 | Scene building (3D) | `scene_build_open`, `scene_build_apply`, `scene_build_check`, `scene_build_job`, `scene_build_job_status`, `scene_build_job_result`, `scene_cel_census`, `avatar_transfer`, `sprite_preset_dump`, `sprite_clip_sample`, `sprite_guide_eval`, `sprite_clip_inspect`, `sprite_register`, `sprite_get` |
 
-**Installed build beyond main's table:** the /opt card carries two names main's
-`contracts.rs` does not — `sprite_get` and `sprite_register` (sprite-motion panel
-landing in the installed build, probed 2026-12-21); no artefact of record states their
-contract group. Superseded (2026-12-19): the paragraph that stood here called the
-sprite-motion panel tools, `avatar_transfer`, and the group-22 scene-building tools
-branch-only and absent from the /opt card and from main — all are live now (group 22
-above).
+**No installed-build extras (2026-12-25):** the live surface, the /opt card, and
+main's `contracts.rs` are name-for-name identical at 170 — `sprite_get` and
+`sprite_register`, which the 2026-12-21 census recorded as installed-build extras
+beyond main's table, are group-22 contracts on main now, and 0.5.0's one new tool,
+`scene_cel_census` (group 22), landed on main with them: it runs the cel law's §9
+value census over a rendered PNG (the cel capability, SK-0702 law, per the deployed
+`server.json` versionNote). Superseded (2026-12-19): the paragraph that stood here
+called the sprite-motion panel tools, `avatar_transfer`, and the group-22
+scene-building tools branch-only and absent from the /opt card and from main — all
+are live now (group 22 above).
 
 ## Genesis + name clearance (group 1; `docs/GENESIS.md`)
 
@@ -453,19 +463,21 @@ The contract-parity gate is the surface's guard: if a change touches a tool name
 description, or schema, it belongs in `src/contracts.rs` alone — the advertised and
 enforced surfaces both derive from it, and the gate fails on any drift.
 
-## Install of record (/opt) — re-verified 2026-12-21
+## Install of record (/opt) — re-verified 2026-12-25
 
 The surface of record is the /opt install on primo: `/opt/ardor/bin/ardor` (sha256
-`8df6611d1fba55a6f2daec4eb702077110fe85f6c65a92bccb66985abbeb49bf`, binary dated
-2026-12-21), version 0.4.0. The binary takes no `--version` flag (it answers "unknown
-argument" — re-probed 2026-12-21); the version of record comes from the specs pair.
-**169 tools / 22 groups** — the tool list in `/opt/ardor/specs/agent-card.json` carries
-169 names (`gunsmith verify ardor`: agree, 2026-12-21); main's `contracts.rs` derives
-167 of them in 22 groups, and the installed build adds `sprite_get` + `sprite_register`.
-Superseded (2026-12-19 verification): sha256 `27e0c8c8…`, binary dated 2026-12-15,
-version 0.3.0, 156 tools / 21 groups, and the two metadata stalenesses then noted — the
-current /opt pair carries no `versionNote` or `generatedFrom` field at all. Companion
-binaries: `/opt/ardor/tools/ardor-tui`, `/opt/ardor/tools/ardor-cine`. Registry pair:
-`/opt/ardor/specs/server.json` + `/opt/ardor/specs/agent-card.json` (Ardor / 0.4.0 /
-io.github.NTRanch/ardor). Ardor ships no config artefacts; `/opt/ardor/config/` stands
-empty by design.
+`05a3e88084ded6bf3bfe5848cc4c55daee062d0b10de45dce80b22386918617d`, binary dated
+2026-12-24), version 0.5.0. The binary takes no `--version` flag (it answers "unknown
+argument" — re-probed 2026-12-25); the version of record comes from the specs pair.
+**170 tools / 22 groups** — a live `tools/list` probe against the installed server
+returns 170 names; the tool list in `/opt/ardor/specs/agent-card.json` carries the
+identical 170, and main's `contracts.rs` derives all 170 of them in 22 groups (at the
+deployed commit `d2b765f`, which the card's `generatedFrom` names, and at main's tip).
+Superseded (2026-12-21 verification): sha256 `8df6611d…`, binary dated 2026-12-21,
+version 0.4.0, 169 tools / 22 groups with main deriving 167. The /opt pair's metadata
+is current, not stale: `server.json` carries the 0.5.0 `versionNote` and the card
+carries `generatedFrom` (gunsmith 0.16.0, 2026-12-24, sourceCommit `d2b765f`).
+Companion binaries: `/opt/ardor/tools/ardor-tui`, `/opt/ardor/tools/ardor-cine`.
+Registry pair: `/opt/ardor/specs/server.json` + `/opt/ardor/specs/agent-card.json`
+(Ardor / 0.5.0 / io.github.NTRanch/ardor). Ardor ships no config artefacts;
+`/opt/ardor/config/` stands empty by design.

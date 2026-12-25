@@ -1,4 +1,56 @@
-# Ardor census  — re-derived 2026-12-19 (GQ-05 refresh)
+# Ardor census of record — re-derived 2026-12-19 (GQ-05 refresh); refreshed 2026-12-25
+
+## Refresh — 2026-12-25 (supersedes the 2026-12-19 census below)
+
+Live artefacts read on the workstation (read-only, via
+the workstation-ssh) in this act:
+
+- `/opt/ardor/bin/ardor` — sha256
+  `05a3e88084ded6bf3bfe5848cc4c55daee062d0b10de45dce80b22386918617d`,
+  dated 2026-12-24. It still answers `--version` with
+  "unknown argument" (probed 2026-12-25); version comes
+  from the specs pair.
+- `/opt/ardor/specs/server.json` + `agent-card.json` — both
+  version **0.5.0**. The card's
+  `capabilities.extensions[0].params.tools` list carries
+  **170 tool names**; its `generatedFrom` reads
+  {date 2026-12-24, generator "gunsmith 0.16.0",
+  sourceCommit `d2b765f`}. `server.json` carries a
+  `versionNote` — the 0.5.0 text (cel capability, 170
+  tools in 22 groups) — current, not stale.
+- Live probe of the installed server (stdio, 2026-12-25):
+  `initialize` answers `-32022` even for the supported
+  `2026-07-28` (its `supported` list names that version);
+  `tools/list` under per-request `_meta`
+  (`io.modelcontextprotocol/protocolVersion` +
+  `io.modelcontextprotocol/clientCapabilities`) returns
+  **170 tools** — name-for-name identical to the card's
+  list (diff clean).
+- Mirror the workstation `~/ardor`, branch `main`: the
+  repo's own derivation (the `tools/check_tool_census.py`
+  logic over `ardor/src/contracts.rs`) yields **170 tools
+  / 22 groups** (1–18, 7b, 20, 21, 22) at the deployed
+  commit `d2b765f` and at the fetched tip alike,
+  name-for-name equal to the live surface. There are no
+  installed-build extras: `sprite_get` + `sprite_register`
+  are group-22 contracts on main, and 0.5.0's one new tool
+  is **`scene_cel_census`** (group 22, 14 tools there now)
+  — the cel law's §9 value census over a rendered PNG
+  (cel capability, per the deployed `server.json`
+  versionNote).
+- Version-file lag cured: main's `ardor/Cargo.toml` and
+  root `server.json` both read **0.5.0** (probed
+  2026-12-25).
+
+Superseded claims this refresh replaces (2026-12-19
+census below, and the 2026-12-21 refresh recorded in the
+authoring home): version 0.3.0 → 0.5.0; 156 tools → 170
+everywhere (card, live, and main's contracts alike);
+`sprite_get` + `sprite_register` as installed-build
+extras → group-22 contracts on main; install sha256
+`27e0c8c8…` → `05a3e880…`; binary dated 2026-12-15 →
+2026-12-24; main's version files lagging at 0.3.0 →
+reading 0.5.0.
 
 Live artefacts read on the workstation (read-only, via the workstation-ssh) in this act:
 
