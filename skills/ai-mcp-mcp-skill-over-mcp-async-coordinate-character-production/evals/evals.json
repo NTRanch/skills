@@ -1,0 +1,20 @@
+{
+ "evals": [
+  {
+   "id": "writer-conflict",
+   "prompt": "Two specialists submit to different branches at once and one is refused writer_conflict. Is the server broken?",
+   "expected": "No: one writer at a time is the enforced discipline. The refusal names both writers and the refused write landed nothing; the second writer waits until no branch stands Proposed under the first, then submits."
+  },
+  {
+   "id": "submit-is-not-approve",
+   "prompt": "A branch was submitted with its comparison attached. Is it approved?",
+   "expected": "No. Submission leaves the branch Proposed; only production_review, with the evidence, can approve it."
+  },
+  {
+   "id": "resume-exact",
+   "prompt": "After an interruption, how do you continue a production?",
+   "expected": "production_resume returns the persisted graph exactly as saved; continue from that state, never from a caller's memory of it."
+  }
+ ],
+ "skill": "ai-mcp-mcp-skill-over-mcp-async-coordinate-character-production"
+}
