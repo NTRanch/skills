@@ -1,0 +1,20 @@
+{
+ "evals": [
+  {
+   "id": "pure-derivation",
+   "prompt": "Deriving a groom twice from the same head mesh gives two different freeze hashes. What is wrong?",
+   "expected": "derive_groom is a pure function of the mesh with no RNG state, so differing hashes mean the input mesh or parameters differed \u2014 or the derivation was bypassed. Compare inputs before accepting either groom."
+  },
+  {
+   "id": "tint-refusal",
+   "prompt": "A lock is authored with a tint component above 1.0. What happens?",
+   "expected": "It refuses by name: tints are range-checked at authoring, like non-finite guides and undersized scalp bands. Fix the value; do not clamp silently."
+  },
+  {
+   "id": "render-meaning",
+   "prompt": "The canonical render is byte-identical across twin runs. Does that prove the hair looks right?",
+   "expected": "No. The byte render is the determinism gate only \u2014 it proves reproducibility, not appearance. No eye verdict is claimed from it."
+  }
+ ],
+ "skill": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair"
+}
