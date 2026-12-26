@@ -1,0 +1,20 @@
+{
+ "evals": [
+  {
+   "id": "after-hours-boundary",
+   "prompt": "Where may the After-Hours garment class be authored or referenced?",
+   "expected": "Only in the torogao garment crate and this NSFW-side skill. It exists in no SFW tree, skill, or record beyond the plan's single naming line."
+  },
+  {
+   "id": "welded-sew",
+   "prompt": "Why does sew_pair build one welded mesh instead of two panels that touch?",
+   "expected": "Walls and caps share vertices (130 shared vertices, 768 indices for the standard pair), so the sewn garment is one mesh with no coincident-but-separate seams to tear open downstream."
+  },
+  {
+   "id": "hinge-falsifier",
+   "prompt": "A bend check reports low stretch for both a gradual ramp and a hinge. Is the garment fitting well?",
+   "expected": "The check itself has failed: the falsifier requires hinge stretch to exceed gradual stretch by more than 0.2. Fix the check before trusting any fit reading from it."
+  }
+ ],
+ "skill": "ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns"
+}
