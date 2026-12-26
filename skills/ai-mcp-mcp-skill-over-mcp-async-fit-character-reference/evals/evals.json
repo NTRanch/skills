@@ -1,0 +1,20 @@
+{
+ "evals": [
+  {
+   "id": "oversized-surface",
+   "prompt": "A reference mesh has 400,000 vertices. What does the fit workflow do?",
+   "expected": "The instrument refuses by name (RefFitRefused): the bound is 262,144 vertices / 524,288 triangles. Decimate deliberately or split the measurement; never accept a silently truncated measurement."
+  },
+  {
+   "id": "census-reproduction",
+   "prompt": "How is the instrument itself validated before it judges a foundry build?",
+   "expected": "Synthetic perfect fit reads max 0 both directions and a planted 0.01 m offset reads 0.01 (\u00b10.002); then the section helpers reproduce the banked census readings \u2014 bust dip within \u00b10.006 of 0.004 and neck max step within \u00b10.03 of 0.43."
+  },
+  {
+   "id": "caveat-field",
+   "prompt": "A report shows tiny gaps. Can it be quoted as proof the build corresponds to the reference?",
+   "expected": "No: the report carries unsigned_distance_caveat as a schema field \u2014 unsigned distances do not prove correspondence. Quote the statistics with the caveat and the density ratio."
+  }
+ ],
+ "skill": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference"
+}
