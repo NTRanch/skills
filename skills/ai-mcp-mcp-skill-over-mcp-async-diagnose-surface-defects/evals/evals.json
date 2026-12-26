@@ -1,0 +1,20 @@
+{
+ "evals": [
+  {
+   "id": "section-vs-global",
+   "prompt": "Global gap statistics look mild, but centre_dip reads far outside the census band. Is the build fine?",
+   "expected": "No: that is a section miss \u2014 sections catch what aggregates hide. Name the bust section as the defect location and correct there."
+  },
+  {
+   "id": "taper-control",
+   "prompt": "A neck profile's max_radius_step reads 0.40. The smooth-taper control band tops at 0.24 and the census step is 0.43. Diagnosis?",
+   "expected": "A step-shaped construction defect at the neck, near the banked census miss \u2014 not a global proportion problem. Localise the step and correct at it."
+  },
+  {
+   "id": "density-ratio",
+   "prompt": "The sample_density_ratio is heavily lopsided and gaps read small. Clear the surface?",
+   "expected": "No: the thinner surface's gap is understated by construction. Re-sample to a balanced density and re-measure before any conclusion."
+  }
+ ],
+ "skill": "ai-mcp-mcp-skill-over-mcp-async-diagnose-surface-defects"
+}
