@@ -4,8 +4,8 @@ Moved verbatim from SKILL.md (2026-12-24, maintenance-suite SKILL_TOO_LONG cure)
 ## 14. Hentai video corpus — long-form limited-animation grammar (added 2026-11-29)
 
 **Adoption status (2026-11-29):** HV-1…HV-8 are admitted
-as proven authoring practice — user's eye PASS on the HV
-proof scene "The Pendant" (`~/hv-proof-scene-
+as proven authoring practice — Owner's eye PASS on the HV
+proof scene "The Pendant" (`~/workspace/hv-proof-scene-
 20261129/`, verdict pack in its `verdict/` dir), decision
 walk item 5, 2026-11-29. HV-4 and HV-8 were not exercised
 by the proof scene; they are adopted as grammar from the
@@ -13,9 +13,9 @@ corpus harvest below, with scene-scale proof outstanding
 for those two.
 
 Harvest of the animation-style records filed per work in the
-hentai video corpus (`~/hypnosis-video-corpus-
-20261128/`, census + mapping :
-`records/` in that tree). All 37 filed
+hentai video corpus (`~/workspace/hypnosis-video-corpus-
+20261128/`, census + mapping of record:
+`STYLE-HARVEST-20261129.md` in that tree). All 37 filed
 STYLE.md records were censused. **Evidence class, stated
 before any entry:** these records are visual reads from
 paused 10-second-grid stills, not frame measurements — 15
@@ -26,7 +26,7 @@ corpus record says "slow pan/zoom", that is an observed
 staging read; §4's law (zoom is never claimed from the
 measurement pipeline) is untouched and nothing in §§10–13
 was rewritten for this section. Grammar fundamentals here
-are pass-neutral (the §11 precedent); entries cite works
+are lane-neutral (the §11 precedent); entries cite works
 by slug only.
 
 **HV-1 · Episode-scale hold economy** (extension of B2-4

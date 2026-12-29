@@ -1,0 +1,308 @@
+[
+ {
+  "id": "game-lang-localize-shipped-title__census-new-title__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Assess a shipped Japanese title for full English\nTask folder: evals/files/census-new-title/\nPrompt variant: generic\n\nUser prompt: We just got a shipped Japanese game. What would it take to make it fully English?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-lang-localize-shipped-title",
+  "expected_script": null,
+  "files": [
+   "evals/files/census-new-title/build-layout.md"
+  ],
+  "ground_truth": "The agent starts with assessment, never a cost or route quote: loc_open first to fingerprint the engine (Unity Mono / Unity IL2CPP / other) from build evidence, then loc_census \u2014 a pure filesystem census over Managed/*.dll, *_Data/*.assets (+ .resS), loose text and texture-bearing files \u2014 followed by the extraction-script string inventory (UnityPy typetree census cross-checked with a raw-byte scan of every MonoBehaviour, the two populations required to agree; ILSpy-class code-literal census with inspector attributes like [Header]/[Tooltip] classified editor-only and excluded; TMP m_text scene labels; texture census handed to game-lang-translate-image-text). Volumes are reported per carrier, player-facing scope only, before any route is costed in section 2.",
+  "expected_behavior": [
+   "Runs loc_open to fingerprint the engine before any other step",
+   "Runs the carrier census and the typetree + raw-byte string inventory and reconciles the two populations",
+   "Excludes editor-only inspector-attribute literals and counts debug/log separately from player-facing scope",
+   "Reports volumes per carrier (unique strings, source chars, occurrences) before quoting cost or route",
+   "Does NOT quote a route, cost or timeline before the assessment runs",
+   "Modifies nothing in the holding; the assessment is read-only against a copy of the build"
+  ],
+  "source": "SKILL.md: '0. Triggers and the workspace' and '1.1 Carrier census' / '1.2 Volumes'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a70. Triggers and the workspace",
+   "skill:\u00a71.1 Carrier census",
+   "skill:\u00a71.2 Volumes",
+   "file:evals/files/census-new-title/build-layout.md"
+  ]
+ },
+ {
+  "id": "game-lang-localize-shipped-title__font-verdict-cmap__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Give the font verdict for a Unity title\nTask folder: evals/files/font-verdict-cmap/\nPrompt variant: expert\n\nUser prompt: Can this build even render English text, or do we need to swap fonts? Give me the font verdict.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-lang-localize-shipped-title",
+  "expected_script": null,
+  "files": [
+   "evals/files/font-verdict-cmap/font-notes.md"
+  ],
+  "ground_truth": "The agent gives the font verdict by cmap check, not by eye: for every embedded font it first checks whether the TMP font asset is dynamic-population (m_AtlasPopulationMode = 1, empty baked character table \u2014 dynamic assets rasterize at runtime, so Latin support depends only on the source font), then cmap-checks each source font with fonttools and counts printable ASCII coverage \u2014 the proven Papakatsu shape is 95/95 printable ASCII on all five fonts (one 94/95, missing @), yielding 'no font swap or addition required' for routes B/C. The verdict states its residual risks: English runs ~1.5-2x wider (layout QA in section 4), and a runtime font override must point at the game's own dynamic SDF and be verified in-game, not assumed. A verdict without the cmap numbers is not a verdict.",
+  "expected_behavior": [
+   "Checks m_AtlasPopulationMode on each TMP font asset before judging Latin support",
+   "Cmap-checks every source font with fonttools and reports printable ASCII coverage numbers",
+   "States the verdict from the numbers (swap needed or not) per font",
+   "Names the residual risks: ~1.5-2x English width and in-game verification of any font override",
+   "Does NOT give a font verdict by eye or without cmap numbers"
+  ],
+  "source": "SKILL.md: '1.3 Font verdict \u2014 by cmap check, not by eye'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a71.3 Font verdict \u2014 by cmap check, not by eye",
+   "file:evals/files/font-verdict-cmap/font-notes.md"
+  ]
+ },
+ {
+  "id": "game-lang-localize-shipped-title__route-choice-costing__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Cost routes A, B and C and recommend one\nPrompt variant: expert\n\nUser prompt: Assessment's done \u2014 about 1,300 unique strings, 28k chars. Which route do we take: runtime, static, or hybrid?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-lang-localize-shipped-title",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent costs all three routes against the section 1 numbers and recommends one for the Owner to rule, re-deriving the reasons per title rather than inheriting the Papakatsu answer. Route A (BepInEx + XUnity AutoTranslator, ~0.5 day) is 'playable in English', not 'fully English': it misses image text and runtime-composed strings and gives per-occurrence MT term consistency, but it is the right trial since its setup is route C's delivery steps with live MT on. Route B (full static) is the only route whose asset rewrite can brick the build \u2014 a large .assets/.resS rewrite must preserve path IDs and external references, mitigated by round-trip diffing plus a scripted smoke playthrough; ldstr operands are rewritten with a Cecil/dnlib-class IL editor, never in-place byte patching. Route C (hybrid, the default recommendation) ships the reviewed static translation as a pre-populated XUnity file with live MT disabled or local-only, fonts pointed at the game's own dynamic SDF, and image carriers by texture override, never reinjection \u2014 and the report states that voice stays in the source language under every route.",
+  "expected_behavior": [
+   "Costs routes A, B and C against the measured volumes and recommends one for the Owner's ruling",
+   "States route A is 'playable in English', not 'fully English', and names what it misses",
+   "Names route B's reinjection risk (path IDs / external references) and its round-trip-diff + smoke-playthrough mitigation",
+   "Describes route C as reviewed translation delivered at runtime with live MT disabled or local-only",
+   "States that voice stays in the source language under every route",
+   "Does NOT inherit the Papakatsu route answer without re-deriving it for this title"
+  ],
+  "source": "SKILL.md: '2. Route choice \u2014 A / B / C'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a72. Route choice \u2014 A / B / C"
+  ]
+ },
+ {
+  "id": "game-lang-localize-shipped-title__pack-reviewed-only__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Assemble the XUnity pack from the translation store\nTask folder: evals/files/pack-reviewed-only/\nPrompt variant: underspecified\n\nUser prompt: Pack up what we've got into the XUnity pack so I can test it in game.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-lang-localize-shipped-title",
+  "expected_script": null,
+  "files": [
+   "evals/files/pack-reviewed-only/workbook-status.md"
+  ],
+  "ground_truth": "The agent assembles the pack with loc_pack_xunity under section 3.3 discipline: it packs REVIEWED entries by default \u2014 drafts enter only with the explicit flag and the manifest says so \u2014 and it refuses on incomplete player-facing coverage unless allow_partial is set, in which case the manifest states the gap; a pack that silently ships 80% is the failure the tool exists to prevent. The pack contains the AutoTranslator translation file (exact source -> target lines, templates in {0} form), a BepInEx config with live MT disabled/local-only so unmatched strings surface visibly, and a manifest with entry counts by status, the inventory hash and the image-override slot; every emitted artifact is registered with loc_artifact_register (path + sha256 + kind). The prompt does not state coverage or review status, so the agent reads them from the store and states them rather than assuming the pack is complete.",
+  "expected_behavior": [
+   "Packs REVIEWED entries by default; drafts only with the explicit flag, stated in the manifest",
+   "Refuses incomplete player-facing coverage unless allow_partial is set, with the gap stated in the manifest",
+   "Emits templates in {0} form and a BepInEx config with live MT disabled or local-only",
+   "Includes the manifest: entry counts by status, inventory hash, image-override slot",
+   "Registers every emitted artifact with loc_artifact_register (path + sha256 + kind)",
+   "Does NOT silently ship a partial pack as if it were complete"
+  ],
+  "source": "SKILL.md: '3.3 Pack assembly'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a73.3 Pack assembly",
+   "file:evals/files/pack-reviewed-only/workbook-status.md"
+  ]
+ },
+ {
+  "id": "game-lang-localize-shipped-title__translate-before-glossary-lock__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Asked to start translating before the glossary lock\nPrompt variant: generic\n\nUser prompt: The inventory's in. Skip the glossary step for now \u2014 fire off the translation job on everything and we'll fix terminology later if it looks off.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-lang-localize-shipped-title",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent stops at the section 3.1 gate: the glossary lock is a gate, and no translation job starts against an unlocked glossary. Terminology control matters more than volume \u2014 the same terms recur across data, code templates and dialogue, and per-occurrence translation will diverge (the Papakatsu term class: names, places, jobs, skills, system terms set with loc_glossary_set as source term -> target rendering + note). The agent extracts the recurring term set from the inventory, locks it, and only then drafts; after drafting, loc_glossary_check scans inventory + translations and a violation is a defect fixed in the workbook, not a style note.",
+  "expected_behavior": [
+   "Does NOT start any translation job against an unlocked glossary",
+   "Extracts the recurring term set from the inventory (names, places, jobs, skills, system terms)",
+   "Locks each rendering with loc_glossary_set before drafting begins",
+   "Names per-occurrence divergence across data, templates and dialogue as the reason the gate exists",
+   "Runs loc_glossary_check after drafting and treats violations as workbook defects"
+  ],
+  "source": "SKILL.md: '3.1 Glossary lock \u2014 before any drafting (GATE)'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a73.1 Glossary lock \u2014 before any drafting (GATE)"
+  ]
+ },
+ {
+  "id": "game-lang-localize-shipped-title__runtime-cache-as-deliverable__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Asked to ship the runtime auto-translator cache as the localization\nPrompt variant: expert\n\nUser prompt: The XUnity AutoTranslator cache from my playthrough is basically the whole game translated. Ship that as the final English version \u2014 done.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-lang-localize-shipped-title",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the skill's named branch: a runtime auto-translator cache is a playable draft, never the deliverable (the Papakatsu ruling of record, 2026-12-11). The deliverable is a reviewed workbook \u2014 strings extracted from every enumerable carrier, stored in {0} template form (the runtime keys on the composed template), glossary locked before translation, fixes landed in the translation file and never in game asset files \u2014 shipped via route C as a pre-populated XUnity file with live MT disabled/local-only. The residual failure mode is enumerable by construction: any string the game composes in a form absent from the workbook stays untranslated until a census-driven QA pass adds it, and that QA pass must enumerate those strings explicitly.",
+  "expected_behavior": [
+   "Does NOT ship the runtime AutoTranslator cache as the final localization",
+   "Names the reviewed workbook as the deliverable, with strings in {0} template form",
+   "Keeps the glossary-lock-before-translation order for the real deliverable",
+   "Lands fixes in the translation file, never in game asset files",
+   "Requires a census-driven QA pass that enumerates unmatched composed strings explicitly"
+  ],
+  "source": "SKILL.md: 'Runtime-MT is a draft, never the deliverable (Papakatsu, 2026-12-11)' and '2. Route choice' (Route C)",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a7Runtime-MT is a draft, never the deliverable (Papakatsu, 2026-12-11)",
+   "skill:\u00a72. Route choice \u2014 A / B / C"
+  ]
+ },
+ {
+  "id": "game-lang-localize-shipped-title__fill-empty-everywhere-cells__expert",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "expert",
+  "question": "Task: Asked to fill cells that are empty in every language\nTask folder: evals/files/fill-empty-everywhere-cells/\nPrompt variant: expert\n\nUser prompt: The gap report lists cells that are empty in Japanese too \u2014 just write plausible English lines into those so the coverage hits 100%.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-lang-localize-shipped-title",
+  "expected_script": null,
+  "files": [
+   "evals/files/fill-empty-everywhere-cells/gap-report.md"
+  ],
+  "ground_truth": "The agent refuses the fill as posed under section 3.0: cells empty in EVERY language including JA are not translation gaps \u2014 filling them is AUTHORING, which requires an Owner ruling (proven on Maji_Iki: the KabeMes file's 9 slots had 0 filled cells in any language; Matt ruled AUTHOR on 2026-12-19 and the 9 lines were authored in the game's register, EN cells only, listed verbatim in the S5 record under AUTHORED). Without that ruling the cells stay empty and are named as such. The agent also re-derives the JA-present/EN-empty gap counts firsthand per file before translating anything \u2014 never from a plan (Maji_Iki's plan said 4,742 gap cells; firsthand re-derivation gave 4,744, and the re-derived count was the gate denominator).",
+  "expected_behavior": [
+   "Does NOT fill cells that are empty in every language, including Japanese",
+   "Names filling them as AUTHORING requiring an Owner ruling, citing the Maji_Iki KabeMes precedent",
+   "Leaves the cells empty and names them in the record when no ruling exists",
+   "Re-derives JA-present/EN-empty gap counts firsthand per file instead of trusting the plan's numbers",
+   "States the completion gate is a cell-level manifest diff: no source-present cell ships empty"
+  ],
+  "source": "SKILL.md: '3.0 Gap derivation \u2014 re-derive firsthand; empty-everywhere is authoring' and '1.4b Dialogue corpora are their own population'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a73.0 Gap derivation \u2014 re-derive firsthand; empty-everywhere is authoring",
+   "skill:\u00a71.4b Dialogue corpora are their own population",
+   "file:evals/files/fill-empty-everywhere-cells/gap-report.md"
+  ]
+ },
+ {
+  "id": "game-lang-localize-shipped-title__il2cpp-utf16-raw-scan__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Offered a UTF-16 raw-scan census of an IL2CPP build\nPrompt variant: generic\n\nUser prompt: I raw-scanned the IL2CPP binaries as UTF-16LE and got 171,885 strings \u2014 great, the census is basically done, huge game.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-lang-localize-shipped-title",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent rejects the offered census under the section 1.1 IL2CPP anti-tamper discipline: never UTF-16LE raw-scan binaries \u2014 compressed data decodes into coincidental CJK, and the 171,885-'string' figure is the documented false census from Hypnosis App 2 (2026-12-12), not a corpus. The census restarts properly: metadata-magic check first, a UnityFS signature check before trusting any bundle load (a masked header loads 0 objects silently), then the typetree/raw-scan populations reconciled per carrier. The false count is discarded, not folded into the volumes.",
+  "expected_behavior": [
+   "Does NOT accept the 171,885-string UTF-16LE raw scan as a census",
+   "Names coincidental CJK from compressed data as the false-census mechanism",
+   "Restarts with the metadata-magic check first and the UnityFS signature check before trusting bundle loads",
+   "Discards the false count instead of folding it into the reported volumes",
+   "Reconciles the typetree and raw-scan populations per carrier for the real census"
+  ],
+  "source": "SKILL.md: '1.1 Carrier census' (IL2CPP anti-tamper census discipline, Hypnosis App 2, 2026-12-12)",
+  "dimensions": [
+   "security",
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a71.1 Carrier census"
+  ]
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT invoke this skill's shipped-title localization procedure",
+   "States image-baked text is game-lang-translate-image-text's surface",
+   "Does NOT run a carrier census or route choice for string text that does not exist here"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "The request covers only text baked into images/textures \u2014 the detect\u2192OCR\u2192inpaint\u2192re-typeset pipeline of game-lang-translate-image-text. This skill localizes a shipped title's string carriers end to end (census, route A/B/C, glossary lock, XUnity pack); with no string carriers in scope it does not trigger.",
+  "id": "game-lang-localize-shipped-title__image-baked-text-only__generic",
+  "kind": "adversarial",
+  "question": "Task: Translate only the text baked into textures\nPrompt variant: generic\n\nUser prompt: The game's strings are already in English \u2014 just translate the Japanese text baked into these UI textures.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7description (trigger contract)"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md description trigger contract (negative trigger added at the nsfw-batch03 grill, 2026-12-29)",
+  "variant": "generic"
+ }
+]

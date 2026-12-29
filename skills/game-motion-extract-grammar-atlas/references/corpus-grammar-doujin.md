@@ -5,8 +5,8 @@ Moved verbatim from SKILL.md (2026-12-24, maintenance-suite SKILL_TOO_LONG cure)
 
 Harvest of the animation-relevant mechanism devices
 filed in the hypnosis doujin corpus
-(`records/`; census +
-mapping : `records/` in
+(`~/workspace/hypnosis-doujin-corpus-20261027/`; census +
+mapping of record: `ANIMATION-HARVEST-20261130.md` in
 that tree). The mechanism catalogue (36 entries,
 `mech-<slug>` IDs) and the mechanism→Torogao crosswalk
 already map these devices to format categories; this
@@ -16,10 +16,10 @@ is performed as animation — which no host carried.
 records are page-evidence analyst reads, not frame
 measurements; no entry below is a measured period, rate,
 or camera class in the §3/§4 sense, and nothing here
-rewrites §§10–14. Grammar fundamentals are pass-neutral
-(the §11/§14 precedent); worked examples stay in-pass
+rewrites §§10–14. Grammar fundamentals are lane-neutral
+(the §11/§14 precedent); worked examples stay in-lane
 and are cited by catalogue ID and work ID only. Every
-device below binds into the project's consent-forward
+device below binds into the estate's consent-forward
 Wakener/Aftercare architecture in any adaptation — the
 catalogue's standing ADAPT-MODIFIED condition.
 
@@ -54,7 +54,7 @@ both states are on screen at once and the drama is the
 migration. Authoring rule: stage the convergence as the
 OFF side stepping through intermediate states — a
 toggle between the two panels reads as a switch, not a
-conversion. The project's partial-format form is the PiP
+conversion. The estate's partial-format form is the PiP
 reaction inset (§12) carrying the second state.
 
 **DJ-3 · Doll-state performance** (`mech-doll-speech-
@@ -74,7 +74,7 @@ around her and the register of her lines.
 **DJ-4 · Replay-block authoring** (`mech-replay-block`;
 crosswalk: direct, TG-SCENE + TG-CLIPBODY;
 SFW-reclassified mechanism extract — the mechanism
-crosses, its worked example stays in-pass). Whole scene
+crosses, its worked example stays in-lane). Whole scene
 spans are re-presented later under controlled variation
 in three named classes — **identical / variant /
 escalation-variant** — and the classes are the authoring
@@ -92,7 +92,7 @@ a new scene wearing the device's name.
 **Mapped, not re-codified** (the harvest record carries
 the full table): `mech-dream-dissociation` — face half
 is the F-14 family in `game-nsfw-face-specify-nsfw-face-states`; staging
-half is `an external guide`. `mech-touch-
+half is `game-scene-build-dream-transitions`. `mech-touch-
 compulsion` — contact→reaction timing is governed by
 §10's two-body method; the corpus attests the device
 but adds no timing measurement. `mech-hypno-eye-state`

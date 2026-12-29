@@ -13,7 +13,11 @@ description: >
   pipeline or an overlay. Trigger keywords: image text translation,
   translate text in images, OCR Japanese texture, manga-ocr,
   inpaint lettering, re-typeset, baked text, runtime overlay,
-  LunaTranslator.
+  LunaTranslator. Do not use for string-table or script text — that is game-lang-localize-shipped-title's surface.
+compatibility: Requires the ardor loc_ocr_image and loc_image_pipeline_job surface on primo and the estate OCR/inpaint tooling of record.
+metadata:
+  origin_lane: ntranch
+  content_label: nsfw
 ---
 
 # Image-Text Translation — the baked-text pipeline
@@ -21,13 +25,13 @@ description: >
 Text that lives inside pixels, not string tables. This is the
 image half of game localization (the string half is
 **game-lang-localize-shipped-title**); it also stands alone for manga,
-comics, and standalone artwork. Evidence :
-`records/`
-— engine figures there are project/community claims, not project
+comics, and standalone artwork. Evidence of record:
+`~/workspace/research_notes/image-text-translation-research-20261212-0024/report.md`
+— engine figures there are project/community claims, not estate
 measurements; re-verify at install time. Tool surface: ardor
 group 21 — `loc_ocr_image` (single image), `loc_image_pipeline_job`
 (batch, Tasks-augmented), `loc_artifact_register` (ledger) — per
-`records/` §1.2/§1.3.
+`~/workspace/localization-tooling-20261211/RECORD.md` §1.2/§1.3.
 
 ## 1. Stage map
 
@@ -264,12 +268,25 @@ font licence. Named exclusions (RECORD §1.5):
 
 ## Sources
 
-- `records/`
+- `~/workspace/research_notes/image-text-translation-research-20261212-0024/report.md`
   — OCR engine table, whole-image tools, inpainting,
   re-typesetting, runtime overlays, local engines, licence traps.
-- `records/` §1.2,
+- `~/workspace/localization-tooling-20261211/RECORD.md` §1.2,
   §1.3, §1.5 — the ardor tool surface, the hallucination gate,
   the licence fencing this skill's procedures follow.
-- `records/` §2d, §6 —
+- `~/workspace/papakatsu-english-20261211/REPORT.md` §2d, §6 —
   the worked census finding (one text-bearing artwork) and the
   texture-override delivery this skill generalizes.
+
+## Guardrails
+
+- Preconditions: a localization census has found image-carried text, and the per-image route (baked pipeline vs overlay) is decided per image.
+- Forbidden: trusting OCR output past the hallucination gate; baking text that the licence exclusion list bars; re-typesetting against the stated rules (including the vertical-text reading-order trap).
+- Stop conditions: an image's status stays needs_review until its review pass clears it — it does not ship on pipeline completion alone.
+- Owner escalation: licence-trap exclusions and any needs_review override are the Owner's rulings.
+
+## Outputs
+
+- Artefacts and homes: the re-typeset images or texture overrides in the title workspace of record, with the per-image pipeline status ledger.
+- Verification: the OCR hallucination gate and a human review pass per image; status reconciles against the census count of image-carried text.
+- Failure output: an image that cannot be baked is demoted to the runtime-overlay route and recorded as such — never silently dropped.

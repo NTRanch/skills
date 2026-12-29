@@ -1,17 +1,21 @@
 ---
 name: game-design-clear-ardor-name
-description: Research an Ardor title candidate across namespaces, target storefronts, trademark registers, and domains; grade evidence and record the clearance sheet through Ardor. Use before adopting or publicly using a title name.
+description: Research an Ardor title candidate across namespaces, target storefronts, trademark registers, and domains; grade evidence and record the clearance sheet through Ardor. Use before adopting or publicly using a title name. Do not use as a legal clearance — Ardor confers no trademark rights.
+compatibility: Requires network access to the public namespaces, storefronts, trademark registers and domain registries under research, plus the Ardor server of record for sheet recording.
+metadata:
+  content_label: nsfw
+  phi_handling: none
 ---
 
 # Ardor name clearance
 
 This is a research procedure. Ardor stores the sheet and enforces its census;
 it does not perform searches or confer trademark rights. Work in the NTRanch
-pass. Transfer no teaching-game content or credential material.
+lane. Transfer no teaching-game content or credential material.
 
 Read `get_genesis_state({"project":"slug"})` and `list_channels({})` first.
 Use the project's intended `sheet.channel_targets`, not a guessed target list.
-A new working title stays conditional. Obtain user rulings; never invent them.
+A new working title stays conditional. Obtain Owner rulings; never invent them.
 
 Run these legs in order, recording actual queries, scope, date, jurisdiction
 (where relevant), findings, and links in each leg's `finding` and `evidence`:
@@ -58,7 +62,7 @@ Produce this tool payload (example shape only; replace all fixture values):
     }],
     "notes": []
   },
-  "ruling_ref": "actual user or commissioned intake ruling reference",
+  "ruling_ref": "actual Owner or commissioned intake ruling reference",
   "adopt": false
 }
 ```
@@ -72,8 +76,21 @@ without adoption, then research the next candidate from scratch. The tool
 retains both sheets in the append-only ledger.
 
 Submit using `record_clearance_sheet`. Set `adopt:true` only with an actual
-user adoption ruling; for notes that ruling must explicitly accept them.
+Owner adoption ruling; for notes that ruling must explicitly accept them.
 Record the reference verbatim. Acceptance does not erase owed steps. Collision
 adoption is always refused. Read the resulting census and report every finding.
 Do not call a project genesis-complete unless its census reports complete.
 No real clearance or visual/legal PASS follows from the example above.
+
+## Guardrails
+
+- Preconditions: a named title candidate and the four research legs (namespaces, storefronts, trademark registers, domains) are in scope.
+- Forbidden: representing the sheet as a legal opinion or a granted trademark right; adopting a name on a COLLISION verdict; setting adopt:true without an actual Owner adoption ruling.
+- Stop conditions: any leg cannot be verified — the sheet records it as unverified and the verdict caps at CLEAR WITH NOTES; a collision supersedes the pick.
+- Owner escalation: name adoption, and any acceptance of notes on a CLEAR WITH NOTES sheet, are the Owner's acts.
+
+## Outputs
+
+- Artefacts and homes: the clearance sheet (one entry per leg, evidence-graded) recorded through Ardor's record_clearance_sheet, retained in its append-only ledger, plus the census read-back reported in chat.
+- Verification: the sheet includes every required leg exactly once; the resulting census is read back and every finding reported.
+- Failure output: an unverifiable leg is recorded as unverified with the reason — never graded as cleared.

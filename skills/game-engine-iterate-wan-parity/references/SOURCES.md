@@ -1,6 +1,6 @@
 # Sources — game-engine-iterate-wan-parity
 
-- `records/`:
+- `~/workspace/torogao-native-parity-20261130/LANE-I-RECORD.md`:
   §7.5 parity verdict NOT ESTABLISHED (oracle B 95.27%, bar ≥85%);
   §8 discrimination matrix + EXP-C (H3 exonerated);
   §9 H5 (encoder swap eliminated, 43.18%);
@@ -11,5 +11,5 @@
   of §8.2; schedule-injection discrimination test named as successor;
   H9 named candidate).
 - Standing commission: MEMORY.md, "WAN NATIVE-PARITY STANDING
-  COMMISSION (the user, 2026-12-01 14:21 PT)".
-- Audit: `records/` §3 M8, §6 N8.
+  COMMISSION (the Owner, 2026-12-01 14:21 PT)".
+- Audit: `~/workspace/skill-card-audit-20261201/AUDIT.md` §3 M8, §6 N8.

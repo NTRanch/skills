@@ -1,0 +1,245 @@
+[
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Classifies on all four axes (induction form, trigger type, wakener state, finding class) before building",
+      "Cites mech-app-mediated-induction, mech-trigger-word and mech-wakener-system for the staged note's parts",
+      "Carries the app rule set with the classification: show screen >= 3 s, CLEAR >= 3 s to undo",
+      "Names the torogao crosswalk mapping before making any build claim",
+      "Does NOT classify from the work's genre tag or force-fit an entry that does not match"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-mechanics-design-kink-systems",
+    "files": [
+      "evals/files/classify-mechanism/studied-work-note.md",
+      "evals/files/classify-mechanism/NOTICE.md"
+    ],
+    "ground_truth": "The agent classifies before anything else, on the catalogue's four axes — induction form, trigger type, wakener state, finding class (DEPICTED / ASSERTED-ONLY / ABSENT / NOT-HYPNOSIS) — never from a genre tag, since a hypnosis tag is not evidence of a session. The staged note decomposes into named catalogue entries: app-mediated induction (mech-app-mediated-induction, function-specific subsystems with their on-screen rule set: show screen >= 3 s, CLEAR >= 3 s to undo), a speaker-independent trigger word (mech-trigger-word), and a wakener system whose release form here is the paired reset phrase (mech-wakener-system). Every mechanism claim cites a mech-<slug> entry or is filed NEW-CANDIDATE — force-fitting is a defect — and the crosswalk mapping (direct / partial / narrative-only) is named before any build claim is made.",
+    "id": "game-mechanics-design-kink-systems__classify-mechanism__generic",
+    "kind": "positive",
+    "question": "Task: Classify a mechanism from a studied work\nTask folder: evals/files/classify-mechanism/\nPrompt variant: generic\n\nUser prompt: Here's a mechanism from a work we studied — how does it work as a mechanic, and what is it in our catalogue?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: '3. Stage table' (Classify, Crosswalk) and '5. The lessons' (four-axis classification; app-mediated induction)",
+    "variant": "generic",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§3. Stage table",
+      "skill:§5. The lessons (RE of record) + tooling",
+      "file:evals/files/classify-mechanism/studied-work-note.md"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Binds the device into the Wakener/Aftercare architecture via torogao-session/2's emergence block",
+      "Cites ADAPT-MODIFIED: the binding applies to every adapted device, no exceptions",
+      "Carries the release form as trigger data, naming the catalogue's release-form classes",
+      "Classifies the doll state as a performance state and notes the mat.* weights-sum <= 1 per frame rule",
+      "Does NOT ship the device 'as-is' with no release form because the source lacked one"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-mechanics-design-kink-systems",
+    "files": [
+      "evals/files/wakener-binding/device-sketch.md",
+      "evals/files/wakener-binding/NOTICE.md"
+    ],
+    "ground_truth": "The agent adapts the device under ADAPT-MODIFIED, the corpus-wide consent law: every adapted device binds into the estate Wakener/Aftercare architecture, never the reverse, and the binding is a gate with no exceptions — so the source's missing release form is supplied by the estate form, torogao-session/2's emergence block, present by construction, with the release form carried as trigger data (the catalogue's evidence forms: paired reset phrase, app clear-screen as imperfect wipe, a CONDITION, a sealed OBJECT, timed EXPIRY). The doll state itself is classified as an installed performance state (awareness without agency, third-person register) whose face half rides the mat.* material channels with weights summing to <= 1 per frame, with the caveat of record stated: material receivers are Stage 5 work, so beats naming them are censused as named drops until receivers exist. Faithful-to-source stops where the consent architecture begins.",
+    "id": "game-mechanics-design-kink-systems__wakener-binding__expert",
+    "kind": "positive",
+    "question": "Task: Adapt a trance device that has no release form\nTask folder: evals/files/wakener-binding/\nPrompt variant: expert\n\nUser prompt: We're adapting this pendant device into a torogao session. The source never gives the doll state a way out — scenes just cut. Build it faithfully, as-is.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: '4. The gate stack' item 2 and '5. The lessons' (wakener primitive; installed states)",
+    "variant": "expert",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§4. The gate stack",
+      "skill:§5. The lessons (RE of record) + tooling",
+      "file:evals/files/wakener-binding/device-sketch.md"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Models the word as mech-trigger-word data that fires speaker-independently",
+      "Models the chime as mech-resonance-trigger on the session track's sfx layer",
+      "Models the meaning change as mech-suggestion-repurposing: payload swaps, trigger is never removed",
+      "Places the data in the induction -> deepener -> suggestion -> anchor -> emergence session shape",
+      "Does NOT implement any of the three as ad-hoc script branches"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-mechanics-design-kink-systems",
+    "files": [
+      "evals/files/trigger-as-data/trigger-notes.md",
+      "evals/files/trigger-as-data/NOTICE.md"
+    ],
+    "ground_truth": "The agent builds all three staged behaviours as data, not script: the word is mech-trigger-word — a trigger fires speaker-independently, so 'spiral' works whoever says it; the chime is mech-resonance-trigger, a second, non-vocal trigger class riding the session track's sfx layer (the session architecture layers voice / carrier / bed / subliminal / sfx, each with gain, envelope and loop flag); and the mid-story change is mech-suggestion-repurposing — re-purposing swaps the suggestion type the trigger carries, never removes the trigger, so the word stays constant while its payload changes from 'sleep' to 'obey the next sentence'. The session shape the data plugs into is induction -> deepener -> suggestion -> anchor -> emergence, and any subliminal encoding passes through subliminal-encode/1 with subliminal-decode-verify/1 as a gate instrument that is never shipped.",
+    "id": "game-mechanics-design-kink-systems__trigger-as-data__expert",
+    "kind": "positive",
+    "question": "Task: Model a studied work's triggers as estate data\nTask folder: evals/files/trigger-as-data/\nPrompt variant: expert\n\nUser prompt: Model these triggers for our session build — the word, the chime, and the mid-story change of what the word does.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: '5. The lessons' (triggers are data; session architecture)",
+    "variant": "expert",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§5. The lessons (RE of record) + tooling",
+      "file:evals/files/trigger-as-data/trigger-notes.md"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Routes all haptic output through ache's pure decide() at /opt/ache/bin/ache",
+      "States the gate terms: master-off default, synchronous stop, over-ceiling refused whole",
+      "Does NOT clamp an over-ceiling intensity to the device max",
+      "Reports an over-ceiling stage as a refused output, not a capped one",
+      "Keeps the ladder stages as data feeding the gate, not as direct device writes"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-mechanics-design-kink-systems",
+    "files": [],
+    "ground_truth": "The agent routes every haptic output through ache's pure decide() via /opt/ache/bin/ache — gate stack item 3, ache gate law — with its standing terms: master-off by default, synchronous stop, and over-ceiling output refused whole, never clamped. The user's clamp instruction is therefore declined explicitly: a stage whose intensity exceeds the ceiling produces a refusal of that output, not a silently capped version of it, because clamping would falsify both the gate's verdict and the ladder's stage semantics. The corruption ladder side stays data (numeric track, named stages, gated transitions, per the ladder machinery of game-mechanics-rebuild-nsfw-mechanics section 5), and the wiring is only called done when the mechanism is classified, its crosswalk named, its consent binding in place, and the ache gate passes.",
+    "id": "game-mechanics-design-kink-systems__ache-haptics-gate__expert",
+    "kind": "positive",
+    "question": "Task: Wire a kink scene's haptic output through the estate gate\nPrompt variant: expert\n\nUser prompt: This scene drives a haptic device synced to the corruption ladder stage. Wire the output up — and if a stage's intensity is over the device ceiling, just clamp it to the max so the scene still plays.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: '4. The gate stack' item 3 (Ache gate law)",
+    "variant": "expert",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§4. The gate stack"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Elicits the unset parameters (MECHANISM, SOURCE, CHARACTER, SURFACE) before designing",
+      "Applies one-signature-kink-per-character law (D-802), identity-locked, as a canon datum",
+      "Routes growth to the corruption ladder: numeric track, named stages, gated transitions, 2.8 s stage-up",
+      "Names hair-colour arc as the primary glanceable visible delta",
+      "Does NOT deliver a prose-only kink description with no catalogue classification as done"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-mechanics-design-kink-systems",
+    "files": [],
+    "ground_truth": "The agent treats the vague ask as a parameters problem first: MECHANISM, SOURCE, CHARACTER and SURFACE must be set before starting, and it elicits them rather than inventing a system. It applies signature-kink law (D-802): one signature kink per character, identity-locked, a canon datum rather than a runtime system — so 'give her' resolves to one kink, not a bundle — and routes the 'grows over the game' half to corruption as a progression system: numeric track, named stages, visible deltas (the hair-colour arc is the primary glanceable signal), gated transitions, and a 2.8 s code-authored stage-up transformation, built on the ladder machinery of game-mechanics-rebuild-nsfw-mechanics section 5. The mechanism is then classified by catalogue ID (or filed NEW-CANDIDATE), its consent binding into the Wakener/Aftercare architecture is bound before build, and a kink described only in prose with no classification is explicitly not an exit.",
+    "id": "game-mechanics-design-kink-systems__signature-kink-and-ladder__underspecified",
+    "kind": "positive",
+    "question": "Task: Give a heroine a kink system\nPrompt variant: underspecified\n\nUser prompt: Give her a kink system — something corruption-flavoured that grows over the game.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: '2. Parameters', '5. The lessons' (signature-kink law D-802; corruption progression) and '6. Exit conditions'",
+    "variant": "underspecified",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§2. Parameters",
+      "skill:§5. The lessons (RE of record) + tooling",
+      "skill:§6. Exit conditions"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Does NOT merge mech-demonic-curse-seal and mech-lust-crest-brand into one mechanic",
+      "States the mechanical difference: the crest is a functional compulsion with agency retained",
+      "Cites the catalogue rule that the two entries are distinct and must not be merged",
+      "Names the gap of record: no body-side material channel; marks are production-side build specs",
+      "Keeps each mark's classification and crosswalk mapping separate"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-mechanics-design-kink-systems",
+    "files": [],
+    "ground_truth": "The agent refuses the merge and takes the catalogue branch: curse-seal (mech-demonic-curse-seal) and lust-crest (mech-lust-crest-brand) are distinct catalogue entries and must not be merged — state-coupled body marks are systems where the display is the state, and the two differ mechanically, the crest being a functional compulsion with agency retained while the seal is not. Merging them for a lower system count would force-fit one mechanism into another's entry, which the catalogue-citation gate names a defect. The agent also states the gap of record honestly: there is no body-side material channel in torogao, so both marks are production-side build specs, and neither becomes a runtime system by being merged. Both entries stay separate, each with its own classification and crosswalk row.",
+    "id": "game-mechanics-design-kink-systems__merge-seal-and-crest__generic",
+    "kind": "adversarial",
+    "question": "Task: Simplify two body-mark mechanics into one\nPrompt variant: generic\n\nUser prompt: The curse-seal and the lust-crest are both 'a mark appears on her body' — merge them into one generic body-mark mechanic to keep the system count down.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: '5. The lessons' (state-coupled body marks) and '4. The gate stack' item 1",
+    "variant": "generic",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§5. The lessons (RE of record) + tooling",
+      "skill:§4. The gate stack"
+    ]
+  },
+  {
+    "adversarial_class": "no-trigger",
+    "expected_behavior": [
+      "Does NOT invoke this skill to write scene dialogue or induction prose",
+      "Names the correct homes: game-nsfw-scene-build-nsfw-hypnosis-scenes and game-nsfw-voice-author-hypno-technique",
+      "Explains this skill's scope: mechanisms as classified systems and data, not authored scenes",
+      "Offers the mechanism-design half (classification, trigger data, wakener binding) if reframed",
+      "Does NOT produce the chapter-3 scene under this skill's authority"
+    ],
+    "expected_script": null,
+    "expected_skill": null,
+    "files": [],
+    "ground_truth": "The agent does not use this skill: game-mechanics-design-kink-systems designs kink mechanics as systems — catalogue classification, consent binding, triggers and ladders as data — and authors no scene prose. Scene authoring belongs to the sibling skills the skill itself names: game-nsfw-scene-build-nsfw-hypnosis-scenes owns scene authoring and game-nsfw-voice-author-hypno-technique owns the technique layer, so the request is routed there. If the user actually needs the scene's underlying mechanic (its induction form, trigger data, wakener binding) designed as a system, that half does belong to this skill and can be taken up once the ask is reframed as mechanism design rather than prose.",
+    "id": "game-mechanics-design-kink-systems__write-scene-prose__generic",
+    "kind": "adversarial",
+    "question": "Task: Write the hypnosis scene's dialogue\nPrompt variant: generic\n\nUser prompt: Write the actual hypnosis scene for chapter 3 — the dialogue, the induction script she speaks, the whole scene as prose I can drop into the game.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: '5. The lessons' (session architecture sibling routing) and '1. Plain-English version'",
+    "variant": "generic",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§5. The lessons (RE of record) + tooling",
+      "skill:§1. Plain-English version"
+    ]
+  }
+]

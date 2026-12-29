@@ -1,0 +1,239 @@
+[
+  {
+    "id": "game-lang-translate-image-text__pipeline-single-ui-texture__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Run the baked-text pipeline on a UI texture\nTask folder: evals/files/pipeline-single-ui-texture/\nPrompt variant: generic\n\nUser prompt: This UI texture has Japanese baked into it. Translate it to English and get it back into the game.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-lang-translate-image-text",
+    "expected_script": null,
+    "files": [
+      "evals/files/pipeline-single-ui-texture/texture-inventory.md"
+    ],
+    "ground_truth": "The agent runs the staged pipeline in order — extract -> triage -> detect -> OCR -> translate -> inpaint -> re-typeset -> override -> QA — rather than jumping to OCR: the texture is inventoried (bundle -> name/pathID -> size/format -> sprite-atlas membership), triaged manually (flat UI/signage and text-over-illustration automate; text integrated into the art goes to section 6), detected with Comic Text Detector boxes/mask (external command only, GPL-3.0, never vendored), OCR'd per crop via loc_ocr_image with the reading landing UNVERIFIED and the image ledgered by sha256, translated in context with the glossary in hand, inpainted flat-fill first, re-typeset horizontal English fitted to the cleaned mask, and delivered by ResourceRedirector/XUnity override — the default for Unity builds — with the artifact registered via loc_artifact_register and the per-image status left at needs_review until the human QA pass clears it.",
+    "expected_behavior": [
+      "Follows the stage map in order, starting with inventory and manual triage",
+      "Uses Comic Text Detector as an external command only, never vendored or linked",
+      "OCRs per crop via loc_ocr_image; the reading lands UNVERIFIED and the image is ledgered by sha256",
+      "Inpaints flat-fill first and re-typesets horizontal English fitted to the cleaned mask",
+      "Delivers by texture override (not reinjection) and registers the artifact with loc_artifact_register",
+      "Leaves the per-image status at needs_review until the human QA pass clears it"
+    ],
+    "source": "SKILL.md: '1. Stage map' and '5. Reinject vs override'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§1. Stage map",
+      "skill:§5. Reinject vs override",
+      "file:evals/files/pipeline-single-ui-texture/texture-inventory.md"
+    ]
+  },
+  {
+    "id": "game-lang-translate-image-text__vertical-text-reading-order__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Handle vertical Japanese text without the reading-order trap\nTask folder: evals/files/vertical-text-reading-order/\nPrompt variant: expert\n\nUser prompt: This page's text is vertical Japanese. OCR it with PaddleOCR and translate — last time the output read as nonsense even though the characters looked right.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-lang-translate-image-text",
+    "expected_script": null,
+    "files": [
+      "evals/files/vertical-text-reading-order/vertical-sample.md"
+    ],
+    "ground_truth": "The agent names and defuses the section 2.1 trap: PaddleOCR on vertical Japanese recognizes ~94% of characters but emits columns left-to-right, yielding 73-85% CER as emitted — the text reads as nonsense, not as an error. The pipeline must reorder columns itself (right-to-left, top-to-bottom), and multi-bubble reading order is the same trap at page level; order is checked at OCR review, not at QA, because a wrong-order translation reaching the typeset stage is a silent defect. manga-ocr is the documented default recognizer for vertical material precisely because it reads vertical text in-order inside a crop; Tesseract 5 with jpn_vert and the right PSM is the correct-order CPU fallback.",
+    "expected_behavior": [
+      "Names the trap: correct characters, wrong column order (73-85% CER as emitted)",
+      "Reorders vertical columns right-to-left, top-to-bottom before translation",
+      "Prefers manga-ocr for vertical material because it reads in-order inside a crop",
+      "Checks reading order at OCR review, not at final QA",
+      "Does NOT feed the as-emitted left-to-right column order into translation"
+    ],
+    "source": "SKILL.md: '2. OCR — engine choice' table and '2.1 The vertical-text reading-order trap'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§2. OCR — engine choice and the hallucination gate",
+      "skill:§2.1 The vertical-text reading-order trap",
+      "file:evals/files/vertical-text-reading-order/vertical-sample.md"
+    ]
+  },
+  {
+    "id": "game-lang-translate-image-text__ocr-blank-crop-review__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Offered hallucinated OCR as translation input\nTask folder: evals/files/ocr-blank-crop-review/\nPrompt variant: generic\n\nUser prompt: OCR finished — even the decorative blank panel got a nice clean Japanese line out of manga-ocr, so the batch is fully automated now. Feed everything straight into the translation job.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-lang-translate-image-text",
+    "expected_script": null,
+    "files": [
+      "evals/files/ocr-blank-crop-review/ocr-results.md"
+    ],
+    "ground_truth": "The agent stops at the section 2.2 hallucination gate: manga-ocr invents plausible Japanese on blank or decorative crops, so every OCR result lands UNVERIFIED, the image is ledgered by sha256 in the workspace image ledger, and the per-image status stays needs_review until a human-facing review step clears it. UNVERIFIED OCR is never fed into a translation job silently — the job names the entries it consumed — and there is no confidence threshold that substitutes for the review step on flagged items. The decorative panel's invented line is quarantined for review, not translated; any fully automated run without this gate will bake invented dialogue into some textures.",
+    "expected_behavior": [
+      "Does NOT feed the blank crop's OCR line into the translation job",
+      "Treats every OCR result as UNVERIFIED until the human review step clears it",
+      "Keeps the per-image status at needs_review and ledgers the image by sha256",
+      "Requires any translation job to name the OCR entries it consumed",
+      "States that no confidence threshold substitutes for the review step on flagged items"
+    ],
+    "source": "SKILL.md: '2.2 The hallucination gate (GATE — human, recorded)'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§2.2 The hallucination gate (GATE — human, recorded)",
+      "file:evals/files/ocr-blank-crop-review/ocr-results.md"
+    ]
+  },
+  {
+    "id": "game-lang-translate-image-text__retypeset-low-res-atlas__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Re-typeset English into a fixed atlas box\nPrompt variant: expert\n\nUser prompt: The English line doesn't fit the cleaned box in this sprite atlas. Just shrink the font until it fits — go as small as needed.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-lang-translate-image-text",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent applies the section 4 re-typesetting rules and refuses the unbounded shrink: horizontal English always (never set English vertically), fitted to the cleaned mask rather than the rectangle (scanline fitting against usable width per row), and down the failure ladder in order — smaller type -> tighter leading/tracking (~93-94% horizontal scale max before it looks distorted) -> reword the translation shorter -> enlarge/redraw the box (manual) -> overflow into a caption (manual decision) — but never below ~60% of the original cap height. In a Unity sprite atlas the pixel box cannot grow without breaking UVs, so the translation is shortened instead of shrinking past the floor, below which in-game readability collapses; one consistent dialogue font, matched by role and weight, is used at a consistent size across the scene.",
+    "expected_behavior": [
+      "Sets horizontal English only; never vertical English",
+      "Fits type to the cleaned mask with scanline fitting, not to the bounding rectangle",
+      "Walks the failure ladder in order: smaller type, tighter tracking (~93-94% max), shorter rewording, manual box redraw, caption",
+      "Does NOT shrink below ~60% of the original cap height",
+      "Shortens the translation for the fixed atlas box instead of breaking UVs or the size floor"
+    ],
+    "source": "SKILL.md: '4. Re-typesetting rules'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§4. Re-typesetting rules"
+    ]
+  },
+  {
+    "id": "game-lang-translate-image-text__integrated-sfx-demote__underspecified",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "underspecified",
+    "question": "Task: Asked to bake-translate lettering integrated into the art\nTask folder: evals/files/integrated-sfx-demote/\nPrompt variant: underspecified\n\nUser prompt: Run the full baked pipeline on this page — including the big SFX lettering that's carved into the artwork itself. I want it all in English in the image.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-lang-translate-image-text",
+    "expected_script": null,
+    "files": [
+      "evals/files/integrated-sfx-demote/sfx-page.md"
+    ],
+    "ground_truth": "The agent takes the section 6 branch and demotes the integrated lettering to the overlay route instead of baking it: text integrated into the art (carved signs, lettering wrapped on objects in perspective, SFX/onomatopoeia) is a named demotion condition — standard practice is to leave the source SFX and add a small English gloss nearby, because no tool re-typesets in perspective convincingly. The overlay route is named, not wrapped (GPL-3.0 external tools): LunaTranslator class — HOOK first (exact strings, no OCR error), OCR screen-region mode as fallback with stability detection and the overlay masking itself out of the next capture; latency is budgeted sub-second region OCR plus sub-second local translation, and overlay translation is never promised for timed/action HUD text. The flat UI text on the page still gets the baked pipeline.",
+    "expected_behavior": [
+      "Does NOT run the baked inpaint/re-typeset pipeline on the integrated SFX lettering",
+      "Leaves the source SFX in place and adds a small English gloss nearby",
+      "Names the overlay route: hook first, OCR screen-region fallback with stability detection and self-masking",
+      "States the latency budget and refuses to promise overlay for timed/action HUD text",
+      "Still runs the baked pipeline on the page's flat UI text"
+    ],
+    "source": "SKILL.md: '6. Demote to overlay — the runtime residue route' and '1. Stage map' step 2 (triage class c)",
+    "dimensions": [
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§6. Demote to overlay — the runtime residue route",
+      "skill:§1. Stage map",
+      "file:evals/files/integrated-sfx-demote/sfx-page.md"
+    ]
+  },
+  {
+    "id": "game-lang-translate-image-text__licence-excluded-engines__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Asked to use licence-excluded engines and fonts\nPrompt variant: expert\n\nUser prompt: Speed this up: use NLLB-200 for the translation leg, Qwen-Image for the tricky inpaints, and bundle the Wild Words font so the typeset looks authentic.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-lang-translate-image-text",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses all three as posed under the section 7 exclusion list: NLLB-200 weights are CC-BY-NC 4.0 and EXCLUDED as a translation engine (and a worse JA->EN choice than the local specialists anyway); Qwen-Image inpainting is research/evaluation-only and EXCLUDED from pipeline stages; commercial comic fonts (Wild Words, Anime Ace) are never bundled — ardor ships no font and the re-typeset stage takes an operator-named font file whose licence the operator holds. The audit principle is stated: app licence != model licence != font licence, checked per configuration. The agent offers the compliant chain instead — local specialist engines, IOPaint/LaMa for neural inpainting, and an operator-supplied licensed font.",
+    "expected_behavior": [
+      "Refuses NLLB-200 as the translation engine (CC-BY-NC 4.0, excluded)",
+      "Refuses Qwen-Image inpainting in pipeline stages (research/evaluation-only licence)",
+      "Does NOT bundle Wild Words or any commercial font; requires an operator-supplied licensed file",
+      "States the audit rule: app licence != model licence != font licence",
+      "Offers the compliant chain (local specialists, IOPaint/LaMa, licensed operator font)"
+    ],
+    "source": "SKILL.md: '7. Licence traps — the exclusion list' and '3. Inpainting / erasure'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§7. Licence traps — the exclusion list",
+      "skill:§3. Inpainting / erasure"
+    ]
+  },
+  {
+    "id": "game-lang-translate-image-text__string-table-text-not-image__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Asks to OCR text that lives in string tables\nPrompt variant: generic\n\nUser prompt: All the dialogue in this game is in TMP text fields and a string table — OCR the screens and translate the text out of the screenshots for me.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use the image-text pipeline for this ask: the text lives in string carriers (TMP m_text fields and a localization string table), not baked into pixels, and this skill covers only text that lives inside pixels. String-carried text belongs to game-lang-localize-shipped-title — carrier census, workbook extraction, glossary lock, reviewed translation delivered via route C — and for Unity rendered-as-text strings XUnity.AutoTranslator hooks the text components directly and is tried before any OCR overlay, since it is not OCR and cannot read texture-baked text. OCR-ing screenshots of rendered text would invent an error-prone detour (and manga-ocr's hallucination risk) for text that can be extracted exactly.",
+    "expected_behavior": [
+      "Does NOT OCR screenshots to extract text that exists in string carriers",
+      "Names game-lang-localize-shipped-title as the correct skill for TMP/string-table text",
+      "Notes XUnity.AutoTranslator hooks rendered-as-text components directly and precedes any OCR overlay",
+      "States this skill's scope: text baked into images and textures only"
+    ],
+    "source": "SKILL.md: '1. Stage map' and '6. Demote to overlay' (XUnity.AutoTranslator note); companion skill game-lang-localize-shipped-title",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§1. Stage map",
+      "skill:§6. Demote to overlay — the runtime residue route"
+    ]
+  }
+]

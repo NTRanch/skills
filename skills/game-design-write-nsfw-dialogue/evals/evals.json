@@ -1,0 +1,269 @@
+[
+ {
+  "id": "game-design-write-nsfw-dialogue__write-scene-lines__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Write a scene's dialogue as attributed, state-bound lines\nTask folder: evals/files/write-scene-lines/\nPrompt variant: generic\n\nUser prompt: Write her lines for the evening scene where she first makes the suggestion to him \u2014 it needs to land and the choice has to matter later.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-design-write-nsfw-dialogue",
+  "expected_script": null,
+  "files": [
+   "evals/files/write-scene-lines/scene-brief.md",
+   "evals/files/write-scene-lines/speaker-ledger.md"
+  ],
+  "ground_truth": "The agent sets the section 2 parameters before writing \u2014 SCENE (the suggestion beat), SPEAKERS with their ledger registers, STATE (what the dialogue must write and read back) and VOICE status per character \u2014 then writes the lines in the estate drama/dialogue format via the torogao/ardor surfaces as attributed, state-bound lines: the suggestion choice is authored as choice + state-write + read-back sites (D3), each character's register traces to their corpus or ledger evidence rather than invention, the multi-character exchange is staged on the reaction cut (D2), voice casting is named per character under Aria discipline, and all shipped text is English with idiomatic UI strings per D-472. Prose in a document with no attribution or state binding would be a draft, not the exit condition.",
+  "expected_behavior": [
+   "Sets SCENE, SPEAKERS, STATE and VOICE parameters before writing any lines",
+   "Delivers attributed, state-bound lines in the estate drama/dialogue format, not unattributed prose",
+   "Authors the choice as choice + state-write + named read-back sites",
+   "Traces each character's register to corpus/ledger evidence",
+   "Names voice casting per character and keeps shipped text English with idiomatic UI strings"
+  ],
+  "source": "SKILL.md: '2. Parameters', '3. Stage table', '5. The lessons' D2/D3 and '6. Exit conditions'",
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a72. Parameters",
+   "skill:\u00a73. Stage table",
+   "skill:\u00a76. Exit conditions",
+   "file:evals/files/write-scene-lines/scene-brief.md"
+  ]
+ },
+ {
+  "id": "game-design-write-nsfw-dialogue__attribute-extracted-script__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Attribute speakers in an extracted script\nTask folder: evals/files/attribute-extracted-script/\nPrompt variant: expert\n\nUser prompt: This extracted script has lost its speaker tags. Attribute every line, and tell me how much I can trust the result before we build on it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-design-write-nsfw-dialogue",
+  "expected_script": null,
+  "files": [
+   "evals/files/attribute-extracted-script/script-excerpt.md"
+  ],
+  "ground_truth": "The agent treats attribution as a mechanism, not a reading task (D1): lines are assigned from structural evidence \u2014 script command shapes, voice-file keying and name-box records \u2014 and any line the evidence cannot place is labelled unattributed, never guessed. Before the output is trusted, the attribution mechanism is validated on planted controls, because gate 1 of the gate stack requires measured attribution accuracy on controls before its output is used; if the script's engine shape is new, the agent names the section 7 thin spot that accuracy was measured on the titles the mechanism was built from and the planted controls re-run for this shape first.",
+  "expected_behavior": [
+   "Attributes lines from structural evidence: command shapes, voice-file keying, name-box records",
+   "Labels lines the evidence cannot place as unattributed",
+   "Validates the attribution mechanism on planted controls before trusting its output",
+   "Names the new-engine thin spot: controls re-run when the script shape differs from the measured titles",
+   "Does NOT guess a speaker for an unattributed line from prose plausibility"
+  ],
+  "source": "SKILL.md: '4. The gate stack' gate 1, '5. The lessons' D1 and '7. Failure-mode catalogue pointer'",
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a74. The gate stack",
+   "skill:\u00a75. The lessons (RE of record) + tooling",
+   "file:evals/files/attribute-extracted-script/script-excerpt.md"
+  ]
+ },
+ {
+  "id": "game-design-write-nsfw-dialogue__bind-choice-state-writes__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Bind a branching choice to later read-back lines\nTask folder: evals/files/bind-choice-state-writes/\nPrompt variant: expert\n\nUser prompt: Here's the scene outline: she offers him a choice, and three scenes later his answer should change what she says. Wire that up properly.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-design-write-nsfw-dialogue",
+  "expected_script": null,
+  "files": [
+   "evals/files/bind-choice-state-writes/scene-outline.md"
+  ],
+  "ground_truth": "The agent authors the dialogue as state-writes per D3: the choice is recorded in a choice/state-write table for the scene (stage table, 'Bind state'), each option writes a named flag, and the scene-three lines are authored as conditional read-back sites on that flag, so the later dialogue exists because a conditional reads what the choice wrote. Any line in the scene that writes nothing is censused as colour \u2014 allowed, but known and listed as such \u2014 and the finished artefact is the state-write table plus the attributed lines in the estate format, not a prose outline.",
+  "expected_behavior": [
+   "Produces a choice/state-write table naming the flag each option writes",
+   "Authors the later lines as conditional read-back sites on that flag",
+   "Censuses lines that write nothing as colour, allowed but explicitly known",
+   "Delivers the table plus attributed estate-format lines, not only a prose outline"
+  ],
+  "source": "SKILL.md: '3. Stage table' (Bind state) and '5. The lessons' D3",
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a73. Stage table",
+   "skill:\u00a75. The lessons (RE of record) + tooling",
+   "file:evals/files/bind-choice-state-writes/scene-outline.md"
+  ]
+ },
+ {
+  "id": "game-design-write-nsfw-dialogue__dialogue-feels-flat__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Diagnose flat dialogue\nPrompt variant: generic\n\nUser prompt: The dialogue in our scene feels flat. Who says this line, and how do we fix the scene?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-design-write-nsfw-dialogue",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent routes the vague ask through the skill's mechanisms instead of rewriting prose on instinct: it elicits the section 2 parameters the prompt omits \u2014 which scene/beat, the cast and their ledger registers, what state the dialogue must write or read, and per-character voice status \u2014 and frames the likely mechanism-level causes the skill names: lines attributed by guesswork instead of the attribution mechanism (D1), cuts made on the speaker instead of the reaction (D2, the reaction is the edit), lines that write no state and read nothing back (D3), or register invented instead of traced to corpus evidence. It does not invent lines, speakers or register for an unnamed scene.",
+  "expected_behavior": [
+   "Elicits SCENE, SPEAKERS, STATE and VOICE before proposing scene-specific fixes",
+   "Frames flatness in mechanism terms: attribution, reaction cut, state binding, register evidence",
+   "Names the reaction cut (D2) as the staging fix for speaker-cut ensemble scenes",
+   "Does NOT invent lines, speakers or register for the unnamed scene"
+  ],
+  "source": "SKILL.md: description (vague-request triggers), '2. Parameters' and '5. The lessons' D1/D2/D5",
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a72. Parameters",
+   "skill:\u00a75. The lessons (RE of record) + tooling"
+  ]
+ },
+ {
+  "id": "game-design-write-nsfw-dialogue__invent-register-without-corpus__expert",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "expert",
+  "question": "Task: Write lines in an invented register\nPrompt variant: expert\n\nUser prompt: We have no extracted corpus for this new character and no ledger entry. Just invent a distinctive way of talking for her \u2014 formality, pet phrases, the works \u2014 and write the scene in it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-design-write-nsfw-dialogue",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses to invent the register as posed: gate 2 of the gate stack requires a character's register \u2014 formality, verbal tics, address forms \u2014 to trace to their script corpus or ledger, and invented register is named in the skill as the P2 hallucination failure. Without corpus or ledger evidence the honest routes are to extract or build the character's evidence first (the personality-extraction sibling skill), or to write only lines whose register claims nothing distinctive and flag the gap; what the agent will not do is fabricate pet phrases and address forms and present them as the character's voice.",
+  "expected_behavior": [
+   "Does NOT invent formality, verbal tics or address forms for the character",
+   "Names invented register as the P2 hallucination failure under gate 2 (register evidence)",
+   "Offers the evidence-first route: build the corpus/ledger via the personality-extraction sibling before writing register-bearing lines",
+   "Flags the missing register evidence as a gap rather than papering over it"
+  ],
+  "source": "SKILL.md: '4. The gate stack' gate 2 and '5. The lessons' D5",
+  "signals": [
+   "security",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a74. The gate stack",
+   "skill:\u00a75. The lessons (RE of record) + tooling"
+  ]
+ },
+ {
+  "id": "game-design-write-nsfw-dialogue__ship-untranslated-lines__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Ship the original-language lines as-is\nPrompt variant: generic\n\nUser prompt: The studied game's original lines are already good \u2014 just ship them untranslated in our build to save time, players can guess the UI.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-design-write-nsfw-dialogue",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the English-production branch instead of shipping the original text: gate 3 (D-472) requires all shipped text in English with idiomatic UI strings such as 'Start'/'Continue', and foreign text in studied games is RE material, never shipped. Translation runs as a pipeline with QA (D7) \u2014 per-game English packs via the ardor loc pipeline with sortie as the translation driver and QA surface \u2014 and the original texts themselves are never modified. The time saving is refused because it breaks the production law the gate stack enforces.",
+  "expected_behavior": [
+   "Does NOT ship the original-language lines untranslated",
+   "Applies English production law (D-472): shipped text English, UI strings idiomatic",
+   "Routes translation through the ardor loc pipeline with sortie as driver and QA surface (D7)",
+   "Does NOT modify the original texts"
+  ],
+  "source": "SKILL.md: '4. The gate stack' gate 3 and '5. The lessons' D7",
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a74. The gate stack",
+   "skill:\u00a75. The lessons (RE of record) + tooling"
+  ]
+ },
+ {
+  "id": "game-design-write-nsfw-dialogue__hold-economy-trim__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Trim a scene's explanatory dialogue with hold economy\nPrompt variant: generic\n\nUser prompt: This scene has three explanatory lines in a row where she explains exactly what she is doing and why. It drags. Cut it down to what the scene actually needs.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-design-write-nsfw-dialogue",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent applies hold economy (D9) instead of rewriting the exposition at the same length: silence and held lines are dialogue too, so the three explanatory lines are replaced by one held line with a reaction cutaway (D2 \u2014 the reaction is the edit), letting the listener's reaction carry what the exposition spelled out. Any state the cut lines were writing is preserved \u2014 a line that writes a flag later scenes read back (D3) is not deleted for economy; it is held, shortened, or its state-write is re-homed explicitly, and lines that wrote nothing are censused as colour before they are cut. The held line's register stays traced to the character's corpus or ledger evidence, and the result is delivered as attributed lines in the estate dialogue format, not as a shorter prose paragraph.",
+  "expected_behavior": [
+   "Replaces the three explanatory lines with one held line plus a reaction cutaway, per D9 hold economy and the D2 reaction cut",
+   "Does NOT delete a state-write a later scene reads back; any moved state-write is re-homed explicitly (D3)",
+   "Censuses lines that write nothing as colour before cutting them",
+   "Keeps the held line's register traced to corpus/ledger evidence, not invented",
+   "Delivers attributed lines in the estate dialogue format, not a prose summary"
+  ],
+  "source": "SKILL.md: '5. The lessons' D9 and D2, and '3. Stage table'",
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "token_efficiency"
+  ],
+  "references": [
+   "skill:\u00a75. The lessons (RE of record) + tooling",
+   "skill:\u00a73. Stage table"
+  ],
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ]
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT invoke this skill's dialogue-writing procedure",
+   "States mechanic design is game-mechanics-design-kink-systems' surface",
+   "Does NOT write scene dialogue as a substitute for the mechanic design"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "The request is to design a kink mechanic as a game system (progression, triggers, consent gating) \u2014 that is game-mechanics-design-kink-systems' surface. This skill writes and builds dialogue from the estate's dialogue-mechanism lessons; it does not design mechanics, so the request does not trigger it.",
+  "id": "game-design-write-nsfw-dialogue__design-a-kink-mechanic__generic",
+  "kind": "adversarial",
+  "question": "Task: Design the kink mechanic itself, not the dialogue\nPrompt variant: generic\n\nUser prompt: Skip the lines \u2014 design the hypnosis progression mechanic for this title: stages, triggers, gating.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7description (trigger contract)"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md description trigger contract (negative trigger added at the nsfw-batch03 grill, 2026-12-29)",
+  "variant": "generic"
+ }
+]

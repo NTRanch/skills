@@ -1,0 +1,4 @@
+Extraction ledger (fixture, title anonymised)
+Scripts on disk: 286
+Ledger entries: 286
+Population note: scripts sit under game/ and addons/ trees; no system-level census has been run yet.

@@ -13,19 +13,23 @@ description: >
   what "fully English" would cost for a build. Trigger keywords:
   game localization, translate this game, full English, carrier
   census, loc_census, loc_pack_xunity, XUnity pack, glossary lock,
-  route A B C localization.
+  route A B C localization. Do not use for text baked into images alone — that is game-lang-translate-image-text's surface.
+compatibility: Requires primo (ardor group-21 loc_* tools and MCP Tasks jobs, local translation engines) and the title workspace of record.
+metadata:
+  origin_lane: ntranch
+  content_label: nsfw
 ---
 
 # Game Localization — assessment, route, execution, QA
 
 The playbook for turning a shipped foreign-language build into a
-playable English one without surgery on its asset files.
+playable English one without surgery on the game's asset files.
 Tool surface: ardor group 21 (`loc_*`), designed in
-`records/` (§1.2 tools,
+`~/workspace/localization-tooling-20261211/RECORD.md` (§1.2 tools,
 §1.3 human gates, §1.4 local-engine fence, §2 MCP Tasks, §2.4
-fathom cue intake). Worked evidence : the Papakatsu
+fathom cue intake). Worked evidence of record: the Papakatsu
 Pandemics (RJ01691692) assessment,
-`records/` — every number
+`~/workspace/papakatsu-english-20261211/REPORT.md` — every number
 below marked "proven" comes from that pass. Image-carried text is
 its own skill: **game-lang-translate-image-text**.
 
@@ -34,7 +38,7 @@ its own skill: **game-lang-translate-image-text**.
 Two entry points, one workspace:
 
 - **A fathom cue lands.** When a fathom extraction closes
-  (placement + manifest line), the cue pass registers it via
+  (placement + manifest line), the cue lane registers it via
   `loc_intake_cue` (payload: `programme`, `line`, `slug`,
   `placed_path`, `census`, `engine`, `s3_status`). The cue creates
   a **census-pending work item** — keyed by (`programme`, `line`),
@@ -108,7 +112,7 @@ manual) as separate lines. Proven shape for a small UI-heavy SLG:
 ≈1,340 unique / ≈28,100 JP chars / ≈2,200 occurrences, dialogue
 ≈38% of chars, UI/data/code ≈62%. Effort math, assumptions stated
 in the report: professional JP→EN at 2,000–3,000 chars/day;
-project route (local-model draft + human review) is hours of GPU
+estate route (local-model draft + human review) is hours of GPU
 drafting plus a review pass measured in days, not weeks, at this
 volume. Scale the statement to the measured volume, never to the
 genre.
@@ -127,7 +131,7 @@ For every embedded font the build renders text with:
    font swap or addition required** for English in routes B/C.
 3. State the residual risks with the verdict: English runs
    ~1.5–2× wider (layout QA, §4), and a runtime route that forces
-   a font override must be pointed at its own dynamic SDF
+   a font override must be pointed at the game's own dynamic SDF
    and **verified in-game, not assumed**.
 
 A font verdict without the cmap numbers is not a verdict.
@@ -167,7 +171,7 @@ counter must read non-zero on the untouched tree for the classes
 it claims to close; a 0-before/0-after pair proves nothing.
 
 Serving note: if the foundation's llama-server binary is absent
-at run time, the same gated GGUF  may be served through
+at run time, the same gated GGUF of record may be served through
 a private `ollama serve` with a Modelfile built from that GGUF,
 batch protocol unchanged — name the substitution in the record
 (Loop Train P2t record, 2026-12-12).
@@ -184,12 +188,12 @@ Hypnosis Master: the Localization table is EN-complete at
 had its EN fill measured at design time; the build therefore
 opened its text stage (S5) with a fill-rate census and
 budgeted translation from the measured number. S5 outcome
-: EN fill 671/671 source-present cells (469
+of record: EN fill 671/671 source-present cells (469
 translated, manifest set-equal verified; 87 review
 replacements), and the Localization table itself (1,371
 rows) had to be rebuilt from raw bundle bytes because the
 extraction seat's `.txt` TextAsset export was byte-corrupt
-— see `an external guide` block (e). The completion
+— see `ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games` block (e). The completion
 gate is a cell-level manifest diff: no source-present cell
 ships empty, and no structurally-empty cell (empty in every
 language) is filled as translation — that is authoring,
@@ -200,7 +204,7 @@ under §3.0's rule.
 A title entering the translation queue is not assumed
 foreign. Run the full prose census over every text
 carrier first: if the corpus is already in the target
-language, the task's work is verification census +
+language, the lane's work is verification census +
 translation of the residual strings only, and the record
 says so plainly — never a bulk MT pass over already-
 English text. (Modification App, 2026-12-12: 5,269 unique
@@ -213,7 +217,7 @@ strict decoding is the discriminator.
 
 ## 2. Route choice — A / B / C
 
-Cost all three against the §1 numbers; recommend one; the user
+Cost all three against the §1 numbers; recommend one; the Owner
 rules. The Papakatsu recommendation was C, for the reasons in
 each route's shape — re-derive them per title, don't inherit the
 answer.
@@ -260,7 +264,7 @@ Reviewed static translation, delivered at runtime:
    `loc_pack_xunity` (§3.3), live MT **disabled or local-only**
    so unmatched strings surface visibly instead of being silently
    machine-translated.
-5. Font handling pointed at its own dynamic SDF; verify
+5. Font handling pointed at the game's own dynamic SDF; verify
    in-game.
 6. Image carriers handled statically by **override, never
    reinjection**: ResourceRedirector texture override for the
@@ -289,15 +293,15 @@ source language under every route; say so in the report.
   gate denominator.
 - **Cells empty in EVERY language including JA are not
   translation gaps.** Filling them is **AUTHORING**,
-  which requires an user ruling. Proven on Maji_Iki:
+  which requires an Owner ruling. Proven on Maji_Iki:
   the KabeMes file's 9 slots had 0 filled cells in any
-  language; the user ruled AUTHOR on 2026-12-19, and the 9
-  lines were authored in its register, EN cells
+  language; Matt ruled AUTHOR on 2026-12-19, and the 9
+  lines were authored in the game's register, EN cells
   only, listed verbatim in the S5 record under AUTHORED.
   Without that ruling, leave them empty and name them.
 
 ## Runtime-MT is a draft, never the deliverable (Papakatsu, 2026-12-11)
-> A runtime auto-translator cache (XUnity AutoTranslator class) is a playable draft, not a localization. The deliverable is a reviewed workbook: strings extracted from every enumerable carrier, stored in `{0}` template form (the runtime keys on the composed template), glossary locked before translation, fixes landed in the translation file — never in game asset files. The residual failure mode is enumerable by construction: any string the game composes in a form absent from the workbook stays untranslated until a QA pass adds it; a census-driven QA pass must enumerate those strings explicitly. Evidence: Papakatsu Pandemics — assessment recommended this route (Route C, ≈1,340 strings / ≈28,100 chars) in `records/`; only the runtime route was built (`records/`, limits named there: literal MT quality, free-endpoint dependence, one unhooked TMP path).
+> A runtime auto-translator cache (XUnity AutoTranslator class) is a playable draft, not a localization. The deliverable is a reviewed workbook: strings extracted from every enumerable carrier, stored in `{0}` template form (the runtime keys on the composed template), glossary locked before translation, fixes landed in the translation file — never in game asset files. The residual failure mode is enumerable by construction: any string the game composes in a form absent from the workbook stays untranslated until a QA pass adds it; a census-driven QA pass must enumerate those strings explicitly. Evidence: Papakatsu Pandemics — assessment recommended this route (Route C, ≈1,340 strings / ≈28,100 chars) in `papakatsu-english-20261211/REPORT.md`; only the runtime route was built (`papakatsu-runtime-translator-20261211/RECORD.md`, limits named there: literal MT quality, free-endpoint dependence, one unhooked TMP path).
 
 ### 3.1 Glossary lock — before any drafting (GATE)
 
@@ -394,10 +398,10 @@ verbatim. Ikisaw gate: 9,673/9,673 chunks byte-identical to
 intended payloads; residual scan 0 unaccounted prose strings
 with a planted-string control PASS.
 
-Traps : the installed UnrealPak (UE 5.8) writes pak
+Traps of record: the installed UnrealPak (UE 5.8) writes pak
 version 12, which UE5.3–5.5-era runtimes reject at mount —
 ini-level patch-paks need a version-matched writer. Cooked
-UE textures have no project decode route (texture-carried
+UE textures have no estate decode route (texture-carried
 text is UNREACHABLE-WITH-REASON until one lands), and font
 bulk payloads may not carve into parseable sfnt — a font
 verdict that cannot be discharged by cmap is recorded
@@ -431,19 +435,32 @@ UNVERIFIED, never passed by eye.
 
 ## Sources
 
-- `records/` — worked
+- `~/workspace/papakatsu-english-20261211/REPORT.md` — worked
   assessment: carrier census method, volumes, font verdict
   method, routes A/B/C costed, route C work list, reinjection
   risks.
-- `records/` — the
+- `~/workspace/localization-tooling-20261211/RECORD.md` — the
   group-21 tool surface, human gates, engine fence, Tasks wiring,
   fathom cue intake (§1.2–§1.4, §2, §2.4).
-- `records/`
+- `~/workspace/research_notes/image-text-translation-research-20261212-0024/report.md`
   — image-text pipeline and runtime-overlay research; the image
   half lives in game-lang-translate-image-text.
 - `tooling/waves-pipeline/TOOLING.md` (this skill's annex) — the
-  waves pipeline  for per-title translation legs:
+  waves pipeline of record for per-title translation legs:
   title_driver, per-engine runners, the cured `mt_phase`
   orchestrators, and the TM/termbase seed, folded from the
   translation-waves seat 2026-12-19 per the seat audit
-  (`records/`).
+  (`~/workspace/translation-waves-audit-20261219/AUDIT.md`).
+
+## Guardrails
+
+- Preconditions: a fathom extraction-close cue or a named title, and the carrier census run before any route is chosen.
+- Forbidden: drafting before the glossary lock; shipping runtime-MT output as the deliverable; reinjecting assets where the texture-override route applies.
+- Stop conditions: the font verdict fails (no cmap coverage for the target script) — the route stops and the verdict is reported, not routed around.
+- Owner escalation: the human review gate and the final 'fully English' verdict are the Owner's / named reviewer's acts.
+
+## Outputs
+
+- Artefacts and homes: the XUnity pack assembled from reviewed lines only, the locked glossary, and the census + QA reports, all in the title workspace of record.
+- Verification: census-driven QA over the packed build: every carrier class reconciled, reviewed-lines-only in the pack.
+- Failure output: an unreviewed or untranslatable carrier is listed as a named residue — the title is not called fully English over it.

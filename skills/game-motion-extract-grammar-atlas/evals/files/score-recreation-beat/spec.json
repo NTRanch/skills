@@ -1,0 +1,6 @@
+{
+  "beat": "pilot-beat",
+  "loop": true,
+  "reference": "reference.mp4",
+  "candidate": "candidate.mp4"
+}

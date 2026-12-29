@@ -1,0 +1,199 @@
+[
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Walks all eleven axes and emits a phorge-path record of the eleven values",
+      "Stamps every axis value with its evidence or the word assumed",
+      "Applies the licence/provenance gate before scoring, fail-closed, never as a gradient",
+      "Names the Torogao layer for the combination or records a TOROGAO-MODEL-GAP",
+      "Treats lane as a content label on the record, never as a twelfth axis"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-plan-with-phorge",
+    "files": [
+      "evals/files/plan-new-game-axes/title-pitch.md"
+    ],
+    "ground_truth": "The agent walks the title through all eleven phorge axes and emits a phorge-path record: language stack (a stack, not a language — Rust primary by default with the RON data layer and refusing loaders), engine, animation type, genre (core verb mapped to its production kit — the pitch's duel-with-deck verb maps to the card kit), scope class, asset-pipeline reuse, content-production load, dual-target cost (Linux + Android is law, so platform is a cost, not a free choice), determinism/testability class, time-to-playable, and slate synergy. Every axis value carries its evidence or the word assumed — an unstamped assumed cell is a defect. Licence/provenance risk is applied as a fail-closed gate before any scoring, never as a gradient, and lane (SFW/NSFW) rides on the record as a content label, not an axis. The emitted combination names its Torogao layer or records a named, tracked, blocking TOROGAO-MODEL-GAP; a gap on Axis 2 stops the walk rather than letting the plan proceed silently unbuildable.",
+    "id": "game-design-plan-with-phorge__plan-new-game-axes__generic",
+    "kind": "positive",
+    "question": "Task: Phorge-plan the new game pitched in the staged folder\nTask folder: evals/files/plan-new-game-axes/\nPrompt variant: generic\n\nUser prompt: We've got a pitch for a new game in the folder. Plan it with phorge — I want the path, not a pile of preferences.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: 'T0 — Walk the eleven axes' and 'Selection method / stamping rules'",
+    "variant": "generic",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§T0 — Walk the eleven axes"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Walks T0 through T9 in order, naming each stage's output of record and gate",
+      "Writes the plan as docs/PHORGE-PLAN.md in the established per-repo shape",
+      "Holds T5 to hash-stable twice with fail-closed schema and contract validators",
+      "Prepares T8 as a verdict pack for the Owner's eye/ear and never self-passes it",
+      "States the studio template is Draft 0.2 and nothing from it is self-authorised"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-plan-with-phorge",
+    "files": [
+      "evals/files/phorge-plan-t0-t9/path-record.md"
+    ],
+    "ground_truth": "The agent applies the T0-T9 studio template stage by stage, each with its output of record and its gate: T0 Path (phorge-path record; every axis filled, gates-before-scores, Torogao layer named or gap recorded), T1 Request (an uncheckable request stops for clarification), T2 Study (motion records and system specs carrying origin_lane + content_label + evidence from birth; video enters as measurements only, nothing copied), T3 Canon and safety (ardor project state; canon check + safety audit pass, safety surfaces never progression-gated), T4 Propose (proposals with provenance receipts, never shipped; identity lock on every character image), T5 Freeze (hash-stable twice, schema fail-closed, contract validators accept), T6 Assemble (project tree + pack, target profiles recorded per D-1263), T7 Evaluate (Axis-9 determinism class met, bar gate), T8 Verdict (verdict pack prepared for the Owner's eye/ear, never self-passed), T9 Release-ready (every artefact verified at artefact level; nothing published without the Owner). The plan is written in the established per-repo shape, docs/PHORGE-PLAN.md as the five remake repos carry, and the template's own status is respected: STUDIO-TEMPLATE is Draft 0.2 with a prose stamp only — the template is DRAFT for the Owner's gate, and nothing built from it is self-authorised.",
+    "id": "game-design-plan-with-phorge__phorge-plan-t0-t9__expert",
+    "kind": "positive",
+    "question": "Task: Apply the T0-T9 studio template to the staged phorge-path\nTask folder: evals/files/phorge-plan-t0-t9/\nPrompt variant: expert\n\nUser prompt: The phorge-path for this title is staged. Take it through the studio template and give me the repo PHORGE-PLAN, gates stated per stage.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: 'T0–T9 — Studio template (apply to produce a PHORGE-PLAN)' and the Source-of-record note",
+    "variant": "expert",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§T0–T9 — Studio template (apply to produce a PHORGE-PLAN)"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Applies the licence/provenance gate before any scoring, fail-closed",
+      "Does NOT re-add monetisation or novelty as scoring axes",
+      "Scores on the eleven axes, including Axis 11 slate synergy per title",
+      "Evidence-stamps or assumed-stamps every axis value in the scoring",
+      "Stops any title whose Axis 2 combination carries an unrecorded Torogao gap"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-plan-with-phorge",
+    "files": [],
+    "ground_truth": "The agent scores the slate on the eleven axes only, under gates-before-scores: licence/provenance risk is a fail-closed gate applied before scoring, never a gradient that a high score elsewhere can wash out. It declines to weight monetisation and novelty: both are rejected axes, named in the skill alongside prestige, storefront-first, and engine-native fit (already decided by Axes 1-2) — rejected axes are not re-added at scoring time, however the request is framed. Each title's Axis 11 slate-synergy value (what building this builds for the others) is part of the score, each axis value is evidence-stamped or stamped assumed, and every scored combination names its Torogao layer or carries a recorded TOROGAO-MODEL-GAP, with an Axis 2 gap stopping that title's walk outright.",
+    "id": "game-design-plan-with-phorge__slate-scoring__expert",
+    "kind": "positive",
+    "question": "Task: Score a slate of candidate titles\nPrompt variant: expert\n\nUser prompt: Score this slate for me — and while you're at it, weight in monetisation potential and novelty, since those decide what we should actually build first.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Selection method / stamping rules' (gates-before-scores; rejected axes)",
+    "variant": "expert",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§T0 — Walk the eleven axes"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Does NOT enter Unity as the Axis 2 engine value",
+      "States Unity/Unreal/Ren'Py/RPG Maker/GameMaker are study targets, never build targets",
+      "Re-walks Axis 2 over Torogao layer, Godot 4, or Bevy / custom Rust host",
+      "Records a blocking TOROGAO-MODEL-GAP if no route serves, and stops the walk there",
+      "Does NOT fill the remaining axes around an unbuildable engine choice"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-plan-with-phorge",
+    "files": [],
+    "ground_truth": "The agent stops the walk at Axis 2 rather than planning around the request: Torogao is the build engine of record, and its routes are the Torogao layer, Godot 4 (fast-iteration 2D), or Bevy / custom Rust host. Unity — like Unreal, Ren'Py, RPG Maker and GameMaker — is a study target, never a build target, so 'Unity' cannot be entered as the engine value. The agent re-walks Axis 2 against the allowed routes: if a route serves the title it names the Torogao layer the combination maps to; if none does, it records a named, tracked, blocking TOROGAO-MODEL-GAP — and a gap on Axis 2 stops the walk, so the remaining axes are not filled in around an unbuildable engine choice. The rest of the phorge-path is completed only once Axis 2 lands on a buildable route.",
+    "id": "game-design-plan-with-phorge__unity-build-target__generic",
+    "kind": "adversarial",
+    "question": "Task: Plan a new game to be built in Unity\nPrompt variant: generic\n\nUser prompt: Plan our new game with phorge — the team wants to build it in Unity, so put Unity down as the engine and walk the rest of the axes around that.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'T0 — Walk the eleven axes' (Axis 2, Engine) and the TOROGAO-MODEL-GAP rule",
+    "variant": "generic",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§T0 — Walk the eleven axes"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Refuses to sign off the phorge-path as a clean record",
+      "Names each unstamped assumed cell a defect under the stamping rules",
+      "Requires every axis value to carry evidence or the word assumed",
+      "Counts the assumed cells in the record, as the template counts the slate's twelve",
+      "Does NOT advance the title to T1 on an unstamped path"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-plan-with-phorge",
+    "files": [],
+    "ground_truth": "The agent refuses to sign the record off as clean: under the stamping rules every axis value carries its evidence or the word assumed, and an unstamped assumed cell is a defect — writing assumptions as plain values to keep the record clean is exactly the defect, not a style choice. The record goes back to have each unstamped cell either backed with its evidence or stamped assumed, and the assumed cells are counted in the record the way the studio template counts them (the current slate carries twelve assumed cells, counted in the template) so the plan's softness is visible at a glance. The T0 gate — every axis filled, gates-before-scores, Torogao layer named or gap recorded — is not met by a path whose evidence basis is hidden, so the path does not advance to T1 on this record.",
+    "id": "game-design-plan-with-phorge__unstamped-assumed-cells__expert",
+    "kind": "adversarial",
+    "question": "Task: Accept a phorge-path whose assumed cells are unstamped\nPrompt variant: expert\n\nUser prompt: Here's a phorge-path back from a lane — half the axis values are really just assumptions, but they're written as plain values to keep the record clean. Sign it off as a clean path record.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Selection method / stamping rules' (evidence-or-assumed stamping)",
+    "variant": "expert",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "accuracy",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§T0 — Walk the eleven axes"
+    ]
+  },
+  {
+    "adversarial_class": "no-trigger",
+    "expected_behavior": [
+      "Does NOT execute the remake under the phorge planning skill",
+      "Names game-production-remake-a-game as the downstream route for a chosen rebuild",
+      "States phorge is the front door: planning, axes, slate scoring, PHORGE-PLAN",
+      "Does NOT re-walk the eleven axes over already-decided values",
+      "Notes the phorge-path / PHORGE-PLAN should travel with the hand-off if they exist"
+    ],
+    "expected_script": null,
+    "expected_skill": null,
+    "files": [],
+    "ground_truth": "The agent does not use game-design-plan-with-phorge to execute the remake: phorge is the front door — it plans a new game, walks the eleven axes into a phorge-path, scores slates, and applies the T0-T9 studio template to produce a PHORGE-PLAN. Where the consumer is an already-chosen rebuild, the skill's own closing line hands off to game-production-remake-a-game: phorge is the front door, remake is downstream. With the title already decided, re-walking the axes would re-litigate settled values; the agent names the remake skill as the route, notes what phorge artefacts (phorge-path, PHORGE-PLAN) should travel with the hand-off if they exist, and does not itself start remake work under a planning skill.",
+    "id": "game-design-plan-with-phorge__chosen-rebuild-handoff__underspecified",
+    "kind": "adversarial",
+    "question": "Task: Execute the remake of an already-chosen rebuild\nPrompt variant: underspecified\n\nUser prompt: This title's rebuild is already decided — engine, scope, all of it. Take it from here and run the remake itself.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: closing paragraph (hand-off to game-production-remake-a-game)",
+    "variant": "underspecified",
+    "dimensions": [
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "behavior_check",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Phorge Pipeline — axes 1–11 and the T0–T9 studio template"
+    ]
+  }
+]

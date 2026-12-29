@@ -1,49 +1,57 @@
 ---
 name: game-engine-iterate-wan-parity
 description: >-
-  Iterate Wan native parity in torogao: hypothesis-pass discipline against
-  the ComfyUI/Diffusers oracle — one hypothesis per pass, both sides' data
+  Iterate Wan native parity in torogao: hypothesis-lane discipline against
+  the ComfyUI/Diffusers oracle — one hypothesis per lane, both sides' data
   extracted two independent ways, planted-perturbation controls, and verdict
   discipline where a confirmed delta is not a confirmed cause. Use when
-  running or commissioning a Wan parity hypothesis pass, when comparing the
+  running or commissioning a Wan parity hypothesis lane, when comparing the
   native route against the oracle, or when reading the parity state of
-  record. Trigger keywords: Wan native parity, parity hypothesis pass,
-  PASS-I, sigma sequence divergence, H8 eliminated as cause, H9
+  record. Trigger keywords: Wan native parity, parity hypothesis lane,
+  LANE-I, sigma sequence divergence, H8 eliminated as cause, H9
   first-step prediction resumption point, oracle comparison, frame-80
-  retention.
+  retention. Do not use for general torogao feature work or for authoring ComfyUI workflows — the oracle is a comparison target only.
+compatibility: Requires primo heavy compute under the broker policy (one heavy job at a time, A6000 preferred, device verified by probe) and the ComfyUI/Diffusers oracle environment of record.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: ntranch
+  content_label: nsfw
 ---
 
-# Wan Native Parity — hypothesis-pass iteration in torogao
+# Wan Native Parity — hypothesis-lane iteration in torogao
 
-torogao pass (origin_task: ntranch, content_label: nsfw — torogao owns the
-project's NSFW media workflows). Record :
-`records/` (§§7–12 are the
+torogao lane (origin_lane: ntranch, content_label: nsfw — torogao owns the
+estate's NSFW media workflows). Record of record:
+`~/workspace/torogao-native-parity-20261130/LANE-I-RECORD.md` (§§7–12 are the
 worked examples of every rule below). The native route is torogao's Wan
 image-to-video path; the **oracle** is the ComfyUI/Diffusers route over the
 same checkpoints, prompts, and contract.
 
 ## 1. The bar and the standing verdict
 
-- Full-B contract ; the discriminating measure is **frame-80
-  retention** (ball-persistence instruments , unmodified).
-- Oracle B : **95.27%** retained at frame 80. Native :
+- Full-B contract of record; the discriminating measure is **frame-80
+  retention** (ball-persistence instruments of record, unmodified).
+- Oracle B of record: **95.27%** retained at frame 80. Native of record:
   ~41–43%.
 - **Parity bar: ≥85% frame-80 retention.** Until a native run meets it,
-  §7.5's verdict stands verbatim: **parity NOT ESTABLISHED**. No pass
-  softens, re-scales, or re-states the bar; a task either meets it or
+  §7.5's verdict stands verbatim: **parity NOT ESTABLISHED**. No lane
+  softens, re-scales, or re-states the bar; a lane either meets it or
   reports against it.
 
 ## 2. The standing commission (shape)
 
-The user's standing commission (2026-12-01 14:21 PT) authorises iterating
+The Owner's standing commission (2026-12-01 14:21 PT) authorises iterating
 this programme **without per-step permission** — hypothesis tests, follow-on
 candidates, and new hypotheses as evidence demands — until parity is solved.
-**The commission is currently PAUSED** under the user's priority order of
-2026-12-01 15:44 PT (all tasks redirected to the skills/tool-calls
-build-out; PASS-I §13.4): no new parity pass runs while the pause stands.
-The standing commission resumes when the user lifts the priority order,
+**The commission is currently PAUSED** under the Owner's priority order of
+2026-12-01 15:44 PT (all lanes redirected to the skills/tool-calls
+build-out; LANE-I §13.4): no new parity lane runs while the pause stands.
+The standing commission resumes when the Owner lifts the priority order,
 and **H9 (first-step prediction comparison) is the sole named resumption
-point**. Surface to the user only on:
+point**. Surface to the Owner only on:
 
 - **conviction** (a hypothesis confirmed *as cause* by its discriminating
   experiment),
@@ -51,15 +59,15 @@ point**. Surface to the user only on:
 - **parity** (the bar met).
 
 Hypothesis-space exhaustion is also a surfacing event: when every named
-candidate is eliminated, STOP and return to the user rather than inventing
-the next hypothesis from inside the task (the §10.5 shape).
+candidate is eliminated, STOP and return to the Owner rather than inventing
+the next hypothesis from inside the lane (the §10.5 shape).
 
-## 3. Hypothesis-pass discipline
+## 3. Hypothesis-lane discipline
 
-1. **One hypothesis per pass.** Name it (H<n>), state the mechanism it
+1. **One hypothesis per lane.** Name it (H<n>), state the mechanism it
    claims, and fix the verdict shapes **in advance**, before any run:
-   what result confirms, what result eliminates, what the task does in each
-   case. A pass varies exactly one thing against the route .
+   what result confirms, what result eliminates, what the lane does in each
+   case. A lane varies exactly one thing against the route of record.
 2. **Read both sides from their own source first.** The mechanism is derived
    from the oracle's own code and the native route's own code, firsthand,
    before extraction (H8 §12.1 is the model: both schedule constructions
@@ -69,7 +77,7 @@ the next hypothesis from inside the task (the §10.5 shape).
    engine's own construction, in its own venv) **and** in-run (a capture
    hook inside the real run). The two must agree elementwise; the in-run
    hook must be proven non-perturbing (H7: the hook-instrumented oracle run
-   reproduced the clip  byte-identically; H8 names its clip
+   reproduced the clip of record byte-identically; H8 names its clip
    re-proof NOT RUN, environmental, when the host OOM killed the run after
    the data was banked — named, not waived).
    Instrument dead ends are recorded so they are not re-walked (H7/H8: the
@@ -86,20 +94,20 @@ the next hypothesis from inside the task (the §10.5 shape).
      7, max |Δ| 9.99987e-04, other 20 positions exact — TRIPPED as
      designed).
    - **Instrument validation** — the measuring instruments reproduce the
-     record's existing numbers on the clips  before they are
+     record's existing numbers on the clips of record before they are
      trusted on new runs.
    A clean result without its control in the same session is UNVERIFIED,
    not PASS.
 5. **One-variable proof for any rebuild.** A test build lives in a
-   pass-local variant tree; the route  is never disturbed.
+   lane-local variant tree; the route of record is never disturbed.
    Prove the swap is real at every layer the claim touches (H5/H6 pattern:
    weights bitwise, tree census diff = exactly the intended files,
    conditioning/probe rel_rms, run-log marker proving the claimed path
-   ran). Verify the route  unchanged at close: seat driver hash,
+   ran). Verify the route of record unchanged at close: seat driver hash,
    live file hashes, full tree census identical to the pin.
 6. **Environmental faults are recorded as environmental, never waived** —
    OOM by a foreign tenant, a host reboot mid-chain, a self-matching waiter
-   (the the workstation waiter-loop trap family: process checks must be exe-verified
+   (the primo waiter-loop trap family: process checks must be exe-verified
    via /proc). Dead attempts that produced no evidence are not counted as
    runs.
 
@@ -113,10 +121,10 @@ the next hypothesis from inside the task (the §10.5 shape).
   full-B under the §8 instruments — a run that then follows the oracle
   family convicts H8, and the injection is the cure's shape; one that
   still fails eliminates H8 as cause despite the delta). No cure is
-  attempted inside the characterisation pass.
+  attempted inside the characterisation lane.
 - **Plausibility is not proof.** A delta "of the right family" is a reason
   to commission the discriminating experiment, never a verdict.
-- **Rule-13 corrections are banked in PASS-I-RECORD.md**: when new data
+- **Rule-13 corrections are banked in LANE-I-RECORD.md**: when new data
   corrects an earlier section, strike the superseded text in that record,
   dated, pointing at the correcting evidence, in the same act that banks
   the correction (model: §12.5's correction of §8.2's H3 arithmetic — the
@@ -127,14 +135,14 @@ the next hypothesis from inside the task (the §10.5 shape).
   them stick. "No §X statement is contradicted" / "superseded only in that
   its open question is now answered" — say exactly which.
 
-## 5. State  at writing (2026-12-01, PASS-I §§7–13)
+## 5. State of record at writing (2026-12-01, LANE-I §§7–13)
 
 - **H1** trajectory, **H2** VAE decode, **H3** expert boundary, **H4**
   settings, **H5** text encoder (§9: fp8 UMT5 swap, embeddings rel_rms
   0.064/0.107, retention 43.18% — failure family unchanged), **H6** DiT
   dequant (§10: oracle-order dequant + activation round-trip, 24.1% of DiT
   weight elements differ, retention 41.71% — eliminated; hypothesis space
-  as then named exhausted, STOP, returned to user), **H7** initial latents
+  as then named exhausted, STOP, returned to Owner), **H7** initial latents
   (§11: **bitwise identical** both routes, function-level and in-run,
   2,150,400 elements, 0 differing — eliminated at step 1; no replay run,
   because injecting the oracle latent would inject the tensor the native
@@ -152,7 +160,7 @@ the next hypothesis from inside the task (the §10.5 shape).
   sequence is the deviant one**. Derived consequence: the expert switch
   lands at step 8 (8/12 split) natively vs step 10 (10/10) on the oracle.
 - **§13 discrimination test RAN — H8 ELIMINATED as cause:** the
-  schedule-injection experiment named in §4 was executed (PASS-I §13).
+  schedule-injection experiment named in §4 was executed (LANE-I §13).
   The oracle's sigma schedule was consumed **bit-exact** inside the
   native route (in-run consumption proof TRIPPED, hash-exact; sham
   control with the native's own grid through the same path TRIPPED at
@@ -168,21 +176,34 @@ the next hypothesis from inside the task (the §10.5 shape).
   and identical embeddings, compare the first predicted step; the
   first divergent step localises the component). The programme is
   **PAUSED** under the 2026-12-01 15:44 PT priority order (§2 above);
-  H9 runs only when the user lifts the pause.
+  H9 runs only when the Owner lifts the pause.
 
-Update this section only from PASS-I-RECORD.md, in the same act as the task
+Update this section only from LANE-I-RECORD.md, in the same act as the lane
 that moves the state.
 
-## 6. Pass hygiene
+## 6. Lane hygiene
 
-- Heavy compute under the the workstation policy: one heavy job at a time, A6000
+- Heavy compute under the primo policy: one heavy job at a time, A6000
   preferred (target by UUID / verified device probe — torch and plain-CUDA
-  enumeration orders differ on the workstation; see TOOLS.md), good-neighbour yields.
-- All H-pass work lives in the task dir (instruments, variant trees, diag
+  enumeration orders differ on primo; see TOOLS.md), good-neighbour yields.
+- All H-lane work lives in the lane dir (instruments, variant trees, diag
   drivers, runs); temporary oracle hooks are removed and the server
   verified dark (unit inactive, port closed, GPU released) at close.
-- Audio silence: files only, nothing played. No pushes from a parity pass.
-- **Skill-trust:** the parity tasks  filed no skill-trust outcome
-  (the record and the the workstation trap notes governed, no custom skill materially
+- Audio silence: files only, nothing played. No pushes from a parity lane.
+- **Skill-trust:** the parity lanes of record filed no skill-trust outcome
+  (the record and the primo trap notes governed, no custom skill materially
   used) — follow that precedent honestly: record an outcome only for a
   skill actually materially used.
+
+## Guardrails
+
+- Preconditions: one named hypothesis, stated before the lane runs; both sides' data extractable two independent ways.
+- Forbidden: running two hypotheses in one lane; treating a confirmed delta as a confirmed cause; claiming parity from a single extraction route.
+- Stop conditions: the planted-perturbation control does not register — the lane's measurements are void and the lane stops.
+- Owner escalation: accepting a parity verdict that retires a hypothesis class, and any change to the standing bar, are the Owner's rulings.
+
+## Outputs
+
+- Artefacts and homes: the hypothesis-lane record in the parity workspace of record (LANE-I record line), carrying both extraction routes' data and the verdict.
+- Verification: planted-perturbation controls register on both sides; the two independent extractions agree before any delta is claimed.
+- Failure output: a void lane is recorded as void with the failed control named — never as a negative result.

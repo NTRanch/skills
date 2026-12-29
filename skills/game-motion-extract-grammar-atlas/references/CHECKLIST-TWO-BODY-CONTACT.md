@@ -1,9 +1,9 @@
-<!-- Doctrine home copy, landed 2026-11-08 per . Programme original: runs/d1071-gate-checklists/CHECKLIST-TWO-BODY-CONTACT.md ( commission). This copy is the skill-side gate artifact; the original remains the provenance record. -->
+<!-- Doctrine home copy, landed 2026-11-08 per D-1088. Programme original: runs/d1071-gate-checklists/CHECKLIST-TWO-BODY-CONTACT.md (D-1071 commission). This copy is the skill-side gate artifact; the original remains the provenance record. -->
 
 # GATE ARTIFACT — Two-Body Contact / Interpenetration Checklist (STILLS) (NS35-NC series)
 
-- **Commission:**  (2026-11-06). **Status: LANDED** for
-  the Night School programme's own use and the project's
+- **Commission:** D-1071 (2026-11-06). **Status: LANDED** for
+  the Night School programme's own use and the estate's
   candidate shelf. Adoption into skills/doctrine is a later
   gated step.
 - **Closes:** Plan 35 PASS4 GAP 2 — "no checklist artifact
@@ -19,7 +19,7 @@
 - **Measured anchors (the severity scale is built from these,
   not from imagination):**
   - **Subsurface tolerance class:** post-cure residual
-    penetration ≤ **5.4582 mm** is the project's known-good
+    penetration ≤ **5.4582 mm** is the estate's known-good
     class — D-1 demonstrator, 7 castings, post-cure maxima
     1.4420–5.4582 mm (`runs/d1-demonstrator/records/
     gate-table.json` sha256 `2c13a1d0…`). In stills this class
@@ -68,7 +68,7 @@
    at this gate. NOTEs accumulate in the gate report; two or
    more NOTEs on the same junction escalate to a re-render /
    measurement referral, not a silent pass.
-4. **The user's eye is the verdict **; this
+4. **The Owner's eye is the verdict of record**; this
    checklist structures the read, it does not replace it.
 
 ## The checks
@@ -105,7 +105,7 @@
   two-axis ray-parity class exists precisely because surfaces
   intersect measurably before they intersect visibly);
   Plan 03 B5 ("no visible interpenetration" as the contact
-  behaviour ).
+  behaviour of record).
 
 ### NS35-NC03 — Floating-contact gap — **LANDED**
 - **Look at:** any junction where the pose claims contact
@@ -133,7 +133,7 @@
   junction = FAIL by combination.
 - **Provenance:** Plan 01/D-1 evidence frames (contact held
   AND platform contact shadows present in 7/7 castings —
-  the positive form); project lighting classes (Plan 35 L-1/L-2
+  the positive form); estate lighting classes (Plan 35 L-1/L-2
   adjacency).
 
 ### NS35-NC05 — Occlusion-order inconsistency — **LANDED**
@@ -143,7 +143,7 @@
   junction and **behind** at another, with no wrap geometry
   (a visible pass around the body) explaining the change.
 - **Severity:** FAIL-grade.
-- **Exercise note:** the positive instance  is
+- **Exercise note:** the positive instance of record is
   external — Plan 35's g27 finished render (screen-captured
   WIP scene; observer read per OBSERVATION §4.3: the tail
   crosses in front at the waist, disappears into the body
@@ -158,7 +158,7 @@
 - **Candidate form:** FIRE when pressed masses show zero
   surface flattening / soft-tissue response at the junction.
 - **Prune evidence:** the candidate fires on **7/7 known-good
-  D-1 castings** — the project's conformed bodies are rigid
+  D-1 castings** — the estate's conformed bodies are rigid
   low-poly meshes in bodies-only evidence renders; no casting,
   good or bad, shows soft deformation at the stills scale.
   The check measures the register, not the contact. PRUNED
@@ -203,7 +203,7 @@
 |---|---|---|---|---|---|---|---|
 | 3D two-body render (D-1/Plan 01) | applies | applies | applies | applies | applies | applies | applies (NOTE) |
 | 2D generated plate, single body (TG rounds) | N/A | N/A | N/A | N/A | N/A | self-contact only* | N/A |
-| 2D generated plate with drawn contact ( keepers) | drawn-form† | drawn-form† | drawn-form† | register-limited‡ | applies (drawn layer order) | drawn-form† | N/A |
+| 2D generated plate with drawn contact (D-802 keepers) | drawn-form† | drawn-form† | drawn-form† | register-limited‡ | applies (drawn layer order) | drawn-form† | N/A |
 
 \* TG plates are single-body; the only contact is self-contact
 (hands at sides) — NC07's grip form does not engage.
@@ -211,7 +211,7 @@
 drawn over a torso is occlusion by construction. NC01/02/03/07
 apply only in their **drawn-form**: a surface line that cuts
 *across* a form (not along its occlusion edge), or a grip the
-drawing itself renders as intersecting. No  keeper fires
+drawing itself renders as intersecting. No D-802 keeper fires
 any drawn-form check (exercise §C.4).
 ‡ Cel registers do not promise contact shadows; NC04 in 2D is
 recorded register-limited and never fires alone there.

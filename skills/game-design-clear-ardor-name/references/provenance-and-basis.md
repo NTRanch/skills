@@ -5,10 +5,10 @@ procedure rests on. It adds no procedure of its own.
 
 ## What the skill is
 
-A research procedure, worked in the NTRanch pass. Ardor stores the
+A research procedure, worked in the NTRanch lane. Ardor stores the
 clearance sheet and enforces its census; it does not perform searches
 or confer trademark rights. A new working title stays conditional.
-user rulings are obtained, never invented.
+Owner rulings are obtained, never invented.
 
 ## The tool surface the procedure rests on
 
@@ -32,7 +32,7 @@ user rulings are obtained, never invented.
   supports its full stated scope; failed access is an owed step,
   never a clear result.
 - Verdicts per leg and overall are `CLEAR`, `CLEAR WITH NOTES`, or
-  `COLLISION`; adoption requires an actual user adoption ruling,
+  `COLLISION`; adoption requires an actual Owner adoption ruling,
   recorded verbatim, and collision adoption is always refused.
 
 ## Standing cautions recorded in the skill

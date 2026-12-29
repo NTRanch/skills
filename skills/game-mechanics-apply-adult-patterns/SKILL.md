@@ -2,7 +2,7 @@
 name: game-mechanics-apply-adult-patterns
 description: >-
   Pattern-level mechanics of adult games, distilled from
-  extraction censuses (: Modification App 0.12.3 —
+  extraction censuses (of record: Modification App 0.12.3 —
   286 scripts, 112 game / 174 addons, ten minigame controllers,
   cafe and stream-hijack ambient systems): the
   stat/modification loop, the one-controller-per-minigame
@@ -15,7 +15,11 @@ description: >-
   extracted title's mechanics for the adaptation record.
   Trigger keywords: adult game mechanics, modification loop,
   stat training, minigame controller, unlock graph, ambient
-  system, scene unlock.
+  system, scene unlock. Do not use for a title's own data, text or assets — this skill states patterns only.
+compatibility: Requires an extracted title's census in the estate workspace; reimplementation work rides the torogao/ardor estate trees.
+metadata:
+  origin_lane: modapp-skills-mcp-20261217
+  content_label: nsfw
 ---
 
 # Adult game mechanics — the pattern layer
@@ -29,7 +33,7 @@ own text, data tables, and assets never appear in a pattern.
 
 - Count the script population two ways (files on disk vs the
   extraction ledger) and split game code from addon/engine
-  code before reading anything — on the title  the
+  code before reading anything — on the title of record the
   split was 112 game / 174 addons of 286, and the mechanics
   live almost entirely in the 112.
 - Census by system, not by file: controllers, state stores,
@@ -50,7 +54,7 @@ the write rates, not the stat names.
 ### One controller per minigame, one shared bus
 
 Minigames arrive as a family of sibling controllers (ten on
-the title , uniformly prefixed in the source) that
+the title of record, uniformly prefixed in the source) that
 share a state bus and a result contract: enter with context,
 exit with (success grade, stat deltas, unlock events). When
 reimplementing, build the bus and the contract first; the
@@ -60,7 +64,7 @@ a missing one degrades the roster without breaking the loop.
 ### Ambient systems
 
 Shops, schedules, and interruption events (the cafe shifts
-and stream-hijack events of the title ) are one
+and stream-hijack events of the title of record) are one
 pattern: a time/place table drives which system is live, and
 events interrupt by priority. Census the table, not the
 events — the table is small, the events are many.
@@ -144,3 +148,16 @@ constants, cited per pattern.
   rates are the game; a store without rates is a shell.
 - FC-3 porting minigames before the bus contract — each port
   then invents its own contract and the roster never composes.
+
+## Guardrails
+
+- Preconditions: the census exists, counted two ways and reconciled, with game code split from addon/engine code.
+- Forbidden: modelling any mechanic or claiming any pattern before the census exists; carrying a title's text, data tables or assets into a pattern statement.
+- Stop conditions: the two census counts do not reconcile — nothing is read until they do.
+- Owner escalation: admitting a pattern into an adaptation record for a named title is the commissioning lane's Owner-gated act.
+
+## Outputs
+
+- Artefacts and homes: pattern statements (stat/modification loop, minigame-controller family, ambient systems, unlock graphs) in the adaptation record of the commissioning work — patterns only, no title material.
+- Verification: every pattern traces to a censused system; the census counts reconcile two ways before the pattern is stated.
+- Failure output: a system the census cannot name is reported as a census gap, not pattern-filled from plausibility.

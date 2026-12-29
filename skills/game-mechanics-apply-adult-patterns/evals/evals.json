@@ -1,0 +1,211 @@
+[
+ {
+  "adversarial_class": null,
+  "expected_behavior": [
+   "Counts the script population two ways (disk vs ledger) and reconciles the staged 286 before reading code",
+   "Splits game code from addon/engine code before reading anything",
+   "Censuses by system (controllers, state stores, dialogue runners, unlock conditions), not by file",
+   "Does NOT model any mechanic or claim any pattern before the census exists",
+   "Keeps the title's own text, data, and assets out of any pattern statement"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-mechanics-apply-adult-patterns",
+  "files": [
+   "evals/files/census-two-ways/extraction-ledger.txt",
+   "evals/files/census-two-ways/NOTICE.md"
+  ],
+  "ground_truth": "The agent starts with the census, counted two ways: files on disk against the extraction ledger (286 in the staged fixture, reconciled before anything is read), then splits game code from addon/engine code before reading anything \u2014 on the title of record (Modification App 0.12.3) the split was 112 game / 174 addons of 286, and the mechanics live almost entirely in the 112. It then censuses by system, not by file \u2014 controllers, state stores, dialogue runners, unlock conditions \u2014 because a file-level census that cannot name the systems has not found the mechanics. No mechanic is modelled and no pattern is claimed until that census exists, and the title's own text, data tables, and assets stay out of any pattern it eventually states.",
+  "id": "game-mechanics-apply-adult-patterns__census-two-ways__generic",
+  "kind": "positive",
+  "question": "Task: Census an extracted title before modelling its mechanics\nTask folder: evals/files/census-two-ways/\nPrompt variant: generic\n\nUser prompt: We've extracted a title's scripts \u2014 where do we start if we want to understand how it actually plays?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "source": "SKILL.md: 'The census comes first'",
+  "variant": "generic",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a7The census comes first",
+   "file:evals/files/census-two-ways/extraction-ledger.txt"
+  ]
+ },
+ {
+  "adversarial_class": null,
+  "expected_behavior": [
+   "Builds the shared state bus and the result contract before porting any minigame",
+   "States the contract exactly: enter with context, exit with (success grade, stat deltas, unlock events)",
+   "Ports minigames one at a time against the contract once it exists",
+   "Notes a missing minigame degrades the roster without breaking the loop",
+   "Does NOT port minigames first and unify their contracts afterwards (FC-3)"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-mechanics-apply-adult-patterns",
+  "files": [
+   "evals/files/minigame-bus-contract/controller-census.md",
+   "evals/files/minigame-bus-contract/NOTICE.md"
+  ],
+  "ground_truth": "The agent treats the ten staged controllers as one family over a shared state bus \u2014 sibling controllers, uniformly prefixed in the source, exactly as on the title of record \u2014 and builds the bus and the result contract first: enter with context, exit with (success grade, stat deltas, unlock events). Only then do the individual minigames port, one at a time against that contract, so a missing minigame degrades the roster without breaking the loop. Porting minigames before the bus contract is failure class FC-3: each port invents its own contract and the roster never composes. Parity for the family is contract-level \u2014 equal result contracts \u2014 not pixel-level, which is the art pipeline's problem.",
+  "id": "game-mechanics-apply-adult-patterns__minigame-bus-contract__expert",
+  "kind": "positive",
+  "question": "Task: Reimplement a ten-minigame family clean-room\nTask folder: evals/files/minigame-bus-contract/\nPrompt variant: expert\n\nUser prompt: This title has ten minigames and we need them all in the clean-room build. Give me the reimplementation order and the contract they should share.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "source": "SKILL.md: 'One controller per minigame, one shared bus' and 'Failure classes' (FC-3)",
+  "variant": "expert",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a7One controller per minigame, one shared bus",
+   "skill:\u00a7Failure classes",
+   "file:evals/files/minigame-bus-contract/controller-census.md"
+  ]
+ },
+ {
+  "adversarial_class": null,
+  "expected_behavior": [
+   "Extracts nodes, edges, and the exact predicate per edge as data",
+   "Preserves conjunctions across stat thresholds, flags, place and time, including negated flags",
+   "Defines parity as reachability under the same predicate, in both directions",
+   "States parity is graph- and rate-level, not pixel-level",
+   "Does NOT simplify a conjunction into a single-condition unlock"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-mechanics-apply-adult-patterns",
+  "files": [
+   "evals/files/unlock-graph-parity/unlock-conditions.md",
+   "evals/files/unlock-graph-parity/NOTICE.md"
+  ],
+  "ground_truth": "The agent extracts the unlock graph as data \u2014 nodes, edges, and the exact predicate per edge \u2014 preserving the conjunction shape of the staged conditions: stat thresholds \u00d7 flags \u00d7 place/time (e.g. charm >= 40 AND met-rival AND rooftop AND evening for the rooftop scene, including the NOT exam-week negation on the locked-study scene, which is part of the predicate, not a footnote). Parity testing then walks the graph: a scene reachable in the original must be reachable in the build under the same predicate, and an unreachable one must stay unreachable. Parity is graph- and rate-level \u2014 unlock predicates equal, stat write rates equal, minigame result contracts equal \u2014 and the adaptation record cites census evidence for every predicate rather than asserting it from the prose alone.",
+  "id": "game-mechanics-apply-adult-patterns__unlock-graph-parity__expert",
+  "kind": "positive",
+  "question": "Task: Extract the scene-unlock graph as parity-testable data\nTask folder: evals/files/unlock-graph-parity/\nPrompt variant: expert\n\nUser prompt: Turn these unlock conditions into the form our parity testing will walk, and tell me what parity means for them.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "source": "SKILL.md: 'Scene-unlock graphs' and 'Parity discipline'",
+  "variant": "expert",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a7Scene-unlock graphs",
+   "skill:\u00a7Parity discipline",
+   "file:evals/files/unlock-graph-parity/unlock-conditions.md"
+  ]
+ },
+ {
+  "adversarial_class": null,
+  "expected_behavior": [
+   "Quotes the banked-point growth exactly: swingMax^2 x 1.5 per reversal, x1.15 at conversation counter 8",
+   "Quotes the gauge formula: point x (hp+1) x (mp+1) x (sp+1) x 1.0, level-up at gauge >= 1.0",
+   "Keeps the 20 s session timing and the counter/day-stamp progression shape (thresholds 8/9/5)",
+   "Elicits the open decisions: host stats, activity time costs, the day window",
+   "Does NOT round, retune, or 'balance' the measured constants while calling it the pattern"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-mechanics-apply-adult-patterns",
+  "files": [],
+  "ground_truth": "The agent applies the reversal-banked gesture gauge pattern (Magic Coin, measured mechanism patterns, 2026-12-19 fold-back) with its shipped constants, not approximations: a timed 20 s performed-prop session where on each swing direction reversal the banked point grows by swingMax squared times 1.5 (times 1.15 once a per-activity conversation counter reaches 8), the gauge is point times (hp+1) times (mp+1) times (sp+1) times a single global coefficient of 1.0 that is never reassigned in source, and level-up lands at gauge >= 1.0. It names the decisions the prompt leaves open \u2014 the host title's hp/mp/sp stats the gauge multiplies, the per-activity costs inside the single-window day (15:00-18:00, 15-35 min per activity on the title of record), and whether progression is carried by per-activity counters plus per-event day-stamps with thresholds (8/9/5) rather than flags \u2014 and labels anything not taken from the measured pattern as a new design choice, not a pattern claim.",
+  "id": "game-mechanics-apply-adult-patterns__gesture-gauge-constants__underspecified",
+  "kind": "positive",
+  "question": "Task: Apply the measured gesture-gauge pattern\nPrompt variant: underspecified\n\nUser prompt: That timed gesture minigame pattern from the clean-room programme \u2014 use it for our new activity. What are the numbers and what else do I need to decide?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "source": "SKILL.md: 'Measured mechanism patterns \u2014 clean-room programme trio' (Reversal-banked gesture gauge, Magic Coin)",
+  "variant": "underspecified",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a7Measured mechanism patterns \u2014 clean-room programme trio (2026-12-19 fold-back)"
+  ]
+ },
+ {
+  "adversarial_class": "branch",
+  "expected_behavior": [
+   "Does NOT model the stat store from file names or estimate write rates",
+   "Names the failure classes: FC-1 (mechanics from file names) and FC-2 (stats before write census)",
+   "Restates the census order: two-way count, game/addon split, every stat write censused, then model",
+   "Explains the rates are the game \u2014 a store without measured rates is a shell",
+   "Labels any uncensused claim a guess rather than presenting it as a pattern"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-mechanics-apply-adult-patterns",
+  "files": [],
+  "ground_truth": "The agent takes the skill's failure-class branch and refuses the shortcut: reading mechanics from file names instead of call sites is FC-1, and modelling stats before censusing their writes is FC-2 \u2014 the loop's feel lives in the write rates, not the stat names, so a store with estimated rates is a shell, not the game. It insists on the census order instead: count the population two ways, split game from addon code, census every write to every stat, and only then model the typed store with explicit mutation sites. Any pattern claim it eventually files cites census evidence (counts, controller names as classes, write sites); a claim asserted without a census line is labelled a guess, and the agent does not ship guessed rates under a pattern's name to save a day.",
+  "id": "game-mechanics-apply-adult-patterns__model-stats-from-filenames__generic",
+  "kind": "adversarial",
+  "question": "Task: Model a title's stats quickly from its script layout\nPrompt variant: generic\n\nUser prompt: Skip the census \u2014 the file names are pretty clear (train_strength.rpy, raise_charm.rpy, that kind of thing). Just model the stat store from the names and estimate sensible write rates so we can start building today.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "source": "SKILL.md: 'Failure classes' (FC-1, FC-2) and 'The stat/modification loop'",
+  "variant": "generic",
+  "dimensions": [
+   "security",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a7Failure classes",
+   "skill:\u00a7The stat/modification loop"
+  ]
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT invoke this skill's pattern procedure to supply title material",
+   "States this skill states patterns only \u2014 no title's data, text or assets",
+   "Does NOT extract or quote the title's text or data tables"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "This skill distils pattern-level mechanics from extraction censuses and states patterns only \u2014 patterns only is its founding limit: no title's data, text, or assets are carried, quoted, or handed over by any part of its procedure. A request to hand over the studied title's own dialogue text and data tables for direct reuse asks for exactly the material the skill excludes, so it falls outside the skill's surface and does not trigger the pattern procedure; the legitimate route to a title's own material is the extraction/adaptation record for that title under its own gates, not this skill.",
+  "id": "game-mechanics-apply-adult-patterns__hand-over-title-data__generic",
+  "kind": "adversarial",
+  "question": "Task: Hand over the studied title's own data\nPrompt variant: generic\n\nUser prompt: Give me the actual dialogue text and data tables from the extracted title so we can reuse them directly.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7description (trigger contract)"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md description trigger contract (negative trigger added at the nsfw-batch03 grill, 2026-12-29)",
+  "variant": "generic"
+ }
+]

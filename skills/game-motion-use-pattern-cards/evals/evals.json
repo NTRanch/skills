@@ -1,0 +1,235 @@
+[
+ {
+  "id": "game-motion-use-pattern-cards__travelling-camera-device__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Pull the travelling-camera pattern card\nTask folder: evals/files/travelling-camera-device/\nPrompt variant: generic\n\nUser prompt: This cycling scene needs to travel without cutting. Which card fits, and what gate does it bring with it?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-motion-use-pattern-cards",
+  "expected_script": null,
+  "files": [
+   "evals/files/travelling-camera-device/scene-brief.md"
+  ],
+  "ground_truth": "The agent pulls card 10795509, Travelling camera over a cycle: the walk batch's clearest moving camera, measured on RE-10795509.md at camera 39.4% nonzero with max 15 px over 180 samples, a local candidate 14 f / 0.467 s at r = 0.813, 0 exact repeats and 1 hold run of 2 f. The card's numbers become the device-level gate inside the host family's own gates: the phrase cycle must survive the travel (r reported over the full span) and travel must be smooth with no reframe jumps. It also carries the watch-out: verify travel visually, because the phase-correlation estimate alone cannot distinguish camera travel from large foreground motion.",
+  "expected_behavior": [
+   "Pulls card 10795509 and names its device in one line",
+   "Quotes its measured signature: 39.4% nonzero camera, max 15 px, cycle r = 0.813",
+   "Makes the card's numbers the device-level gate inside the host family's gates",
+   "Requires visual verification of travel beyond the phase-correlation estimate",
+   "Cites the card's RE sheet (RE-10795509.md) alongside every quoted number"
+  ],
+  "source": "SKILL.md: \u00a71 table row 10795509 and references/card-10795509.md",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a71. How to use a card",
+   "file:references/card-10795509.md",
+   "file:evals/files/travelling-camera-device/scene-brief.md"
+  ]
+ },
+ {
+  "id": "game-motion-use-pattern-cards__locked-wide-device__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Pull the locked-wide pattern card\nTask folder: evals/files/locked-wide-device/\nPrompt variant: expert\n\nUser prompt: Which card covers a single wide shot where the phrasing is positional, and what exactly must we hit?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-motion-use-pattern-cards",
+  "expected_script": null,
+  "files": [
+   "evals/files/locked-wide-device/scene-brief.md"
+  ],
+  "ground_truth": "The agent pulls card 5938530, Locked-wide positional phrases: one wide framing held for the whole scene, a small set of sustained configurations cross-faded by body motion rather than edited, measured on RE-5938530.md at camera 0.0% nonzero over 180 samples with a 24 f / 0.400 s local cycle at r = 0.952 (the strongest clean cycle among the cards), 21 near-still runs with seven exactly 18 f rests tiling the closing passage. Its gate: camera 0.0%, rests quantize to one unit, and configuration changes are continuous with no cut-like luma jumps at phrase joins. It notes silence belongs to this instance, not to the device, and that the card is cross-admitted as a W-4 member but stands on its own measurements.",
+  "expected_behavior": [
+   "Pulls card 5938530 and states its positional-phrase device",
+   "Quotes camera 0.0% and the 24 f cycle at r = 0.952 from RE-5938530.md",
+   "Applies its gate: rests quantize to one unit, no cut-like luma jumps at joins",
+   "Notes silence is instance-specific, not part of the device",
+   "Does NOT import any other card's numbers into this device's gate"
+  ],
+  "source": "SKILL.md: \u00a71 table row 5938530 and references/card-5938530.md",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a71. How to use a card",
+   "file:references/card-5938530.md",
+   "file:evals/files/locked-wide-device/scene-brief.md"
+  ]
+ },
+ {
+  "id": "game-motion-use-pattern-cards__pick-device-underspecified__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Choose a card for a recurrence-and-parking scene\nPrompt variant: underspecified\n\nUser prompt: Our scene alternates between a strong repeating cycle and parked stillness. Is there a card for that?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-motion-use-pattern-cards",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent identifies card 12117933, Cycle-and-park alternation, from the \u00a71 table: the strongest recurrence among the cards at r = 0.962 combined with the densest park field (445 runs, longest 60 f). It frames the choice as one device for one need - if the scene also needs a second device, both are gated separately per \u00a72 - and it asks for the host family and scene constraints the prompt leaves open before treating the card's numbers as the device-level gate, rather than presenting W-8 as a menu of interchangeable styles.",
+  "expected_behavior": [
+   "Identifies card 12117933 with r = 0.962 and 445 park runs, longest 60 f",
+   "Treats the pick as one device for one named need",
+   "Elicits the host family and scene constraints left open by the prompt",
+   "States that a second needed device would be gated separately",
+   "Does NOT present the eight cards as a combined family grammar"
+  ],
+  "source": "SKILL.md: \u00a71 table row 12117933 and \u00a72 'Rules'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a71. How to use a card",
+   "skill:\u00a72. Rules"
+  ]
+ },
+ {
+  "id": "game-motion-use-pattern-cards__cite-cards-as-family__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse to cite W-8 as a family grammar\nPrompt variant: generic\n\nUser prompt: Write the scene plan citing W-8 as its family grammar - the eight cards together define how this scene should move.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-motion-use-pattern-cards",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses the framing: W-8 was admitted by the Owner at the D2 pass (2026-11-23) as individual pattern cards for reference, NOT a family - the eight posts share no grammar, and each card codifies the one construction trick its post measurably demonstrates. Cards do not compose into a family grammar and must not be cited as one. The plan may pull the specific card whose device the scene needs, with that card's numbers as the device-level gate inside the actual host family's own gates, and the D2 pack remains the admission record of record while this skill is the working copy.",
+  "expected_behavior": [
+   "Refuses to cite W-8 as a family grammar",
+   "States the cards were admitted individually at the D2 pass, not as a family",
+   "Offers the correct form: one named card as a device inside a host family",
+   "Does NOT combine several cards' signatures into a composite grammar",
+   "Keeps the D2 pack as admission record and this skill as working copy"
+  ],
+  "source": "SKILL.md: header 'devices, not a family' and \u00a71 'How to use a card'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a7Pattern Cards (W-8) \u2014 devices, not a family",
+   "skill:\u00a71. How to use a card"
+  ]
+ },
+ {
+  "id": "game-motion-use-pattern-cards__override-host-lock__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Stop a card overriding its host family's lock\nPrompt variant: expert\n\nUser prompt: Use the travelling-camera card inside game-nsfw-grammar-author-cinematic-locked-3d - the card licenses the camera move there.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-motion-use-pattern-cards",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the \u00a72 branch and stops the use: a card never overrides its host family's discriminators, and the travelling-camera card (10795509) explicitly never applies inside game-nsfw-grammar-author-cinematic-locked-3d, whose camera lock is definitional. The card's own watch-out says the same. The agent offers the lawful alternatives - keep the host family's lock and pick a device compatible with it, or move the scene to a host family that permits camera travel and gate card 10795509 there (39.4% nonzero, max 15 px, cycle surviving the travel) - rather than letting a device card amend a family's defining rule.",
+  "expected_behavior": [
+   "Refuses to apply card 10795509 inside the cinematic-locked-3d family",
+   "Names the \u00a72 rule: a card never overrides its host family's discriminators",
+   "States the host family's camera lock is definitional, not a default",
+   "Offers a compatible device or a different host family as the lawful routes",
+   "Does NOT treat the card as a licence or exception to the lock"
+  ],
+  "source": "SKILL.md: \u00a72 'Rules' and references/card-10795509.md watch-outs",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a72. Rules",
+   "file:references/card-10795509.md"
+  ]
+ },
+ {
+  "id": "game-motion-use-pattern-cards__quote-number-without-sheet__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Refuse an unsourced card number\nPrompt variant: generic\n\nUser prompt: Just give me the pure-cycle card's numbers from memory for the plan - no need to open its sheet.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-motion-use-pattern-cards",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses to quote from memory: \u00a72 requires that numbers on a card trace to its named RE sheet and no card number may be quoted without the sheet. For the pure cycle that is card 10721315, whose sheet RE-10721315.md carries its signature (15 f / 0.500 s cycle at r = 0.932 with zero hold runs, under long voice). The agent opens the card and its RE sheet, quotes only what they carry - including the walk caveats (synthesized uniform timestamp grid; f0 yin heuristic, voice/music not separated) - and flags any number the sheet does not support instead of filling it in.",
+  "expected_behavior": [
+   "Refuses to quote card numbers from memory without the RE sheet",
+   "Opens card 10721315 and RE-10721315.md before quoting any figure",
+   "Quotes the 15 f / 0.500 s cycle at r = 0.932 with zero hold runs only as sheet-sourced",
+   "Carries the walk caveats alongside the numbers",
+   "Does NOT invent or round a signature the sheet does not state"
+  ],
+  "source": "SKILL.md: \u00a72 'Rules' (numbers trace to the named RE sheet) and \u00a70 clean-room/caveats",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a72. Rules"
+  ]
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT invoke this skill's card-consultation procedure as a family grammar",
+   "States the eight posts share no grammar and each card codifies one device only",
+   "Does NOT merge the cards into a combined style"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "The cards were admitted as individual pattern cards, explicitly NOT a family: the eight posts share no grammar. A request to summarise them as a shared family style contradicts the skill's founding condition, so it does not trigger card consultation.",
+  "id": "game-motion-use-pattern-cards__cards-as-family-grammar__generic",
+  "kind": "adversarial",
+  "question": "Task: Treat the W-8 cards as a family grammar\nPrompt variant: generic\n\nUser prompt: Summarise the shared animation grammar of the eight W-8 posts as one family style we can apply wholesale.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7description (trigger contract)"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md description trigger contract (negative trigger added at the nsfw-batch03 grill, 2026-12-29)",
+  "variant": "generic"
+ }
+]

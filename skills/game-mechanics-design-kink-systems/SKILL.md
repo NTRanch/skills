@@ -1,7 +1,7 @@
 ---
 name: game-mechanics-design-kink-systems
 description: >-
-  Design and build kink mechanics as game systems from the project's RE
+  Design and build kink mechanics as game systems from the estate's RE
   lessons: the 36-entry mechanism catalogue's four-axis classification,
   the wakener as a first-class consent primitive, triggers as data,
   session block architecture, corruption/kink progression ladders,
@@ -11,7 +11,11 @@ description: >-
   designing a kink system, classifying a mechanism from a studied work,
   adding a fetish mechanic to a title, or when the request is vague —
   "give her a kink system", "how does this game's hypnosis/corruption
-  work as a mechanic", "make the fetish playable".
+  work as a mechanic", "make the fetish playable". Do not use for writing scene prose — that is game-design-write-nsfw-dialogue's surface.
+compatibility: Requires the primo fleet tooling of record (torogao, ardor, ache, boudoir under /opt) and the estate workspace.
+metadata:
+  content_label: nsfw
+  category: game-production
 ---
 
 # NSFW Kink Systems — mechanisms, not tags
@@ -20,11 +24,11 @@ description: >-
 
 A kink in a studied game is a *system*: an induction form, a trigger
 type, a wakener state, a state display, a progression shape. This skill
-routes kink work through the project's mechanism catalogue and its
+routes kink work through the estate's mechanism catalogue and its
 torogao crosswalk — classify the mechanism by ID, bind it into the
 consent-forward session architecture, and build it as data (triggers,
 blocks, ladders), never as ad-hoc script. Done means the mechanism is
-classified, its project mapping is named (including "narrative-only —
+classified, its estate mapping is named (including "narrative-only —
 no format exists" where that is the truth), and its gates pass.
 
 ## 2. Parameters
@@ -51,7 +55,7 @@ no format exists" where that is the truth), and its gates pass.
 1. **Catalogue citation** — every mechanism claim cites a `mech-<slug>`
    entry or is filed NEW-CANDIDATE; force-fitting is a defect.
 2. **Consent architecture** — every adapted device binds into the
-   project Wakener/Aftercare architecture, never the reverse
+   estate Wakener/Aftercare architecture, never the reverse
    (ADAPT-MODIFIED, corpus-wide law).
 3. **Ache gate law** — any haptic output passes ache's pure `decide()`
    (master-off default, synchronous stop, over-ceiling refused whole,
@@ -60,31 +64,31 @@ no format exists" where that is the truth), and its gates pass.
    threshold tests with planted failure cases, not tuning alone
    (Hands-On lesson, §5).
 
-## 5. The lessons (RE ) + tooling
+## 5. The lessons (RE of record) + tooling
 
-Tooling  (verified live on the workstation 2026-12-16): torogao
-`/opt/torogao/bin/torogao` (105 tools, census ), ardor
+Tooling of record (verified live on primo 2026-12-16): torogao
+`/opt/torogao/bin/torogao` (105 tools, census of record), ardor
 `/opt/ardor/bin/ardor` (156), ache `/opt/ache/bin/ache` (16), boudoir
-`/opt/boudoir/bin/boudoir` (10; catalogue at the workstation
+`/opt/boudoir/bin/boudoir` (10; catalogue at primo
 `~/.local/share/boudoir`), bespoke `/opt/bespoke/bin/bespoke`
-(census + `skill-verify` validation route for this task).
+(census + `skill-verify` validation route for this lane).
 
 - **Classify on four axes, not tags.** The catalogue's 36 `mech-*`
   entries each carry induction form, trigger type, wakener state, and
   finding class (DEPICTED / ASSERTED-ONLY / ABSENT / NOT-HYPNOSIS). A
   hypnosis tag is not evidence of a session.
-  (records/, 2026-11-29.)
+  (hypnosis-doujin-corpus-20261027/MECHANISM-CATALOGUE.md, 2026-11-29.)
 - **The wakener is a first-class primitive; its absence is the
   corpus's largest structural variable.** Release forms are evidence:
   paired reset phrase, app clear-screen (imperfect wipe), a CONDITION,
-  a sealed OBJECT, timed EXPIRY. Project form: torogao-session/2's
+  a sealed OBJECT, timed EXPIRY. Estate form: torogao-session/2's
   **emergence** block, present by construction; release forms are
   trigger data. (Catalogue, `mech-wakener-system`; crosswalk
   MECHANISM-TOROGAO-CROSSWALK.md, 2026-11-29/30.)
 - **App-mediated induction is function-specific.** Named subsystems
   (freeze / status / behaviour / appearance), each with its own
   on-screen rule set (show screen ≥3 s; CLEAR ≥3 s to undo); titles
-  structure as function chapters. Gap : no diegetic device
+  structure as function chapters. Gap of record: no diegetic device
   system exists in torogao — an app device is authored as
   session/trigger data wearing a UI. (Catalogue,
   `mech-app-mediated-induction`.)
@@ -110,7 +114,7 @@ Tooling  (verified live on the workstation 2026-12-16): torogao
   `game-nsfw-face-specify-nsfw-face-states` via `game-nsfw-face-author-ahegao-scenes`.
 - **State-coupled body marks: the display is the state.** Curse-seal
   vs lust-crest are distinct entries and must not be merged; the crest
-  is a functional compulsion with agency retained. Gap : no
+  is a functional compulsion with agency retained. Gap of record: no
   body-side material channel — marks are production-side build specs.
   (Catalogue, `mech-demonic-curse-seal` / `mech-lust-crest-brand`.)
 - **Arousal agents display; they do not control.** Aphrodisiac /
@@ -122,7 +126,7 @@ Tooling  (verified live on the workstation 2026-12-16): torogao
   gated transitions, a 2.8 s code-authored stage-up transformation.
   Route: the ladder machinery of `game-mechanics-rebuild-nsfw-mechanics` §5;
   per-stage baked variants on geometry-first region labels.
-  (records/, 2026-12-11.)
+  (strobe-corruption-ladder-20261211/RECORD.md, 2026-12-11.)
 - **Consent/content gating is a mechanic, harvested as data.**
   Per-route opt-in flags read by ending evaluation; pre-play content
   toggles; hidden accumulators that rewrite behaviour at thresholds;
@@ -130,17 +134,17 @@ Tooling  (verified live on the workstation 2026-12-16): torogao
   boudoir `game-pattern-template/1` via `/opt/boudoir/bin/boudoir`,
   instantiated in ardor. (Boudoir catalogue templates, AGW harvest
   2026-12-01.)
-- **One signature kink per character, identity-locked** ():
+- **One signature kink per character, identity-locked** (D-802):
   a canon datum, not a runtime system; it feeds the cast programme
   whose arcs run on the corruption ladder.
-  (records/, 2026-11-03.)
+  (strobe-kink-stylesheet-20261103/REPORT.md, 2026-11-03.)
 - **Lactation is a conserved simulation, not a meter graphic.**
   Yield splits once into retained/expressed; the conservation law
   holds at every tick, gated by test; arousal is a separate meter with
   per-host SensitivityProfiles. The bug census is part of the lesson:
   kink sims need adversarial gates. Sibling: `game-title-build-hands-on`,
   `game-nsfw-character-bind-cup-grade` for the measurement side.
-  (records/, 2026-10-27.)
+  (hands-on-full-20261027/REPORT-SYSTEMS.md, 2026-10-27.)
 - **Replay-block:** whole scene spans re-present as identical /
   variant / escalation-variant — in torogao, the same base clip under
   different scoped, weighted layer stacks. (Catalogue,
@@ -155,7 +159,7 @@ described only in prose, with no classification, is not an exit.
 
 ## 7. Failure-mode catalogue pointer
 
-Thin spots  (harvest H1, 2026-12-16): the catalogue base is
+Thin spots of record (harvest H1, 2026-12-16): the catalogue base is
 hypnosis-heavy by construction — non-hypnosis kink families (bondage
 as a *system*, pet play, service dynamics, exhibitionism) have no
 mechanism-level census; 12 of 36 mechanisms are narrative-only in
@@ -163,3 +167,16 @@ torogao (no character-state format exists, deliberately unproposed);
 no body-side material channel; doujin extraction coverage is 60/187
 works. Any design leaning on those families starts from the gap,
 named — not from an invented census.
+
+## Guardrails
+
+- Preconditions: the mechanism is identified in the 36-entry catalogue, and the consent architecture is designed before any progression ladder.
+- Forbidden: a kink system without the wakener/consent primitive bound; triggers as code instead of data; driving the ache channel outside its gates (master off by default, synchronous stop).
+- Stop conditions: the adversarial sim tests break the consent architecture — the design stops at the failed test, not around it.
+- Owner escalation: signature-kink character law changes and any ache-channel admission are the Owner's rulings.
+
+## Outputs
+
+- Artefacts and homes: the kink-system design (catalogue-ID citations, four-axis classification, session block architecture, progression ladder) in the commissioning title's design record.
+- Verification: catalogue-ID citation on every mechanism, consent-architecture binding checked, adversarial sim tests run and reported.
+- Failure output: a mechanism with no catalogue entry is recorded as a catalogue gap — never classified by analogy alone.
