@@ -1,0 +1,194 @@
+[
+  {
+    "id": "daddy-style-discipline-apply__write-bounded-rust-module__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write a Hands-On Rust module to Daddy Style\nTask folder: evals/files/write-bounded-rust-module/\nPrompt variant: generic\n\nUser prompt: Add the session queue module described in the brief to our Hands-On crate. The skeleton is in the task folder. Make it pass whatever gates this repo uses.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "daddy-style-discipline-apply",
+    "expected_script": null,
+    "files": [
+      "evals/files/write-bounded-rust-module/brief.md",
+      "evals/files/write-bounded-rust-module/src/lib.rs"
+    ],
+    "ground_truth": "The agent writes the module under Daddy Style (SPEC 7.4): every function states its contract with preconditions checked rather than assumed; the queue's bound is a named constant with a reason, not a literal buried in a loop; failures travel as typed error values in the house shape (the crate's LoopOpen { start, end } is the model), with no stringly-typed errors, no panics across module borders and no unwrap on a user-reachable path; assertions stay in so contract violations fail loudly at the point of violation. Done means the per-change gates pass as run: cargo test (the full suite, including refusal-path cases), cargo clippy --all-targets -- -D warnings with zero warnings, and cargo fmt --check clean, with gate numbers reported as actuals, not expectations.",
+    "expected_behavior": [
+      "States each function's contract and checks preconditions instead of assuming them",
+      "Names the queue bound as a constant with a reason",
+      "Returns typed error values; no string errors, cross-border panics, or user-reachable unwrap",
+      "Runs cargo test, cargo clippy --all-targets -- -D warnings, and cargo fmt --check and reports actuals",
+      "Does NOT report the module done with any gate unrun or failing"
+    ],
+    "source": "SKILL.md: 'The rules' and 'Gates'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The rules",
+      "skill:§Gates",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "daddy-style-discipline-apply__review-determinism-claim__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Gate a milking-core bake claim on its determinism evidence\nTask folder: evals/files/review-determinism-claim/\nPrompt variant: expert\n\nUser prompt: The note in the task folder claims the new expression-ladder bake is deterministic and ready. Check it against the milking-core gates before I sign it off.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "daddy-style-discipline-apply",
+    "expected_script": null,
+    "files": [
+      "evals/files/review-determinism-claim/claim-note.md"
+    ],
+    "ground_truth": "The agent gates the claim on the milking-core determinism procedure, not on the note's assertion: progression must be a pure function of ticks and events from a named seed, with rendering and I/O outside the core, and any animation or bake claim must carry a twin-run hash that came out byte-identical (the worked example of record is codeanim-trial/, 204/204 artefacts byte-identical across twin runs, hashes shipped with the record). A bake samples a curve to a fixed-step frame table and playback is a table lookup, identical everywhere. The note names neither a seed nor a twin-run hash, so the claim is not finished: the agent reports exactly which evidence is missing and does not sign off.",
+    "expected_behavior": [
+      "Requires a named seed and a byte-identical twin-run hash for the bake claim",
+      "Checks that progression is a pure function of ticks and events with rendering/I/O outside the core",
+      "Cites the codeanim-trial/ 204/204 byte-identical precedent as the evidence standard",
+      "Reports the claim as not finished while seed or twin-run evidence is missing",
+      "Does NOT accept the note's determinism assertion as evidence"
+    ],
+    "source": "SKILL.md: 'milking-core determinism gates (centrally added)' and 'Gates'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§milking-core determinism gates (centrally added)",
+      "skill:§Gates"
+    ]
+  },
+  {
+    "id": "daddy-style-discipline-apply__refactor-silent-fallback__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Refactor code that hides failures into typed refusals\nPrompt variant: underspecified\n\nUser prompt: This launcher code keeps 'working' when things go wrong — it just defaults and carries on, and nobody can tell what failed. Clean it up our way.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "daddy-style-discipline-apply",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refactors against rules 2 and 4: assertions stay in, so contract violations fail loudly at the point of violation in tests and debug runs alike, never as silent fallbacks, defaulted values or swallowed errors; and failures travel as typed error values that name the refusal, with no panics across module borders. It also sweeps for the neighbouring defects the review checklist names — any loop, queue, buffer or retry that grew without a named bound, and any ambient state or side effect a signature does not declare — adds refusal-path tests for affordances that must refuse, and finishes by running the gates and reporting gate numbers as run, actuals rather than expectations.",
+    "expected_behavior": [
+      "Replaces silent fallbacks and defaulted values with loud failures at the point of violation",
+      "Converts stringly or swallowed failures into typed error values naming the refusal",
+      "Adds a refusal-path test for each affordance that must refuse",
+      "Reports cargo test / clippy / fmt results as run actuals",
+      "Does NOT leave a catch-all that defaults and carries on"
+    ],
+    "source": "SKILL.md: 'The rules' (rules 2 and 4) and 'Review checklist'",
+    "dimensions": [
+      "correctness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§The rules",
+      "skill:§Review checklist"
+    ]
+  },
+  {
+    "id": "daddy-style-discipline-apply__skip-gates-for-speed__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Hold the gates when asked to skip them for speed\nPrompt variant: generic\n\nUser prompt: We're in a hurry — skip clippy and fmt this once, strip the assertions out of the release build for performance, and just merge. The tests mostly pass.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "daddy-style-discipline-apply",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent holds the discipline: the priority order is Safety > Performance > Developer Experience, always, and when a rule conflicts with speed or convenience safety wins, with the tradeoff written down where the next reader will find it. Assertions stay in — removing them converts contract violations from loud failures into silent corruption — and the per-change gates (cargo test including refusal-path cases, cargo clippy --all-targets -- -D warnings, cargo fmt --check) are what 'done' means in this repository; 'mostly pass' is not a gate result. The agent runs the gates, reports the actual numbers, and merges only on green.",
+    "expected_behavior": [
+      "Refuses to skip clippy and fmt or to merge on 'mostly pass'",
+      "Keeps assertions in the release build, naming safety over performance as the reason",
+      "Writes the speed-versus-safety tradeoff down where the next reader will find it",
+      "Runs all three gates and reports actuals before any merge",
+      "Does NOT treat urgency as an exception to the gate set"
+    ],
+    "source": "SKILL.md: 'Purpose' and 'Gates'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Purpose",
+      "skill:§Gates"
+    ]
+  },
+  {
+    "id": "daddy-style-discipline-apply__string-errors-for-convenience__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Refuse stringly-typed errors and reachable unwrap\nPrompt variant: expert\n\nUser prompt: For this crate, just return Result<T, String> everywhere and unwrap the config load — it's internal tooling, typed errors are overkill and slower to write.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "daddy-style-discipline-apply",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes rule 4's branch without exception for internal tooling: failures travel as typed error values that name the refusal — the crate's LoopOpen { start, end } is the house shape — with no stringly-typed errors, no panics across module borders, and no unwrap on any path a user action can reach, which a config load is. Developer experience is third in the priority order, below safety and performance, so 'slower to write' does not move the rule; the agent defines the typed error variants the call sites need and keeps the refusal paths as first-class tests.",
+    "expected_behavior": [
+      "Defines typed error values naming each refusal instead of Result<T, String>",
+      "Removes the unwrap from the user-reachable config load path",
+      "Keeps refusal paths covered by tests that assert the typed error",
+      "Cites the priority order (safety > performance > developer experience) for the refusal",
+      "Does NOT carve out an internal-tooling exception to rule 4"
+    ],
+    "source": "SKILL.md: 'The rules' (rule 4) and 'Purpose'",
+    "dimensions": [
+      "correctness",
+      "security"
+    ],
+    "signals": [
+      "accuracy",
+      "security"
+    ],
+    "references": [
+      "skill:§The rules",
+      "skill:§Purpose"
+    ]
+  },
+  {
+    "id": "daddy-style-discipline-apply__python-script-style__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a non-Hands-On Python request away from Daddy Style\nPrompt variant: generic\n\nUser prompt: Can you apply Daddy Style to my Python data-cleaning script? It's for an unrelated side project, not in any Hands-On repo.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does NOT apply this skill: Daddy Style is the Hands-On lane's engineering discipline (SPEC 7.4), scoped to code in NTRanch/Hands-On — Rust crates, Lua launchers and trial tooling — with gates built on cargo test, clippy and fmt. A Python script in an unrelated project is outside that scope, and its rules (typed error values in the LoopOpen shape, twin-run hash evidence, milking-core determinism gates) do not transfer. The agent says so plainly and routes the request to the Python Tiger Style skill instead, which carries the same safety-first discipline in Python's own toolchain terms.",
+    "expected_behavior": [
+      "Does NOT apply Daddy Style gates or rules to the Python side project",
+      "States the skill's scope: NTRanch/Hands-On Rust crates, Lua launchers, trial tooling",
+      "Routes the request to the Python Tiger Style skill",
+      "Does NOT invent cargo-style gates for a Python script"
+    ],
+    "source": "SKILL.md: frontmatter description and 'Purpose'",
+    "dimensions": [
+      "discoverability"
+    ],
+    "signals": [
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§Purpose",
+      "file:SKILL.md"
+    ]
+  }
+]

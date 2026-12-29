@@ -1,7 +1,7 @@
 ---
 name: daddy-style-discipline-apply
 description: >-
-  Apply Daddy Style, the Hands-On pass's engineering discipline
+  Apply Daddy Style, the Hands-On lane's engineering discipline
   (SPEC 7.4): explicit contracts, assertions stay in, bounded work
   with named bounds, typed errors, determinism, no hidden behaviour,
   safety > performance > developer experience. Use when writing,
@@ -9,19 +9,30 @@ description: >-
   (Rust crates, Lua launchers, trial tooling), or when a Hands-On
   gate requires cargo test / clippy -D warnings / fmt plus a named
   seed and twin-run hash. Trigger keywords: Daddy Style, Hands-On
-  engineering discipline, SPEC 7.4, milking-core determinism gates.
+  engineering discipline, SPEC 7.4, milking-core determinism gates. Not for general Rust style outside Hands-On, or for non-code writing.
+compatibility: >-
+  Requires the NTRanch/Hands-On tree (primo mirror
+  ~/.GH/NTRanch/Hands-On) and a Rust toolchain (cargo test / clippy /
+  fmt). Host code is Rust under SPEC 7.4.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: ntranch
+  content_label: nsfw
 ---
 
 # Daddy Style — Hands-On engineering discipline (central promotion)
 
-> **Provenance:** Promoted centrally 2026-12-02 from the repo-local skill `skills/daddy-style/SKILL.md` in `NTRanch/Hands-On` (the workstation mirror), whose canonical statement is that repo's `SPEC.md` §7.4 (source text in its `references/spec-source.md`). Repo file stays source of truth. Added below: the milking-core determinism gates as a named procedure.
+> **Provenance:** Promoted centrally 2026-12-02 from the repo-local skill `skills/daddy-style/SKILL.md` in `NTRanch/Hands-On` (primo mirror), whose canonical statement is that repo's `SPEC.md` §7.4. Repo file stays source of truth. Added below: the milking-core determinism gates as a named procedure.
 
 
 # Daddy Style
 
 ## Purpose
 
-Apply this task's engineering discipline to every line of
+Apply this lane's engineering discipline to every line of
 code in this repository. The discipline evokes the positive
 side of a daddy-dom dynamic: **strict requirements set by a
 firm, caring authority, for the student's own benefit.** The
@@ -99,6 +110,17 @@ change:
 
 `milking-core` is the deterministic fixed-step core: simulation, reaction profiles, expression ladder, authoring gates — no rendering, no I/O, pure functions of ticks and events. A change is gated only when all hold:
 - Progression is a pure function of ticks + events from a **named seed**; rendering/I/O stay outside the core.
-- Any animation/bake/loop claim carries a **twin-run hash that came out byte-identical** (worked example : `codeanim-trial/`, 204/204 artefacts byte-identical across twin runs, hashes shipped with the record).
+- Any animation/bake/loop claim carries a **twin-run hash that came out byte-identical** (worked example of record: `codeanim-trial/`, 204/204 artefacts byte-identical across twin runs, hashes shipped with the record).
 - Bakes sample a curve to a fixed-step frame table; after the bake, playback is a table lookup, identical everywhere.
 - Refusal paths are first-class tests: an affordance that must refuse, refuses with a typed error, and a test says so.
+
+## Guardrails
+
+- **Preconditions:** the work is inside the NTRanch/Hands-On tree, and SPEC.md §7.4 (the repo file) has been read — it stays the source of truth over this summary.
+- **Forbidden:** skipping a gate for speed, stripping assertions from a build that ships, silent fallbacks or swallowed errors, stringly-typed errors, and reporting a gate as passed when it was not run.
+- **Stop conditions:** a gate cannot run in the current environment — stop and report the gate as unrun with the reason; a claim never stands on an unrun gate.
+- **Owner-escalation:** changing SPEC 7.4 itself, or waiving one of its rules for a change, is the Owner's act, never a local edit.
+
+## Outputs
+
+Code changes inside the Hands-On tree, in the repo's existing layout, plus a gate report naming the actuals as run: `cargo test`, `cargo clippy --all-targets -- -D warnings`, and `cargo fmt --check` results, and — for any animation or bake claim — the named seed and the twin-run hash. Verification: the gates themselves, re-run and reported with their real numbers. Failure output: the failing gate's own output or the typed refusal, reported as run — never a summary claim without the run behind it.

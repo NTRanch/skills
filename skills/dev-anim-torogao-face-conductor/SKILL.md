@@ -1,6 +1,6 @@
 ---
 name: dev-anim-torogao-face-conductor
-description: "Use torogao's dual-track facial conductor (crate torogao-face-conductor) for character faces in the estate NSFW engine: phoneme and emotion tracks with independent set/update/cache semantics, the atomic set_phoneme_and_emotion combined set, clip-form and frame-form authoring, shape-manager channel values, dedicated eye keys and EyeControl plus a blink track, PhonemeMarkers carrying dialogue timing, and deterministic baked facial sequences (torogao-face-bake/1) reproduced by a BakedPlayer. Use when torogao face work needs coupled phoneme+emotion control, blink/eye channels, dialogue-timed phoneme markers, or a baked face artefact. Trigger keywords: torogao-face-conductor, face conductor, miHoYoEmotion, set_phoneme_and_emotion, PhonemeMarker, EyeControl, blink track, bake_sequence, BakedPlayer, torogao-face-bake."
+description: "Use torogao's dual-track facial conductor (crate torogao-face-conductor) for character faces in the estate NSFW engine: phoneme and emotion tracks with independent set/update/cache semantics, the atomic set_phoneme_and_emotion combined set, clip-form and frame-form authoring, shape-manager channel values, dedicated eye keys and EyeControl plus a blink track, PhonemeMarkers carrying dialogue timing, and deterministic baked facial sequences (torogao-face-bake/1) reproduced by a BakedPlayer. Use when torogao face work needs coupled phoneme+emotion control, blink/eye channels, dialogue-timed phoneme markers, or a baked face artefact. Trigger keywords: torogao-face-conductor, face conductor, miHoYoEmotion, set_phoneme_and_emotion, PhonemeMarker, EyeControl, blink track, bake_sequence, BakedPlayer, torogao-face-bake.Not for phoneme-to-shape mapping data, which lives in torogao-viseme, not here."
 license: Apache-2.0
 compatibility: >
   Requires the torogao tree (primo ~/.GH/NTRanch/torogao, main at or
@@ -50,6 +50,13 @@ Registry: SK-0719.
 ## Output Contract
 
 Face work you produce must: resolve phonemes through torogao-viseme's governed map, drive phoneme and emotion as two tracks with explicit set/update choices, make combined changes only through the atomic set, carry eyes/blinks/markers as conductor channels, and freeze results as torogao-face-bake/1 artefacts with twin-bake byte-identity — or it is not done.
+
+## Guardrails
+
+- **Preconditions:** the torogao tree at the compatibility floor above, buildable with the estate Rust toolchain; the full guide in `references/` is read before the crate surface is used.
+- **Forbidden:** inventing a conductor-side phoneme-to-shape mapping, or writing the two tracks sequentially by hand where the atomic set applies.
+- **Stop conditions:** the work needs a surface the guide marks NOT-YET-COVERED, or a named bound would be exceeded — stop, name the gap, and re-scope; do not improvise around a named refusal.
+- **Owner-escalation:** raising a contract bound, changing the set/update cache semantics of the two tracks, or claiming a NOT-YET-COVERED capability is the Owner's act, never a local edit.
 
 ## Review Checklist
 

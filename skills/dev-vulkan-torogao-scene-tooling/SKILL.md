@@ -1,6 +1,6 @@
 ---
 name: dev-vulkan-torogao-scene-tooling
-description: "Build or review Vulkan scene tooling for torogao, the estate NSFW engine: render-graph construction for torogao-render3d, descriptor strategy, pipeline acquisition under the frozen-spec law, GPU-driven submission, streaming, and renderer-side asset conditioning. Use when torogao work needs a render graph or pass structure, a binding-model decision (descriptor sets, push descriptors, descriptor buffers, descriptor heap), indirect draws or GPU culling, mesh shaders, scene or texture streaming, lightmap UV conditioning for AO bakes, decoded-video frames entering the render graph, offline frozen-spec frame rendering, or renderer profiling. Covers the descriptor ladder on Vulkan 1.4-era facts and graph-derived barriers. Trigger keywords: torogao render graph, render3d scene, descriptor heap, push descriptors, indirect draw, mesh shader, host image copy, lightmap UV, frozen spec render, RenderDoc."
+description: "Build or review Vulkan scene tooling for torogao, the estate NSFW engine: render-graph construction for torogao-render3d, descriptor strategy, pipeline acquisition under the frozen-spec law, GPU-driven submission, streaming, and renderer-side asset conditioning. Use when torogao work needs a render graph or pass structure, a binding-model decision (descriptor sets, push descriptors, descriptor buffers, descriptor heap), indirect draws or GPU culling, mesh shaders, scene or texture streaming, lightmap UV conditioning for AO bakes, decoded-video frames entering the render graph, offline frozen-spec frame rendering, or renderer profiling. Covers the descriptor ladder on Vulkan 1.4-era facts and graph-derived barriers. Trigger keywords: torogao render graph, render3d scene, descriptor heap, push descriptors, indirect draw, mesh shader, host image copy, lightmap UV, frozen spec render, RenderDoc.Not for compute-kernel placement, which the torogao compute skill governs."
 license: Apache-2.0
 compatibility: >
   Requires the estate Vulkan toolchain on primo (Vulkan SDK 1.4.370
@@ -130,6 +130,13 @@ pipeline strategy per generation; condition assets at import
 with by-name refusals (lightmap UVs included); stream
 inside a named budget; and route frozen-spec renders
 through the same graph — or it is not done.
+
+## Guardrails
+
+- **Preconditions:** the torogao tree at the compatibility floor above, buildable with the estate Rust toolchain; the full guide in `references/` is read before the crate surface is used.
+- **Forbidden:** inserting a barrier the graph did not derive, or letting a tooling change move a pixel without moving the spec hash.
+- **Stop conditions:** the work needs a surface the guide marks NOT-YET-COVERED, or a named bound would be exceeded — stop, name the gap, and re-scope; do not improvise around a named refusal.
+- **Owner-escalation:** raising a contract bound, changing the one-rung-per-generation descriptor rule and the recorded pipeline strategy, or claiming a NOT-YET-COVERED capability is the Owner's act, never a local edit.
 
 ## Review Checklist
 

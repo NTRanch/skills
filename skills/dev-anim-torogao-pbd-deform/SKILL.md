@@ -1,6 +1,6 @@
 ---
 name: dev-anim-torogao-pbd-deform
-description: "Use torogao's PBD deformation core (crate torogao-pbd-deform) for deformable meshes in the estate NSFW engine: generated ribbon and rectangle meshes with UV controls, a deterministic fixed-step Solver running the six named constraint classes (Distance, Fix, Volume, AngleLimit, AngleMotor, Joint) in declaration order, sphere/capsule/box primitive colliders, the bone handoff from solved particles, and freeze/bake with twin-run byte-identity. Use when torogao work needs cloth-class or ribbon deformation, a PBD constraint set, primitive-collider deformation, or a baked deformation artefact. Trigger keywords: torogao-pbd-deform, PBD, position based dynamics, generate_ribbon, generate_rectangle, Constraint::Volume, AngleMotor, bone_handoff, Solver::bake, PBDDeform."
+description: "Use torogao's PBD deformation core (crate torogao-pbd-deform) for deformable meshes in the estate NSFW engine: generated ribbon and rectangle meshes with UV controls, a deterministic fixed-step Solver running the six named constraint classes (Distance, Fix, Volume, AngleLimit, AngleMotor, Joint) in declaration order, sphere/capsule/box primitive colliders, the bone handoff from solved particles, and freeze/bake with twin-run byte-identity. Use when torogao work needs cloth-class or ribbon deformation, a PBD constraint set, primitive-collider deformation, or a baked deformation artefact. Trigger keywords: torogao-pbd-deform, PBD, position based dynamics, generate_ribbon, generate_rectangle, Constraint::Volume, AngleMotor, bone_handoff, Solver::bake, PBDDeform.Not for garment-class or mesh-mesh collision, which this crate does not cover."
 license: Apache-2.0
 compatibility: >
   Requires the torogao tree (primo ~/.GH/NTRanch/torogao, main at or
@@ -50,6 +50,13 @@ Registry: SK-0720.
 ## Output Contract
 
 PBD work you produce must: generate meshes through the crate's ribbon/rectangle generators, declare its full constraint set in an explicit order over the six named classes, collide only against the three primitive colliders, step at a fixed step and iteration count, hand off through bone_handoff, prove bakes by twin-run byte-identity, and name the single-point Volume simplification wherever volume behaviour is described — or it is not done.
+
+## Guardrails
+
+- **Preconditions:** the torogao tree at the compatibility floor above, buildable with the estate Rust toolchain; the full guide in `references/` is read before the crate surface is used.
+- **Forbidden:** pre-clamping inputs to sneak past construction validation, or describing the single-point Volume correction as full volume preservation.
+- **Stop conditions:** the work needs a surface the guide marks NOT-YET-COVERED, or a named bound would be exceeded — stop, name the gap, and re-scope; do not improvise around a named refusal.
+- **Owner-escalation:** raising a contract bound, changing the constraint declaration order, which is solve order and therefore semantics, or claiming a NOT-YET-COVERED capability is the Owner's act, never a local edit.
 
 ## Review Checklist
 

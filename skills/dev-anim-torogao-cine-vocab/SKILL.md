@@ -1,6 +1,6 @@
 ---
 name: dev-anim-torogao-cine-vocab
-description: "Use torogao's cinematic vocabulary (crate torogao-cine-vocab) for cinematic work in the estate NSFW engine: the six-kind timeline track catalogue (animation-override, look-at, dialogue, audio, material-record, texture-sheet) with typed ClipPayloads, the camera-sequence model (CameraSequence shots and timed events, CameraCollection, CameraComposite), the StateEvent vocabulary (look-at IK, time slow, input, motion blur, HUD, black curtain), and TimeTrack freeze/slow spans with deterministic time_scale_at evaluation. Use when torogao cinematic work needs sequencer track types, camera sequences as data, state events, or keyable time manipulation. Trigger keywords: torogao-cine-vocab, TrackKind, ClipPayload, CameraSequence, CameraComposite, StateEvent, TimeTrack, time_scale_at, MoleMole Timeline, PipelineCamera."
+description: "Use torogao's cinematic vocabulary (crate torogao-cine-vocab) for cinematic work in the estate NSFW engine: the six-kind timeline track catalogue (animation-override, look-at, dialogue, audio, material-record, texture-sheet) with typed ClipPayloads, the camera-sequence model (CameraSequence shots and timed events, CameraCollection, CameraComposite), the StateEvent vocabulary (look-at IK, time slow, input, motion blur, HUD, black curtain), and TimeTrack freeze/slow spans with deterministic time_scale_at evaluation. Use when torogao cinematic work needs sequencer track types, camera sequences as data, state events, or keyable time manipulation. Trigger keywords: torogao-cine-vocab, TrackKind, ClipPayload, CameraSequence, CameraComposite, StateEvent, TimeTrack, time_scale_at, MoleMole Timeline, PipelineCamera.Not for scene-systems or ECS work, and not for recorder capture semantics."
 license: Apache-2.0
 compatibility: >
   Requires the torogao tree (primo ~/.GH/NTRanch/torogao, main at or
@@ -49,6 +49,13 @@ Registry: SK-0717.
 ## Output Contract
 
 Cinematic work you produce must: build tracks only from the six TrackKinds with their own typed payloads, author camera work as CameraSequences resolved through collections and composites, express every engine-state change as a validated StateEvent, and evaluate time effects through TimeTrack's product law with freeze at exactly 0.0 — or it is not done.
+
+## Guardrails
+
+- **Preconditions:** the torogao tree at the compatibility floor above, buildable with the estate Rust toolchain; the full guide in `references/` is read before the crate surface is used.
+- **Forbidden:** giving a CineClip a ClipPayload variant that does not belong to its TrackKind, or changing engine state outside a typed StateEvent.
+- **Stop conditions:** the work needs a surface the guide marks NOT-YET-COVERED, or a named bound would be exceeded — stop, name the gap, and re-scope; do not improvise around a named refusal.
+- **Owner-escalation:** raising a contract bound, changing the time law (product of covering spans; Freeze contributes exactly 0.0), or claiming a NOT-YET-COVERED capability is the Owner's act, never a local edit.
 
 ## Review Checklist
 

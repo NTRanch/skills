@@ -1,6 +1,6 @@
 ---
 name: dev-anim-torogao-batch-sampler
-description: "Use torogao's batch curve sampler (crate torogao-batch-sampler) for data-oriented animation in the estate NSFW engine: registering clips by name in a ClipRegistry, flat index/parent Skeleton arrays, curves addressed by generic CurveId over (bone, component) lanes, weighted multi-clip sample_batch sampling, Pose::to_bytes canonical pose bytes, and the Animage-shaped AnimageComponent contract (typed ControlParam in, last-frame pose in, posed bones out). Use when torogao animation work needs batch sampling, clip blending inputs for the Phase 1 blending core, curve-ID addressing, or a deterministic pose artefact. Trigger keywords: torogao-batch-sampler, batch sampler, ClipRegistry, CurveId, sample_batch, AnimageComponent, ControlParam, Pose::to_bytes, NapAnimator, Animage."
+description: "Use torogao's batch curve sampler (crate torogao-batch-sampler) for data-oriented animation in the estate NSFW engine: registering clips by name in a ClipRegistry, flat index/parent Skeleton arrays, curves addressed by generic CurveId over (bone, component) lanes, weighted multi-clip sample_batch sampling, Pose::to_bytes canonical pose bytes, and the Animage-shaped AnimageComponent contract (typed ControlParam in, last-frame pose in, posed bones out). Use when torogao animation work needs batch sampling, clip blending inputs for the Phase 1 blending core, curve-ID addressing, or a deterministic pose artefact. Trigger keywords: torogao-batch-sampler, batch sampler, ClipRegistry, CurveId, sample_batch, AnimageComponent, ControlParam, Pose::to_bytes, NapAnimator, Animage.Not for graph or state-machine animation runtime work, which this crate does not provide."
 license: Apache-2.0
 compatibility: >
   Requires the torogao tree (primo ~/.GH/NTRanch/torogao, main at or
@@ -49,6 +49,13 @@ Registry: SK-0716.
 ## Output Contract
 
 Sampler work you produce must: register clips by name in a ClipRegistry over a validated flat Skeleton, address curves by CurveId over the ten Component lanes, sample through sample_clip/sample_batch under the named blend law, surface every SamplerError by name, and — wherever a pose becomes an artefact — carry Pose::to_bytes twin-run byte-identity evidence, or it is not done.
+
+## Guardrails
+
+- **Preconditions:** the torogao tree at the compatibility floor above, buildable with the estate Rust toolchain; the full guide in `references/` is read before the crate surface is used.
+- **Forbidden:** registering or sampling against an unvalidated Skeleton, or addressing curves by property-path strings.
+- **Stop conditions:** the work needs a surface the guide marks NOT-YET-COVERED, or a named bound would be exceeded — stop, name the gap, and re-scope; do not improvise around a named refusal.
+- **Owner-escalation:** raising a contract bound, changing the blend law (weighted lane mean, identity fill below total weight 1.0, sign-aligned normalised quaternion sum), or claiming a NOT-YET-COVERED capability is the Owner's act, never a local edit.
 
 ## Review Checklist
 

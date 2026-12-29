@@ -1,6 +1,6 @@
 ---
 name: dev-vulkan-torogao-compute-simulation
-description: "Build or review Vulkan compute and simulation pipelines for torogao, the estate NSFW engine: the torogao-render3d compute line — ray-query contact AO and AO bakes, cloth and soft-body simulation, hair and spring secondary motion, particle and fluid scene work, and compute feeding frozen-spec renders. Use when torogao work needs a compute shader, a simulation step, an estimator or bake kernel, a deterministic GPU reduction, async queue placement, or the Vulkan Video decode position for a new codec. Covers dispatch contracts on Vulkan 1.4-era limits, scalar block layout, timeline-semaphore double buffering, fixed-timestep simulation, and CPU-reference twin gates in the landed B1/B3 shape. Trigger keywords: torogao compute, render3d, contact AO, AO bake, cloth sim, soft body, vkCmdDispatch, timeline semaphore, subgroup, VP9 decode, AV1 decode."
+description: "Build or review Vulkan compute and simulation pipelines for torogao, the estate NSFW engine: the torogao-render3d compute line — ray-query contact AO and AO bakes, cloth and soft-body simulation, hair and spring secondary motion, particle and fluid scene work, and compute feeding frozen-spec renders. Use when torogao work needs a compute shader, a simulation step, an estimator or bake kernel, a deterministic GPU reduction, async queue placement, or the Vulkan Video decode position for a new codec. Covers dispatch contracts on Vulkan 1.4-era limits, scalar block layout, timeline-semaphore double buffering, fixed-timestep simulation, and CPU-reference twin gates in the landed B1/B3 shape. Trigger keywords: torogao compute, render3d, contact AO, AO bake, cloth sim, soft body, vkCmdDispatch, timeline semaphore, subgroup, VP9 decode, AV1 decode.Not for fragment-shader or code-form questions, which the Tiger Style Vulkan skill governs."
 license: Apache-2.0
 compatibility: >
   Requires the estate Vulkan toolchain on primo (Vulkan SDK 1.4.370
@@ -126,6 +126,13 @@ estimator shape (f64 shared tables, planted control, twin
 proof, baseline-identity with the feature off), name every
 atomic with its determinism story, and record hashes with
 device + driver — or it is not done.
+
+## Guardrails
+
+- **Preconditions:** the torogao tree at the compatibility floor above, buildable with the estate Rust toolchain; the full guide in `references/` is read before the crate surface is used.
+- **Forbidden:** feeding a gated result from bare atomic float accumulation, or silently clamping a blown-up simulation step.
+- **Stop conditions:** the work needs a surface the guide marks NOT-YET-COVERED, or a named bound would be exceeded — stop, name the gap, and re-scope; do not improvise around a named refusal.
+- **Owner-escalation:** raising a contract bound, changing the landed estimator shape (f64 shared tables, planted control, twin proof), or claiming a NOT-YET-COVERED capability is the Owner's act, never a local edit.
 
 ## Review Checklist
 
