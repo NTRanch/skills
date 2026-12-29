@@ -1,0 +1,1 @@
+User pull note: GGUF obtained from a timdedid repo mirror; a third-party scanner reportedly returned 'clean'. No gguf-radar scan has been run on the estate.

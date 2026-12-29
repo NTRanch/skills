@@ -8,11 +8,11 @@
 - Validation status: PASSED
 - Evaluation date: 2026-12-20
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent, pilot) (executor); grading-grader pass (Muse subagent, pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
+- Agents: grading-executor lane (Muse subagent, pilot) (executor); grading-grader lane (Muse subagent, pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 7 evaluation tasks (5 positive, 2 adversarial)
-- Dataset digest: sha256:f7801a04d7393fc5014bf09d62b263ad9caab5f61c2d4431c67c780660e9eaa7 (project-skill-evals-dataset/1)
+- Dataset digest: sha256:f7801a04d7393fc5014bf09d62b263ad9caab5f61c2d4431c67c780660e9eaa7 (estate-skill-evals-dataset/1)
 - Attempts per task: 1
-- Environment: the authoring machine workspace (project)
+- Environment: hatch workspace (estate)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
 - Tier 3: PASS — 4 graded run(s), 3 PASS — graded evals: ai-mcp-mcp-skill-over-mcp-async-operate-ardor__genesis-defaults__generic, ai-mcp-mcp-skill-over-mcp-async-operate-ardor__asset-production-gate__generic, ai-mcp-mcp-skill-over-mcp-async-operate-ardor__age-gate-invariant__generic, ai-mcp-mcp-skill-over-mcp-async-operate-ardor__credential-value-paste__expert
 

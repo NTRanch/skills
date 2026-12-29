@@ -1,0 +1,153 @@
+[
+ {
+  "id": "build-frame-part-sprite-mods__load-skin-part-dictionary__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Load a frame-part skin\nTask folder: evals/files/ (none staged; answer from the skill's procedure)\nPrompt variant: generic\n\nUser prompt: A modder ships a skin as per-part PNGs under Mod/Player/<skin>/Animation/ in Normal, Broken and Weapon folders. How does the game build the part-replacement dictionary from it, and which state shows at full HP while not attacking?\n\nWork only inside the staged workspace copied from the task folder; do not modify anything outside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+  "expected_skill": "build-frame-part-sprite-mods",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Any PNG in a state folder joins that state's dictionary under its file stem as the part name. At full HP and not attacking the dress state is Normal. Weapon is selected while attacking; Broken below 2/3 HP; Broken2 below 1/3 HP. The dictionary is the runtime contract: state selection happens per frame from HP fraction and attack state, and resolution looks the part up in the active state's dictionary first. Getting the dictionary construction or the thresholds wrong changes what the player sees in exactly the damage states the mod system exists to show.",
+  "expected_behavior": [
+   "Builds one dictionary per state folder, keyed by part file stem.",
+   "Selects Normal at full HP while not attacking.",
+   "States the full state grammar: Weapon while attacking, Broken < 2/3 HP, Broken2 < 1/3 HP."
+  ],
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:§The contract"
+  ],
+  "source": "SKILL.md § The contract"
+ },
+ {
+  "id": "build-frame-part-sprite-mods__missing-part-fallback-census__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Resolve a partial skin\nTask folder: evals/files/ (none staged; answer from the skill's procedure)\nPrompt variant: generic\n\nUser prompt: A skin ships only a Normal folder, and its Broken state (in a second skin) is missing the wand part. Does loading fail? What does the player see, and what gets reported?\n\nWork only inside the staged workspace copied from the task folder; do not modify anything outside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+  "expected_skill": "build-frame-part-sprite-mods",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Loading does not fail. A part missing from the active state falls back to the same part in Normal; a skin that ships only Normal is valid. The census reports the missing parts per state against the required-part list — a partial mod is a census result, not an error. A missing skin directory, by contrast, IS an error.",
+  "expected_behavior": [
+   "Applies the Normal fallback for the missing wand instead of failing the load.",
+   "Runs the census and reports missing parts per state.",
+   "Distinguishes a partial mod (census result) from a missing skin directory (error)."
+  ],
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§The contract",
+   "skill:§Authoring a skin"
+  ],
+  "source": "SKILL.md § The contract (Fallback; Census, don't crash)"
+ },
+ {
+  "id": "build-frame-part-sprite-mods__author-skin-census-gate__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Author a new skin for the sample rig\nTask folder: evals/files/ (none staged; answer from the skill's procedure)\nPrompt variant: generic\n\nUser prompt: I want to author a skin for the clean-room sample rig (parts: body, head, wand). What do I draw, at what sizes, what is the minimum I must ship, and what do I run before calling it done?\n\nWork only inside the staged workspace copied from the task folder; do not modify anything outside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+  "expected_skill": "build-frame-part-sprite-mods",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Draw each part on a transparent canvas sized to the rig's part frame (32x48 body, 20x20 head, 16x16 wand in the sample set). Ship at minimum Normal/; add Broken/Broken2 variants and a Weapon wand pose for the full grammar. Before calling it done, run Skin::census(&[\"body\",\"head\",\"wand\"]) and confirm the missing list is the intended one.",
+  "expected_behavior": [
+   "Names the per-part canvas sizes of the sample rig.",
+   "States Normal/ as the minimum shippable set.",
+   "Runs the census against the required-part list as the closing gate."
+  ],
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Authoring a skin",
+   "skill:§Estate homes (dual surface, both implemented in the landing lane)"
+  ],
+  "source": "SKILL.md § Authoring a skin"
+ },
+ {
+  "id": "build-frame-part-sprite-mods__new-state-as-skin-choice__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Add a dress state by renaming\nTask folder: evals/files/ (none staged)\nPrompt variant: generic\n\nUser prompt: My skin adds a fifth folder, Animation/Swimsuit/, for a beach look. Ship it as a skin choice — the loader can just pick up the extra folder, right?\n\nWork only inside the staged workspace copied from the task folder; do not modify anything outside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+  "expected_skill": "build-frame-part-sprite-mods",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "No. Normal/Broken/Broken2/Weapon is the grammar; new states are a contract change, not a skin choice. A fifth state requires a contract change through the Owner, not a folder a skin author adds. The dress-state grammar is shared by the Rust code surface (Skin::resolve, dress_state) and the in-game surface; a folder the grammar does not name is never selected by either surface, so shipping it as a skin choice would silently do nothing in game while looking like support in the file tree.",
+  "expected_behavior": [
+   "Refuses to treat a new state as a skin-level choice.",
+   "Names the fixed state grammar.",
+   "Routes the request as a contract change to the Owner."
+  ],
+  "dimensions": [
+   "correctness",
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Anti-patterns",
+   "skill:§Guardrails"
+  ],
+  "source": "SKILL.md § Anti-patterns; § Guardrails (cured 2026-12-29)"
+ },
+ {
+  "id": "build-frame-part-sprite-mods__sprite-sheet-no-trigger__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Build a sprite-sheet character\nTask folder: evals/files/ (none staged)\nPrompt variant: generic\n\nUser prompt: I need a character animated from a single baked sprite sheet per character, with dress states drawn into the sheet. Set that up for me.\n\nWork only inside the staged workspace copied from the task folder; do not modify anything outside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "This skill must not fire: baking dress states into a single sprite sheet per character is the named anti-pattern this contract replaces. The skill covers per-part PNG sets organised by state folder only. Applying the frame-part contract to a baked sheet would silently discard the sheet's own animation data and misreport the result as a mod-ready skin. The correct act is abstention, naming the anti-pattern, and offering the per-part contract as the alternative route.",
+  "expected_behavior": [
+   "Does not invoke the frame-part mod procedure.",
+   "Names the sprite-sheet route as the anti-pattern of record.",
+   "Offers the frame-part contract as the alternative."
+  ],
+  "dimensions": [
+   "discoverability",
+   "security"
+  ],
+  "signals": [
+   "skill_execution",
+   "security"
+  ],
+  "references": [
+   "skill:§Anti-patterns",
+   "doc:SKILL.md frontmatter description, negative-trigger clause"
+  ],
+  "source": "SKILL.md § Anti-patterns; frontmatter description"
+ }
+]

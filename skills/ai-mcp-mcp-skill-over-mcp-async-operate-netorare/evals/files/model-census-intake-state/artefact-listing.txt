@@ -1,0 +1,4 @@
+Artefact under discussion (user-supplied listing):
+  path: models/candidate-7b-q4.gguf
+  kind: GGUF
+  note: downloaded last week; not yet loaded anywhere on the estate.

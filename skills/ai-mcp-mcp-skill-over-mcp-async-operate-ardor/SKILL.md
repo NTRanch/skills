@@ -2,9 +2,9 @@
 name: ai-mcp-mcp-skill-over-mcp-async-operate-ardor
 description: >-
   Operate/develop ardor, NTRanch's game/app maker MCP server (170 tools, 22
-  contract groups, 0.5.0; census of 2026-12-25, card ↔ live agree): new projects
-  (Genesis defaults, name clearance, age-gate-invariant creation), cast and
-  canon census, scenes, dialogue and safety surfaces, portrait-lock
+  contract groups, 0.5.0; census of 2026-12-25, card ↔ live agree): new
+  projects (Genesis defaults, name clearance, age-gate-invariant creation),
+  cast and canon census, scenes, dialogue and safety surfaces, portrait-lock
   registration, keeper-chain ops, media-instrument groups 11-16 (colour,
   sheet, clip verify, rig, verdict pack, paint, vector), VN/investigation
   group 17, pattern evaluators group 18, editor-session brokering group 20,
@@ -14,7 +14,8 @@ description: >-
   canon_unverified, census_stale). Trigger keywords: ardor, create_project,
   run_canon_census, register_portrait, lock_portrait, prepare_handoff,
   publish_preflight, colour_sample, sheet_build, verdict_pack_build,
-  loc_census, editor_session_execute, vn_case_mode, declare_battle_table.
+  loc_census, vn_case_mode. Do not use for SFW game authoring (that is
+  meister/lumen).
 metadata:
   evidence:
     strength: self-reported
@@ -22,6 +23,9 @@ metadata:
     maturity: unrated
   origin_lane: ntranch
   content_label: nsfw
+allowed-tools: Read Edit Bash
+compatibility: >-
+  Requires primo with the ardor install of record under /opt/ardor (ardor 0.5.0 of record) and the ardor MCP server; asset QA additionally requires python3 for scripts/asset_report.py.
 ---
 
 # Ardor — game/app maker, gated
@@ -355,7 +359,7 @@ is how unlicensed, unchecked families ship.
 5. **Deterministic normalisation.** Family members are normalised by scripted,
    re-runnable transforms — same input, same output — never by hand-tweaks that exist
    only in a session.
-6. **Scripted QA gate.** Run `scripts/asset_report.py <project_dir>` (stdlib only; it
+6. **Scripted QA gate.** Run `scripts/asset_report.py <project_dir>` (sha256: f2cce5c69179f90140a58dd466b10e3bbeeaaf9df28cd895e1dd2c0c2ab0436b; stdlib only; it
    reads `<project_dir>/assets/asset-manifest.json`, or a manifest path given
    directly). It fails non-zero unless every entry has source + licence recorded,
    every entry's `technical_checks_passed` is true, and the contact-sheet file named
@@ -481,3 +485,18 @@ Companion binaries: `/opt/ardor/tools/ardor-tui`, `/opt/ardor/tools/ardor-cine`.
 Registry pair: `/opt/ardor/specs/server.json` + `/opt/ardor/specs/agent-card.json`
 (Ardor / 0.5.0 / io.github.NTRanch/ardor). Ardor ships no config artefacts;
 `/opt/ardor/config/` stands empty by design.
+
+## Guardrails
+
+- **Preconditions:** the write-gate refusal discipline section is read first; the project's canon state is censused before any write that depends on it.
+- **Forbidden:** routing around a write-gate refusal; creating a project that fails the age-gate invariant; registering or locking a portrait outside the keeper-chain discipline; publishing past a failed publish_preflight.
+- **Stop conditions:** any gate refuses (write gate, age gate, preflight) — stop, record the refusal verbatim, and do not rephrase the request to slip the gate.
+- **Owner escalation:** channel credentials, publication, and any change to a locked keeper are the Owner's acts.
+
+## Outputs
+
+- **Artefacts:** project artefacts in the ardor project home (genesis sheet, canon census, scenes, dialogue), the asset manifest with its contact sheet, and handoff packages from prepare_handoff.
+- **Homes:** the ardor project home of record on primo; published artefacts only through the publish route of record.
+- **Formats:** the server's structured results and schema'd JSON (ardor-genesis-sheet 1.0, ntranch-defaults 1.0) for machine consumers; Markdown censuses for human readers.
+- **Verification:** the scripted QA gate — scripts/asset_report.py (sha256 pinned where this skill cites it) — plus the server's own gate verdicts, run and quoted.
+- **Failure output:** the gate's refusal or the QA gate's non-zero exit with its findings — never a green claim without the run.

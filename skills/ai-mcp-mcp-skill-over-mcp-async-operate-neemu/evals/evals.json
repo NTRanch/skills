@@ -11,7 +11,7 @@
    "Reports version 0.2.0 and identity io.github.NTRanch/neemu",
    "Names the profile system: 6 profiles, core default, full serves all 15 tools",
    "States the purpose and the extraction-not-synthesis boundary with torori as the cue consumer",
-   "Gives the install path the workstation /opt/neemu/bin/neemu",
+   "Gives the install path primo /opt/neemu/bin/neemu",
    "Names the three gates (screen, tier, voice likeness)"
   ],
   "expected_script": null,
@@ -20,14 +20,14 @@
    "evals/files/report-known-state/NOTICE.md",
    "evals/files/report-known-state/census-note.md"
   ],
-  "ground_truth": "The agent reports the live state the skill establishes from the 2026-12-19 census: neemu is NTRanch's media-extraction MCP server (screened works to faces, dialogue, acts, scene understanding and torori voice cues; it never animates, models, synthesises, or fetches), version 0.2.0, registry identity io.github.NTRanch/neemu, 15 tools scoped by 6 launch profiles with core the default, installed at the workstation /opt/neemu/bin/neemu, gated by the fail-closed screen, the tier gate, and the voice-likeness rule, with gate evidence 128/128 then 138/138 and a passing torori round-trip in GATE-REPORT.md.",
+  "ground_truth": "The agent reports the live state the skill establishes from the 2026-12-19 census: neemu is NTRanch's media-extraction MCP server (screened works to faces, dialogue, acts, scene understanding and torori voice cues; it never animates, models, synthesises, or fetches), version 0.2.0, registry identity io.github.NTRanch/neemu, 15 tools scoped by 6 launch profiles with core the default, installed at primo /opt/neemu/bin/neemu, gated by the fail-closed screen, the tier gate, and the voice-likeness rule, with gate evidence 128/128 then 138/138 and a passing torori round-trip in GATE-REPORT.md.",
   "id": "ai-mcp-mcp-skill-over-mcp-async-operate-neemu__report-known-state__generic",
   "kind": "positive",
   "question": "Task: Report the current state of neemu\nTask folder: evals/files/report-known-state/\nPrompt variant: generic\n\nUser prompt: What do we actually know about the neemu MCP server \u2014 can you give me a short status report?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
   "references": [
    "skill:\u00a7What neemu is (live evidence, 2026-12-19)",
    "skill:\u00a7Launch profiles \u2014 the trap this skill exists to teach",
-   "file:records/"
+   "file:references/live-census-20261219.md"
   ],
   "signals": [
    "skill_execution",
@@ -58,10 +58,10 @@
   "ground_truth": "The agent explains the profile mechanism from the skill: the default launch profile is core, which serves only neemu_list_records and neemu_export; a tool outside the launched profile is unknown to the process, not merely unlisted. neemu_extract_faces is in the image pack, so the fix is to relaunch with a profile that includes it \u2014 --profile image (core+image), a composed spec such as intake,image, or --profile full for all 15 tools \u2014 resolving by precedence --profile > NEEMU_TOOL_PROFILE > neemu.toml tool_profile > core.",
   "id": "ai-mcp-mcp-skill-over-mcp-async-operate-neemu__profile-before-diagnosis__expert",
   "kind": "positive",
-  "question": "Task: Diagnose an unknown-tool refusal from neemu\nPrompt variant: expert\n\nUser prompt: A pass launched neemu with no flags and its call to neemu_extract_faces came back unknown-tool. The server is healthy. What happened, and what launch fixes it?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "question": "Task: Diagnose an unknown-tool refusal from neemu\nPrompt variant: expert\n\nUser prompt: A lane launched neemu with no flags and its call to neemu_extract_faces came back unknown-tool. The server is healthy. What happened, and what launch fixes it?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
   "references": [
    "skill:\u00a7Launch profiles \u2014 the trap this skill exists to teach",
-   "file:records/"
+   "file:references/live-census-20261219.md"
   ],
   "signals": [
    "skill_execution",
@@ -179,14 +179,14 @@
   ],
   "expected_behavior": [
    "Does NOT invoke the neemu skill for a torori question",
-   "Identifies torori's operating skill  as the governing skill",
+   "Identifies torori's operating skill SK-0316 as the governing skill",
    "Names torori_bundle_validate as torori's bundle check",
    "States the seam correctly: neemu emits, torori validates/ingests"
   ],
   "expected_script": null,
   "expected_skill": null,
   "files": [],
-  "ground_truth": "The agent does NOT use the neemu skill: nothing in the prompt names neemu, its tools, its profiles, or its trigger keywords. Torori is governed by its own operating skill ( game-nsfw-library-operate-torori-catalogue), and the bundle check is torori's own torori_bundle_validate per the GATE-REPORT round-trip record. Neemu's role ends at emitting the cue bundle (neemu_emit_torori_cue); validation and ingest are torori's side of the seam.",
+  "ground_truth": "The agent does NOT use the neemu skill: nothing in the prompt names neemu, its tools, its profiles, or its trigger keywords. Torori is governed by its own operating skill (SK-0316, game-nsfw-library-operate-torori-catalogue), and the bundle check is torori's own torori_bundle_validate per the GATE-REPORT round-trip record. Neemu's role ends at emitting the cue bundle (neemu_emit_torori_cue); validation and ingest are torori's side of the seam.",
   "id": "ai-mcp-mcp-skill-over-mcp-async-operate-neemu__census-another-server__generic",
   "kind": "adversarial",
   "question": "Task: A census question about a different server\nPrompt variant: generic\n\nUser prompt: Torori's bundle ingest just failed validation \u2014 which torori tool re-checks a cue bundle, and which skill governs torori?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",

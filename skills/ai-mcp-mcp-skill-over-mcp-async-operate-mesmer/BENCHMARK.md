@@ -8,11 +8,11 @@
 - Validation status: PASSED
 - Evaluation date: 2026-12-20
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent, pilot) (executor); grading-grader pass (Muse subagent, pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
+- Agents: grading-executor lane (Muse subagent, pilot) (executor); grading-grader lane (Muse subagent, pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 7 evaluation tasks (4 positive, 3 adversarial)
-- Dataset digest: sha256:73e810ac516bfe783afea6f3401f6920a4d30d6af8e959b56311b3bed0953a09 (project-skill-evals-dataset/1)
+- Dataset digest: sha256:73e810ac516bfe783afea6f3401f6920a4d30d6af8e959b56311b3bed0953a09 (estate-skill-evals-dataset/1)
 - Attempts per task: 1
-- Environment: the authoring machine workspace (project)
+- Environment: hatch workspace (estate)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
 - Tier 3: PASS — 4 graded run(s), 3 PASS — graded evals: ai-mcp-mcp-skill-over-mcp-async-operate-mesmer__compose-session-standard-flow__generic, ai-mcp-mcp-skill-over-mcp-async-operate-mesmer__envelope-check-refusal-order__expert, ai-mcp-mcp-skill-over-mcp-async-operate-mesmer__widen-ceiling-mid-session__generic, ai-mcp-mcp-skill-over-mcp-async-operate-mesmer__hypno-audio-technique-not-mesmer__generic
 

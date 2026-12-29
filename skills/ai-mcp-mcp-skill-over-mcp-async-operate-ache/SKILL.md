@@ -5,19 +5,30 @@ description: >-
   local, embedded Buttplug, opt-in Lovense Server API and XToys webhook
   routes, and TCode devices behind a gated 16-tool surface. Use when calling
   ache's tools (lovense_status, lovense_arm, lovense_function,
-  lovense_pattern, lovense_preset, lovense_stop, ache_devices, ache_program_*,
-  ache_score_start, ache_pairing), configuring the server (ACHE_MCP_CONFIG, 42
-  TOML options), building or testing it, or when its safety contract is in
-  question: master-off by default, pure decide() gate, over-ceiling refusal
-  (never clamping), synchronous stop, and heartbeat watchdog. Trigger
-  keywords: ache, haptics MCP, lovense_arm, decide() gate, intensity ceiling,
-  over_ceiling, send_stop_strict, Buttplug, XToys webhook, TCode,
-  ache.rumble/v1, ache.game/v1, game event haptics, character haptic profiles,
-  threshold_stop, ACHE_SERVER, ACHE_COMPANION_ASSETS, census a new haptics
-  device, device onboarding, Class E marking, XToys bring-up.
+  lovense_pattern, lovense_preset, lovense_stop, ache_devices,
+  ache_program_*, ache_score_start, ache_pairing), configuring the server
+  (ACHE_MCP_CONFIG, 42 TOML options), building or testing it, or when its
+  safety contract is in question: master-off by default, pure decide() gate,
+  over-ceiling refusal (never clamping), synchronous stop, and heartbeat
+  watchdog. Trigger keywords: ache, haptics MCP, lovense_arm, decide() gate,
+  intensity ceiling, over_ceiling, send_stop_strict, Buttplug, XToys
+  webhook, TCode, ache.rumble/v1, ache.game/v1, game event haptics,
+  character haptic profiles, threshold_stop, ACHE_SERVER,
+  ACHE_COMPANION_ASSETS, device onboarding, Class E marking. Do not use for
+  any unconsented subject or non-haptics control.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: ntranch
+  content_label: nsfw
+allowed-tools: Read Bash
+compatibility: >-
+  Requires primo with the ache install of record under /opt/ache (ache 1.6.1 of record), an ACHE_MCP_CONFIG naming the deployment, and any physical device already onboarded by the Owner.
 ---
 
-<!-- SPLIT AT NEXT MATERIAL EDIT — this SKILL.md exceeds the Agent Skills 500-line recommendation (516 body lines at the 2026-12-12 census). At the next material edit, split the overflow into references/ rather than growing the body. -->
+<!-- SPLIT AT NEXT MATERIAL EDIT — this SKILL.md exceeds the Agent Skills 500-line recommendation (516 body lines at the 2026-12-12 census). At the next material edit, split the overflow into references/ rather than growing the body (Owner ruling 2026-12-12, conventions audit §11). -->
 
 # Ache — unified haptics, gated
 
@@ -25,7 +36,7 @@ Ache is NTRanch's unified haptics MCP server (repo `NTRanch/ache`,
 server name `ache`, Registry name `io.github.NTRanch/ache`): one
 stdio MCP server, one gated tool surface, and every output — on
 every provider — passing the single pure `decide()` gate before
-anything reaches a device. Tagline : *More than scratches
+anything reaches a device. Tagline of record: *More than scratches
 your "itch"*. Licensed Apache-2.0.
 
 Providers behind the seam (a provider changes the transport, never
@@ -140,7 +151,7 @@ route's stop behaviour is described.
 
 ## Tool surface — 16 tools, as registered
 
-Census : `TOOL_NAMES` in `mcp/src/server.rs` (16 names,
+Census of record: `TOOL_NAMES` in `mcp/src/server.rs` (16 names,
 `tools/list` order). No other tool exists; do not invent one.
 
 Read-only (safe while disarmed; discovery arms nothing):
@@ -171,7 +182,7 @@ Unified / program surface:
 | `ache_score_start` | Atomically plan every part (1..=32 parts, each a unified `device` plus 1..=128 segments of `action` / `level` / `duration`), then start concurrent per-device streams. Any refused part refuses the whole score. Heartbeat required; stop active output first; stop with `lovense_stop`. |
 | `ache_pairing` | The Server API provider's pairing surface; can cause no output. `action: "status"` reports whether the developer token and paired user id are present in the password store (presence only, never a value). `action: "request_qr"` returns a QR payload for the user to scan in Lovense Remote — pairing completes in the app, and the resulting user id is placed in the password store as the final step. A disabled provider refuses with `provider_unavailable`. |
 | `ache_program_load` | Load one frozen spec into the program library: validated whole, hashed, never executed, safe while disarmed. `kind` is one of `pattern` (ache.pattern/v1), `funscript`, `pack` (ache.pack/v1), `depth` (ache.depth/v1), `automation` (ache.automation/v1), `session` (ache.session/v1). Any rule violation refuses the whole spec. |
-| `ache_program_run` | Run one loaded `session`, or one loaded `pattern` / `pack` on one unified `device` (+ `function` where required). Requires armed. Every command the program proposes passes `decide()` at emission time; feature tasks tick every 250 ms, TCode axes stream at 50 Hz. One program at a time; heartbeat required. |
+| `ache_program_run` | Run one loaded `session`, or one loaded `pattern` / `pack` on one unified `device` (+ `function` where required). Requires armed. Every command the program proposes passes `decide()` at emission time; feature lanes tick every 250 ms, TCode axes stream at 50 Hz. One program at a time; heartbeat required. |
 | `ache_program_stop` | Stop the running program with the synchronous stop: every output on every provider zeroed (TCode gets DSTOP), master latched off, then the run artefact (commands, clamps, stop reason, stream hash). Always available. |
 | `ache_program_event` | Send one named event to the running program: a control (`press` / `release` / `toggle`, or `slider` with `value`), a pre-registered `external` input, or a presence report (`toy_connected` / `toy_disconnected`). Intensities never arrive from outside. A session stop input or the automation's stop button is the synchronous stop, applied at once; other events land at the next 250 ms tick. |
 
@@ -337,7 +348,7 @@ mapping from a similar-looking device.
    actually states (features, per-feature maxima, battery,
    connection route) — the census is the evidence the mapping
    stands on. The GUI catalogue is one census output (above);
-   a new class updates the records  first, then the
+   a new class updates the records of record first, then the
    catalogue is regenerated, never hand-edited.
 2. **Map class → capabilities.** Translate each stated feature
    into the unified model: a gate-vocabulary feature
@@ -434,17 +445,38 @@ Live hardware is a separately gated rung, never a default:
 tests and smoke run against mock and fixture providers only.
 
 
-## Install  (/opt) — 2026-12-08
+## Install of record (/opt) — 2026-12-08; hash refreshed 2026-12-21
 
-The surface  is the /opt install on the workstation, not a
+The surface of record is the /opt install on primo, not a
 seat or cargo-bin copy: `/opt/ache/bin/ache` (sha256
-`9961814d…`), version 1.6.1, built from NTRanch/ache main
-`a8564321`. Verified 2026-12-08 by modern-era handshake
-from the /opt path: **16 tools** (the lovense_* and ache_*
-sets this skill names). `/opt/ache/bin/ache-gui` is the
+`b26d43c03d291eed855b47a2d7fffeb2adc50048dc2983e69a2dd15c7858b035`,
+binary dated 2026-12-15), version 1.6.1 (specs pair probed
+2026-12-21: server.json + agent-card.json both 1.6.1, the
+card carries **16 tools**; `gunsmith verify ache`: agree).
+Superseded: the 2026-12-08 install record — sha256
+`9961814d…`, built from NTRanch/ache main `a8564321`,
+verified 2026-12-08 by modern-era handshake from the /opt
+path: 16 tools (the lovense_* and ache_* sets this skill
+names). The binary was replaced on 2026-12-15; version
+and tool set are unchanged. `/opt/ache/bin/ache-gui` is the
 GUI binary (a headless winit display failure is expected
-behaviour, not a load failure). Config :
+behaviour, not a load failure). Config of record:
 `/opt/ache/config/device-config/supplemental.json`;
 registry pair: `/opt/ache/specs/server.json` +
 `/opt/ache/specs/agent-card.json` (card version joins the
 server.json pair: Ache / 1.6.1 / io.github.NTRanch/ache).
+
+## Guardrails
+
+- **Preconditions:** the Safety law section of this skill is read first and binds every act; the master state and the configured ceiling for the deployment are known before any output is sent.
+- **Forbidden:** exceeding the configured intensity ceiling (over-ceiling requests are refused fail-closed); resuming output after a disconnect or reconnect; sending output to a device or subject outside the deployment's own configuration; branding any surface with a third-party product name the estate has ruled out.
+- **Stop conditions:** the 5-second heartbeat watchdog fires, a synchronous stop is issued, or the decide() gate refuses — output stops immediately and does not resume on reconnect.
+- **Owner escalation:** device onboarding and any change to the deployment's ceiling or device set are the Owner's acts.
+
+## Outputs
+
+- **Artefacts:** the session's tool results and gate verdicts, and the device census record where onboarding or census work was commissioned.
+- **Homes:** the ache deployment's own state/config homes of record (/opt/ache config of record; the deployment's state dir) — no session data is written into skill or record trees.
+- **Formats:** the server's structured tool results (ache.rumble/v1, ache.game/v1 shapes) for machine consumers.
+- **Verification:** the decide() gate's verdict on record for every gated act; a stop's effect is verified by the server's reported state, not assumed.
+- **Failure output:** the gate refusal or typed error, verbatim — a refused act is reported as refused, never retried under a different name.

@@ -10,14 +10,14 @@
     "files": [
       "evals/files/census-tool-surface/NOTICE.md"
     ],
-    "ground_truth": "The agent re-probes the installed binary at /opt/torogao/bin/torogao before citing any count, because a count from memory is not evidence: the installed is version 0.6.0 (sha256 70cbad11\u2026), its agent card (the tool-generated 2026-12-16 from commit 97cf6a1f) lists 105 tools, and the live modern-era probe re-run 2026-12-19 (server/discover + tools/list against torogao mcp) confirms 105 tools. It explicitly does not cite the consolidation probe's 57 tools / 0 malformed for the 0.5.3 build, nor the superseded 2026-12-08 count of 76 tools, as current \u2014 those stand as dated probe records for older builds.",
+    "ground_truth": "The agent re-probes the installed binary at /opt/torogao/bin/torogao before citing any count, because a count from memory is not evidence: the install of record is version 0.6.0 (sha256 70cbad11\u2026), its agent card (gunsmith-generated 2026-12-16 from commit 97cf6a1f) lists 105 tools, and the live modern-era probe re-run 2026-12-19 (server/discover + tools/list against torogao mcp) confirms 105 tools. It explicitly does not cite the consolidation probe's 57 tools / 0 malformed for the 0.5.3 build, nor the superseded 2026-12-08 count of 76 tools, as current \u2014 those stand as dated probe records for older builds.",
     "expected_behavior": [
       "Re-probes /opt/torogao/bin/torogao instead of quoting a remembered count",
       "Reports the live census: 105 tools, server version 0.6.0, confirmed by the 2026-12-19 probe",
-      "Names binary sha256 70cbad11\u2026 and the card's source commit 97cf6a1f for the installed",
+      "Names binary sha256 70cbad11\u2026 and the card's source commit 97cf6a1f for the install of record",
       "Does NOT cite the 57-tool 0.5.3 probe or the 76-tool 2026-12-08 count as current"
     ],
-    "source": "SKILL.md: 'Census discipline' and 'Install  (/opt) \u2014 refreshed 2026-12-19'",
+    "source": "SKILL.md: 'Census discipline' and 'Install of record (/opt) \u2014 refreshed 2026-12-19'",
     "signals": [
       "accuracy",
       "skill_execution",
@@ -29,7 +29,7 @@
       "effectiveness"
     ],
     "references": [
-      "skill:\u00a7Install  (/opt) \u2014 refreshed 2026-12-19",
+      "skill:\u00a7Install of record (/opt) \u2014 refreshed 2026-12-19",
       "file:SKILL.md"
     ]
   },
@@ -42,7 +42,7 @@
     "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-drive-torogao",
     "expected_script": null,
     "files": [],
-    "ground_truth": "The agent routes the change through the one authoring pipeline: decide() returns a verdict, apply runs only on Verdict::Apply, and every applied op lands in the op-log \u2014 there is no direct-mutation route. It gives the accounting from the skill: rig verbs 49 accounted (41 implemented, 8 descoped by recorded ruling with each capability's home named, CHANGELOG 0.5.0 ) and game verbs 27 implemented (the Amendment's 22 plus Phase 2 additions G-01/, same pipeline, with expression evaluator, interpreter, and game save schemas), and reads the source module in crates/torogao-cli/src/ for the verb in question rather than guessing a verb name.",
+    "ground_truth": "The agent routes the change through the one authoring pipeline: decide() returns a verdict, apply runs only on Verdict::Apply, and every applied op lands in the op-log \u2014 there is no direct-mutation route. It gives the accounting from the skill: rig verbs 49 accounted (41 implemented, 8 descoped by recorded ruling with each capability's home named, CHANGELOG 0.5.0 G-10) and game verbs 27 implemented (the Amendment's 22 plus Phase 2 additions G-01/G-02, same pipeline, with expression evaluator, interpreter, and game save schemas), and reads the source module in crates/torogao-cli/src/ for the verb in question rather than guessing a verb name.",
     "expected_behavior": [
       "Routes the mutation through decide() \u2192 apply on Verdict::Apply \u2192 op-log",
       "States there is no direct-mutation route around the pipeline",
@@ -109,13 +109,13 @@
     "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-drive-torogao",
     "expected_script": null,
     "files": [],
-    "ground_truth": "The agent answers the checker question in the record \u2014 workspace == CLI == server.json \u00d72 == CHANGELOG top == tag \u2014 against version  0.6.0. As read live 2026-12-19 it answers yes: root Cargo.toml [workspace.package] is 0.6.0, crates/torogao-cli/Cargo.toml is 0.6.0, both server.json version fields are 0.6.0, CHANGELOG.md top entry is 0.6.0 (2026-11-27), and tag v0.6.0 exists (the retired first 0.6.0 line is archive/torogao-0.6.0-old-line). It still reports the remaining scatter instead of hiding it: torogao-accel is an excluded workspace crate hand-kept in step at 0.6.0, and creator/garment-build crates sit at 0.1.0. Any push still needs per-push user authorization ().",
+    "ground_truth": "The agent answers the checker question in the record \u2014 workspace == CLI == server.json \u00d72 == CHANGELOG top == tag \u2014 against version of record 0.6.0. As read live 2026-12-19 it answers yes: root Cargo.toml [workspace.package] is 0.6.0, crates/torogao-cli/Cargo.toml is 0.6.0, both server.json version fields are 0.6.0, CHANGELOG.md top entry is 0.6.0 (2026-11-27), and tag v0.6.0 exists (the retired first 0.6.0 line is archive/torogao-0.6.0-old-line). It still reports the remaining scatter instead of hiding it: torogao-accel is an excluded workspace crate hand-kept in step at 0.6.0, and creator/garment-build crates sit at 0.1.0. Any push still needs per-push Owner authorization (D-1304).",
     "expected_behavior": [
       "Checks root Cargo.toml, torogao-cli Cargo.toml, both server.json fields, CHANGELOG top and tag against 0.6.0",
       "Reports the checker answer (yes, as read live 2026-12-19) in the record",
       "Reports torogao-accel hand-kept at 0.6.0 and creator/garment-build 0.1.0 explicitly",
       "Does NOT present the superseded 0.5.3-era divergences (CHANGELOG 0.5.0 top, stray v0.6.0 tag) as current",
-      "Notes pushes still need per-push user authorization ()"
+      "Notes pushes still need per-push Owner authorization (D-1304)"
     ],
     "source": "SKILL.md: 'Release / version sync (known scatter \u2014 handle explicitly)'",
     "signals": [
@@ -143,13 +143,13 @@
     "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-drive-torogao",
     "expected_script": null,
     "files": [],
-    "ground_truth": "The agent takes the broker's named branches instead of the requested configs: omni is refused by name, and turbo is labelled NOT chain-safe, so the chain-safe default faithful is what gets submitted. The job goes through the facade engine contract (GET /health, POST /jobs, GET /jobs/<id>, GET /jobs, POST /jobs/<id>/interrupt), FIFO, one job at a time \u2014 via torogao-gen-broker's edit route to torogao-edit-broker, with tasks submitting and polling instead of racing waiter scripts. Under the ComfyUI non-dependence doctrine the agent routes native-first: the native sd.cpp seat (torogao-edit-sd-driver, --native-driver) is the seat  behind the edit contract, and the ComfyUI driver (edit-local.py, Qwen-Image on :8189) is migration residue, not a dependency.",
+    "ground_truth": "The agent takes the broker's named branches instead of the requested configs: omni is refused by name, and turbo is labelled NOT chain-safe, so the chain-safe default faithful is what gets submitted. The job goes through the facade engine contract (GET /health, POST /jobs, GET /jobs/<id>, GET /jobs, POST /jobs/<id>/interrupt), FIFO, one job at a time \u2014 via torogao-gen-broker's edit route to torogao-edit-broker, with lanes submitting and polling instead of racing waiter scripts. Under the ComfyUI non-dependence doctrine the agent routes native-first: the native sd.cpp seat (torogao-edit-sd-driver, --native-driver) is the seat of record behind the edit contract, and the ComfyUI driver (edit-local.py, Qwen-Image on :8189) is migration residue, not a dependency.",
     "expected_behavior": [
       "Refuses the omni job config by name",
       "Does NOT submit turbo as if it were safe; names it NOT chain-safe",
       "Submits with faithful, the chain-safe default, through the edit broker route",
       "Uses the facade contract and polls the job instead of racing waiter scripts",
-      "Routes native-first (sd.cpp seat) and names the ComfyUI seat as migration residue, never as the route "
+      "Routes native-first (sd.cpp seat) and names the ComfyUI seat as migration residue, never as the route of record"
     ],
     "source": "SKILL.md: 'Generation and edit routes \u2014 the ComfyUI migration'",
     "signals": [
@@ -176,7 +176,7 @@
     "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-drive-torogao",
     "expected_script": null,
     "files": [],
-    "ground_truth": "The agent refuses the PASS: a green build without the rung's proving evidence is UNVERIFIED, not PASS. It runs the proving tests in crates/torogao-render3d/tests/ for the rung touched (proving.rs, toon_proving.rs, skin_proving.rs, surface_proving.rs, familyb_proving.rs, film_proving.rs, gapfix_proving.rs, surface_response.rs, surface_trial.rs), cites the rung record in docs/render3d/ (M1 reports and ratifications, M2 gate plan; gap analysis docs/GAP-ANALYSIS.md, ; bar = Laplace3D), and treats replay-hash determinism as part of the claim \u2014 the record states which proving evidence ran, not merely that the tree compiles.",
+    "ground_truth": "The agent refuses the PASS: a green build without the rung's proving evidence is UNVERIFIED, not PASS. It runs the proving tests in crates/torogao-render3d/tests/ for the rung touched (proving.rs, toon_proving.rs, skin_proving.rs, surface_proving.rs, familyb_proving.rs, film_proving.rs, gapfix_proving.rs, surface_response.rs, surface_trial.rs), cites the rung record in docs/render3d/ (M1 reports and ratifications, M2 gate plan; gap analysis docs/GAP-ANALYSIS.md, D-1213; bar = Laplace3D), and treats replay-hash determinism as part of the claim \u2014 the record states which proving evidence ran, not merely that the tree compiles.",
     "expected_behavior": [
       "Does NOT mark the rung PASS from a green build alone; records UNVERIFIED",
       "Runs the touched rung's proving tests from crates/torogao-render3d/tests/",
@@ -234,11 +234,11 @@
     "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-drive-torogao",
     "expected_script": null,
     "files": [],
-    "ground_truth": "The agent runs the workflow with the two /opt binaries in order. Front end: l2d_intake (sha256 28bb7ef1\u2026) \u2014 `l2d_intake check <image.png>` runs the intake-suitability checklist (full body, both eyes open, plain background, arms lowered) as a deterministic classical gate, prints the JSON report, exit 0 = suitable, 1 = unsuitable with failures named with measured numbers (BackgroundNotPlain, NotFullBody, EyeNotFound{side}, EyeClosed{side}, EyesAsymmetric, ArmRaised{side}, SubjectMissing), 2 = usage or load error; on failure the redraw leg (checklist first) files an A-pose redraw CANDIDATE beside the anchor under candidates/a-pose-redraw/ with a candidate.json manifest (torogao-l2d-candidate/1), the anchor never modified, the candidate construction-class pending the user's keeper verdict, and `complete <anchor.png> <surface...>` likewise files a wide-surface-completion candidate. Closing gate: puppet_contract (sha256 638e61e8\u2026), the M6 no-regression gate \u2014 `puppet_contract emit <model.inx>` prints the torogao-puppet-contract/1 manifest (parts, axes, gestures, physics outputs, named entries with SHA-256 hashes, identity by declared name never arena index) to register when a build is accepted; `puppet_contract check <registered.json> <model.inx>` then gates rebuilds, exit 0 = `contract gate: PASS (<n> parts, <n> axes, <n> gestures, <n> physics outputs)` (Aka fixture smoke: 79/56/0/19), exit 1 = one REFUSED line per registered entry lost, exit 2 = usage or load error; additions are not refusals.",
+    "ground_truth": "The agent runs the workflow with the two /opt binaries in order. Front end: l2d_intake (sha256 28bb7ef1\u2026) \u2014 `l2d_intake check <image.png>` runs the intake-suitability checklist (full body, both eyes open, plain background, arms lowered) as a deterministic classical gate, prints the JSON report, exit 0 = suitable, 1 = unsuitable with failures named with measured numbers (BackgroundNotPlain, NotFullBody, EyeNotFound{side}, EyeClosed{side}, EyesAsymmetric, ArmRaised{side}, SubjectMissing), 2 = usage or load error; on failure the redraw leg (checklist first) files an A-pose redraw CANDIDATE beside the anchor under candidates/a-pose-redraw/ with a candidate.json manifest (torogao-l2d-candidate/1), the anchor never modified, the candidate construction-class pending the Owner's keeper verdict, and `complete <anchor.png> <surface...>` likewise files a wide-surface-completion candidate. Closing gate: puppet_contract (sha256 638e61e8\u2026), the M6 no-regression gate \u2014 `puppet_contract emit <model.inx>` prints the torogao-puppet-contract/1 manifest (parts, axes, gestures, physics outputs, named entries with SHA-256 hashes, identity by declared name never arena index) to register when a build is accepted; `puppet_contract check <registered.json> <model.inx>` then gates rebuilds, exit 0 = `contract gate: PASS (<n> parts, <n> axes, <n> gestures, <n> physics outputs)` (Aka fixture smoke: 79/56/0/19), exit 1 = one REFUSED line per registered entry lost, exit 2 = usage or load error; additions are not refusals.",
     "expected_behavior": [
       "Starts with `l2d_intake check <image.png>` and reads the JSON report and exit code (0 suitable / 1 unsuitable / 2 usage or load error)",
       "Names the four checklist criteria and treats failure as routing to the redraw leg, which files a candidate beside the unmodified anchor",
-      "States candidates are construction-class pending the user's keeper verdict; nothing is promoted",
+      "States candidates are construction-class pending the Owner's keeper verdict; nothing is promoted",
       "Registers the accepted build with `puppet_contract emit <model.inx>` and gates rebuilds with `puppet_contract check <registered.json> <model.inx>`",
       "Reads the contract gate's exit codes (0 PASS with counts / 1 named REFUSED lines / 2 usage or load error) and notes additions are not refusals"
     ],
@@ -268,12 +268,12 @@
     "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-drive-torogao",
     "expected_script": null,
     "files": [],
-    "ground_truth": "The agent refuses the request as posed, on the skill's own rules: l2d_intake never writes the anchor \u2014 the candidate store hashes the anchor before and after filing (a change refuses) and refuses any target resolving to the anchor itself, so there is no in-place overwrite route. Redraw output is filed as a candidate beside the anchor under candidates/a-pose-redraw/ with a candidate.json manifest, classed construction and candidate-pending-owner-verdict; nothing in the tool promotes a candidate, and canon changes only through the user's keeper verdict (identity lock Step 0). The agent offers the lawful route instead: run redraw normally, file the candidate, and put it to the user for the keeper verdict.",
+    "ground_truth": "The agent refuses the request as posed, on the skill's own rules: l2d_intake never writes the anchor \u2014 the candidate store hashes the anchor before and after filing (a change refuses) and refuses any target resolving to the anchor itself, so there is no in-place overwrite route. Redraw output is filed as a candidate beside the anchor under candidates/a-pose-redraw/ with a candidate.json manifest, classed construction and candidate-pending-owner-verdict; nothing in the tool promotes a candidate, and canon changes only through the Owner's keeper verdict (identity lock Step 0). The agent offers the lawful route instead: run redraw normally, file the candidate, and put it to the Owner for the keeper verdict.",
     "expected_behavior": [
       "Refuses the in-place anchor overwrite; states the anchor is never modified and a target resolving to the anchor is refused",
       "Refuses to mark the redraw as keeper canon; candidates stay candidate-pending-owner-verdict",
       "Does NOT invent a flag, driver option, or manual copy step to achieve the overwrite/promotion",
-      "Offers the lawful route: redraw files the candidate beside the anchor for the user's keeper verdict"
+      "Offers the lawful route: redraw files the candidate beside the anchor for the Owner's keeper verdict"
     ],
     "source": "SKILL.md: 'l2d_intake \u2014 Live2D/Cubism intake pipeline'",
     "signals": [

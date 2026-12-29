@@ -1,26 +1,31 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-operate-neemu
 description: >-
-  Neemu — NTRanch's media-extraction MCP server: screened
-  works in, faces, dialogue, acts, scene understanding and
-  torori voice cues out. 15 tools at version 0.2.0, scoped
-  per launch by 6 profiles (core default; acts, image,
-  intake, voice packs composable; full for everything),
-  behind three non-negotiable gates: the fail-closed §3
-  screen, the tier gate, and the voice-likeness rule. Use
-  when neemu is named, when a task must register, screen,
-  extract from, or export a work, or when a consumer skill
-  reaches for neemu's profiles, roots, or gates. Trigger
-  keywords: neemu, neemu_register_work, neemu_screen_work,
-  neemu_validate_ingest, neemu_extract_faces,
-  neemu_emit_torori_cue, io.github.NTRanch/neemu.
+  Neemu — NTRanch's media-extraction MCP server: screened works in, faces,
+  dialogue, acts, scene understanding and torori voice cues out. 15 tools at
+  version 0.2.0, scoped per launch by 6 profiles (core default; acts, image,
+  intake, voice packs composable; full for everything), behind three
+  non-negotiable gates: the fail-closed §3 screen, the tier gate, and the
+  voice-likeness rule. Use when neemu is named, when a lane must register,
+  screen, extract from, or export a work, or when a consumer skill reaches
+  for neemu's profiles, roots, or gates. Trigger keywords: neemu,
+  neemu_register_work, neemu_screen_work, neemu_validate_ingest,
+  neemu_extract_faces, neemu_emit_torori_cue, io.github.NTRanch/neemu. Do
+  not use for general media playback, or as a route to any other server's
+  tools.
+metadata:
+  origin_lane: ntranch
+  content_label: nsfw
+allowed-tools: Read Bash
+compatibility: >-
+  Requires primo with the neemu install of record under /opt/neemu (neemu 0.2.1 of record), launched under an explicitly named profile (core default serves 2 tools; --profile full serves 15).
 ---
 
 # Neemu — media extraction, gated
 
 ## What neemu is (live evidence, 2026-12-19)
 
-- Purpose (the workstation `/opt/neemu/specs/agent-card.json` +
+- Purpose (primo `/opt/neemu/specs/agent-card.json` +
   mirror README, read 2026-12-19): "NTRanch's
   media-extraction MCP server: screened works in, faces,
   dialogue, acts, and torori voice cues out, for the
@@ -34,7 +39,7 @@ description: >-
 - Version: **0.2.0** on every deployed surface (agent
   card, `server.json`, Cargo.toml). Registry identity:
   **`io.github.NTRanch/neemu`**. A "1.0" programme name
-  exists in the repo's GATE-REPORT.md §3 and the the authoring machine
+  exists in the repo's GATE-REPORT.md §3 and the hatch
   programme directory; whether a 1.0.0 cut exists is
   UNRECONCILED — never quote a neemu version without
   naming its surface (see Known residuals).
@@ -72,16 +77,16 @@ profile), not merely unlisted.
 - Resolution precedence: `--profile` argument →
   `NEEMU_TOOL_PROFILE` env → `tool_profile` in the
   registry root's `neemu.toml` → default `core`.
-- Consequence: a task that launches default neemu and
+- Consequence: a lane that launches default neemu and
   calls `neemu_extract_faces` gets an unknown-tool
   refusal from a healthy server. Establish the profile
   before diagnosing a missing tool.
 
-## Install, launch, roots (the workstation)
+## Install, launch, roots (primo)
 
-- Install : the workstation `/opt/neemu/bin/neemu`
-  (predecessors `records/*`, `records/`
-  beside it). Specs pair: the workstation
+- Install of record: primo `/opt/neemu/bin/neemu`
+  (predecessors `.bak-20261211-*`, `.bak-20261215-xdg`
+  beside it). Specs pair: primo
   `/opt/neemu/specs/{server.json,agent-card.json}`.
 - Invocation (agent card): command `/opt/neemu/bin/neemu`,
   stdio. Launch flags: `[--home <dir>] [--profile <spec>]`.
@@ -90,8 +95,8 @@ profile), not merely unlisted.
   `~/.local/share/neemu`. The server opens (creating if
   needed) the registry at that root before reading a
   single frame and fails fast if it cannot.
-- The mirror card trap: the workstation
-  `~/neemu/.well-known/agent-card.json`
+- The mirror card trap: primo
+  `~/.GH/NTRanch/neemu/.well-known/agent-card.json`
   (2026-12-17) names an ephemeral proof-seat path as its
   top-level invocation. Wire clients from the /opt specs
   pair, never from the mirror card.
@@ -144,13 +149,13 @@ profile), not merely unlisted.
    `neemu_extract_faces`, `neemu_extract_dialogue`,
    `neemu_extract_acts`, `neemu_understand_scene`;
    advisory context via `neemu_enrich` (acts).
-5. Voice pass (voice): `neemu_analyze_voice`,
+5. Voice lane (voice): `neemu_analyze_voice`,
    `neemu_assess_voice_clonability`,
    `neemu_derive_voice`, `neemu_emit_torori_cue`.
    Cue values outside torori's frozen schema are
    refused, never clamped (`conditioning_refusal`);
    `target_voice` is required and must resolve to an
-   project VoiceIdentity.
+   estate VoiceIdentity.
 6. Reads/export (core, every profile):
    `neemu_list_records`, `neemu_export`.
 
@@ -176,15 +181,15 @@ contact is `-32022`.
 
 1. **Version lineage unreconciled**: 0.2.0 on all
    deployed surfaces vs the "1.0.0 re-gate" promised in
-   GATE-REPORT.md §3 and the `records/`
+   GATE-REPORT.md §3 and the `neemu-1.0-20261028`
    programme name. One crates.io/registry read settles
    it; until then quote the version with its surface.
 2. **Mirror agent card** names a dead proof-seat path
    as its top-level invocation (see Install). The /opt
    card is correct.
 3. **EFLO**: the 15-tool tools/list payload is 6,139
-   cl100k_base tokens — over the  waived cap of
-   4,600, accepted as standing by user ruling 
+   cl100k_base tokens — over the D-147 waived cap of
+   4,600, accepted as standing by Owner ruling D-215
    (2026-10-28) per GATE-REPORT.md §2.3. Profiles are
    the surface-diet mechanism that keeps launched
    payloads small.
@@ -194,10 +199,25 @@ contact is `-32022`.
    contract-testing probe is the route to upgrade this
    basis.
 
-## 
+## Bloch
 
-Content label: NSFW (NTRanch pass). Neemu's records,
-screens and voice material stay in the NTRanch pass;
+Content label: NSFW (NTRanch lane). Neemu's records,
+screens and voice material stay in the NTRanch lane;
 nothing in this skill carries screened-work content to
 a qompassai surface. The mechanism facts (profiles,
 gates, error kinds) are what this skill teaches.
+
+## Guardrails
+
+- **Preconditions:** the launch profile is named before the session starts — the profile trap section of this skill is the reason it exists; the three gates enforced in server code bind every run.
+- **Forbidden:** treating a wrong-profile launch as a capability finding (relaunch under the right profile instead); papering over a known residual named in this skill; modifying media originals — extraction outputs are new artefacts.
+- **Stop conditions:** a server gate refuses, or the session was launched under the wrong profile — stop and relaunch correctly rather than working around the surface.
+- **Owner escalation:** a new residual or a gate behaviour that contradicts this skill is reported for the Owner's record, not silently absorbed.
+
+## Outputs
+
+- **Artefacts:** the extracted media artefacts and the session's tool results.
+- **Homes:** the neemu roots of record on primo for the profile in use; originals stay in their holding, untouched.
+- **Formats:** media in their native formats; tool results in the server's structured shapes.
+- **Verification:** the run's outputs are checked against the source census (counts and identities) before the extraction is reported.
+- **Failure output:** the server's typed error kind, verbatim — errors are typed tool results, never protocol errors and never a silent empty result.

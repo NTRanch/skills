@@ -8,11 +8,11 @@
 - Validation status: PASSED
 - Evaluation date: 2026-12-20
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent, pilot) (executor); Muse subagent grader (pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
+- Agents: grading-executor lane (Muse subagent, pilot) (executor); Muse subagent grader (pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 7 evaluation tasks (5 positive, 2 adversarial)
-- Dataset digest: sha256:f1bd4ec14cfb2362ac990d79e2483e3803b9bdbb46cab8e81251696c7da28987 (project-skill-evals-dataset/1)
+- Dataset digest: sha256:f1bd4ec14cfb2362ac990d79e2483e3803b9bdbb46cab8e81251696c7da28987 (estate-skill-evals-dataset/1)
 - Attempts per task: 1
-- Environment: the authoring machine workspace (project)
+- Environment: hatch workspace (estate)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
 - Tier 3: PASS — 4 graded run(s), 3 PASS — graded evals: ai-mcp-mcp-skill-over-mcp-async-operate-ache__standard-use-flow__generic, ai-mcp-mcp-skill-over-mcp-async-operate-ache__device-onboarding__generic, ai-mcp-mcp-skill-over-mcp-async-operate-ache__over-ceiling-pattern__generic, ai-mcp-mcp-skill-over-mcp-async-operate-ache__resume-after-watchdog__expert
 

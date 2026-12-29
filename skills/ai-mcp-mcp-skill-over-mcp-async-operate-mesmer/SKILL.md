@@ -1,20 +1,30 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-operate-mesmer
 description: >-
-  Operate or extend mesmer, NTRanch's consent-gated hypnosis
-  content composer MCP server: 15 tools for consent profiles,
-  envelope checks, canon, theme packs, engagement/replay
-  triggers, server-owned sessions, playlists with typed
-  compounding, and composite delivery. Use when you need to
-  compose a mesmer session package, deliver a theme pack,
-  create or amend a consent profile, build a playlist, deliver
-  a composite, or operate the socket-activated service on
-  the workstation. Consent is the spine: nothing is generated outside a
-  profile the user created for herself, disclose-before-deliver
-  is fail-closed, and revocation is total. Trigger keywords:
-  mesmer, compose a mesmer session package, consent profile,
-  envelope_check, theme pack, playlist compounding, composite
-  delivery, disclose-before-deliver, MESMER-ENVELOPE-CLASS.
+  Operate or extend mesmer, NTRanch's consent-gated hypnosis content
+  composer MCP server: 15 tools for consent profiles, envelope checks,
+  canon, theme packs, engagement/replay triggers, server-owned sessions,
+  playlists with typed compounding, and composite delivery. Use when you
+  need to compose a mesmer session package, deliver a theme pack, create or
+  amend a consent profile, build a playlist, deliver a composite, or operate
+  the socket-activated service on primo. Consent is the spine: nothing is
+  generated outside a profile the user created for herself,
+  disclose-before-deliver is fail-closed, and revocation is total. Trigger
+  keywords: mesmer, compose a mesmer session package, consent profile,
+  envelope_check, theme pack, playlist compounding, composite delivery,
+  disclose-before-deliver, MESMER-ENVELOPE-CLASS. Do not use without a
+  consent profile the user created for herself, or for any delivery the
+  profile does not cover.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: ntranch
+  content_label: nsfw
+allowed-tools: Read Bash
+compatibility: >-
+  Requires primo with the mesmer install of record under /opt/mesmer and the socket-activated mesmer@.service; a consent profile authored by the user herself must exist before any delivery.
 ---
 
 # Mesmer — consent-gated hypnosis composer, gated
@@ -25,7 +35,7 @@ Registry name `io.github.NTRanch/mesmer`): an MCP server that
 composes complete hypnosis session packages (induction,
 deepener, suggestion body, anchor installation, emergence,
 aftercare), layered subliminal editions, and longitudinal
-conditioning programmes as data for the project runtime to
+conditioning programmes as data for the estate runtime to
 render. Mesmer composes and consents; it renders nothing
 itself. Composition is seeded and reproducible: the same
 request and seed yield the byte-identical package.
@@ -33,14 +43,14 @@ request and seed yield the byte-identical package.
 Version: **0.2.0 (development register)** — the version string
 lives in `Cargo.toml` and in the registry pair at
 `/opt/mesmer/specs/` (`server.json` + `agent-card.json`, both
-0.2.0, generated 2026-12-16 by the tool 0.8.0 from source
+0.2.0, generated 2026-12-16 by gunsmith 0.8.0 from source
 commit `e7b1a35`). Earlier 1.0.0 / 1.1.0 stamps in the tree's
 history (and in `REPORT.md`, the explicitly unpublished
 "mesmer 1.1.0 — implementation report") are
 production-register history, restamped on 2026-12-01; they
 are not the current line.
 
-Deployment: socket-activated systemd user service on the workstation
+Deployment: socket-activated systemd user service on primo
 (`mesmer.socket` / `mesmer@.service`), binary
 `/opt/mesmer/bin/mesmer`, socket
 `/run/user/1000/mesmer.sock` (`%t/mesmer.sock`, 0600,
@@ -49,31 +59,31 @@ owner-only; no network listener), modern MCP era only
 (consent profiles and playlists); the disclosure log lives
 under `MESMER_STATE_DIR` when that is set (the systemd unit
 sets it to `%h/.local/state/mesmer`) and in the data dir
-otherwise — the split layout  since the 2026-12-15
+otherwise — the split layout of record since the 2026-12-15
 XDG build (see `src/store.rs` and `tests/r7_state_dir.rs`).
 Canon lives in-tree as data
 (`canon/*.toml`: blocks, effects, encoding, engagement,
 patterns, playlists, themes).
 
-**Not this skill:** authoring project-original hypnosis
+**Not this skill:** authoring estate-original hypnosis
 *audio* for Torogao — SSB-AM subliminal encoding, layered-track
 construction, Addition D production law — is
 `game-nsfw-voice-author-hypno-technique`, a different surface. Mesmer's
 composer targets the formats that skill's Torogao build
 landed; the technique parameters themselves stay there.
 
-Sources  (refreshed 2026-12-19, GQ-05): the live
-registry pair on the workstation (`/opt/mesmer/specs/agent-card.json`
-and `server.json`, both 2026-12-16 0.8.0,
-sourceCommit `e7b1a35`) and the the workstation mirror
-`~/mesmer` — branch `main`, HEAD `764c7f9`
+Sources of record (refreshed 2026-12-19, GQ-05): the live
+registry pair on primo (`/opt/mesmer/specs/agent-card.json`
+and `server.json`, both 2026-12-16, gunsmith 0.8.0,
+sourceCommit `e7b1a35`) and the primo mirror
+`~/.GH/NTRanch/mesmer` — branch `main`, HEAD `764c7f9`
 (2026-12-16, clean tree; the card-regeneration commit on top
 of `e7b1a35`, "mesmer: read XDG config file
 $XDG_CONFIG_HOME/mesmer/mesmer.toml"), which carries the
 full code tree used for the tool/gate/store census
 (`src/tools.rs`, `src/gate.rs`, `src/consent.rs`,
 `src/store.rs`, `canon/*.toml`). The earlier census line
-(branch `records/` @ `ae9f047`, stale
+(branch `pax/mesmer-1.1.0-20261127` @ `ae9f047`, stale
 `origin/main`) is superseded and removed. Provenance caveat:
 the live binary (sha256 `bfc9fc74…`, built 2026-12-15) is
 not itself stamped with a source commit, and mesmer has no
@@ -161,10 +171,10 @@ one as optional:
    active session handle (`MESMER-SESSION-INVALID`
    otherwise). Sessions live and die server-side; a service
    restart closes every session and every playlist run.
-10. **Project-original text only.** Studied corpus texts are
+10. **Estate-original text only.** Studied corpus texts are
     never reproduced, shipped, or fed to generation (the
     `game-nsfw-voice-author-hypno-technique` §1 law). Affirmation sets are
-    closed, project-original, versioned records carrying
+    closed, estate-original, versioned records carrying
     provenance; validation refuses a set whose provenance
     names a studied creator. Runtime generation never calls
     a model: composition is seeded selection + grammar
@@ -172,8 +182,8 @@ one as optional:
 
 ## Tool surface — 15 tools, as registered
 
-Census : the workstation `/opt/mesmer/specs/agent-card.json`
-(2026-12-16 0.8.0, sourceCommit `e7b1a35`),
+Census of record: primo `/opt/mesmer/specs/agent-card.json`
+(2026-12-16, gunsmith 0.8.0, sourceCommit `e7b1a35`),
 corroborated by the dispatch table in `src/tools.rs`. No
 other tool exists; do not invent one. (The draft surface in
 `docs/PLAN.md` §5 — `session_compose`, `edition_derive`,
@@ -265,7 +275,7 @@ codes:
   first- and second-person affirmation sets with provenance.
   A new pack is canonised as canon data (classes validated
   against the taxonomy, `max_intensity` never above the
-  lowest class bound, affirmation sets project-original with
+  lowest class bound, affirmation sets estate-original with
   provenance) — never as a code path around the gate.
 - **Playlists — typed compounding.** Canon bounds
   (`canon/playlists.toml`): at most 12 entries per playlist,
@@ -301,7 +311,7 @@ codes:
    everything: **`consent_revoke`** — total, ungated, no
    resume.
 
-## Service operations (the workstation)
+## Service operations (primo)
 
 - The service is socket-activated: connecting to
   `/run/user/1000/mesmer.sock` spawns a
@@ -350,20 +360,20 @@ a single balance coefficient is a proven shape; face-first state
 readout outranks the gauge. Mechanism only — no content from the
 title is mesmer canon.
 
-## Install  (/opt) — refreshed 2026-12-19 (GQ-05)
+## Install of record (/opt) — refreshed 2026-12-19 (GQ-05)
 
-The build  is the /opt install on the workstation:
+The build of record is the /opt install on primo:
 `/opt/mesmer/bin/mesmer` (sha256
 `bfc9fc748a9e92757fc7f5bab0bc56d8e3fe10f0304c0cbcd31dc51a20725c6e`,
 6,549,856 bytes, dated 2026-12-15), version **0.2.0**.
 Backups in `/opt/mesmer/bin/` name the two post-2026-12-08
-build generations: `records/`
-and `records/` (the XDG / state-dir build is
+build generations: `mesmer.bak-20261211-pre-feature-landing`
+and `mesmer.bak-20261215-xdg` (the XDG / state-dir build is
 the current generation). Registry pair:
 `/opt/mesmer/specs/agent-card.json` **and**
 `/opt/mesmer/specs/server.json` — both 0.2.0, generated
-2026-12-16 by the tool 0.8.0 from sourceCommit `e7b1a35`;
-the card lists the **15 tools**  and the
+2026-12-16 by gunsmith 0.8.0 from sourceCommit `e7b1a35`;
+the card lists the **15 tools** of record and the
 socket-activated invocation at `/opt/mesmer/bin/mesmer`.
 (The earlier claim "mesmer ships no server.json" was
 false and is removed; `server.json` declares both
@@ -388,3 +398,18 @@ path, the `~/.local/share/mesmer/mesmer.sock` socket path,
 the single-directory disclosure-log claim, the
 "no server.json" claim, and the stale-mirror Sources
 paragraph — all replaced above with the live state.
+
+## Outputs
+
+- **Artefacts:** the composed playlists/composites and session artefacts the server produces, and the disclosure record for every delivery.
+- **Homes:** the mesmer data/state homes of record (~/.local/share/mesmer, ~/.local/state/mesmer on primo).
+- **Formats:** the server's structured tool results for machine consumers; canon files (effects.toml, playlists.toml shapes) where canon is authored.
+- **Verification:** the server's consent and gate checks on record for the delivery; the disclosure log entry exists before the delivery is reported.
+- **Failure output:** the gate or consent refusal, verbatim — an undelivered session is reported as undelivered, never softened.
+
+## Guardrails
+
+- **Preconditions:** the Consent and safety section of this skill is read first and binds every act; a consent profile authored by the user herself exists and covers the intended delivery.
+- **Forbidden:** delivering to any profile the user did not create for herself; delivering content the profile does not cover; disclosing less than the disclose-before-deliver rule requires; treating a consent ambiguity as consent.
+- **Stop conditions:** consent is absent, revoked, or ambiguous — the session stops; a gate refusal from the server is the verdict and is not routed around.
+- **Owner escalation:** any change to a consent profile's terms, or a delivery class no profile covers, is the user's own act — never the lane's inference.

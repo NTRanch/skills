@@ -3,7 +3,7 @@
 Moved verbatim from SKILL.md (2026-12-24, maintenance-suite SKILL_TOO_LONG cure). The section below is the original text, unedited.
 ## `ache.game/v1` — the game-event input surface
 
-Source : `mcp/src/game.rs` (spec id `ache.game/v1`).
+Source of record: `mcp/src/game.rs` (spec id `ache.game/v1`).
 Like `ache.rumble/v1`, this is an *input* direction, not new
 tools: pre-registered game sources stream named events, and the
 router turns them into ordinary function intents that pass the
@@ -86,8 +86,8 @@ classes her canon names. Characters with no canon kink profile
 ship no file: **canon or nothing — never invent a kink to fill
 a roster.** Use: `ache_program_load` (`kind: "pattern"`, the
 spec object from the file's `patterns` array), then
-`ache_program_run` on a device of the task's class, or bind a
-character's tasks in an operator-authored `ache.session/v1`
+`ache_program_run` on a device of the lane's class, or bind a
+character's lanes in an operator-authored `ache.session/v1`
 session. Profiles are data under the gate like every pattern:
 loading never executes, every emitted value passes `decide()`
 at run time, and a value that would scale over the ceiling is

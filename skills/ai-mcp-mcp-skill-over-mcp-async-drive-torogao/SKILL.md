@@ -1,24 +1,31 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-drive-torogao
 description: >-
-  Drive Torogao through its CLI, MCP and A2A surface: the torogao
-  binary (crates/torogao-cli, server.json registry listing
-  io.github.NTRanch/torogao), the decide-apply-op-log manifest
-  verbs (49 rig verbs, 27 game verbs), torogao-format and
-  torogao-canon-gap work, the generation/edit brokers and the
-  ComfyUI migration (native routes ; ComfyUI is
-  migration residue, never a dependency), torogao-model and
-  torogao-model-mcp, l2d_intake and puppet_contract, render3d
-  rung gates, the mobile Slint/GPUI bake-off, and release
-  version sync. Use when calling torogao as a tool/server,
-  scripting it, checking its tool census, migrating formats,
-  running render3d gates, or cutting a Torogao release.
-  Distinct from game-engine-operate-torogao-editor (the GUI
-  app) and an external guide (animation
-  construction). Trigger keywords: torogao cli, torogao mcp,
-  server.json, torogao-cli, edit-broker, gen-broker, canon-gap,
-  render3d rung, mobile bake-off, torogao release sync,
-  torogao-model, l2d_intake, puppet_contract.
+  Drive Torogao via its CLI, MCP and A2A surface: the torogao binary
+  (crates/torogao-cli; server.json: io.github.NTRanch/torogao), the
+  decide-apply-op-log manifest verbs (49 rig verbs, 27 game verbs),
+  torogao-format and torogao-canon-gap, the generation/edit brokers and the
+  ComfyUI migration (native routes of record; ComfyUI is migration residue,
+  never a dependency), torogao-model and torogao-model-mcp, l2d_intake and
+  puppet_contract, render3d rung gates, the mobile Slint/GPUI bake-off, and
+  release version sync. Use when calling torogao as a tool/server, scripting
+  it, checking its tool census, migrating formats, running render3d gates,
+  or cutting a Torogao release. Distinct from
+  game-engine-operate-torogao-editor (the GUI app) and
+  game-authoring-animate-a-character (animation construction). Trigger
+  keywords: torogao cli, torogao mcp, server.json, torogao-cli, edit-broker,
+  gen-broker, canon-gap, render3d rung, torogao-model, l2d_intake,
+  puppet_contract. Do not use for lumen or any SFW engine work.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: ntranch
+  content_label: nsfw
+allowed-tools: Read Edit Bash
+compatibility: >-
+  Requires primo with the torogao install of record under /opt/torogao and the torogao MCP server (torogao 0.7.0 of record); crate work additionally requires the Rust toolchain and the primo mirror tree.
 ---
 
 # Torogao CLI — the tool/server surface
@@ -35,8 +42,8 @@ modules in `crates/torogao-cli/src/` (`mcp.rs`, `mcp_server.rs`,
 `tutorials.rs`, `tracking.rs`, `video.rs`, …) — read the
 module, never guess a verb.
 
-**Census discipline:** the agent card 
-(`/opt/torogao/specs/agent-card.json`-generated
+**Census discipline:** the agent card of record
+(`/opt/torogao/specs/agent-card.json`, gunsmith-generated
 2026-12-16 from commit `97cf6a1f`) lists **105 tools**, and a
 live modern-era stdio probe re-run 2026-12-19
 (`server/discover` + `tools/list` against
@@ -59,9 +66,9 @@ is no direct-mutation route.
 
 - **Rig verbs: 49 accounted** — 41 implemented, 8 descoped by
   recorded ruling with each capability's home named (CHANGELOG
-  0.5.0, ).
+  0.5.0, G-10).
 - **Game verbs: 27 implemented** — the Amendment's 22 plus Phase 2
-  additions (G-01/), same pipeline, with expression evaluator,
+  additions (G-01/G-02), same pipeline, with expression evaluator,
   interpreter, and game save schemas.
 
 ## Format and canon-gap
@@ -80,20 +87,20 @@ is no direct-mutation route.
   refused, always. `remove_fills` must restore byte-identical
   pre-fill state. Cast records live in `docs/cast-records/`.
   Keeper portraits govern canon where portrait and pin conflict
-  (project law) — report the conflict, don't resolve it silently.
+  (estate law) — report the conflict, don't resolve it silently.
 
 ## Frozen dialogue-graph and scene-spec formats (Hypnosis Master, 2026-12-19)
 
-Two collection crates landed in the Hypnosis Master build
-(branch `main`, gated
+Two fleet crates landed in the Hypnosis Master build
+(branch `pax/hypnosis-master-build-20261219`, gated
 S1/S4; their torogao-main landing is a separate chartered
 step — do not cite them as main state until it lands).
 This skill is their home: they are torogao format/interpreter
 surfaces in the same family as `torogao-format` and the
 game verbs above, and no other skill's scope fits them
-without distortion (close-time census  in the
+without distortion (close-time census of record in the
 Hypnosis Master consolidation manifest: ai-mcp-mcp-skill-over-mcp-async-operate-ardor,
-game-nsfw-grammar-author-dialogue-ensemble-scenes, an external guide,
+game-nsfw-grammar-author-dialogue-ensemble-scenes, game-authoring-author-animation,
 game-nsfw-3d-author-scenes and this skill were read; ardor
 routes to these surfaces, it does not own them).
 
@@ -105,7 +112,7 @@ routes to these surfaces, it does not own them).
   typed effect with declared parameters; unmapped values
   refused by name), a deterministic interpreter, and an
   importer from GameStateNode typetrees + ConfNPC bindings.
-  Gate  (S1, commit `57db1adf`): **256 graphs
+  Gate of record (S1, commit `57db1adf`): **256 graphs
   frozen, 3,327/3,327 nodes, 0 orphans/dangling**;
   vocabulary 130/130 accounted — 129 mapped, 1 refused by
   name (`FunSetEndContinuData`, no trace in the 536
@@ -116,7 +123,7 @@ routes to these surfaces, it does not own them).
   participants, per-beat animation/face/sound cues, camera
   keys, a success/fail timing window, exit jump — frozen
   and hashed like clips, the render a compiled output of
-  the frozen scene. Gate  (S4, commits `319ceba4`
+  the frozen scene. Gate of record (S4, commits `319ceba4`
   / `1ec0a1e3`): 168/168 gate names + 314/314 clips frozen
   twin-identical; 17/17 scenes playable with timing
   windows; transitions **re-derived from the fathom
@@ -127,15 +134,15 @@ routes to these surfaces, it does not own them).
 
 ## Generation and edit routes — the ComfyUI migration
 
-**Doctrine (project law): torogao must not depend on or use
+**Doctrine (estate law): torogao must not depend on or use
 ComfyUI at all.** The native executor (Phase A) landed
 2026-12-13; full retirement of the ComfyUI seats is Phase G.
 The standing instruction is **native-first**: route every job
 through a native seat; a ComfyUI seat is migration residue
-with a named disposition, never the route , and
+with a named disposition, never the route of record, and
 never a dependency a new workflow may take.
 
-The front door is `torogao-gen-broker` — one the workstation service
+The front door is `torogao-gen-broker` — one primo service
 fronting the generation seats under the facade engine
 contract (`GET /health`, `POST /jobs`, `GET /jobs/<id>`,
 `GET /jobs`, `POST /jobs/<id>/interrupt`; FIFO, one job at a
@@ -144,11 +151,11 @@ carries them (read 2026-12-19):
 
 - `route: "origination"` — the **native** `torogao-gen` seat
   (wai txt2img; `crates/torogao-gen` — diffusion inference
-  behind the generation seam, built to take the stills pass
+  behind the generation seam, built to take the stills lane
   over from the external ComfyUI runtime). This is the
-  origination route .
+  origination route of record.
 - `route: "edit"` — forwarded byte-for-byte to
-  `torogao-edit-broker`, the edit engine  (below).
+  `torogao-edit-broker`, the edit engine of record (below).
 - `route: "comfy"` — the `torogao-comfy` C1 driver
   (hash-pinned workflow registry at `workflows/comfy/`,
   declaration validation, scoped approvals, instance custody
@@ -158,7 +165,7 @@ carries them (read 2026-12-19):
   native; it is not a route new work chooses.
 
 `torogao-edit-broker` owns the edit queue under the same
-facade contract: tasks submit jobs and poll instead of
+facade contract: lanes submit jobs and poll instead of
 racing waiter scripts. Two seats sit behind its contract —
 the ComfyUI driver (`edit-local.py`, Qwen-Image on :8189;
 **migration residue**, same disposition as the `comfy`
@@ -168,15 +175,17 @@ accepts the same driver argv, produces the same artefacts,
 and runs no ComfyUI at all). Prefer the native seat. Job
 config `faithful` is the chain-safe default; `turbo` is
 labelled NOT chain-safe; `omni` is refused by name.
-`/opt/comfyui` still exists on the workstation — residue awaiting the
-Phase G retirement, not an install any pass provisions
+`/opt/comfyui` still exists on primo — residue awaiting the
+Phase G retirement, not an install any lane provisions
 against.
 
 ## torogao-model and torogao-model-mcp (Sculta mesh tooling)
 
-Co-located members of the /opt torogao install, with their own registry pair at
+Co-located members of the /opt torogao install (Owner ruling
+2026-12-16), with their own registry pair at
 `/opt/torogao/specs/torogao-model/` (name
-`io.github.NTRanch/torogao-model`, version **0.1.0**-generated 2026-12-16 from `dc8f4550`):
+`io.github.NTRanch/torogao-model`, version **0.1.0**,
+gunsmith-generated 2026-12-16 from `dc8f4550`):
 
 - **`torogao-model`** — the code-as-CAD CLI (sha256
   `37dba513…`). Verbs, from its own usage text:
@@ -197,10 +206,10 @@ is suitable for intake, and — only as filed candidates —
 redraws an unsuitable anchor into an A-pose or completes a
 named hidden surface. It landed on torogao main as
 `abb6b922` (cherry-pick of `4b62561b`, branch
-`main`) with `puppet_contract`
-below; landing record the authoring machine
-`records/`, pass record
-the authoring machine `records/`
+`pax/l2d-puppet-contract-20261215`) with `puppet_contract`
+below; landing record hatch
+`~/workspace/paxdir-land-l2d-20261216/RECORD.md`, lane record
+hatch `~/workspace/l2d-generative-routes-lane-20261215/RECORD.md`
 (M1 + M4b legs). Verb surface, verbatim from the binary's own
 usage string (re-probed live 2026-12-20; `--help`, no args,
 and an unknown verb all print it to stderr, exit 2):
@@ -221,8 +230,8 @@ and an unknown verb all print it to stderr, exit 2):
 - **`redraw <anchor.png> [--seed N] [--driver PATH] [--work-dir DIR]`**
   — the M1 leg. Runs the checklist first: an anchor that
   already satisfies it needs no redraw and none is made
-  (prints the PASS line, exit 0). Otherwise the project's
-  the workstation-local Qwen edit route (`--driver` overrides the
+  (prints the PASS line, exit 0). Otherwise the estate's
+  primo-local Qwen edit route (`--driver` overrides the
   driver path; default seed 1) produces an A-pose redraw
   CANDIDATE, filed beside the anchor under
   `candidates/a-pose-redraw/`. The anchor is never
@@ -240,9 +249,9 @@ Outputs of both generative legs are a candidate PNG plus a
 mechanism, route, seed, licence fence, the anchor's and
 candidate's SHA-256, and — for redraw — the checklist
 report). Candidates are **construction-class** material
-pending the user's keeper verdict (identity lock Step 0);
+pending the Owner's keeper verdict (identity lock Step 0);
 nothing here promotes one, and canon changes only through
-that verdict. Generation is the the workstation-local Qwen edit route
+that verdict. Generation is the primo-local Qwen edit route
 only (internal, non-commercial) — there is no hosted API in
 this tool and no fallback route behind a generation
 failure. Load errors are named on stderr with exit 2
@@ -254,7 +263,7 @@ such file or directory (os error 2)`).
 `/opt/torogao/bin/puppet_contract` (sha256 `638e61e8…`,
 2026-12-16 build; `crates/torogao-rig/src/bin/puppet_contract.rs`)
 is the M6 no-regression gate for puppet builds (image-to-
-Live2D evaluation, user ruling 2026-12-15), landed in the
+Live2D evaluation, Owner ruling 2026-12-15), landed in the
 same commit as `l2d_intake` above: a rebuild that silently
 loses a part, an axis, a gesture, or a physics output
 refuses **by name** instead of shipping the loss. It is the
@@ -280,7 +289,7 @@ stderr, exit 2):
   build's manifest and diff it against the registered one
   (multiset semantics). Exit 0 = pass, printed as
   `contract gate: PASS (<n> parts, <n> axes, <n> gestures, <n> physics outputs)`
-  (smoke  against the task's Aka fixture:
+  (smoke of record against the lane's Aka fixture:
   79 parts, 56 axes, 0 gestures, 19 physics outputs).
   Exit 1 = refusals: one `contract gate: REFUSED: …` line
   per registered entry absent in the new build, each naming
@@ -318,8 +327,8 @@ artefacts at `/opt/torogao/specs/geofunc/` and a Python
 sidecar at `/opt/torogao/tools/geofunc/` (plus
 `geofunc-venv`). Ownership settled (M-3 determination,
 2026-12-20, engine separation doctrine): torogao owns
-this copy in its own tree; the engine owns a separate copy
-under `~/app` (different sha256 by construction
+this copy in its own tree; lumen owns a separate copy
+under `/opt/lumen/bin` (different sha256 by construction
 — the sources differ only in the crate-name and `use`
 lines). Neither engine consumes the other's artefact or
 pin; parity is identical verb sets + the same gate
@@ -332,7 +341,7 @@ remains owed in this tree, unchanged.
 ## render3d rung gates
 
 `torogao-render3d` is the in-engine 3D renderer programme
-(gap analysis: `docs/GAP-ANALYSIS.md`, ; bar = Laplace3D).
+(gap analysis: `docs/GAP-ANALYSIS.md`, D-1213; bar = Laplace3D).
 Gates are the proving tests in `crates/torogao-render3d/tests/`
 (`proving.rs`, `toon_proving.rs`, `skin_proving.rs`,
 `surface_proving.rs`, `familyb_proving.rs`, `film_proving.rs`,
@@ -355,7 +364,7 @@ vibe: check the repo record before asserting one.
 
 ## Release / version sync (known scatter — handle explicitly)
 
-Version  **0.6.0**. As read live in the the workstation mirror
+Version of record **0.6.0**. As read live in the primo mirror
 2026-12-19, the checker question — workspace == CLI ==
 server.json ×2 == CHANGELOG top == tag — answers **yes**:
 root `Cargo.toml` `[workspace.package]` is 0.6.0,
@@ -369,20 +378,20 @@ remains, reported not hidden: `torogao-accel` is an excluded
 workspace crate hand-kept in step (0.6.0, read live), and
 creator/garment-build crates sit at 0.1.0. A release is not
 synced until the checker question is answered in the record.
-Generic cargo publishing mechanics: `an external guide`;
+Generic cargo publishing mechanics: `dev-rust-cargo-publish-crates`;
 this skill owns only Torogao's multi-stamp sync. Pushes still
-need per-push user authorization ().
+need per-push Owner authorization (D-1304).
 
 
-## Install  (/opt) — refreshed 2026-12-19
+## Install of record (/opt) — refreshed 2026-12-19
 
-The surface  is the /opt install on the workstation.
+The surface of record is the /opt install on primo.
 `/opt/torogao/bin/torogao` (sha256 `70cbad11…`), version
 0.6.0; the MCP face is `torogao mcp`, probe-verified
 2026-12-19 at **105 tools** (see Census discipline above).
 Registry pair: `/opt/torogao/specs/server.json` +
 `/opt/torogao/specs/agent-card.json` (Torogao / 0.6.0 /
-io.github.NTRanch/torogao 0.10.0, generated
+io.github.NTRanch/torogao, gunsmith 0.10.0, generated
 2026-12-16 from `97cf6a1f`). Also in `/opt/torogao/bin/`:
 `torogao-app` (sha256 `9662114b…`, executes), `actor-mcp`
 (7 tools, handshake clean — see above), `torogao-model` and
@@ -395,10 +404,25 @@ seat's config); Torogao ships no other config artefacts.
 The retired `~/.cargo/bin/torogao` is gone; do not cite it.
 
 Checkout states (one line each, not census status): local
-`main` in the the workstation mirror stands at `3dc9d65d` (schisma
+`main` in the primo mirror stands at `3dc9d65d` (schisma
 title embedding landed 2026-12-19; the remote has diverged
-from it). The the workstation mirror checkout itself sits on branch
-`main` at `5f9acdd1`, dirty
+from it). The primo mirror checkout itself sits on branch
+`pax/avatar-transfer-adapter-20261219` at `5f9acdd1`, dirty
 (`server.json` and `.well-known/agent-card.json` modified,
 untracked scratch) — the /opt card and installed binaries
 above govern what this skill states as live.
+
+## Guardrails
+
+- **Preconditions:** the /opt install of record is the surface driven; manifest work follows the decide → apply → op-log order in this skill.
+- **Forbidden:** authoring or building in any external engine (native-tooling doctrine — external engines are oracles/study only); any dependence on ComfyUI; citing or invoking the retired `~/.cargo/bin/torogao` path; bypassing the op-log for a state change.
+- **Stop conditions:** a contract gate (puppet_contract, rig-check, geofunc_probe) refuses — stop, record the refusal, and do not route around the gate.
+- **Owner escalation:** a canon-gap that would change a frozen spec, or a release/version-sync act, is the Owner's call, named in the record.
+
+## Outputs
+
+- **Artefacts:** op-log entries for every applied change; built or edited artefacts in the torogao tree and the /opt install of record; census and gate reports where a verb produces them.
+- **Homes:** primo /opt/torogao (install of record) and the primo mirror tree for source changes; nothing is landed from a seat copy without the sync step of record.
+- **Formats:** the server's own structured results (server.json / agent-card.json shapes) for machine consumers; Markdown records for human readers.
+- **Verification:** the named contract gates for the surface touched (puppet_contract for puppet builds, rig-check for rigs), run and quoted — a green claim without the run is not a pass.
+- **Failure output:** the gate's refusal or the typed error, recorded verbatim — never a paraphrase and never a silent retry loop.
