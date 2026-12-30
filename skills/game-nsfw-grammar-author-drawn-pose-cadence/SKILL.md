@@ -8,32 +8,37 @@ description: >-
   particles, graphic accents, late colour-state changes) running on independent timing
   tracks. Use when authoring or reviewing a short drawn loop or one-shot that should step
   between poses rather than tween. Trigger keywords: drawn pose cadence, drawing
-  substitution, pose stepping, discrete cadence, accent track, B1-1.
+  substitution, pose stepping, discrete cadence, accent track, B1-1. Do not use for tweened or interpolated motion — this grammar steps between drawings; a single held drawing with layered cycles is game-nsfw-grammar-author-held-composition-2d's surface (the Owner declined merging the families).
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Drawn Pose Cadence — discrete drawing substitution as rhythm
 
 WS2 skill for WS1 family **B1-1 · Drawn pose cadence**, admitted by the
-user at the D2 pass (2026-11-23). The family's measured claim: the
+Owner at the D2 pass (2026-11-23). The family's measured claim: the
 rhythm is in the *choice and exposure of drawings*, not in interpolated
 motion. A pose-cadence piece spends its frame budget on a handful of
 drawings held for unequal times, with secondary elements moving on
 their own clocks.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. This
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. This
   skill stays in the local custom-skills tree; it never enters a
-  qompassai repo or caller ( project policy).
+  qompassai repo or caller (Bloch lane law).
 - Members (provenance post IDs only): 1657354, 2532309, 4595063,
   5939859, 6153201.
-- Evidence: WS1 RE sheets `RE-<id>.md`, the workstation
-  `~/app`; family document
+- Evidence: WS1 RE sheets `RE-<id>.md`, primo
+  `~/.local/share/pax/favs-re-ws1-20261122/`; family document
   `FAMILY-drawn-pose-cadence.md` in the same workdir; D2 pack copy at
-  `records/`.
+  `~/workspace/d2-eye-20261123/families/batch1/`.
 - Clean-room: this skill carries measured grammar and method only.
   No source frames, designs, or audio are reproduced; every work
-  authored under it is an original project creation.
+  authored under it is an original estate creation.
 
 ## 1. The grammar (measured)
 
@@ -104,7 +109,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
    state. Anchors interrupt the grid; do not space them evenly.
 4. **Decide the loop shape explicitly**: exact closure, bank return,
    phrase near-return with extension, or one-shot to black. Write it
-   into the scene spec (: shipped animation is code; the spec
+   into the scene spec (D-1397: shipped animation is code; the spec
    is frozen and hashed).
 5. **Add accent tracks on separate clocks.** Iris/eye state, hair,
    particles, a graphic accent layer, a late colour-state change —
@@ -134,7 +139,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
   (`game-nsfw-grammar-author-held-cel-animation`): there the hold is the economy of a
   long scene; here substitution density is high and the piece is
   short. And **don't** merge with `game-nsfw-grammar-author-held-composition-2d` (W-7):
-  the user admitted them as separate families — pose cadence moves
+  the Owner admitted them as separate families — pose cadence moves
   through poses, held composition sustains one.
 
 ## 4. Gates (measure against the family's own numbers)
@@ -150,14 +155,14 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 - Dark-run median within 2–6 px at the delivery raster's measure;
   field's top bin is a committed field hue, not figure tone.
 - Deterministic render: the scene spec double-renders byte-identical
-  ( twin criterion).
+  (D-1397 twin criterion).
 
 ## Accent-as-motion-substitute extension (added 2026-11-29)
 
 This family's accent elements run on independent timing
 tracks over pose substitution. The hentai video corpus
-harvest (census + mapping: `~/hypnosis-video-
-records/`) shows the
+harvest (census + mapping: `~/workspace/hypnosis-video-
+corpus-20261128/STYLE-HARVEST-20261129.md`) shows the
 accent layer doing heavier work at scene scale: speed
 lines, sweat, and expression stills REPLACE motion on a
 held drawing entirely (okusama-wa-michael-2). Codified as
@@ -165,3 +170,16 @@ an extension of this family in `local-animation-grammar-
 atlas` §14, entry HV-8. The family's measured claims are
 unchanged; the corpus records are visual reads from
 paused stills, not measurements.
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room: measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a §4 gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original pose-cadence piece with its pose bank, exposure plan, and accent-track timings, in the commissioning production's record.
+- Verification: the §4 gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

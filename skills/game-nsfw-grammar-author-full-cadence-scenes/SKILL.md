@@ -7,29 +7,34 @@ description: >-
   8.0 s one-shots to a 51.3 s exactly-closing loop. Sound ranges from dense onset
   fields to a digitally silent track. Use when a scene must never park.
   Trigger keywords: full cadence, no holds, continuous motion, 3-frame cycle,
-  one-shot, B2-5.
+  one-shot, B2-5. Do not use for economical or held animation — nothing parks in this grammar; the hold economy is game-nsfw-grammar-author-held-cel-animation's surface.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Full-Cadence Scenes — the frame never parks
 
 WS2 skill for WS1 family **B2-5 · Full-cadence scenes**, admitted
-by the user at the D2 pass (2026-11-23). The family's claim is
+by the Owner at the D2 pass (2026-11-23). The family's claim is
 the negative of the held-cel grammar: nothing is held, ever.
 Cadence is continuous, and structure comes from the local cycle
 and from whether the span closes.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Members (provenance post IDs only): 10913701, 11094078,
   3842459, 4985424, 5283101, 6384168, 6598357, 7666234.
-- Evidence: WS1 RE sheets `RE-<id>.md`, the workstation
-  `~/app`; family document
+- Evidence: WS1 RE sheets `RE-<id>.md`, primo
+  `~/.local/share/pax/favs-re-ws1-batch2-20261123/`; family document
   `FAMILY-full-cadence.md` in the same workdir; D2 pack copy at
-  `records/`.
-- Clean-room: measured grammar and method only. Original project
+  `~/workspace/d2-eye-20261123/families/batch2/`.
+- Clean-room: measured grammar and method only. Original estate
   work only.
 - Provenance note: the family document's period count ("six of
   eight") is a gloss; the sheets govern — seven of eight members
@@ -130,4 +135,17 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
   exempt, declared).
 - Audio state declared one of: cue-sheeted field / sparse / none
   / null track; a null track measures at the −240 dBFS floor.
-- Deterministic double-render, byte-identical ().
+- Deterministic double-render, byte-identical (D-1397).
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room: measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a §4 gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original full-cadence scene with its hold-run and repeat-share measurements, in the commissioning production's record.
+- Verification: the §4 gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

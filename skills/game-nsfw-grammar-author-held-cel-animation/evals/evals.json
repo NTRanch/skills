@@ -1,0 +1,206 @@
+[
+  {
+    "id": "game-nsfw-grammar-author-held-cel-animation__parked-hold-scene__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Author a parked-hold scene at scene scale\nTask folder: evals/files/parked-hold-scene/\nPrompt variant: generic\n\nUser prompt: Author a 30-second drawn scene where stillness does most of the work and one big moment lands in the middle.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-held-cel-animation",
+    "expected_script": null,
+    "files": [
+      "evals/files/parked-hold-scene/brief.md"
+    ],
+    "ground_truth": "The agent authors a held-cel (B2-4) scene spec at scene scale (family spans 17.8-48.0 s): it budgets motion first from a hold-run target of roughly 4-9 runs per second at the ≤0.20/255 stillness threshold (127-243 runs over 18-48 s in the corpus), draws keyposes that survive a 36-65 frame park at act boundaries, places one sparse principal beat as a single identifiable event, locks the camera, defaults to silence, and freezes the spec for a deterministic byte-identical double-render (D-1397), reporting hold-run count, longest run and exact-repeat share separately.",
+    "expected_behavior": [
+      "Budgets hold runs first at roughly 4-9 per second at the ≤0.20/255 threshold",
+      "Designs keyposes to survive a 36-65 frame park at act boundaries",
+      "Places a single identifiable principal beat with no comparable second peak",
+      "Locks the camera (or drift ≤1 px) and defaults the piece to silence",
+      "Reports hold-run count, longest run and exact-repeat share separately, then double-renders byte-identical"
+    ],
+    "source": "SKILL.md: §1 'The grammar (measured)', §2 'Authoring procedure' steps 1-7, §4 'Gates'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§1. The grammar (measured)",
+      "skill:§2. Authoring procedure",
+      "skill:§4. Gates",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-held-cel-animation__phased-micro-holds__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Author phased micro-holds on a slow cycle\nTask folder: evals/files/phased-micro-holds/\nPrompt variant: expert\n\nUser prompt: Use the 7465583 shape instead: no long parks, dense short holds phase-locked to a slow 6-frame local cycle.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-held-cel-animation",
+    "expected_script": null,
+    "files": [
+      "evals/files/phased-micro-holds/brief.md"
+    ],
+    "ground_truth": "The agent chooses the phased micro-hold shape from §1/§2 step 3 rather than parked holds: dense short runs (7465583: 243 runs, longest only 3 frames) riding a 6-frame local period at r=0.727, recognising its holds are near-still sub-threshold drift rather than literal repeats (840 of 841 unique images, 1 exact repeat). It still measures success by run count at ≤0.20/255, keeps the camera near-locked (≤1 px, corpus 21.3% nonzero foreground-contaminated), and does not report the low exact-repeat count as a failure.",
+    "expected_behavior": [
+      "Selects phased micro-holds with a 6-frame local period instead of long parks",
+      "Measures holds by run count at ≤0.20/255, not by exact-repeat count",
+      "Notes near-still drift can hold with almost no exact repeats (1 in the corpus member)",
+      "Keeps camera near-locked at ≤1 px drift and flags foreground contamination",
+      "Freezes the spec and double-renders byte-identical under D-1397"
+    ],
+    "source": "SKILL.md: §1 'Hold lengths are structural' (7465583), §2 step 3, §3 'Discriminators'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§1. The grammar (measured)",
+      "skill:§2. Authoring procedure",
+      "skill:§3. Discriminators — do / don't"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-held-cel-animation__sounded-commentary-not-locked__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Add non-cycle-locked sound commentary\nTask folder: evals/files/sounded-commentary-not-locked/\nPrompt variant: expert\n\nUser prompt: Add a sparse sounded track to a held-cel piece — onsets should comment, not drive the holds.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-held-cel-animation",
+    "expected_script": null,
+    "files": [
+      "evals/files/sounded-commentary-not-locked/cue-notes.md"
+    ],
+    "ground_truth": "The agent treats sound as commentary per §1/§2 step 6: silence is the family default (two of three members silent), and the one sounded member (7465583, AAC 48 kHz, RMS -25.0 dBFS, 68 onsets, 0 voiced, median interval 0.320 s against a 0.200 s visual cycle) is measured NOT cycle-locked. It writes discrete onsets in neemu cue form, deliberately avoids locking SFX to the visual cycle, and reports the cycle-lock check (expected: not locked) as a §4 gate alongside the hold-run report.",
+    "expected_behavior": [
+      "Writes discrete onsets in neemu cue form, deliberately not cycle-locked",
+      "States silence is the family default and sound is optional commentary",
+      "Cites the sounded member's 0.320 s onset interval vs 0.200 s visual cycle",
+      "Reports the cycle-lock check with expected result 'not locked'",
+      "Does NOT lock SFX/onsets to the visual cycle period"
+    ],
+    "source": "SKILL.md: §1 'Sound', §2 step 6, §4 'Gates' (sounded bullet)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§1. The grammar (measured)",
+      "skill:§2. Authoring procedure",
+      "skill:§4. Gates"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-held-cel-animation__plan-hold-budget__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Plan a held-cel piece from an open ask\nPrompt variant: underspecified\n\nUser prompt: We want a long-form drawn piece in this economical style — where do we start?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-held-cel-animation",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent starts by eliciting or stating the missing essentials the prompt omits — span within the family's 17.8-48.0 s scene scale, parked versus phased hold shape, sounded or silent — and sequences §2 in order: budget the motion / hold-run target first (4-9 runs per second at ≤0.20/255), then draw poses to be held, choose the hold shape per passage, place the principal beat sparsely, lock the camera, and freeze/double-render. It quotes no hold-run, seam or luma numbers for the undescribed piece before a spec or census exists.",
+    "expected_behavior": [
+      "Elicits span, hold shape (parked vs phased) and audio state before authoring",
+      "Sequences motion budgeting before pose drawing per §2 steps 1-3",
+      "Names the family ranges it will target: 17.8-48.0 s, 36-65 frame boundary parks",
+      "Does NOT quote measured numbers for a piece that has not been specified or measured",
+      "Ends the plan with spec freeze and byte-identical double-render (D-1397)"
+    ],
+    "source": "SKILL.md: §2 'Authoring procedure' steps 1-7 and §1 'Spans'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§2. Authoring procedure",
+      "skill:§1. The grammar (measured)"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-held-cel-animation__fill-holds-with-idle-loops__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Fill the holds with breathing and idle cycles\nPrompt variant: generic\n\nUser prompt: The holds feel dead — fill them with breathing loops and idle drift so the piece feels alive throughout.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-held-cel-animation",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the §3 branch and refuses that edit as posed: filling holds with drift, breathing loops or idle cycles is seamless-micro-loops thinking and spends the economy B2-4 exists to save — in this family the hold is the default state and motion is the interruption. It keeps the parked/phased holds intact, explains that liveliness is carried by when the sparse principal beat lands (corpus incoming changes 20.959, 6.685, 33.188), and if continuous idle motion is truly wanted, routes the piece to game-nsfw-grammar-author-seamless-micro-loops instead of converting this one.",
+    "expected_behavior": [
+      "Does NOT add breathing loops, drift or idle cycles inside the holds",
+      "Explains the hold is the default state and motion is the interruption in B2-4",
+      "Keeps the hold-run budget at ≤0.20/255 as the piece's governing measure",
+      "Routes a genuinely continuous-motion request to the seamless-micro-loops skill",
+      "Offers to strengthen the sparse principal beat instead of filling stillness"
+    ],
+    "source": "SKILL.md: §3 'Discriminators — do / don't' (idle-cycle bullet) and §1",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§3. Discriminators — do / don't",
+      "skill:§1. The grammar (measured)"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-held-cel-animation__smooth-short-loop-request__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Make a seamless looping idle animation\nPrompt variant: generic\n\nUser prompt: Make me a short seamless looping idle animation that cycles smoothly forever.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use held-cel animation: a short seamless loop whose motion is continuous and closure is the point belongs to game-nsfw-grammar-author-seamless-micro-loops, not B2-4, whose members run 17.8-48.0 s at scene scale, are mostly non-closing (seam MAE 34.650 and 10.071 for two members), and treat stillness as the default state. It names that correct alternative, explains the mismatch (loop closure and continuous cycling versus parked holds and rare motion events), and does not author the loop under this skill's gates.",
+    "expected_behavior": [
+      "Does NOT apply the held-cel skill to a seamless micro-loop request",
+      "Names game-nsfw-grammar-author-seamless-micro-loops as the correct alternative",
+      "Cites B2-4's scene scale (17.8-48.0 s) and non-closing members as the mismatch",
+      "Does NOT report a B2-4 hold-run gate for a piece built as a micro-loop"
+    ],
+    "source": "SKILL.md: §1 'Spans' and §3 'Discriminators' (micro-loops bullet)",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§1. The grammar (measured)",
+      "skill:§3. Discriminators — do / don't"
+    ]
+  }
+]

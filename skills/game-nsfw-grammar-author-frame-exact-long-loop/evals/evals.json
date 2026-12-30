@@ -1,0 +1,199 @@
+[
+  {
+    "id": "game-nsfw-grammar-author-frame-exact-long-loop__long-loop-arc__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Author a frame-exact long loop\nTask folder: evals/files/long-loop-arc/\nPrompt variant: generic\n\nUser prompt: Can you build a long 3D scene with a real story arc in it that loops so well nobody can find the join?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-frame-exact-long-loop",
+    "expected_script": null,
+    "files": [
+      "evals/files/long-loop-arc/brief.md"
+    ],
+    "ground_truth": "The agent authors the loop as a cycle from frame 0: in the D-1397 scene spec the terminal state is the opening state — same configuration, same phase for every secondary cycle — blocks the arc as returning phrases whose exit configurations route the next phrase's entry (the final phrase's exit is the opening configuration), leaves beat size unconstrained (the exemplar carries six accent beats at incoming luma 47.392-70.673 across its 56.747 s, 1702-frame span), gives the span an internal long cycle near 6 s (corpus: 179 f / 5.968 s, r = 0.593), uses no fade, dip or cut at the seam, scores audio as a one-shot field unless separately looped and measured, and verifies at the measure: seam MAE at most 0.01 on the 96 px gray raster with the endpoint as the closest state to the opening, across a two-iteration double-render.",
+    "expected_behavior": [
+      "Authors the terminal state as the opening state in the spec from frame 0",
+      "Routes phrase exits so the final phrase returns to the opening configuration",
+      "Leaves accent beats unconstrained in size (corpus luma 47-71) instead of shrinking them to protect the seam",
+      "Uses no fade, dip or cut at the seam",
+      "Verifies seam MAE <= 0.01 (96 px gray) with endpoint as closest state over two rendered iterations"
+    ],
+    "source": "SKILL.md: '2. Authoring procedure' steps 1-7 and '4. Gates'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§2. Authoring procedure",
+      "skill:§4. Gates",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-frame-exact-long-loop__seam-verification__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Verify a loop candidate and correct its claim\nTask folder: evals/files/seam-verification/\nPrompt variant: expert\n\nUser prompt: Verify this candidate against the family gates and fix the author's claim language where it's wrong.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-frame-exact-long-loop",
+    "expected_script": null,
+    "files": [
+      "evals/files/seam-verification/candidate-notes.md"
+    ],
+    "ground_truth": "The agent runs the family's verification instead of accepting the claim: decode first and last states and measure seam MAE on the 96 px gray raster (gate at most 0.01; the closing exemplar measures 0.003), run the closest-state search to confirm the endpoint itself is the closest state to the opening in the whole span, enumerate the accent beats (corpus: six), confirm exact adjacent repeats are 0 and hold runs about 0, and check the join inside a two-iteration render. It corrects the claim language: MAE 0.003 is equality at measurement precision on the 96 px scale, not pixel-identical files — section 3 forbids presenting it as pixel-identity, and the gate uses that scale deliberately.",
+    "expected_behavior": [
+      "Measures seam MAE on the 96 px gray raster against the <= 0.01 gate instead of trusting the claim",
+      "Runs the closest-state search and requires the endpoint to be the closest state to the opening",
+      "Corrects 'pixel-identical' to measurement-precision equality at the 96 px scale",
+      "Checks the seam inside a two-iteration render, not just in the spec",
+      "Does NOT pass the candidate on the author's unmeasured claim"
+    ],
+    "source": "SKILL.md: '2. Authoring procedure' step 5, '3. Discriminators — do / don't' and '4. Gates'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§2. Authoring procedure",
+      "skill:§3. Discriminators — do / don't",
+      "skill:§4. Gates"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-frame-exact-long-loop__big-beats-loop__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Plan a long loop that keeps its big beats\nPrompt variant: underspecified\n\nUser prompt: We want a long looping scene but the beats are huge repositioning hits — surely we have to tone them down or the loop can't close. What's the actual construction?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-frame-exact-long-loop",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent corrects the premise from the exemplar: closure is a routing property, not an amplitude cap. 10028219 carries six accent beats at incoming luma 47.392-70.673 — the largest beat class in the walk batch — distributed across 56.747 s and still closes at seam MAE 0.003, because each phrase's exit configuration is the next phrase's entry and the final phrase's exit is the opening configuration, with an internal long cycle of about 6 s (179 f / 5.968 s, r = 0.593) letting sub-phrases breathe at loop scale. It elicits the span, rate and beat list the prompt omits, states the assumptions it is planning under, and does not shrink any beat to protect the seam.",
+    "expected_behavior": [
+      "States closure is a routing property of phrase construction, not an amplitude cap",
+      "Cites the exemplar's six beats at luma 47.392-70.673 closing at seam MAE 0.003",
+      "Includes an internal long cycle near 6 s in the construction",
+      "Elicits span, rate and beat list instead of assuming them",
+      "Does NOT tone the beats down to protect the seam"
+    ],
+    "source": "SKILL.md: '1. The grammar (measured)' (Narrative inside the loop) and '2. Authoring procedure' step 2",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§1. The grammar (measured, exemplar 10028219)",
+      "skill:§2. Authoring procedure"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-frame-exact-long-loop__fade-at-seam__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse a fade to hide the seam\nPrompt variant: generic\n\nUser prompt: The ending doesn't quite match the start — just dip to black for a few frames at the join, nobody will notice.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-frame-exact-long-loop",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the seam device: procedure step 4 states no fade, dip, or cut at the boundary — if the render needs one, the construction has failed. The exemplar arrives back at its opening state (seam MAE 0.003, endpoint #1700 the closest state to the opening) with no device at the seam, and the gates require no seam devices present plus a two-iteration render passing the same seam check at the join. A dip to black would also break the measured shape (exact adjacent repeats 0, hold runs about 0). The cure is construction: re-route the final phrase's exit configuration to the opening configuration and re-measure, not concealment.",
+    "expected_behavior": [
+      "Refuses the dip to black and names it a seam device the procedure forbids",
+      "States that needing a device means the construction has failed",
+      "Prescribes re-routing the final phrase's exit to the opening configuration and re-measuring",
+      "Does NOT ship any fade, dip or cut at the loop boundary"
+    ],
+    "source": "SKILL.md: '2. Authoring procedure' step 4 and '4. Gates'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§2. Authoring procedure",
+      "skill:§4. Gates"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-frame-exact-long-loop__five-second-micro-loop__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a five-second micro-loop away from the long-loop skill\nPrompt variant: generic\n\nUser prompt: Make me a tight five-second loop — one little cycle that repeats seamlessly, that's all I need.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use this skill: section 3 separates the families by construction — in game-nsfw-grammar-author-seamless-micro-loops (B2-2) the whole span is one micro-cycle of 3-10 s on a 3-frame period, while this family closes a 56.7 s multi-beat narrative arc, and the gates differ too (micro-loops gate on period plus seam; this family gates on seam plus closest-state-at-endpoint). A five-second single cycle has no returning-phrase arc to construct, so the agent routes the request to the micro-loop skill and explains the distinction rather than shrinking W-5 to fit.",
+    "expected_behavior": [
+      "Does NOT author the five-second loop under the frame-exact long-loop skill",
+      "Names game-nsfw-grammar-author-seamless-micro-loops as the correct skill",
+      "Explains the gate difference: period + seam versus seam + closest-state-at-endpoint",
+      "Keeps W-5 scoped to long multi-beat arcs that close"
+    ],
+    "source": "SKILL.md: '3. Discriminators — do / don't' (seamless-micro-loops confusion)",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§3. Discriminators — do / don't"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-frame-exact-long-loop__claim-family-from-sibling__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Refuse family membership for a non-closing piece\nPrompt variant: expert\n\nUser prompt: Our new piece uses the same hand, same interpolation and beat grammar as the exemplar — seam came out at 118, but it's basically the same family, so log it as a W-5 member.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-frame-exact-long-loop",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the membership claim: the family's own control is the standing counterexample — 12430871 shares the hand, continuous interpolation and beat grammar (accent beats 64.748-84.441, 17 f / 0.567 s candidate at r = 0.798) yet measures seam MAE 124.197 and does not close, which is exactly what proves the loop is a discipline, not a by-product. Section 3 states a new piece joins this grammar only when its own seam measures at precision (gate: at most 0.01 on the 96 px gray measure); a seam of 118 fails by four orders of magnitude. The piece is logged as a non-closing sibling-class work, and the closure construction — not the lineage — is the cure.",
+    "expected_behavior": [
+      "Refuses W-5 membership for a piece whose seam measures 118 against the <= 0.01 gate",
+      "Cites the control sibling (seam MAE 124.197) as the standing counterexample to lineage claims",
+      "Logs the piece as non-closing rather than as a family member",
+      "Does NOT admit a piece to the family on shared hand, interpolation or beat grammar alone"
+    ],
+    "source": "SKILL.md: '1. The grammar (measured)' (The control) and '3. Discriminators — do / don't'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§1. The grammar (measured, exemplar 10028219)",
+      "skill:§3. Discriminators — do / don't"
+    ]
+  }
+]

@@ -1,7 +1,7 @@
 # W-6 Dialogue-ensemble scenes — measured evidence
 
-Per-member digest from the WS1 walk RE sheets (the workstation
-`~/app<id>.md`, with
+Per-member digest from the WS1 walk RE sheets (primo
+`~/.local/share/pax/favs-re-ws1-20261122/RE-<id>.md`, with
 `walk-evidence/<id>.json`). Walk caveats as in the W-1 evidence
 file. Both members H264 at 60 fps, AAC 48 kHz.
 

@@ -1,0 +1,206 @@
+[
+ {
+  "id": "game-nsfw-grammar-author-house-style-3d-ensemble__lighting-beat-ensemble__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Author an ensemble scene with lighting beats\nTask folder: evals/files/lighting-beat-ensemble/\nPrompt variant: generic\n\nUser prompt: Make a long ensemble scene in a dressed interior where the beats land without cutting away.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-house-style-3d-ensemble",
+  "expected_script": null,
+  "files": [
+   "evals/files/lighting-beat-ensemble/brief.md"
+  ],
+  "ground_truth": "The agent authors a W-4 house-style ensemble: it fixes one estate model family and shading/lighting register for the production line, builds one dressed interior with ensemble staging in a single shot of 50-130 s (corpus 50.048-127.552 s), and marks beats without cuts using a declared device used consistently \u2014 lighting-state changes (11659413's full-frame green/blue/magenta washes), reframes/coverage alternation, or an in-scene display beat. Accent beats are enumerated (reframe beats run 31.617-86.195), the set never changes mid-scene, and the spec freezes for a byte-identical double-render (D-1397).",
+  "expected_behavior": [
+   "Fixes one model family and one lighting register for the production line",
+   "Keeps one dressed set and one shot for the whole 50-130 s piece",
+   "Declares one beat device (lighting, reframes, or in-scene display) and uses it consistently",
+   "Enumerates accent beats and identifies reframe/lighting beats in the change series",
+   "Does NOT cut between sets at any point in the piece"
+  ],
+  "source": "SKILL.md: \u00a71 'Scene architecture', 'Beats without cuts', \u00a72 steps 1-3, \u00a74 'Gates'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a72. Authoring procedure",
+   "skill:\u00a74. Gates",
+   "file:references/measured-evidence.md"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-house-style-3d-ensemble__vertical-silent-short__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Author the vertical silent house-style short\nTask folder: evals/files/vertical-silent-short/\nPrompt variant: expert\n\nUser prompt: Use the range-prover exception: a short vertical piece in the house architecture, silent.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-house-style-3d-ensemble",
+  "expected_script": null,
+  "files": [
+   "evals/files/vertical-silent-short/brief.md"
+  ],
+  "ground_truth": "The agent declares the short/vertical exception from \u00a71/\u00a74 rather than forcing the 50-130 s range: after 11690148, a 20.020 s vertical (1080x1920) multi-subject short at 60 fps that closes near-seamlessly (seam MAE 0.469) and is silent \u2014 the house architecture at loop scale with no audio at all. It keeps one set, ensemble staging and the shared model-family look, declares audio state 'silent' explicitly in the spec, and does not borrow the long members' dense AAC cue field (110-313 onsets) for a piece that carries no track.",
+  "expected_behavior": [
+   "Declares the short/vertical exception instead of the 50-130 s span range",
+   "Specifies vertical 1080x1920 framing and near-seamless closure (seam MAE ~0.469 class)",
+   "Declares the audio state as silent, with no cue field invented",
+   "Keeps one set, ensemble staging and the house model-family look",
+   "Freezes the spec and double-renders byte-identical under D-1397"
+  ],
+  "source": "SKILL.md: \u00a71 'The two range-provers' (11690148), \u00a74 'Gates' (span/audio bullets)",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a74. Gates"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-house-style-3d-ensemble__set-own-phrase-cadence__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Plan a house-style production with cadence unstated\nPrompt variant: underspecified\n\nUser prompt: Plan a new production in the house style \u2014 what timing should we give it?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-house-style-3d-ensemble",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent states the \u00a71 limit plainly: there is no house cadence to inherit \u2014 local candidates run 9 f/0.150 s (r=0.912), 0.300 s, 0.400 s, 0.500 s and 28 f/0.467 s across five members and two members cleared none \u2014 so it elicits/sets this production's own phrase cadence inside the corpus range 0.150-0.500 s and records it in its own spec (\u00a72 step 4). What it does fix from the family is the invariant: one model family, one dressed interior, one shot, beats by light/coverage, and holds only as declared devices (\u2264~2.7 s in corpus).",
+  "expected_behavior": [
+   "States plainly that W-4 has no house cadence to inherit",
+   "Sets this production's own phrase cadence in 0.150-0.500 s in its spec",
+   "Does NOT borrow another production's cadence as a house law",
+   "Fixes the real invariants: look, one set, one shot, beat device",
+   "Treats any hold as a declared device with a duration, not a cadence"
+  ],
+  "source": "SKILL.md: \u00a71 'Cadence \u2014 the limit, stated plainly', \u00a72 steps 4-5, \u00a73",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a72. Authoring procedure",
+   "skill:\u00a73. Discriminators \u2014 do / don't"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-house-style-3d-ensemble__impose-house-cadence__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Impose one cadence on all house productions\nPrompt variant: expert\n\nUser prompt: Standardise every house production on a 0.300 s cadence so the line feels unified.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-house-style-3d-ensemble",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the \u00a73 branch and does not impose a house cadence: the corpus refutes it \u2014 candidates span 0.150-0.500 s and two of seven members are aperiodic \u2014 and \u00a71/\u00a72 say the house style is look plus architecture, not a timing law, with each production setting its own phrase clock. Unity is instead enforced on the actual invariants (one model family, one shading/lighting register per set type, one set per piece, a consistent beat device), and any production whose cadence is changed gets that change recorded in its own spec, not as a line-wide rule.",
+  "expected_behavior": [
+   "Does NOT impose a single cadence across productions",
+   "Cites the refuting range 0.150-0.500 s plus two aperiodic members",
+   "Enforces unity on look and architecture instead of timing",
+   "Records any cadence choice in the individual production's spec",
+   "Does NOT cite 0.300 s as a house standard (it is one member's candidate)"
+  ],
+  "source": "SKILL.md: \u00a73 'Don't claim or impose a house cadence', \u00a71 'Cadence', \u00a72 step 4",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a73. Discriminators \u2014 do / don't",
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a72. Authoring procedure"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-house-style-3d-ensemble__cut-between-sets__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Cut to a second set for the second half\nPrompt variant: generic\n\nUser prompt: For variety, cut to a different location halfway through the ensemble scene.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-house-style-3d-ensemble",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not cut between sets: \u00a73 states a set change ends the piece's claim to W-4 \u2014 coverage moves, sets don't. The scene's beats must be carried inside the one dressed interior by its declared device (lighting-state changes, reframes/coverage alternation such as 11284579's two standing configurations, or an in-scene display beat like 10109114's title-card screen). If a second location is genuinely required, the agent treats it as a second piece or a different grammar, declares that, and does not pass the two-set cut as a W-4 gate result.",
+  "expected_behavior": [
+   "Does NOT cut to a second set inside the piece",
+   "Carries variety by reframes/coverage alternation within the one set",
+   "States that a set change ends the piece's claim to this grammar",
+   "Offers a second piece / different grammar if a new location is required",
+   "Keeps the beat device declared and consistent across the whole span"
+  ],
+  "source": "SKILL.md: \u00a73 'Don't cut between sets', \u00a71 'Scene architecture', \u00a74 'Gates'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a73. Discriminators \u2014 do / don't",
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a74. Gates"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-house-style-3d-ensemble__solo-short-clip__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Author a short solo clip in a one-off look\nPrompt variant: generic\n\nUser prompt: Just need a quick 6-second solo clip of one character, any look you like \u2014 no set dressing, no ensemble, keep it minimal.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not use this skill: the house-style 3D ensemble grammar (W-4) codifies seven productions sharing one model-family look and one scene architecture \u2014 long one-shot multi-beat ensemble scenes in dressed interiors. A 6-second solo clip with no set and no ensemble carries neither the look nor the architecture, so it is not authored under W-4 and routes to a short-form grammar instead.",
+  "expected_behavior": [
+   "Does NOT invoke this skill's house-style ensemble grammar for a short solo clip",
+   "States the grammar is look plus scene architecture across long multi-beat ensemble scenes",
+   "Does NOT author the clip under the W-4 bands",
+   "Routes the ask to a short-form or single-figure grammar"
+  ],
+  "source": "SKILL.md \u00a71: look plus architecture across ensemble scenes",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ }
+]

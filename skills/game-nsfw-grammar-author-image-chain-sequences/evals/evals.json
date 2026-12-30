@@ -1,0 +1,206 @@
+[
+ {
+  "id": "game-nsfw-grammar-author-image-chain-sequences__author-chain-with-exposure-table__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Author an image chain with its exposure table\nTask folder: evals/files/author-chain-with-exposure-table/\nPrompt variant: generic\n\nUser prompt: Make a sequence from a bank of still images where each image stays up for its own length of time.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-image-chain-sequences",
+  "expected_script": null,
+  "files": [
+   "evals/files/author-chain-with-exposure-table/bank.md"
+  ],
+  "ground_truth": "The agent authors a B2-1 image chain: it builds the discrete image bank first in fixed order (family range 8-148 images, each a deliberate pose/state because the cut is the beat), then writes a per-image exposure table as a deliverable in the scene spec (D-1397) \u2014 working images in tens-to-hundreds of ms, structural images (opening, principal beat, closing) at 1.0-3.8 s after 7123705 (60-160 ms working, six long exposures, opening 2.000 s, longest 3.800 s, closing 1.000 s). It declares closure, registers frames, and double-renders byte-identical with no interpolated frames.",
+  "expected_behavior": [
+   "Authors the image bank first, counted and in fixed order (family range 8-148)",
+   "Ships a per-image exposure table with no implicit exposures",
+   "Puts structural exposures at 1.0-3.8 s and working images in tens-to-hundreds of ms",
+   "Declares the closure class (exact, near, or open) in the spec",
+   "Produces no interpolated frames; decoded frames map 1:1 to bank images plus exposures"
+  ],
+  "source": "SKILL.md: \u00a71 'The exposure table is authored, per image', \u00a72 steps 1-3 and 7, \u00a74 'Gates'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a72. Authoring procedure",
+   "skill:\u00a74. Gates",
+   "file:references/measured-evidence.md"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-image-chain-sequences__exact-closure-chain__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Author an exactly closing chain\nTask folder: evals/files/exact-closure-chain/\nPrompt variant: expert\n\nUser prompt: Build a chain that closes exactly on its opening image, and prove it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-image-chain-sequences",
+  "expected_script": null,
+  "files": [
+   "evals/files/exact-closure-chain/bank.md"
+  ],
+  "ground_truth": "The agent declares exact closure and gates it as \u00a74 requires: seam MAE matching the declared class (exact \u22480.000, as 7123705; near \u22722.5, as 6744272 at 2.438 with closest internal state #65 at MAE 0.147; open chains such as 1884200/1991961 at 19.301/8.051 are exempt but declared). It counts the closing image's exposure as part of the loop's rhythm (\u00a72 step 3), verifies registration visually at the principal beat (shift \u2264~2 px unless a reframe is scored, discounting 7123705's foreground-contaminated 84.7%/19 px estimate), and ships the full exposure table.",
+  "expected_behavior": [
+   "Declares exact closure and reports seam MAE \u22480.000 against that class",
+   "Counts the closing image's exposure as part of the loop rhythm",
+   "Spot-checks registration at the principal beat (\u2264~2 px unless scored)",
+   "Does NOT copy 7123705's contaminated phase-correlation estimate as a target",
+   "Ships every image's exposure explicitly in the spec"
+  ],
+  "source": "SKILL.md: \u00a71 'Closure is a per-chain decision', 'Framing', \u00a72 steps 3 and 5, \u00a74 'Gates'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a72. Authoring procedure",
+   "skill:\u00a74. Gates"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-image-chain-sequences__mark-subchain-cycle__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Plan a chain with a recurring passage\nPrompt variant: underspecified\n\nUser prompt: I want part of my image chain to come back around \u2014 how is that handled in this format?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-image-chain-sequences",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent explains the \u00a71/\u00a72 step 4 device: a local cycle, when present, is counted in images, not seconds \u2014 the family reference is 1884200's 11-image local candidate (r=0.832), a sub-chain that recurs, verified by autocorrelation over image indices. It elicits which images form the sub-chain and how many times it recurs (facts the prompt omits), notes the other members cleared no period threshold so no cycle is imposed by default, and keeps the rest of the chain discipline: discrete images, a shipped exposure table, declared closure, and silent format (no member carries audio).",
+  "expected_behavior": [
+   "Counts any local cycle in image indices, not in seconds or frames",
+   "Cites the 11-image / r=0.832 sub-chain reference and index autocorrelation",
+   "Elicits the sub-chain's image range and recurrence count",
+   "Does NOT impose a period where none is intended (other members cleared none)",
+   "Keeps the exposure table, closure declaration and silent format in the plan"
+  ],
+  "source": "SKILL.md: \u00a71 'Local cycle, when present, is counted in images', \u00a72 step 4, \u00a71 'Audio'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a72. Authoring procedure"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-image-chain-sequences__pad-with-duplicate-frames__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Pad the chain to a frame cadence with duplicates\nPrompt variant: generic\n\nUser prompt: Pad each image with duplicate frames so the chain runs at a steady frame rate.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-image-chain-sequences",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the \u00a73 branch and does not pad: duplicates collapse the unique count and exit the B2-1 grammar \u2014 timing here is exposures, not a raster cadence (7123705 has 93 unique of 358 decoded frames, 6744272 121 of 148; a hold is an image exposed longer, not a repeated frame range). It instead expresses every duration in the per-image exposure table (working 60-160 ms class, structural 1.0-3.8 s), keeps decoded frames mapping 1:1 onto bank images plus exposures, and if a true frame-cadence piece is wanted, routes it to the drawn-pose-cadence / full-cadence families.",
+  "expected_behavior": [
+   "Does NOT pad the chain with duplicate frames to fake a cadence",
+   "Expresses durations as per-image exposures in the shipped table",
+   "Keeps decoded frames mapping 1:1 to bank images plus their exposures",
+   "Explains duplicates collapse the unique-image count and exit the grammar",
+   "Routes a genuine frame-cadence request to a cadence family instead"
+  ],
+  "source": "SKILL.md: \u00a73 'Do time with exposures; don't pad', \u00a71 'Discrete images, cut to cut', \u00a74 'Gates'",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a73. Discriminators \u2014 do / don't",
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a74. Gates"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-image-chain-sequences__tween-between-images__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Tween between chain images for smoothness\nPrompt variant: expert\n\nUser prompt: Tween between the images so the transitions look smooth instead of cutting.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-image-chain-sequences",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not tween: \u00a73 states if the piece needs interpolated motion it belongs to game-nsfw-grammar-author-tweened-panel-motion or the full-cadence family, not B2-1, where nothing interpolates and image-to-image cuts are the beats. It keeps the chain discrete with its exposure table as the only clock, notes the ZIP members' missing delay tables are the family's documented weakness (an estate chain must ship its table \u2014 timing never left to a player default or a tween), and offers the tweened alternative as a separate piece under its own skill.",
+  "expected_behavior": [
+   "Does NOT add tweened/interpolated frames between chain images",
+   "Names tweened-panel-motion / full-cadence as the home for interpolated motion",
+   "Keeps image-to-image cuts as the beats and the exposure table as the only clock",
+   "Ships the exposure table rather than leaving timing to a player default",
+   "Offers the smooth version as a separate piece, not a conversion of this chain"
+  ],
+  "source": "SKILL.md: \u00a73 'Don't tween between images', 'Do ship the exposure table', \u00a71, \u00a74 'Gates'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a73. Discriminators \u2014 do / don't",
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a74. Gates"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-image-chain-sequences__raster-video-loop__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Author a frame-timed raster video loop\nPrompt variant: generic\n\nUser prompt: Animate this as a normal 30 fps video loop \u2014 smooth frame-by-frame motion on a fixed raster, standard video timing.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not use this skill: the image-chain grammar (B2-1) has no raster cadence at all \u2014 a discrete ordered set of images whose beats are image-to-image cuts, timed entirely by a per-image exposure table. A smooth 30 fps frame-timed video loop is a cadence-family construction, so the ask routes to one of those grammars instead.",
+  "expected_behavior": [
+   "Does NOT invoke this skill's image-chain grammar for a raster-cadence ask",
+   "States the grammar has no raster cadence: timing lives entirely in a per-image exposure table",
+   "Does NOT author the video loop under the B2-1 construction",
+   "Routes the ask to a cadence-family grammar"
+  ],
+  "source": "SKILL.md \u00a71: no raster cadence; the exposure table is the timing",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ }
+]

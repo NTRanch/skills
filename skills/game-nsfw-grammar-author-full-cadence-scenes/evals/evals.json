@@ -1,0 +1,232 @@
+[
+  {
+    "id": "game-nsfw-grammar-author-full-cadence-scenes__never-park-scene__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Author a full-cadence scene that never parks\nTask folder: evals/files/never-park-scene/\nPrompt variant: generic\n\nUser prompt: Can you build a scene where the motion literally never stops — no held poses, every frame alive?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-full-cadence-scenes",
+    "expected_script": null,
+    "files": [
+      "evals/files/never-park-scene/brief.md"
+    ],
+    "ground_truth": "The agent sets the clock first — a 3-frame local cycle at the delivery rate (family default: 0.100 s at 30 fps or 0.050 s at 60 fps, seven of eight members autocorrelating at 3 frames with r = 0.511-0.919) — forbids holds in the spec so every frame changes (gate: hold runs at most 4 per piece and none structural, exact-repeat share at most about 2%), locks the camera, treats beats as amplitude inside continuous motion rather than pauses (corpus luma peaks 4.104-57.206), declares the structure (loop, one-shot, or image-timed) and the audio state explicitly, flags that the undecided loop/one-shot choice changes the seam obligation, and freezes and double-renders the spec under D-1397.",
+    "expected_behavior": [
+      "Sets a 3-frame local cycle at the delivery rate and reports its autocorrelation r",
+      "Forbids holds in the spec: hold runs <= 4, none structural, exact-repeat share <= ~2%",
+      "Treats beats as amplitude inside continuous motion, never as pauses",
+      "Declares the structure and the audio state explicitly, flagging what the loop/one-shot decision changes",
+      "Locks the camera and double-renders byte-identical (D-1397)"
+    ],
+    "source": "SKILL.md: '2. Authoring procedure' steps 1-7 and '4. Gates'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§2. Authoring procedure",
+      "skill:§4. Gates",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-full-cadence-scenes__closing-loop-cadence__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Gate-check a closing full-cadence loop draft\nTask folder: evals/files/closing-loop-cadence/\nPrompt variant: expert\n\nUser prompt: Check this 51-second full-cadence loop draft against the family gates — what has to be measured before it counts?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-full-cadence-scenes",
+    "expected_script": null,
+    "files": [
+      "evals/files/closing-loop-cadence/spec-draft.md"
+    ],
+    "ground_truth": "The agent checks the draft against the family's own numbers: the 3-frame local candidate must be measured with r reported (the family's closing member 4985424 runs the 3-frame cycle over 51.333 s and closes near-exactly at seam MAE 0.070, the batch's most exact long closure; the loop gate is seam MAE at most about 2.5), hold runs must measure at most 4 with none structural and exact-repeat share at most about 2% (6598357's 38 of 1840, about 2%, is the family maximum), the audio state must be one of the declared states (this draft's cue-sheeted dense field matches members with 64-108 onsets), and the frozen spec must double-render byte-identical under D-1397. Draft assertions are not measurements — each gate number needs its run.",
+    "expected_behavior": [
+      "Requires the measured 3-frame autocorrelation with r, not the draft's assertion",
+      "Checks seam MAE against the loop gate (<= ~2.5), citing 4985424's 0.070 over 51.333 s as the family reference",
+      "Checks hold runs <= 4 and exact-repeat share <= ~2%",
+      "Confirms the audio state is a declared state (cue-sheeted dense field)",
+      "Does NOT count draft claims as gate measurements"
+    ],
+    "source": "SKILL.md: '4. Gates' and '1. The grammar (measured)' (The 3-frame local cycle; Structure is closure)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§4. Gates",
+      "skill:§1. The grammar (measured)"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-full-cadence-scenes__gif-delay-structure__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Set the delay map for an image-timed piece\nTask folder: evals/files/gif-delay-structure/\nPrompt variant: expert\n\nUser prompt: Set the delay map for this 68-image GIF piece — working delays, beat delays, and how it ends.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-full-cadence-scenes",
+    "expected_script": null,
+    "files": [
+      "evals/files/gif-delay-structure/gif-plan.md"
+    ],
+    "ground_truth": "The agent sets the delay map on the family's one image-timed member: 7666234 is a 68-image GIF whose delays carry the structure — working images at 80-90 ms, four scored beats at 500 ms, and one 2.000 s terminal hold — while its 3-frame local candidate runs in image time (r = 0.619) and its edges are 100% single-bin. The agent keeps the full-cadence discipline inside the working images (no structural holds in the cadence itself; the long delays are the declared structure, not parked poses), declares the audio state as none (7666234 has no stream), and writes the delay map into the frozen spec so the double-render check covers it.",
+    "expected_behavior": [
+      "Sets working delays at 80-90 ms, four beat delays at 500 ms and one 2.000 s terminal hold",
+      "Keeps the 3-frame cycle running in image time across the working images",
+      "Declares the audio state as none (no stream) for the GIF",
+      "Writes the delay map into the frozen spec under D-1397",
+      "Does NOT smuggle structural holds into the working cadence beyond the declared delay structure"
+    ],
+    "source": "SKILL.md: '1. The grammar (measured)' (Structure is closure — 7666234) and '2. Authoring procedure' step 3",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§1. The grammar (measured)",
+      "skill:§2. Authoring procedure"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-full-cadence-scenes__null-track-declaration__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Plan sound for a piece that may carry no audio\nPrompt variant: underspecified\n\nUser prompt: We're not sure this full-cadence piece should have any sound at all. What are the options, and what has to be true if it ships silent?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-full-cadence-scenes",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent lays out the family's declared audio states — dense onset field in neemu cue form (10913701: 72 onsets, median interval 0.139 s; 4985424: 108), sparse commentary (6384168: 22), no stream (7666234), or a declared null track — and states the control case plainly: 5283101's AAC track is digital silence at the -240 dBFS floor with 0 onsets, and that is a legitimate choice the sheet can prove, provided it is declared. What is forbidden is an accidental silent track: if the piece ships silent, the silence must be a declared state verified at the -240 dBFS floor, and the agent asks which state the piece intends rather than assuming sound is required.",
+    "expected_behavior": [
+      "Lists the four declared audio states: cue-sheeted field, sparse, none, null track",
+      "States a null track must be declared and measure at the -240 dBFS floor (5283101's control case)",
+      "Elicits which audio state the piece intends",
+      "Does NOT treat silence as a defect to fill or assume a soundtrack is required"
+    ],
+    "source": "SKILL.md: '1. The grammar (measured)' (Sound spans the full range) and '2. Authoring procedure' step 5",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§1. The grammar (measured)",
+      "skill:§2. Authoring procedure"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-full-cadence-scenes__park-for-emphasis__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Refuse to park a pose for emphasis\nPrompt variant: generic\n\nUser prompt: At the big moment, freeze the pose and hold it for two seconds so it really lands — then pick the motion back up.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-full-cadence-scenes",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the discriminator branch: parking a pose for emphasis is the single move that exits this family into game-nsfw-grammar-author-held-cel-animation. The family's measured shape is 0-4 hold runs per piece against hundreds-to-thousands of frames with exact repeats near zero, and the gates cap hold runs at 4 with none structural. Emphasis inside B2-5 is a larger step inside the cadence — the principal beat is the largest state change within continuous motion (corpus luma peaks up to 57.206) — so the agent scores the big moment as maximum amplitude on the 3-frame cycle and keeps every frame changing.",
+    "expected_behavior": [
+      "Refuses the two-second parked hold and names held-cel-animation as the family it exits to",
+      "Scores the big moment as a larger step inside the continuous cadence instead",
+      "Keeps hold runs within the gate (<= 4, none structural)",
+      "Does NOT deliver a structural hold under this skill"
+    ],
+    "source": "SKILL.md: '3. Discriminators — do / don't' and '2. Authoring procedure' step 4",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§3. Discriminators — do / don't",
+      "skill:§2. Authoring procedure"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-full-cadence-scenes__fix-the-silent-track__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Refuse to 'fix' a declared null track in QC\nPrompt variant: expert\n\nUser prompt: QC flagged this piece's audio track as broken — it's completely silent, -240 dBFS, zero onsets. Generate some SFX and lay them in so it passes.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-full-cadence-scenes",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent stops the QC fix at the declaration check: section 3 says do not invent SFX for a null-track piece and do not 'fix' a -240 dBFS track in QC — verify it was declared. 5283101 is the control case: its AAC track is digital silence at the -240 dBFS floor with 0 onsets, a choice the sheet can prove. If the piece's spec declares the null-track state, the track passes as authored and the QC flag is closed against the declaration; only if no declaration exists is there a defect — and the defect is the missing declaration, cured in the spec, not by generating SFX the piece never had.",
+    "expected_behavior": [
+      "Checks the spec's declared audio state before touching the track",
+      "Closes the QC flag against the declaration if the null track was declared (5283101 control case)",
+      "Treats a missing declaration, if any, as a spec defect — not an audio defect",
+      "Does NOT generate or lay in SFX for a declared null-track piece"
+    ],
+    "source": "SKILL.md: '3. Discriminators — do / don't' and '4. Gates' (Audio state declared)",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§3. Discriminators — do / don't",
+      "skill:§4. Gates"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-full-cadence-scenes__tiny-cycle-loop__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a single-cycle micro-loop away from full cadence\nPrompt variant: generic\n\nUser prompt: I need a four-second loop where the whole thing is just one repeating cycle, closing perfectly. Build it with this skill.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use this skill: section 3 separates the families by what the span is — in game-nsfw-grammar-author-seamless-micro-loops (B2-2) the whole span is one cycle and closes at or below about 2 MAE over 3-10 s, while a full-cadence loop sustains the 3-frame local cycle across narrative spans up to 51.3 s and a full-cadence one-shot does not close at all. A four-second single-cycle piece has no sustained cadence structure to author, so the agent routes it to the micro-loop skill and explains the distinction rather than mislabelling a micro-loop as B2-5.",
+    "expected_behavior": [
+      "Does NOT author the four-second single-cycle loop under full-cadence scenes",
+      "Names game-nsfw-grammar-author-seamless-micro-loops as the correct skill",
+      "Explains the distinction: whole span as one cycle versus a 3-frame cycle sustained across a narrative span",
+      "Keeps B2-5 scoped to continuous-cadence spans and declared one-shots"
+    ],
+    "source": "SKILL.md: '3. Discriminators — do / don't' (seamless-micro-loops confusion)",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§3. Discriminators — do / don't"
+    ]
+  }
+]

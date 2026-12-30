@@ -7,31 +7,36 @@ description: >-
   and glow carried as a separate light/material component rather than painted colour.
   Timing and audio pacing are per-piece (cycle-locked transients or sparse accents).
   Use when authoring or reviewing a dark-scene 3D piece whose moving light is the subject.
-  Trigger keywords: emissive 3D, glow, dark environment render, emissive motion, B1-2.
+  Trigger keywords: emissive 3D, glow, dark environment render, emissive motion, B1-2. Do not use for brightly lit scenes or glow painted as colour — the emissive component in darkness is this grammar; lit-interior ensemble work is game-nsfw-grammar-author-house-style-3d-ensemble's surface.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Emissive 3D — moving light isolated by darkness
 
-WS2 skill for WS1 family **B1-2 · Emissive 3D**, admitted by the user
-at the D2 pass (2026-11-23). Stated plainly, as the assistant flagged at
+WS2 skill for WS1 family **B1-2 · Emissive 3D**, admitted by the Owner
+at the D2 pass (2026-11-23). Stated plainly, as Pax flagged at
 admission: this is the thinnest batch-1 family — two members united
 by a *lighting treatment*, not by a shared timing grammar. What is
 codified here is that treatment, plus the two measured pacing regimes
 the members demonstrate. Do not invent a family timing law the
 evidence does not carry.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Members (provenance post IDs only): 6440352, 9230690.
-- Evidence: WS1 RE sheets `RE-<id>.md`, the workstation
-  `~/app`; family document
+- Evidence: WS1 RE sheets `RE-<id>.md`, primo
+  `~/.local/share/pax/favs-re-ws1-20261122/`; family document
   `FAMILY-emissive-3d.md` in the same workdir; D2 pack copy at
-  `records/`.
+  `~/workspace/d2-eye-20261123/families/batch1/`.
 - Clean-room: measured grammar and method only; no source frames,
-  models, or audio reproduced. Original project work only.
+  models, or audio reproduced. Original estate work only.
 
 ## 1. The grammar (measured)
 
@@ -106,7 +111,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
    or regime B (sparse accents + voiced bursts). Keep RMS near
    −35 dBFS; quiet is part of the treatment. Files only, never
    played back (audio silence rule).
-7. **Freeze the scene spec** () and double-render to verify
+7. **Freeze the scene spec** (D-1397) and double-render to verify
    byte-identity before the piece counts as authored.
 
 ## 3. Discriminators — do / don't
@@ -129,14 +134,14 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 - Frame census: continuous cadence (exact adjacent repeats ≈ 0).
 - Field darkness: dominant bin is the near-black field bin; edges
   predominantly the same.
-- Dark-run median ≈ 7 px at the task's measure, arising from
+- Dark-run median ≈ 7 px at the lane's measure, arising from
   shading/occlusion (spot-check rolloff at the silhouette).
 - Emission independence: emission state changes measurably while
   base shading is held (compare samples within a shot).
 - Audio, if present: RMS ≈ −35 dBFS band; onset spacing either
   matches the visual cycle (regime A) or sits at multi-second
   sparsity (regime B).
-- Deterministic double-render, byte-identical ().
+- Deterministic double-render, byte-identical (D-1397).
 - Dressed interiors are NOT gated under the bars above — they are
   a separate scene class with its own adopted bars (§5, ROOM-1).
 
@@ -151,12 +156,12 @@ are legitimately bright far outside any practical's spill disc,
 and the far corner is lit *only* by the practicals — so muting
 them must move it (the strict corner term's sign inverts; a corner
 that did not move would prove a hidden non-practical light).
-Derivation evidence: Pass GD2-C, `~/animation-gap-
-records/` §4. Adoption: user
+Derivation evidence: Lane GD2-C, `~/workspace/animation-gap-
+buildout-20261202/lane-gd2/RECORD-C.md` §4. Adoption: Owner
 ruling 2026-12-02 19:38 PT; programme record addendum in
-`records/`.
+`~/workspace/animation-gap-buildout-20261202/RECORD.md`.
 Executable form: `tools/grammar_check_room1.py` beside
-`grammar_check.py` in that pass (measurement definitions are
+`grammar_check.py` in that lane (measurement definitions are
 `grammar_check.py`'s, reused verbatim; only the bars differ).
 
 Bars (measurement definitions as in §4 / PRESTATED):
@@ -175,7 +180,7 @@ Bars (measurement definitions as in §4 / PRESTATED):
 
 First application — the capstone room at the GD2-C readability
 grade (light multiplier 8.0, exposure +0.1, world strength 1.5,
-bench v3) is the passing grade  for that room under
+bench v3) is the passing grade of record for that room under
 ROOM-1: T1-R 37.08% · T2-R 28.73% · T3-R 7.91% (18,868 px outside
 discs, reported) · T4 median 5 · T5-R annulus 55.82, mute luma
 drop 87.7%, rings 59.36 > 37.82 · T6 byte-identical. The planted
@@ -183,3 +188,16 @@ drop 87.7%, rings 59.36 > 37.82 · T6 byte-identical. The planted
 T2-R, T3-R, T4). The same grade FAILs the strict bars (T1/T2/T3/
 T5) — both statements are the record; which grammar applies is
 decided by scene class, never by which verdict is wanted.
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room: measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a §4 gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original emissive 3D piece with its lighting/material separation and gate measurements (including the ROOM-1 checker output where that class applies), in the commissioning production's record.
+- Verification: the §4 gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

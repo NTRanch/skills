@@ -7,28 +7,33 @@ description: >-
   threshold, exact-repeat shares up to ~11%, long holds of 36–65 frames at act
   boundaries. Mostly silent; the one sounded member's onsets are not cycle-locked.
   Use when authoring economical long-form drawn animation. Trigger keywords:
-  held cel, hold economy, hold runs, limited animation, B2-4.
+  held cel, hold economy, hold runs, limited animation, B2-4. Do not use for continuous-motion scenes — motion as the interruption is this grammar; the never-park surface is game-nsfw-grammar-author-full-cadence-scenes'.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Held-Cel Animation — motion is the interruption
 
 WS2 skill for WS1 family **B2-4 · Held-cel long-form**, admitted
-by the user at the D2 pass (2026-11-23). The family's claim: the
+by the Owner at the D2 pass (2026-11-23). The family's claim: the
 grammar is an economy. A pose is drawn once and held; the
 audience's eye is carried by *when* motion happens, not by how
 much of it there is.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Members (provenance post IDs only): 2568009, 5765968, 7465583.
-- Evidence: WS1 RE sheets `RE-<id>.md`, the workstation
-  `~/app`; family document
+- Evidence: WS1 RE sheets `RE-<id>.md`, primo
+  `~/.local/share/pax/favs-re-ws1-batch2-20261123/`; family document
   `FAMILY-held-cel.md` in the same workdir; D2 pack copy at
-  `records/`.
-- Clean-room: measured grammar and method only. Original project
+  `~/workspace/d2-eye-20261123/families/batch2/`.
+- Clean-room: measured grammar and method only. Original estate
   work only.
 
 ## 1. The grammar (measured)
@@ -120,14 +125,14 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 - Camera locked or drift ≤ 1 px.
 - If sounded: cue sheet in neemu form; cycle-lock check reported
   (expected: not locked).
-- Deterministic double-render, byte-identical ().
+- Deterministic double-render, byte-identical (D-1397).
 
 ## Episode-scale extension (added 2026-11-29)
 
 This family's measured envelope is scene-scale (17.8–48.0 s;
 long holds of 36–65 frames). The hentai video corpus
 harvest (37 filed works; census + mapping:
-`records/
+`~/workspace/hypnosis-video-corpus-20261128/STYLE-HARVEST-
 20261129.md`) runs the same hold economy at episode scale —
 holds of 30–60+ s and a terminal/credits hold of ~5 min —
 and is codified as an extension of this family in
@@ -135,3 +140,16 @@ and is codified as an extension of this family in
 family's measured claims above are unchanged; the corpus
 records are visual reads from paused stills, not hold-run
 measurements, and do not re-rate this family's evidence.
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room: measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a §4 gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original held-cel piece with its hold-run census against the family's thresholds, in the commissioning production's record.
+- Verification: the §4 gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

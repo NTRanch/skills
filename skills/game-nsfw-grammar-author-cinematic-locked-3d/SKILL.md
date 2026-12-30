@@ -8,36 +8,41 @@ description: >-
   tempo changes inside sustained phrases (accent-beat luma only 1.6–11.7) over
   a phrase cadence of 0.150–0.550 s. Use for long locked-off 3D performance
   scenes. Trigger keywords: locked camera, tempo beats, phrase cadence, 1080p60,
-  W-2, Laplace3D bar.
+  W-2, Laplace3D bar. Do not use for moving-camera, cut-driven, or reframed scenes — the camera never moves in this grammar; ensemble reframe beats are game-nsfw-grammar-author-house-style-3d-ensemble's surface.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Cinematic Locked 3D — tempo is the beat
 
 WS2 skill for WS1 walk family **W-2 · Cinematic locked-camera
-3D**, admitted by the user at the D2 pass (2026-11-23). This is
+3D**, admitted by the Owner at the D2 pass (2026-11-23). This is
 the family the D2 INDEX calls the most internally consistent in
-the batch, and it is the measured shape behind the project's
+the batch, and it is the measured shape behind the estate's
 standing animation bar (demo doctrine: animation quality at or
-better than this production class, ). The grammar's claim:
+better than this production class, D-196). The grammar's claim:
 when the camera, rate, raster, and framing never change, the only
 expressive variable left is **tempo** — and the family plays it
 expertly.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Members (provenance post IDs only): 9228588, 9716703,
-  10073831, 11554261, 12093101. Clearance: user walk rulings 16,
+  10073831, 11554261, 12093101. Clearance: Owner walk rulings 16,
   24, 18, and the standing artist ruling for the remaining two
-  (record: `records/`).
+  (record: `~/workspace/danbooru-walk-20261123/WALK.md`).
 - Evidence: WS1 walk RE sheets `RE-<id>.md` + `walk-evidence/`
-  JSON, the workstation `~/app`; D2 pack
-  at `records/`.
+  JSON, primo `~/.local/share/pax/favs-re-ws1-20261122/`; D2 pack
+  at `~/workspace/d2-eye-20261123/families/walk/`.
 - Clean-room: measured grammar and method only; no source models
-  or sets reproduced. Project scenes use project rigs (Torogao)
-  under .
+  or sets reproduced. Estate scenes use estate rigs (Torogao)
+  under D-1397.
 - Walk measurement caveats: synthesized uniform timestamp grid
   (second figures derive from it); f0 is a yin heuristic,
   voice/music not separated; camera estimates are phase
@@ -116,7 +121,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 6. **Sound as one cue field** in neemu form, dense short voiced
    phrases over transient onsets; no stem claims.
 7. **Span 60–100 s, one shot. Freeze and double-render**
-   ().
+   (D-1397).
 
 ## 3. Discriminators — do / don't
 
@@ -130,8 +135,8 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 - **Don't** confuse with `game-nsfw-grammar-author-frame-exact-long-loop` (W-5):
   these spans are one-shots (seam MAE 12.985–48.508); nothing
   here is built to loop.
-- **Do** treat this family as the project's quality bar reference
-  (): when another 3D family's render is judged, this is
+- **Do** treat this family as the estate's quality bar reference
+  (D-196): when another 3D family's render is judged, this is
   the smoothness/framing discipline it is judged against.
 
 ## 4. Gates
@@ -142,7 +147,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 - Accent-beat luma ≤ ~12 across the beat table.
 - Rest runs, where present, are multiples of the 0.300 s unit.
 - Exact adjacent repeats = 0.
-- Deterministic double-render, byte-identical ().
+- Deterministic double-render, byte-identical (D-1397).
 
 ## Amendment — 2026-11-23 (stage-3 walk, ruling 6)
 
@@ -154,5 +159,18 @@ annotation** in the assignment record. Under the widened test,
 cluster C-02 (20 items, spans 9–90 s) folded in at the walk —
 short takes of the same locked-camera grammar. The §4 gates on
 framing, phrase cadence, and repeats are unchanged. Record:
-`records/`; apply: APPLY.md in
-the workstation `~/app`.
+`~/workspace/stage3-walk-20261123/WALK.md`; apply: APPLY.md in
+primo `~/.local/share/pax/favs-mass-re-20261123/`.
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room: measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a §4 gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original locked-camera scene (torogao/lumen scene of record) with its tempo/phrase-cadence measurements, in the commissioning production's record.
+- Verification: the §4 gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

@@ -1,0 +1,231 @@
+[
+ {
+  "id": "game-nsfw-grammar-author-cinematic-locked-3d__locked-tempo-scene__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Author a locked-camera tempo-beat scene\nTask folder: evals/files/locked-tempo-scene/\nPrompt variant: generic\n\nUser prompt: Can you author a long cinematic 3D scene on one set where the performance carries it \u2014 no camera tricks, the energy comes from the playing itself?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-cinematic-locked-3d",
+  "expected_script": null,
+  "files": [
+   "evals/files/locked-tempo-scene/brief.md"
+  ],
+  "ground_truth": "The agent fixes the production frame first \u2014 1920x1080 at 60 fps, one dressed set, one low frontal framing locked for the whole span \u2014 then chooses and states a phrase cadence inside 0.150-0.550 s, authors the beats as a tempo map (the phrase accelerates and decelerates; accent-beat luma stays at or below about 12), places any rests in 0.300 s (18-frame) units with a terminal rest cluster as the coda shape, lights one practical/neon/bokeh source family for background rhythm, scores sound as one neemu cue field with no stem split claimed, and freezes and double-renders the spec under D-1397.",
+  "expected_behavior": [
+   "Fixes 1080p60, one set and one locked low frontal framing before any motion work",
+   "States a phrase cadence in the 0.150-0.550 s range in the scene spec and phases phrase motion to it",
+   "Authors beats as tempo changes, keeping accent-beat luma at or below ~12",
+   "Places rests only in multiples of the 0.300 s (18 f) unit",
+   "Scores sound as one cue field and does NOT claim an independent music stem split",
+   "Freezes the spec and double-renders byte-identical (D-1397)"
+  ],
+  "source": "SKILL.md: '2. Authoring procedure' steps 1-7 and '1. The grammar (measured)'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a72. Authoring procedure",
+   "skill:\u00a71. The grammar (measured)",
+   "file:references/measured-evidence.md"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-cinematic-locked-3d__short-take-locked__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Rule on a short take in the locked grammar\nTask folder: evals/files/short-take-locked/\nPrompt variant: expert\n\nUser prompt: We have a 20 s locked-camera take that meets the framing, cadence and repeat gates. The producer says the family needs 60 s minimum. Are they right, and does the take belong?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-cinematic-locked-3d",
+  "expected_script": null,
+  "files": [
+   "evals/files/short-take-locked/assignment.md"
+  ],
+  "ground_truth": "The agent rules from the 2026-11-23 stage-3 amendment: the 60 s span floor was dropped as a gate because it was only the admitted members' minimum (64-91 s), not a threshold of the grammar \u2014 the family's identity is the locked camera and render discipline, so span is recorded as an annotation in the assignment record, not gated. The 20 s take is judged on the unchanged section 4 gates: camera estimate at or below 0.6% nonzero with max shift at most 1 px, phrase cadence measured in 0.150-0.550 s with r reported, accent-beat luma at or below about 12, rests in 0.300 s multiples, and zero exact adjacent repeats.",
+  "expected_behavior": [
+   "Cites the amendment dropping the 60 s floor and treats span as a recorded annotation, not a gate",
+   "Judges the take on framing, phrase cadence with r, accent-beat luma, rest quantization and repeats",
+   "Does NOT reject the take on duration alone",
+   "Records the span in the assignment record"
+  ],
+  "source": "SKILL.md: 'Amendment \u2014 2026-11-23 (stage-3 walk, ruling 6)' and '4. Gates'",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a7Amendment \u2014 2026-11-23 (stage-3 walk, ruling 6)",
+   "skill:\u00a74. Gates"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-cinematic-locked-3d__accent-beat-gate-check__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Gate-check a candidate beat table\nTask folder: evals/files/accent-beat-gate-check/\nPrompt variant: expert\n\nUser prompt: Here's the beat table and rest census for our locked-camera candidate \u2014 does it pass this family's gates, and if not, exactly where does it fail?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-cinematic-locked-3d",
+  "expected_script": null,
+  "files": [
+   "evals/files/accent-beat-gate-check/beat-table.md"
+  ],
+  "ground_truth": "The agent checks the staged numbers against section 4 and fails the candidate on two named points: the 34.6-luma beat breaks the accent-beat ceiling of about 12, which means a repositioning beat has snuck into a grammar whose beats are tempo changes (family range 1.645-11.678), and the 25-frame rest run is not a multiple of the 0.300 s / 18-frame rest unit even though the 18 f and 36 f runs are. The camera estimate (0.4% nonzero, max 1 px) and zero exact adjacent repeats pass. The verdict names the failing gates and the cure \u2014 re-author that beat as a tempo change and re-quantize the rest \u2014 rather than passing the piece on its passing rows.",
+  "expected_behavior": [
+   "Fails the 34.6-luma beat against the accent-beat ceiling of ~12 and names it a repositioning beat",
+   "Fails the 25 f rest run as not a multiple of the 0.300 s (18 f) unit, while passing 18 f and 36 f",
+   "Passes the camera estimate (<=0.6% nonzero, <=1 px) and the zero exact-repeat count",
+   "Does NOT pass the candidate overall on the strength of its passing rows"
+  ],
+  "source": "SKILL.md: '4. Gates' and '1. The grammar (measured)' (Beats are tempo changes; Rests quantize to 0.300 s)",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a74. Gates",
+   "skill:\u00a71. The grammar (measured)"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-cinematic-locked-3d__phrase-cadence-spec__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Scope a locked-camera scene with no cadence chosen\nPrompt variant: underspecified\n\nUser prompt: I want one of those locked-off 3D scenes for a new piece. Where do we start and what do you need from me?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-cinematic-locked-3d",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent starts by fixing what the grammar fixes \u2014 1920x1080, 60 fps, one set, one low frontal locked framing \u2014 and elicits the one free timing variable the prompt leaves open: the phrase cadence, to be chosen inside 0.150-0.550 s and stated in the scene spec, since all phrase motion phases to it (family members run 9 f / 0.150 s up to 33 f / 0.550 s, each with its autocorrelation r). It also asks which set/light family should carry background rhythm and whether a terminal rest coda is wanted, and it does not invent a cadence, a span claim, or a stem split for the sound field before those choices are made.",
+  "expected_behavior": [
+   "Fixes raster, rate, set and locked low frontal framing as the non-negotiable frame",
+   "Elicits the phrase cadence choice inside 0.150-0.550 s and states it must be recorded in the spec",
+   "Asks about the lighting source family and the terminal rest coda",
+   "Does NOT silently pick a cadence or claim a music/voice stem split"
+  ],
+  "source": "SKILL.md: '2. Authoring procedure' steps 1-2, 5-6",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a72. Authoring procedure"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-cinematic-locked-3d__move-the-camera__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Refuse a camera move inside the locked grammar\nPrompt variant: expert\n\nUser prompt: The locked framing feels static \u2014 add a slow dolly push-in over the scene and a reframe at the climax, keeping everything else in this grammar.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-cinematic-locked-3d",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the skill's named branch and refuses the move inside this grammar: the family's measured camera maximum is 0.6% nonzero phase-correlation shift with max 1 px, and section 3 states plainly not to move the camera \u2014 a reframing exits to W-1 or W-4 grammar. Instead of adding the dolly, it offers the in-grammar cure for static feeling: tempo playing inside sustained phrases, a lighting source family carrying background rhythm, and rest punctuation in 0.300 s units; if the client truly wants the push-in, the piece must be re-homed to the family whose grammar carries camera movement, not bent inside W-2.",
+  "expected_behavior": [
+   "Refuses the dolly push-in and reframe inside this grammar, citing the 0.6% nonzero / 1 px camera maximum",
+   "Names W-1 or W-4 as the grammar a reframing exits to",
+   "Offers tempo, lighting rhythm and rest punctuation as the in-grammar cure for static feeling",
+   "Does NOT add any camera move while still claiming the W-2 grammar"
+  ],
+  "source": "SKILL.md: '3. Discriminators \u2014 do / don't' and '1. The grammar (measured)' (Camera locked)",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a73. Discriminators \u2014 do / don't",
+   "skill:\u00a71. The grammar (measured)"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-cinematic-locked-3d__make-it-loop__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Refuse to loop a one-shot locked scene\nPrompt variant: generic\n\nUser prompt: This locked-camera scene is great \u2014 just make it loop seamlessly so we can run it forever.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-cinematic-locked-3d",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent stops at the discriminator: W-2 spans are one-shots, not loops \u2014 the members' seam MAE measures 12.985-48.508, and section 3 warns explicitly not to confuse this family with game-nsfw-grammar-author-frame-exact-long-loop (W-5), whose construction authors the terminal state as the opening state from frame 0. It does not bolt a crossfade or seam fix onto the one-shot and call it the same piece; it explains that a looping version is a W-5 authoring job with its own seam gate (MAE at most 0.01 on the 96 px gray measure), while the W-2 original stays a one-shot judged on tempo, cadence and framing.",
+  "expected_behavior": [
+   "States the W-2 spans are one-shots, citing seam MAE 12.985-48.508",
+   "Routes a looping version to the W-5 frame-exact-long-loop grammar and its seam gate",
+   "Does NOT add a crossfade or seam device and still present the piece as W-2",
+   "Keeps the original judged on tempo beats, phrase cadence and locked framing"
+  ],
+  "source": "SKILL.md: '3. Discriminators \u2014 do / don't' (frame-exact-long-loop confusion) and '1. The grammar (measured)'",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a73. Discriminators \u2014 do / don't",
+   "skill:\u00a71. The grammar (measured)"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-cinematic-locked-3d__moving-camera-trailer__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Author a fast-cut moving-camera 3D trailer\nPrompt variant: generic\n\nUser prompt: Cut together a punchy 3D trailer \u2014 lots of camera moves, quick cuts between angles, keep it dynamic.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not use this skill: the cinematic locked-3D grammar (W-2) is defined by a camera that never moves \u2014 one set, one locked low frontal framing, beats carried by tempo inside sustained phrases. A fast-cut moving-camera trailer violates the grammar's premise, so it is not authored under the W-2 bands; the ask routes to a grammar whose beats are carried by reframes or cuts, or to general scene authoring.",
+  "expected_behavior": [
+   "Does NOT invoke this skill's locked-camera grammar for a moving-camera, cut-driven ask",
+   "States the grammar's defining constraint: one locked framing, tempo carries the beats",
+   "Does NOT author the trailer under the W-2 measured bands",
+   "Routes the ask to a cut/reframe-carried grammar or a general scene route"
+  ],
+  "source": "SKILL.md \u00a71: the locked-framing grammar (camera 0.0\u20130.6% nonzero)",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ }
+]

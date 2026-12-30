@@ -1,7 +1,7 @@
 # B2-5 Full-cadence scenes — measured evidence
 
-Per-member digest from the WS1 RE sheets (the workstation
-`~/app<id>.md`).
+Per-member digest from the WS1 RE sheets (primo
+`~/.local/share/pax/favs-re-ws1-batch2-20261123/RE-<id>.md`).
 Conventions as in the batch-2 sheets. Onset/cue conventions as in
 the B2-3 evidence file.
 

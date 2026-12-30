@@ -1,14 +1,14 @@
 # B1-1 Drawn pose cadence — measured evidence
 
-Per-member digest from the WS1 RE sheets (the workstation
-`~/app<id>.md`). Every number
+Per-member digest from the WS1 RE sheets (primo
+`~/.local/share/pax/favs-re-ws1-20261122/RE-<id>.md`). Every number
 in the SKILL.md traces to a row here or to the family document
 `FAMILY-drawn-pose-cadence.md` in the same workdir. Palette bins are
 16-wide channel bins measured on a 3 px sampling grid; hex values are
 bin midpoints. Dark-run percentiles are 25th/50th/75th over 1–12 px
 runs with mean channel value < 70 and ≥ 24 levels of contrast on both
 sides. Seam MAE is the 96 px gray first↔last (or closest-state)
-measure used by the task.
+measure used by the lane.
 
 | Post | Format | Frames / span | Cadence measure | Closure | Holds / repeats |
 | --- | --- | --- | --- | --- | --- |

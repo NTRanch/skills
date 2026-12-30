@@ -14,7 +14,8 @@ description: >-
   ahegao or orgasm face/scene, calibrating climax expressions, putting
   the climax face on an existing still, or when the request is vague
   — "give her the face", "the climax expression is wrong", "make it
-  more ahegao".
+  more ahegao". Do not use for SFW face work or for face-state specification without the staged arc.
+compatibility: Requires the estate workspace on hatch (the measured face-state system and calibration records of record), the torogao-ahegao/1 code family, and local edit routes only for the still-edit surface; NTRanch tree only.
 metadata:
   content_label: nsfw-pure
   category: character-art
@@ -169,3 +170,16 @@ measured identity-drift corpus of its own — edit verdicts borrow the
 anchor battery plus F-band measurement until one exists; eye-shake
 (A-1) is a measured parameter in the reference model with no estate
 receiver yet, so it is specified in vectors but not yet gated.
+
+## Guardrails
+
+- Preconditions: the character is an established adult under the estate's character canon, her keeper anchor of record exists, and the scene's stage arc (S0–S4) is defined before any climax state is authored.
+- Forbidden: ahegao as a default or opening state (it is the top of the arc, never a default); hosted or external edit routes for stills; whole-image transforms presented as expression work; face-only expression that ignores the whole-body law.
+- Stop conditions: the anchor-exactness battery or the Rule-10 expression proof fails, or the mechanism probe does not verify — the state does not ship on resemblance.
+- Owner escalation: the judged-size still verdict is the Owner's eye act; canon or keeper-anchor changes are the Owner's.
+
+## Outputs
+
+- Artefacts and homes: the coded face-state specification (torogao-ahegao/1 code + channel vector) and its staged arc, recorded in the commissioning scene's record in NTRanch homes.
+- Verification: the anchor-exactness battery, the Rule-10 expression proof at judged size, and the corpus-anchored fluidity tier, per §4.
+- Failure output: a failed gate is recorded as the named refusal with its battery output — no climax face ships on a failed gate.

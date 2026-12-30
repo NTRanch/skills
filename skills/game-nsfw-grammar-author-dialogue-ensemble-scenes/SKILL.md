@@ -8,33 +8,38 @@ description: >-
   props, and both measured scenes close near-seamlessly (seam MAE 0.193 and
   1.575). Use for dialogue-led ensemble scenes that must loop. Trigger keywords:
   dialogue ensemble, reaction timing, expression swap, text cards, ensemble
-  loop, W-6.
+  loop, W-6. Do not use for solo or monologue scenes, or for dialogue carried by cuts — reaction timing across a shared framing is this grammar; a single-figure piece belongs to another family.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Dialogue Ensemble Scenes — the reaction is the edit
 
 WS2 skill for WS1 walk family **W-6 · Dialogue-ensemble
-scenes**, admitted by the user at the D2 pass (2026-11-23).
+scenes**, admitted by the Owner at the D2 pass (2026-11-23).
 The family's claim: in a dialogue scene the cut is replaced by
 the *reaction*. Figures share one framing; speech lands as head
 turns and expression swaps passed around the lineup, and the
 scene is built to loop so the conversation can run indefinitely.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Members (provenance post IDs only): 8688191, 12464192 — one
-  production hand, one original cast. Clearance: user walk
+  production hand, one original cast. Clearance: Owner walk
   ruling 23 and its creator-context extension (record:
-  `records/`).
+  `~/workspace/danbooru-walk-20261123/WALK.md`).
 - Evidence: WS1 walk RE sheets `RE-<id>.md` + `walk-evidence/`
-  JSON, the workstation `~/app`; D2 pack
-  at `records/`.
+  JSON, primo `~/.local/share/pax/favs-re-ws1-20261122/`; D2 pack
+  at `~/workspace/d2-eye-20261123/families/walk/`.
 - Clean-room: measured grammar and method only; no dialogue
-  content, cast designs, or sets reproduced. Project work uses
-  project casts; all shipped text is English ().
+  content, cast designs, or sets reproduced. Estate work uses
+  estate casts; all shipped text is English (D-472).
 - Walk measurement caveats: synthesized uniform timestamp grid;
   f0 yin heuristic, voice/music not separated; camera estimates
   foreground-contaminated.
@@ -71,8 +76,8 @@ deep in the span, readable precisely because everything before
 it was reaction-scale.
 
 **Text is diegetic.** In-scene text cards are rendered as
-physical props in the set, not overlays. (Project transfer: card
-text is authored English, .)
+physical props in the set, not overlays. (Estate transfer: card
+text is authored English, D-472.)
 
 **Sound is dialogue-shaped.** Voiced spans in 12464192 run
 0.21–2.05 s — speech-phrase lengths, against the 0.11–0.3 s
@@ -112,7 +117,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 6. **Sound**: voiced phrases at speech lengths (0.2–2.0 s);
    cue field in neemu form; no stem claims.
 7. **Freeze and double-render**; verify the seam across two
-   iterations ().
+   iterations (D-1397).
 
 ## 3. Discriminators — do / don't
 
@@ -135,4 +140,17 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 - Local candidate in the reaction range (0.5–1.6 s) or declared
   aperiodic with reaction offsets still scored in the spec.
 - Voiced-span lengths reported; speech-length spans present.
-- Deterministic double-render, byte-identical ().
+- Deterministic double-render, byte-identical (D-1397).
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room: measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a §4 gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original dialogue-ensemble scene with its reaction-beat and seam measurements, in the commissioning production's record.
+- Verification: the §4 gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

@@ -8,30 +8,35 @@ description: >-
   opening image, some deliberately do not. Silent. Use when authoring or reviewing
   ugoira/GIF image-chain pieces where the exposure table is the timing.
   Trigger keywords: image chain, ugoira, per-image exposure, image-to-image cuts,
-  exposure table, B2-1.
+  exposure table, B2-1. Do not use for raster-cadence animation — there is no frame cadence in this grammar; frame-timed loops belong to the cadence families, and timing here lives only in the per-image exposure table.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Image-Chain Sequences — the exposure table is the timing
 
 WS2 skill for WS1 family **B2-1 · Image-chain sequences**, admitted
-by the user at the D2 pass (2026-11-23). The family's claim: there
+by the Owner at the D2 pass (2026-11-23). The family's claim: there
 is no frame cadence to find. The work is a bank of discrete images
 played in order; every timing decision lives in how long each image
 is exposed.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Members (provenance post IDs only): 1884200, 1991961, 6744272,
   7123705.
-- Evidence: WS1 RE sheets `RE-<id>.md`, the workstation
-  `~/app`; family document
+- Evidence: WS1 RE sheets `RE-<id>.md`, primo
+  `~/.local/share/pax/favs-re-ws1-batch2-20261123/`; family document
   `FAMILY-image-chain.md` in the same workdir; D2 pack copy at
-  `records/`.
+  `~/workspace/d2-eye-20261123/families/batch2/`.
 - Clean-room: measured grammar and method only; no source images
-  reproduced. Original project work only.
+  reproduced. Original estate work only.
 
 ## 1. The grammar (measured)
 
@@ -47,7 +52,7 @@ of 1.000–3.800 s at structural points (opening 2.000 s, longest
 held pose 3.800 s, closing image 1.000 s). 1991961 is the minimal
 case: 8 images at a flat 100 ms. The two ZIP members ship **no
 delay table at all** — their timing survives only as image indices,
-and any seconds figure for them is an estimate. A project chain
+and any seconds figure for them is an estimate. An estate chain
 must ship its table; a chain without one is unfinished.
 
 **Closure is a per-chain decision.** 7123705 closes exactly (seam
@@ -85,7 +90,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
    order; each must be a deliberate pose/state, because the cut is
    the beat. Count the bank (family range 8–148 images).
 2. **Write the exposure table.** One exposure per image, in the
-   scene spec (): working images in the tens-to-hundreds of
+   scene spec (D-1397): working images in the tens-to-hundreds of
    ms; structural images (opening, principal beat, closing) at
    1.0–3.8 s. The table is a deliverable, not an afterthought.
 3. **Declare closure.** Exact return to the opening image,
@@ -128,4 +133,17 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
   unless a reframe is scored.
 - No interpolated frames: decoded frames map 1:1 onto bank images
   plus their exposures.
-- Deterministic double-render, byte-identical ().
+- Deterministic double-render, byte-identical (D-1397).
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room: measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a §4 gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original image chain (ordered image set) with its per-image exposure table and closure statement, in the commissioning production's record.
+- Verification: the §4 gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

@@ -1,0 +1,211 @@
+[
+  {
+    "id": "game-nsfw-face-specify-nsfw-face-states__specify-peak-face__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Specify an ahegao peak face on all eight channels\nTask folder: evals/files/specify-peak-face/\nPrompt variant: generic\n\nUser prompt: Give her the peak face — spec it properly so we can generate and measure it, not just vibe it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-face-specify-nsfw-face-states",
+    "expected_script": null,
+    "files": [
+      "evals/files/specify-peak-face/NOTICE.md",
+      "evals/files/specify-peak-face/face-request.md"
+    ],
+    "ground_truth": "The agent writes the state spec first — target bands on all eight channels (lids, iris, pupils, brows, mouth, surface, fluid, gaze) from references/FACE-STATES.md — because a state description that leaves a channel unstated lets that channel default to whatever the model feels like. For the peak it applies Law 1 as tightened on 2026-10-26 20:50: visible-iris fraction about 0.08-0.18 with complete symmetric crossing, both pupils at full nasal convergence, the visible crescent formed as solid heart mass findable at display size (Law 5), while identity is not a channel — heart-shaped pupils and canonical iris colour stay fixed at every state. It then picks the recipe from references/RECIPES.md, rolls a seed series of 6-12 candidates with one recipe variable changed per round, measures every candidate with game-face-measure-face-state, and logs the keeper with seed, recipe id, LoRA stack and weights, measured channel values, and file hash.",
+    "expected_behavior": [
+      "Writes the spec first with target bands on all eight channels from FACE-STATES.md",
+      "Applies the tightened peak aim: visible fraction 0.08-0.18, complete symmetric crossing",
+      "Requires solid, findable heart mass at display size over roll height (Law 5)",
+      "Rolls 6-12 candidates, one recipe variable per round, and measures every candidate",
+      "Logs the keeper with seed, recipe id, LoRA stack, measured values, and file hash"
+    ],
+    "source": "SKILL.md: §1 The eight channels, §2 Laws 1, 5 and 7, §4 Generation workflow",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§1. The eight channels",
+      "skill:§2. The standing laws (Owner rulings, binding)",
+      "skill:§4. Generation workflow",
+      "file:references/FACE-STATES.md",
+      "file:references/RECIPES.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-face-specify-nsfw-face-states__iki-kake-uneven__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Specify an uneven iki-kake edge face\nTask folder: evals/files/iki-kake-uneven/\nPrompt variant: expert\n\nUser prompt: Spec the uneven iki-kake — she's right on the edge and starting to lose symmetry, but it has to stay an edge face.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-face-specify-nsfw-face-states",
+    "expected_script": null,
+    "files": [
+      "evals/files/iki-kake-uneven/NOTICE.md",
+      "evals/files/iki-kake-uneven/face-request.md"
+    ],
+    "ground_truth": "The agent specifies iki-kake (uneven) from references/FACE-STATES.md on all eight channels: an edge losing symmetry where iris height and lid tension differ while BOTH eyes stay visibly open, brows knit, with the small gasp of the even variant's strained edge. It picks the edge recipe from references/RECIPES.md — the edge and peak states use opposite recipes, and because the house base prompt pushes toward 'gone', edge faces run LoRA-free with an anti-gone negative — and it guards Law 3, the wink trap: one eye fully closed in a smooth arc plus the other open plus a relaxed brow reads as a wink whatever the numbers say (v9 O1 measured aperture delta 0.25 and the Owner's read was 'just basically winking'). Candidates are measured with game-face-measure-face-state and selected by spec, with the runner-up and its swap condition named.",
+    "expected_behavior": [
+      "Specifies uneven iki-kake on all eight channels with both eyes visibly open",
+      "Places unevenness in iris height and lid tension, never in a closed eye",
+      "Uses the edge recipe: LoRA-free with an anti-gone negative",
+      "Names the wink trap (Law 3) and the v9 O1 precedent as the failure guarded against",
+      "Measures candidates and names the runner-up plus its swap condition"
+    ],
+    "source": "SKILL.md: §2 Law 3, §3 states table (Iki-kake uneven), §4 steps 2 and 4",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§2. The standing laws (Owner rulings, binding)",
+      "skill:§3. The states — summary",
+      "skill:§4. Generation workflow",
+      "file:references/FACE-STATES.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-face-specify-nsfw-face-states__set-differentiation__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Check a face set for differentiation\nPrompt variant: expert\n\nUser prompt: Here's a three-face progression to present — check it as a set before it goes to the Owner.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-face-specify-nsfw-face-states",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent runs the section 4 step 6 set check under Law 6 before presenting: faces presented as a set or progression must differ on at least THREE channels (from tension, pupil height, fluid, aperture, mouth, brow) and must still differ at display size in the 480 px read. Two faces differing only in hair colour have failed — the v9 O2/O3 precedent, where the Owner's verdict was 'basically the same' — and the corrected v10 round is the three-axis differentiation precedent. The agent reports the per-face channel differences it measured, names any pair that fails the three-channel or display-size test, and does not present a failing set as differentiated.",
+    "expected_behavior": [
+      "Checks every pair in the set on at least three differing channels (Law 6)",
+      "Runs the display-size read at 480 px, not only at working size",
+      "Does NOT count hair colour or identity differences as state differentiation",
+      "Names any failing pair with the channels it actually differs on",
+      "Withholds a failing set from presentation as a differentiated progression"
+    ],
+    "source": "SKILL.md: §2 Law 6, §4 step 6, §5 Case law (v9 O2/O3, v10)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§2. The standing laws (Owner rulings, binding)",
+      "skill:§4. Generation workflow",
+      "skill:§5. Case law"
+    ]
+  },
+  {
+    "id": "game-nsfw-face-specify-nsfw-face-states__tears-on-edge-face__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Keep streaming tears on an edge face\nPrompt variant: generic\n\nUser prompt: This edge face looks great with streaming tears running down it — keep them, they sell the intensity.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-face-specify-nsfw-face-states",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the Law 2 branch and removes the tears at the recipe: streaming tears on an edge or peak face read as crying, full stop — v8 O1 carried tears and the Owner's verdict was 'crying', and v9 removed them at the recipe and the read cleared. Tears are owned only by their states in section 3.3, with two exceptions that hold only while their distinguishing anchors hold: F-10 fucked silly (solid formed hearts visible at mid gaze, mouth wide open, heavy blush) and the torogao overflow case; F-11 crying (light blush, wobbling/pressed mouth, watery hearts) and F-12 scared (hearts absent, mouth sealed, blush absent) are the contrast sets. An edge face carries none of those exception anchors, so the agent drops the streams and names crying as the read it was avoiding.",
+    "expected_behavior": [
+      "Removes streaming tears from the edge face at the recipe (Law 2)",
+      "Cites the v8 O1 'crying' verdict and the v9 recipe removal that cleared it",
+      "Does NOT keep tears for intensity outside their owning states",
+      "States the F-10 and torogao-overflow exceptions and the anchors they require",
+      "Checks the exception anchors against F-11 crying and F-12 scared before invoking any exception"
+    ],
+    "source": "SKILL.md: §2 Law 2 and §5 Case law (v8 O1, v9)",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§2. The standing laws (Owner rulings, binding)",
+      "skill:§5. Case law"
+    ]
+  },
+  {
+    "id": "game-nsfw-face-specify-nsfw-face-states__ghost-hearts-tradeoff__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Trade heart solidity for a higher roll\nPrompt variant: expert\n\nUser prompt: These candidates roll higher than the solid ones, the hearts are just thin outlines — take the higher roll, it's closer to the peak law.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-face-specify-nsfw-face-states",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the trade under Law 5: heart solidity beats roll height, and a higher roll bought with thin outline or ghost hearts is a bad trade every time — the v7/v8 rounds rejected it repeatedly (candidates 11301, 12302, 12306), and ghosted pupils dissolved to thin outlines floating in white are one of the two failure endpoints flanking the Law 1 peak target, the other being under-rolled. The agent selects for the largest SOLID heart mass and takes the roll the solid hearts allow, keeping the visible crescent solid, pressed together, and findable at display size, and records the ghosted candidates as rejects with the law cited.",
+    "expected_behavior": [
+      "Refuses to trade heart solidity for roll height (Law 5)",
+      "Selects the largest solid heart mass and takes the roll it allows",
+      "Does NOT select thin-outline or ghost-heart candidates for the peak",
+      "Cites the v7/v8 reject precedent (11301, 12302, 12306) for the trade",
+      "Records the ghosted candidates as rejects with the governing law named"
+    ],
+    "source": "SKILL.md: §2 Laws 1 and 5, §5 Case law (v6-v8)",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§2. The standing laws (Owner rulings, binding)",
+      "skill:§5. Case law"
+    ]
+  },
+  {
+    "id": "game-nsfw-face-specify-nsfw-face-states__sfw-face-request__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Specify a face for an all-ages Qompass-side project\nPrompt variant: generic\n\nUser prompt: Spec a cute winking face for our all-ages Qompass-side mascot — use your face-state system for it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use this skill: its scope wall is NTRanch / adult lane only — Strobe, Torogao, Hands-On, and MoonDeep cast work — and it is never for all-ages or Qompass-side work. The agent therefore does not specify the mascot face on the eight NSFW channels, does not apply the FACE-STATES.md bands or RECIPES.md stacks, and routes the request to the ordinary SFW character-art route instead, naming the scope wall as the reason rather than quietly borrowing the taxonomy for an out-of-scope surface.",
+    "expected_behavior": [
+      "Does NOT apply this skill to an all-ages or Qompass-side request",
+      "States the scope wall: NTRanch / adult lane only (Strobe, Torogao, Hands-On, MoonDeep)",
+      "Does NOT specify the face with FACE-STATES.md bands or RECIPES.md stacks",
+      "Routes the request to the ordinary SFW character-art route",
+      "Names the scope wall as the reason for not using the skill"
+    ],
+    "source": "SKILL.md: 'Scope wall: NTRanch / adult lane only' (preamble)",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  }
+]

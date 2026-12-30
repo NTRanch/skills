@@ -2,13 +2,13 @@
 
 Companion to `game-nsfw-face-specify-nsfw-face-states` SKILL.md. Every number
 below is from a gated round report in
-`records/`; where a weight was
+`~/workspace/logo-explorations-20261026/`; where a weight was
 never varied, it says so — do not invent precision.
 
 ## Base (all states)
 
 - Checkpoint: **waiIllustriousSDXL_v170** (WAI-NSFW Illustrious
-  v17), the workstation `~/models/strobe-gen/`.
+  v17), primo `~/models/strobe-gen/`.
 - Sampler euler_ancestral / normal, **28 steps, CFG 5.5,
   1024×1024** for face work.
 - Character identity block (hair, iris colour, heart pupils)
@@ -16,7 +16,7 @@ never varied, it says so — do not invent precision.
 
 ## The gone stack (peak + torogao territory)
 
-Expression LoRAs (the workstation strobe-gen dir):
+Expression LoRAs (primo strobe-gen dir):
 `crossed_eyes` / `whitewash_eyes` / `MindBreak_ixl`.
 
 - **Canonical gone stack** (v7 Face C, kept verbatim through
@@ -58,7 +58,7 @@ tags plus ANY expression LoRA all push toward "gone":
   (FACE-STATES.md): visible-iris fraction 0.15–0.40 +
   crossing ≥ 80 px + solid sliver hearts. (The fy 0.13–0.30 /
   ≥ 40 px selection was the 19:32 half-visible calibration,
-  superseded for F-05 by the user's 2026-10-26 20:18 ruling.)
+  superseded for F-05 by the Owner's 2026-10-26 20:18 ruling.)
   Revision rounds (contact sheet, 2026-10-26): sliver wording
   ("irises almost completely hidden… only the bottom sliver
   visible… pupils nearly touching at the inner corners") at
@@ -84,7 +84,7 @@ tags plus ANY expression LoRA all push toward "gone":
   repeat. Crossed 1.00 produced no measurable crossing gain
   in any route. Strongest untried lever: masked eye-region
   inpainting on the keeper; a dedicated shirome LoRA does
-  not exist on the workstation (census 2026-10-26).
+  not exist on primo (census 2026-10-26).
   **Round 3 (2026-10-26 21:03 direction):** masked
   eye-region inpainting on 23355 (denoise 1.0,
   VAEEncodeForInpaint grow 4, post-composite pixel-exact
@@ -104,7 +104,7 @@ tags plus ANY expression LoRA all push toward "gone":
   second-pass draws, 4 of them the second eye). Do not
   iterate full-repaint inpainting further on this
   composition; the remaining named lever is a shirome
-  LoRA (none on the workstation; download decision).
+  LoRA (none on primo; download decision).
 - **Torogao**: gone stack verbatim + strengthened cum-drunk
   tail in the prompt (v8: this, not weights, separated 12305
   from the control). Drool positive; tears permitted.
@@ -118,7 +118,7 @@ tags plus ANY expression LoRA all push toward "gone":
   positive (heart pupils, blush) rather than any LoRA.
 - **Fucked silly**: MindBreak-forward from the gone stack
   (MindBreak 0.75, crossed varied per candidate), tongue-out
-  positive (its home state). Since the user's 2026-10-26
+  positive (its home state). Since the Owner's 2026-10-26
   20:18 ruling the recipe is TEAR-POSITIVE (streams as
   pleasure-overflow, FACE-STATES.md F-10) and carries an
   anti-roll negative (rolled/mostly-white/empty eyes out) so
@@ -131,8 +131,8 @@ tags plus ANY expression LoRA all push toward "gone":
   never two (the rounds' rejection tables are the evidence
   this works).
 - Seed series per face per round: 6 minimum, 12 for a new
-  state. All candidates stay on the workstation; rejection reasons are
+  state. All candidates stay on primo; rejection reasons are
   recorded against every seed (a rejected seed with no reason
   is a lost lesson).
-- GPU: the workstation A6000, CUDA_DEVICE_ORDER=PCI_BUS_ID, nice -n 10,
+- GPU: primo A6000, CUDA_DEVICE_ORDER=PCI_BUS_ID, nice -n 10,
   serialize behind other GPU work.

@@ -8,16 +8,16 @@ nothing consumed those files; the taxonomy had been built
 
 ## Coverage (mechanical counts)
 
-- Doujin corpus (`records/`):
+- Doujin corpus (`hypnosis-doujin-corpus-20261027/corpus/`):
   **60 EXPRESSIONS.md files, 2,045 lines** — all substantive.
-- Video corpus (`records/`):
+- Video corpus (`hypnosis-video-corpus-20261128/corpus/`):
   **37 EXPRESSIONS.md files, 1,075 lines** — 36 substantive;
   `koumi-jima-shuu-7-de-umeru-mesu-tachi-1` is pointer-only
   (its file states no expressions block is filed; expressions
   live in its DIALOGUE.md grid — zero records censused from it).
 - Total: **97 files, 3,120 lines, 96 with records.**
 
-**Delta (2026-11-30, Adaptation Pass C):** the video corpus
+**Delta (2026-11-30, Adaptation Lane C):** the video corpus
 grew by two extracted works after this census —
 `ushichichi-tabehoudai-1` (5 lines) and
 `niplheim-no-karyuudo-branded-azel-1` (4 lines) — for a
@@ -28,14 +28,14 @@ notes stand in their DIALOGUE.md grids), so the substantive
 count is unchanged: **96 with records, 3 pointer-only**,
 and no pattern count or verdict above moves. The three
 pointer works' DIALOGUE-grid face notes remain uncensused
-as inventories — a named remainder in the Pass C harvest
-record (`records/`, doujin corpus
+as inventories — a named remainder in the Lane C harvest
+record (`ANIMATION-HARVEST-20261130.md`, doujin corpus
 home). Both new filings already record brow direction in
 their grids, per the Law 4 consumer feedback below.
 
-**Delta (2026-12-01, Phase-4 delta pass W5):** the video
+**Delta (2026-12-01, Phase-4 delta lane W5):** the video
 corpus grew by five further extracted works after the
-Pass C delta — `netorare-fighter-yaricchingu-1`,
+Lane C delta — `netorare-fighter-yaricchingu-1`,
 `netorare-fighter-yaricchingu-2`,
 `netorare-fighter-yaricchingu-3`, `milk-junkie-2`,
 `milk-junkie-3` (R-2 extractions #40–#44; all CLEARED of
@@ -48,13 +48,13 @@ so the substantive count is again unchanged: **96 with
 records, 8 pointer-only**, and no pattern count or law
 verdict above moves. The eight pointer works' DIALOGUE-grid
 face notes remain uncensused as inventories — the same
-named remainder as the Pass C delta. Full delta record:
-`records/` (2026-12-01 addendum) and
-`records/`.
+named remainder as the Lane C delta. Full delta record:
+`ANIMATION-HARVEST-20261130.md` (2026-12-01 addendum) and
+`~/workspace/proving-ground-harvest-20261201/W5-CORPUS-DELTA.md`.
 
-**Delta (2026-12-04, full-incorporation pass R15):** the video
+**Delta (2026-12-04, full-incorporation lane R15):** the video
 corpus grew by one further extracted work after the W5 delta —
-`milk-junkie-4` (R-2 extraction #45; CLEARED :
+`milk-junkie-4` (R-2 extraction #45; CLEARED of record:
 DETERMINATION-012 §4) — for a current total of **105
 EXPRESSIONS.md files (60 doujin + 45 video), 3,195 lines**.
 The new file is pointer-only in the same form (11 lines; no
@@ -63,9 +63,9 @@ DIALOGUE.md grid), so the substantive count is again
 unchanged: **96 with records, 9 pointer-only**, and no
 pattern count or law verdict above moves. The nine pointer
 works' DIALOGUE-grid face notes remain uncensused as
-inventories — the same named remainder as the Pass C and W5
+inventories — the same named remainder as the Lane C and W5
 deltas. Full delta record:
-`records/` §2.
+`~/workspace/full-incorporation-20261204/LANE-R15-VIDEO-CORPUS.md` §2.
 
 Pattern counts below are chunk-reported work counts merged by
 the mapping pass; treat them as ≥ approximations (a work can
@@ -77,7 +77,7 @@ Prior in-corpus precedent: one corpus file —
 `naive-delinquent-succubus-marsha-chan` (doujin) — already
 carries a worked mapping of its faces onto this taxonomy
 (F-01/F-03/F-06/F-07/F-10 specs) plus six named non-fits
-(N-01…N-06, "ratified " in that file). The codification
+(N-01…N-06, "ratified D-326" in that file). The codification
 below adopts its N-series as the seed for several extensions.
 
 ## Census → mapping table
@@ -131,7 +131,7 @@ not part of this arousal/trance face family.
 
 **Law 1 (peak roll: sliver-visible, solid, hard-crossed) —
 CONTRADICTED as a description of corpus practice; stands as
-the user's prescriptive generation target.** Across 96 files:
+the Owner's prescriptive generation target.** Across 96 files:
 the rolled **sliver** is verbatim-attested **zero** times.
 Crossing is attested in ~5 doujin works and **zero** video
 works, and never co-described with a roll in the same entry.
@@ -142,7 +142,7 @@ p.18 "full ahegao: white/rolled eyes"; possession-porn roll-up
 with the F-05 solidity law: "hearts NOT findable at viewing
 size"). One confirmation instance exists: heavenly-bride p.4,
 "eyes rolled upward with pupils visible". F-05 is not amended
-— it is an user-pinned generation target ( transplant
+— it is an Owner-pinned generation target (D-089 transplant
 form), not a corpus claim — but no one should cite the corpus
 as evidence for it.
 
@@ -191,7 +191,7 @@ F-09/F-12 brow bands have no corpus test.
 except in one file.** Heart pupils are common (15 works,
 including at non-peak mid gaze with smile/kiss — they are a
 pupil *form*, not an F-10 bundle component), but inventories
-never grade solidity ~/app Only Marsha's
+never grade solidity (solid/outline/ghost). Only Marsha's
 file speaks to it: N-05 hearts "NOT findable" at white-roll;
 N-06 "GLOWING heart pupils, large and solid".
 
@@ -203,7 +203,7 @@ way; recorded as a finding.** ≥8 works use iris recolour or
 glow AS the state signal (leilan red→pink, human-livestock
 green→red corruption, okusama-michael glowing red/pink =
 controlled, rei-fuko purple→gold, dogeza pink-cracked sclera).
-For project cast work Law 7 stands (identity fixed before
+For estate cast work Law 7 stands (identity fixed before
 state work); the corpus convention is recorded in FACE-STATES
 as a *marker overlay* note — a recolour may ride on top of a
 state as a control/corruption marker, it is not itself a
@@ -221,5 +221,5 @@ for F-02 (laughing), F-04 (gritted defiance), F-08
 (scheming); Law-2 extension notes at F-10 and F-15; iris
 marker-overlay note. In `SKILL.md`: state table rows +
 vocabulary line. Measurement status for every new state is
-recorded in `an external guide` §7 — most are
+recorded in `game-face-measure-face-state` §7 — most are
 UNTESTED; nothing there was invented to fill the gap.

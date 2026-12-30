@@ -1,7 +1,7 @@
 # B2-1 Image-chain sequences — measured evidence
 
-Per-member digest from the WS1 RE sheets (the workstation
-`~/app<id>.md`).
+Per-member digest from the WS1 RE sheets (primo
+`~/.local/share/pax/favs-re-ws1-batch2-20261123/RE-<id>.md`).
 Palette bins are 16-wide channel bins on a 3 px sampling grid.
 Dark-run percentiles are 25th/50th/75th over 1–12 px runs with mean
 channel value < 70 and ≥ 24 levels of contrast on both sides. Seam

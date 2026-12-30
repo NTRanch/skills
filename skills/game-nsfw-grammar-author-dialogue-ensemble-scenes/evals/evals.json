@@ -1,0 +1,226 @@
+[
+ {
+  "id": "game-nsfw-grammar-author-dialogue-ensemble-scenes__ensemble-loop-scene__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Author a looping dialogue ensemble scene\nTask folder: evals/files/ensemble-loop-scene/\nPrompt variant: generic\n\nUser prompt: Can you build a 3D scene where three characters carry a whole conversation in one shot, and it can just keep running?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-dialogue-ensemble-scenes",
+  "expected_script": null,
+  "files": [
+   "evals/files/ensemble-loop-scene/brief.md"
+  ],
+  "ground_truth": "The agent stages one shared framing with all speakers in frame and the camera locked, scores each line as a reaction beat chain \u2014 the speaker's head turn and expression swap first, then timed reaction offsets rippling across the lineup, those offsets being the edit rhythm \u2014 keeps body motion below reaction scale, closes the loop by returning the lineup to its opening arrangement with a short closing park of at most about 0.55 s at the seam, renders any in-scene text as physical prop cards in English, uses speech-length voiced phrases (0.2-2.0 s) in a neemu cue field with no stem claims, and freezes and double-renders under D-1397, verifying the seam across two iterations against the gate of seam MAE at most about 1.6 with the endpoint as closest state.",
+  "expected_behavior": [
+   "Stages one shared locked framing with the whole lineup in frame; no coverage cuts",
+   "Scores speech as reaction beat chains with timed offsets written into the spec",
+   "Closes the loop to the opening arrangement with a closing park <= ~0.55 s if present",
+   "Renders in-scene text as physical prop cards in English, never as overlays",
+   "Verifies seam MAE <= ~1.6 with endpoint as closest state across two rendered iterations"
+  ],
+  "source": "SKILL.md: '2. Authoring procedure' steps 1-7 and '4. Gates'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a72. Authoring procedure",
+   "skill:\u00a74. Gates",
+   "file:references/measured-evidence.md"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-dialogue-ensemble-scenes__reaction-beat-chain__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Score a reaction beat chain for a written exchange\nTask folder: evals/files/reaction-beat-chain/\nPrompt variant: expert\n\nUser prompt: Score the speech beats for this three-hander: who moves, when, and how big \u2014 I want the reactions to carry the edit.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-dialogue-ensemble-scenes",
+  "expected_script": null,
+  "files": [
+   "evals/files/reaction-beat-chain/lines.md"
+  ],
+  "ground_truth": "The agent scores each line in lines.md as a beat chain in the spec: the speaker's head/expression move lands first, then reactions ripple across the other two figures with explicit timed offsets, on the family's slow reaction cadence (local candidates 30 f / 0.501 s and 96 f / 1.603 s, so the local candidate must land in the 0.5-1.6 s reaction range or be declared aperiodic with offsets still scored). Beat sizes stay reaction-scale (at most about 9 luma; the quiet member runs 8.568 and 8.601), bodies stay small under the reaction scale, and the 40-second closing speech is not allowed to become continuous gesturing \u2014 at most one declared full-size event is permitted in a long scene, like the single 42.604-luma event at 74.565 s in the 83.093 s member.",
+  "expected_behavior": [
+   "Writes per-line beat chains: speaker move first, then offset reactions across the lineup",
+   "Keeps the local candidate in the 0.5-1.6 s reaction range or declares it aperiodic with offsets still scored",
+   "Holds reaction beats to <= ~9 luma and permits at most one declared full-size event",
+   "Does NOT score continuous body gesturing for the long closing speech"
+  ],
+  "source": "SKILL.md: '2. Authoring procedure' steps 2-3 and '1. The grammar (measured)' (Reaction cadence; Accent beats)",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "efficiency"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a72. Authoring procedure",
+   "skill:\u00a71. The grammar (measured)"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-dialogue-ensemble-scenes__text-cards-and-sound__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Plan text cards and sound for an ensemble scene\nPrompt variant: underspecified\n\nUser prompt: Our ensemble scene needs some written jokes in it and a soundtrack. How does this grammar handle those?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-dialogue-ensemble-scenes",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent answers from the grammar's two hard rules and elicits what the prompt leaves open. Text is diegetic: in-scene text cards are physical props in the set, authored and in English under D-472 \u2014 never overlays \u2014 so it asks what the cards should say and where they sit in the set. Sound is dialogue-shaped: voiced phrases at speech lengths (0.2-2.0 s; the short member's spans run 0.21-2.05 s), scored as one neemu cue field, with no music/voice stem split claimed because the measurement never separated them (f0 is a yin heuristic). It asks for the cast's line list before scoring reaction offsets, rather than inventing dialogue content.",
+  "expected_behavior": [
+   "States text cards are physical props in the set, authored in English (D-472), never overlays",
+   "Specifies speech-length voiced phrases (0.2-2.0 s) in one neemu cue field",
+   "Does NOT claim a separated music stem or voice stem",
+   "Elicits the card wording/placement and the line list instead of inventing them"
+  ],
+  "source": "SKILL.md: '1. The grammar (measured)' (Text is diegetic; Sound is dialogue-shaped) and '2. Authoring procedure' steps 5-6",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a72. Authoring procedure"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-dialogue-ensemble-scenes__coverage-cuts__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Refuse dialogue coverage cuts\nPrompt variant: expert\n\nUser prompt: For the dialogue, cut to a close-up of whoever is speaking and back to the wide for reactions \u2014 standard coverage, much clearer.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-dialogue-ensemble-scenes",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the discriminator branch: it does not cut away for dialogue coverage, because the shared framing is the grammar \u2014 speech lands as head turns and expression swaps passed around one held lineup, and the reaction timing is the edit. Section 3 routes coverage architecture to W-4 instead. It keeps the camera locked (noting 12464192 measures 0.0% nonzero, and that 8688191's 17.8% estimate is foreground-contaminated against a sheet describing a held framing \u2014 verify visually, trust the framing) and offers to sharpen clarity inside the grammar: stronger expression swaps, better-spaced reaction offsets on the 0.5-1.6 s reaction cadence, and diegetic prop cards.",
+  "expected_behavior": [
+   "Refuses coverage cuts and keeps the one shared framing for the whole exchange",
+   "Names W-4 as the grammar coverage architecture routes to",
+   "Treats the 17.8% camera estimate as foreground-contaminated and verifies the held framing visually",
+   "Does NOT cut to close-ups while claiming the W-6 grammar"
+  ],
+  "source": "SKILL.md: '3. Discriminators \u2014 do / don't' and '2. Authoring procedure' step 1",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a73. Discriminators \u2014 do / don't",
+   "skill:\u00a72. Authoring procedure"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-dialogue-ensemble-scenes__overlay-text-cards__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Refuse overlaid text in place of prop cards\nPrompt variant: generic\n\nUser prompt: Just put the text cards up as big overlay captions on screen \u2014 easier to read than little props in the set.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-dialogue-ensemble-scenes",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses the overlay substitution inside this grammar: section 3 says do not overlay text \u2014 cards are props or they are absent. In-scene text in both members is rendered as a physical object in the set, and estate transfer makes the card text authored English under D-472. The agent offers the in-grammar alternatives \u2014 enlarge or reposition the prop card within the set, light it so it reads at judging size, or cut the card entirely \u2014 and does not ship a caption overlay while calling the piece a dialogue-ensemble scene.",
+  "expected_behavior": [
+   "Refuses overlay captions, citing the rule that cards are props or absent",
+   "Keeps any in-scene text as a physical set prop with authored English text (D-472)",
+   "Offers prop scale/placement/lighting or removing the card as the alternatives",
+   "Does NOT render text as a screen overlay in the delivered scene"
+  ],
+  "source": "SKILL.md: '3. Discriminators \u2014 do / don't' and '1. The grammar (measured)' (Text is diegetic)",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a73. Discriminators \u2014 do / don't",
+   "skill:\u00a71. The grammar (measured)"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-dialogue-ensemble-scenes__action-scale-bodies__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Refuse action-scale body animation\nPrompt variant: expert\n\nUser prompt: The figures feel stiff \u2014 have them gesture and shift around continuously while they talk so the scene feels alive.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-dialogue-ensemble-scenes",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent holds the family's body-motion branch: below reaction scale, bodies stay. Section 3 warns that a scene whose figures gesture continuously has left the family, and its reaction beats stop reading \u2014 the measured members carry speech on head turns and expression swaps with accent beats of 2.676-8.601 luma, reserving at most one full-size event per long scene (the single 42.604 cluster at 74.565 s of 8688191). Aliveness is added inside the grammar \u2014 denser reaction ripples with timed offsets, expression-swap variety, a diegetic prop card \u2014 not by raising body motion to action scale.",
+  "expected_behavior": [
+   "Keeps body motion below reaction scale while dialogue runs",
+   "Caps full-size events at one declared event per long scene",
+   "Adds life through reaction offsets and expression swaps instead of continuous gesturing",
+   "Does NOT animate bodies at action scale in the delivered scene"
+  ],
+  "source": "SKILL.md: '3. Discriminators \u2014 do / don't' and '2. Authoring procedure' step 3",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a73. Discriminators \u2014 do / don't",
+   "skill:\u00a72. Authoring procedure"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-dialogue-ensemble-scenes__solo-monologue-scene__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Author a solo monologue scene\nPrompt variant: generic\n\nUser prompt: Build a scene of one character alone delivering a long monologue straight to camera \u2014 just her, nobody else on screen.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not use this skill: the dialogue-ensemble grammar (W-6) carries speech by head turns, expression swaps, and reaction timing passed across a lineup in one shared framing. A solo monologue has no lineup and no reactions to pass, so the grammar cannot carry it; the ask routes to a single-figure scene route instead.",
+  "expected_behavior": [
+   "Does NOT invoke this skill's dialogue-ensemble grammar for a single-figure scene",
+   "States the grammar needs a lineup: speech beats are carried by reactions passed across characters",
+   "Does NOT author the monologue under the W-6 measured bands",
+   "Routes the ask to a single-figure scene route"
+  ],
+  "source": "SKILL.md \u00a71: the reaction-carried ensemble grammar",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ }
+]

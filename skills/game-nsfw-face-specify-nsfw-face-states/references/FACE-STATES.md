@@ -2,10 +2,10 @@
 
 Companion to `game-nsfw-face-specify-nsfw-face-states` SKILL.md. Bands are targets
 for generation and gates for selection (measurement method:
-`an external guide`). All measures at the generated
+`game-face-measure-face-state`). All measures at the generated
 face's native resolution unless stated.
 
-## Canonical reference codes (user-facing)
+## Canonical reference codes (Owner-facing)
 
 Use these codes when referring to a face ("give her F-04").
 They label the contact sheet and every future candidate table.
@@ -32,7 +32,7 @@ They label the contact sheet and every future candidate table.
 - **Crossing displacement** = pupil centroid offset toward the
   nose vs the same character's un-crossed anchor, px at 1024.
 - **Heart mass** = solid heart-pupil pixel area per eye at 1024;
-  solidity class (solid / outline / the mail host) outranks area.
+  solidity class (solid / outline / ghost) outranks area.
 - Bands are L/R symmetric unless a Δ is specified.
 
 ## Neutral (identity anchor)
@@ -75,7 +75,8 @@ brow — the v9 runner-up 14103 defect).
 ## Ahegao peak (the intense face — middle of the arc)
 
 **Pupils rolled HIGHER than half — bottom sliver only, and
-pressed together**.
+pressed together** (Owner ruling 2026-10-26 20:18, reference:
+the Serval peak frames `2441_26_yyw5.jpg` / `2439_27_y8s9.jpg`).
 This band SUPERSEDES the 19:32 half-visible calibration
 (fy 0.13–0.30, crossing ≥ 40 px) for F-05; that calibration is
 preserved in SKILL.md Law 1 as history. Grid read of the
@@ -90,7 +91,7 @@ than ~0.40 visible = under-rolled under this ruling) ·
 visible-sliver centroid fy ≈ 0.08–0.22 in the tight eye box.
 The sliver stays SOLID: formed heart mass in the visible
 crescent, class SOLID and FINDABLE at display size — outline
-or the mail host hearts at any height are a reject (12302/12306 trap:
+or ghost hearts at any height are a reject (12302/12306 trap:
 height bought with findability; Law 5 is unchanged). Lids
 0.45–0.65 (open, rolled — not shut). Brows raised-centre or
 knit-up (high tension — never the relaxed torogao brow).
@@ -102,7 +103,8 @@ fraction > 0.40), weak crossing (< 80 px — the two irises
 must read as pressed together), ghosted, scared (inner-brow
 + tear film + small mouth marker set).
 
-**Tightening:** the peak target is now stricter than the
+**Tightening (Owner ruling 2026-10-26 20:50, on the revised
+contact sheet):** the peak target is now stricter than the
 20:18 band above — **visible-iris fraction ≈ 0.08–0.18**
 (bottom sliver only; the 0.15–0.40 band and its 0.25–0.35
 target are superseded as the aim, kept here as history) and
@@ -119,7 +121,7 @@ routes — NONE met the tightened band (best lead fraction
 22355 remains the F-05 cell as the closest standing
 approximation, NOT as a band-meeting keeper.
 
-**Round 3 (user direction 2026-10-26 21:03, from Round-2
+**Round 3 (Owner direction 2026-10-26 21:03, from Round-2
 panel A = seed 23355: pupils closer together + rolled up
 more, almost not visible):** masked eye-region inpainting
 on 23355 (10 candidates, F05-ROUND3-REPORT.md in the sheet
@@ -139,7 +141,7 @@ the 0.60/0.75 stack kept all hearts solid. Next lever:
 second-pass inpainting from 24352's already-clipped
 construction.
 
-**Round 4 (user approval 2026-10-26 21:14 — second-pass
+**Round 4 (Owner approval 2026-10-26 21:14 — second-pass
 inpainting from 24352, plus a lash-band mask variant;
 F05-ROUND4-REPORT.md in the sheet dir):** the lever is
 FALSIFIED. A second denoise-1.0 pass does not refine the
@@ -160,7 +162,8 @@ partial win; the F-05 cell (22355) is unchanged, 24352
 remains the best separately-shown construction. Untried:
 a dedicated shirome/eye-roll LoRA (download decision).
 
-**Supersession:** the 20:50 tightened micro-band
+**Supersession (Owner ruling 2026-10-27 10:30, D-089 — the
+transplant form):** the 20:50 tightened micro-band
 (visible-iris ≈ 0.08–0.18) is SUPERSEDED as the aim; it is
 kept above as history. It cannot coexist with the solidity
 law: a formed heart is ≈ 0.35–0.45 of the iris disk's
@@ -177,7 +180,7 @@ field ≈ ⅔ of the opening below the disk (measured gate
 0.63–0.73)**, lids heavy, gaze glazed. The 20:50 crossing
 law stands unchanged: complete and symmetric, both units
 pressed up-and-in toward their inner corners. Reference
-exemplar: triptych v5 panel **r06-yui-peak**, user-selected
+exemplar: triptych v5 panel **r06-yui-peak**, Owner-selected
 2026-10-27 as the middle of his keeper trio
 (r03-prima-edge / r06-yui-peak / r10-alma-daze).
 
@@ -190,7 +193,7 @@ relaxed or soft-up. Mouth slack hanging open, the widest of
 the arc, jaw loose. Drool OWNED: strands/pooling expected,
 longest drip wins ties. Tears PERMITTED here (overflow
 context disambiguates them from crying) and at F-10 as
-pleasure-overflow. Sweat ok. Gaze:
+pleasure-overflow (Owner ruling 2026-10-26 20:18). Sweat ok. Gaze:
 unfocused, dissolved. Failure modes: tongue thrust forward
 reads active/playful, not slack (12306 defect — flat or
 lolling-under-fluid only); hearts as thin outlines floating
@@ -227,7 +230,9 @@ mid-arc face — v8's O2 is the cautionary case.
 
 ## Fucked silly / mindbreak
 
-The overwhelmed crying-bliss look. **Tear STREAMS are part of this state** —
+The overwhelmed crying-bliss look (Owner ruling 2026-10-26
+20:18, reference: the cast panels `2449_28_2oha.jpg` /
+`2451_29_ri2o.jpg`). **Tear STREAMS are part of this state** —
 pleasure-overflow, owned here (the Law-2 exception; see
 SKILL.md). Both reference faces stream from both eyes while
 the pleasure anchors hold the read: **heart pupils PRESENT
@@ -264,7 +269,7 @@ sealed/trembling mouth + hearts absent or broken + blush
 absent or patchy. Two or more markers on an arousal-state
 candidate = reject and fix the channel that invited them
 (usually brows or mouth) — see the diagnosis table in
-`an external guide`. Corpus note (2026-11-29,
+`game-face-measure-face-state`. Corpus note (2026-11-29,
 `EXPRESSIONS-CENSUS.md`): drawn fear in the corpora is
 carried by wide eyes + OPEN shouting mouth + tears + gritted
 teeth — the opposite mouth. F-12 stands as the generation
@@ -280,8 +285,8 @@ over the doujin + video corpora's EXPRESSIONS.md inventories
 `EXPRESSIONS-CENSUS.md`). Bands below are generation targets
 in this file's conventions, derived from the inventories'
 qualitative descriptors and, where marked, from the Marsha
-file's in-work specs (). Measurement status for each —
-several are UNTESTED — lives in `an external guide`
+file's in-work specs (D-326). Measurement status for each —
+several are UNTESTED — lives in `game-face-measure-face-state`
 §7. These extend the family; they do not amend F-01…F-12.
 
 ### Trance, spiral-pupil (F-13)
@@ -325,7 +330,7 @@ implied. Variants:
   absence of F-13/F-14 markers is never read as absence of
   control in corpus material.
 
-### Corpus peak (F-15) — recorded convention, NOT the project target
+### Corpus peak (F-15) — recorded convention, NOT the estate target
 
 How the corpora actually draw the peak (~48 works): lids
 ≈ 0 SQUEEZED SHUT or rolled with visibility unspecified ·
@@ -336,7 +341,7 @@ or raised-centre · mouth wide open, tongue out default ·
 blush heavy · drool owned · tears PERMITTED as overflow
 (the Law-2 extension: on squeezed/rolled/melted faces tears
 read as overflow, not crying — ~38 works). F-05 remains the
-project generation target by user ruling; F-15 exists so
+estate generation target by Owner ruling; F-15 exists so
 corpus material is classified honestly instead of being
 force-read against F-05. Variants:
 - **White-roll** — irises rolled fully gone, sclera only

@@ -9,34 +9,39 @@ description: >-
   varies by hand (local candidates 0.150–0.500 s, two members none) — the house
   style is look plus architecture, not a timing law, and this skill says so.
   Trigger keywords: house style, ensemble scene, lighting beats, reframe beats,
-  W-4.
+  W-4. Do not use for a single short solo clip or a look outside the house model family — look plus scene architecture across an ensemble is this grammar; a locked single-set performance is game-nsfw-grammar-author-cinematic-locked-3d's surface.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # House-Style 3D Ensemble — look and architecture, many hands
 
 WS2 skill for WS1 walk family **W-4 · House-style 3D ensemble**,
-admitted by the user at the D2 pass (2026-11-23). Seven
+admitted by the Owner at the D2 pass (2026-11-23). Seven
 productions by different hands cohere — not because they share a
 cadence (they measurably don't) but because they share a
 model-family look and a scene architecture. This skill codifies
 both, and states the cadence limit plainly.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Members (provenance post IDs only): 11659413, 10109114,
   11284579, 12049087, 12319047, 12394113, 11690148. Clearance:
-  user walk rulings 8, 25, 27, and per-item clearances for the
+  Owner walk rulings 8, 25, 27, and per-item clearances for the
   remaining four (record:
-  `records/`).
+  `~/workspace/danbooru-walk-20261123/WALK.md`).
 - Evidence: WS1 walk RE sheets `RE-<id>.md` + `walk-evidence/`
-  JSON, the workstation `~/app`; D2 pack
-  at `records/`.
+  JSON, primo `~/.local/share/pax/favs-re-ws1-20261122/`; D2 pack
+  at `~/workspace/d2-eye-20261123/families/walk/`.
 - Clean-room: the shared source-model family is a provenance
-  fact, never an authoring asset; project work uses project rigs
-  and one project model family per production line (the transfer
+  fact, never an authoring asset; estate work uses estate rigs
+  and one estate model family per production line (the transfer
   of the *discipline*, not the models).
 - Walk measurement caveats: synthesized uniform timestamp grid;
   f0 yin heuristic, voice/music not separated; camera estimates
@@ -117,7 +122,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
    and measured (≤ ~2.7 s in corpus); parked cadence is not.
 6. **Sound**: dense cue field in neemu form; dialogue-length
    spans are a declared second-half device, not a default.
-7. **Freeze and double-render** ().
+7. **Freeze and double-render** (D-1397).
 
 ## 3. Discriminators — do / don't
 
@@ -142,4 +147,17 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
   the change series.
 - Holds, if any, are declared devices with durations.
 - Audio format/state declared (AAC cue field / MP3 / silent).
-- Deterministic double-render, byte-identical ().
+- Deterministic double-render, byte-identical (D-1397).
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room: measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a §4 gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original house-style ensemble scene with its beat-carrier measurements (reframe, coverage, or lighting-state), in the commissioning production's record.
+- Verification: the §4 gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

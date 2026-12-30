@@ -7,13 +7,18 @@ description: >-
   precision — with six full-size accent beats inside the loop. Codified from a
   single closing exemplar; its same-hand sibling does not close and is the
   control. Use when a long scene must loop invisibly. Trigger keywords:
-  frame-exact loop, long loop, seam MAE, loop construction, W-5.
+  frame-exact loop, long loop, seam MAE, loop construction, W-5. Do not use for short loops or scenes that need not close — frame-exact closure over a long span is this grammar; short seamless cycles belong to the micro-loop families.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Frame-Exact Long Loop — a narrative span that returns exactly
 
 WS2 skill for WS1 walk family **W-5 · Frame-exact long loop**,
-admitted by the user at the D2 pass (2026-11-23). Read the
+admitted by the Owner at the D2 pass (2026-11-23). Read the
 provenance note before the grammar: **this family has exactly
 one closing exemplar.** The construction below is codified from
 that exemplar's measurements; the second member, by the same
@@ -21,27 +26,27 @@ hand, shares the interpolation and beat grammar but does not
 close, and functions as the control that shows the loop is a
 discipline, not a by-product.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Members (provenance post IDs only): 10028219 (the closing
   exemplar), 12430871 (non-closing sibling/control). Clearance:
-  user walk rulings (record:
-  `records/`).
+  Owner walk rulings (record:
+  `~/workspace/danbooru-walk-20261123/WALK.md`).
 - Evidence: WS1 walk RE sheets `RE-<id>.md` + `walk-evidence/`
-  JSON, the workstation `~/app`; D2 pack
-  at `records/`.
-- Clean-room: measured grammar and method only. Project scenes
-  use project rigs (Torogao) under .
+  JSON, primo `~/.local/share/pax/favs-re-ws1-20261122/`; D2 pack
+  at `~/workspace/d2-eye-20261123/families/walk/`.
+- Clean-room: measured grammar and method only. Estate scenes
+  use estate rigs (Torogao) under D-1397.
 - Walk measurement caveats: synthesized uniform timestamp grid;
   f0 yin heuristic, voice/music not separated; camera estimates
   foreground-contaminated. The seam figure (MAE 0.003 on the
   96 px gray measure) is a *measurement-precision* claim: at that
   scale the endpoint state is indistinguishable from the
   opening state. It is not a claim of pixel-identical files —
-  the project gate below uses the same measure so the comparison
+  the estate gate below uses the same measure so the comparison
   is honest.
 
 ## 1. The grammar (measured, exemplar 10028219)
@@ -84,7 +89,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 ## 2. Authoring procedure
 
 1. **Author the loop as a cycle from frame 0**: in the scene
-   spec (), the terminal state *is* the opening state —
+   spec (D-1397), the terminal state *is* the opening state —
    same configuration, same phase for every secondary cycle.
 2. **Block the arc as returning phrases**: accent beats are
    excursions; each phrase's exit configuration is the next
@@ -128,7 +133,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 - Accent beats enumerated (corpus: 6); no seam devices present.
 - Exact adjacent repeats = 0; hold runs ≈ 0.
 - Two-iteration render passes the same seam check at the join.
-- Deterministic double-render, byte-identical ().
+- Deterministic double-render, byte-identical (D-1397).
 
 ## Amendment — 2026-11-23 (stage-3 walk, ruling 4)
 
@@ -139,7 +144,20 @@ annotation** (seam MAE on the 96 px gray measure: 0.0 ×5, 0.008,
 0.012, 0.017, 0.077 — against the closing exemplar's 0.003).
 The tenth item (5796532, seam 1.417, closest return mid-piece)
 stays a candidate and is NOT a member. The §4 seam gate
-(≤ 0.01) still governs *authored* project work; the annotation
+(≤ 0.01) still governs *authored* estate work; the annotation
 records where each admitted study item actually sits. Record:
-`records/`; apply: APPLY.md in
-the workstation `~/app`.
+`~/workspace/stage3-walk-20261123/WALK.md`; apply: APPLY.md in
+primo `~/.local/share/pax/favs-mass-re-20261123/`.
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room: measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a §4 gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original long-loop scene with its seam measurement (terminal vs opening state) and accent-beat placements, in the commissioning production's record.
+- Verification: the §4 gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

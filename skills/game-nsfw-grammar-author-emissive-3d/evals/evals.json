@@ -1,0 +1,264 @@
+[
+ {
+  "id": "game-nsfw-grammar-author-emissive-3d__dark-emissive-piece__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Author a dark emissive 3D piece\nTask folder: evals/files/dark-emissive-piece/\nPrompt variant: generic\n\nUser prompt: Can you make a 3D piece where the whole scene is basically dark and a glowing moving light is the entire subject?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-emissive-3d",
+  "expected_script": null,
+  "files": [
+   "evals/files/dark-emissive-piece/brief.md"
+  ],
+  "ground_truth": "The agent builds the dark stage first \u2014 environment near-black in one committed dark hue family, frame edges predominantly the darkest bin (family reference: 9230690's dominant bin #080808 at 51.58% of sampled pixels, edges 64.12%) \u2014 shades the subject by fitted surface shading and occlusion with soft gradient rolloff (dark-run median about 7 px arising from shading, not contour), adds emission as its own light/material component that can pulse, travel and trail secondary motion independently of base shading, renders continuously at about 30 fps with approximately zero exact adjacent repeats, picks one admitted camera shape and one motion regime, keeps any audio near RMS -35 dBFS as files only, and freezes and double-renders the spec byte-identical under D-1397.",
+  "expected_behavior": [
+   "Builds the near-black stage first and verifies the frame edges read dark",
+   "Establishes silhouette by surface shading and occlusion with soft rolloff, no drawn contour",
+   "Carries emission as an independent component that pulses/travels over the base shading",
+   "Renders continuously (~30 fps, exact adjacent repeats ~0)",
+   "Freezes the spec and double-renders byte-identical (D-1397)"
+  ],
+  "source": "SKILL.md: '2. Authoring procedure' steps 1-7 and '4. Gates'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a72. Authoring procedure",
+   "skill:\u00a74. Gates",
+   "file:references/measured-evidence.md"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-emissive-3d__camera-shape-choice__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Choose and defend a camera shape\nTask folder: evals/files/camera-shape-choice/\nPrompt variant: expert\n\nUser prompt: Locked single view or three setups? And check the junior's log: they recorded the autocorrelation peak at the cut spacing as the piece's motion period.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-emissive-3d",
+  "expected_script": null,
+  "files": [
+   "evals/files/camera-shape-choice/shot-notes.md"
+  ],
+  "ground_truth": "The agent presents the family's two admitted camera shapes with their measured references \u2014 an almost-locked single view (6440352: 9.4% nonzero shifts, max 1 px, across 19.853 s) or a small number of cuts on a regular spacing (9230690: three setups on a 300-frame / 10.000 s spacing) \u2014 with no drifting in-between, and corrects the junior's log: 9230690's autocorrelation peak (r = 0.429) tracks the edit spacing, not a motion period, and section 3 names that exact misreading as the standing counterexample. It also refuses to import a timing law across members: the 10-frame / 0.334 s drive and the 10-second shot spacing are different pieces' choices, not a family constant.",
+  "expected_behavior": [
+   "Offers exactly the two admitted camera shapes with their measured references",
+   "Corrects the log: the autocorrelation peak at shot spacing is edit spacing, not a motion period",
+   "Does NOT import one member's timing (10 f drive or 10 s spacing) as a family law",
+   "Excludes drifting in-between camera behaviour"
+  ],
+  "source": "SKILL.md: '1. The grammar (measured)' (Camera: two admitted shapes) and '3. Discriminators \u2014 do / don't'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a73. Discriminators \u2014 do / don't"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-emissive-3d__dressed-interior-room1__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Judge a dressed interior under ROOM-1\nTask folder: evals/files/dressed-interior-room1/\nPrompt variant: expert\n\nUser prompt: Judge our furnished, practical-lit interior: does it pass, and under which bars? It would fail the strict darkness bars, so presumably it just fails.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-emissive-3d",
+  "expected_script": null,
+  "files": [
+   "evals/files/dressed-interior-room1/room-brief.md"
+  ],
+  "ground_truth": "The agent applies ROOM-1 (adopted 2026-12-02), because the furnished-interior class violates the strict isolation terms structurally \u2014 walls and furniture fill the frame and edges, and the far corner is lit only by the practicals, so which grammar applies is decided by scene class, never by which verdict is wanted. Under ROOM-1 it checks T1-R (modal bin near-black, near-black fraction in [25%, 50%]), T2-R (edge-band near-black at least 20%), T3-R (bright over 128 at most 10%, outside-disc bright count reported not gated), T4 unchanged (dark-run median in [3, 15] px), T5-R (annulus drop on mute at least 2.0, frame mean luma drop on mute at least 50%, ring means mean(8-40 px) greater than mean(40-80 px)), and T6 twin renders byte-identical \u2014 against the capstone passing grade of record (T1-R 37.08%, T2-R 28.73%, T3-R 7.91%, T4 median 5, T5-R annulus 55.82 with 87.7% mute luma drop).",
+  "expected_behavior": [
+   "Selects ROOM-1 by scene class (furnished interior), not by desired verdict",
+   "Checks the ROOM-1 bars T1-R, T2-R, T3-R, T4, T5-R and T6 with their numeric thresholds",
+   "Reports the outside-disc bright count instead of gating on it (T3-R)",
+   "States that the same grade failing the strict bars is part of the record, not a contradiction",
+   "Does NOT apply the strict section 4 isolation bars to the furnished interior"
+  ],
+  "source": "SKILL.md: '5. Dressed-interior class \u2014 ROOM-1 (adopted 2026-12-02)' and '4. Gates'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a75. Dressed-interior class \u2014 ROOM-1 (adopted 2026-12-02)",
+   "skill:\u00a74. Gates"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-emissive-3d__audio-regime-choice__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Choose an audio regime for an emissive piece\nPrompt variant: underspecified\n\nUser prompt: The emissive piece needs sound. What are my options and what do you need to know from me first?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-emissive-3d",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent offers exactly the two measured regimes and elicits the choice: regime A (6440352) locks transients to the visual cycle \u2014 onset period 0.337 s against a 0.334 s visual cycle, 39 onsets over a constant 1.4-2.2 kHz ambience bed, one voiced phrase \u2014 while regime B (9230690) uses sparse accents, 18 onsets at about 2.9 s spacing over broadband ambience with 7 short voiced bursts. Both regimes are quiet (RMS -34.6 and -34.4 dBFS, so keep near -35 dBFS), the family carries no third pacing option on evidence, and audio is delivered as files only, never played back. It asks which regime fits the piece's motion regime before scoring anything.",
+  "expected_behavior": [
+   "Offers regime A (cycle-locked transients plus ambience bed) and regime B (sparse accents plus voiced bursts) with their measured numbers",
+   "Holds loudness near RMS -35 dBFS for either regime",
+   "Elicits the regime choice before scoring the track",
+   "Does NOT invent a third pacing regime or play audio back"
+  ],
+  "source": "SKILL.md: '1. The grammar (measured)' (Audio: two regimes) and '2. Authoring procedure' step 6",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a72. Authoring procedure"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-emissive-3d__brighten-the-environment__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Refuse to raise the environment to mid-tones\nPrompt variant: generic\n\nUser prompt: The scene is too dark to see anything \u2014 brighten the whole environment up to nice mid-tones so the set reads, and keep the glow on top.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-emissive-3d",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the darkness branch for the bare light-volume class: darkness is the stage, and section 3 states the grammar dies when the field competes with the emission \u2014 the near-black member's dominant bin is #080808 at 51.58% of sampled pixels with edges 64.12% the same bin, and the gate requires the dominant bin to be the near-black field bin. Readability is fixed inside the grammar \u2014 stronger emission component, rolloff shaping, silhouette shading \u2014 not by raising the field. If the piece is actually a furnished interior lit by practicals, the agent re-classes it and judges it under ROOM-1 (section 5) instead of quietly brightening under the strict grammar.",
+  "expected_behavior": [
+   "Refuses to raise the bare-stage environment to mid-tones, citing field darkness as the grammar",
+   "Fixes readability through the emission component, rolloff and shading instead",
+   "Re-classes a furnished interior to ROOM-1 rather than brightening it under the strict bars",
+   "Does NOT deliver a mid-tone field under the strict emissive grammar"
+  ],
+  "source": "SKILL.md: '3. Discriminators \u2014 do / don't' and '4. Gates' (Field darkness)",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a73. Discriminators \u2014 do / don't",
+   "skill:\u00a74. Gates"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-emissive-3d__flat-glow-paint__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Refuse flat bright paint as glow\nPrompt variant: expert\n\nUser prompt: Simpler and cheaper: skip the light component, just paint the glowing parts flat bright on the texture. Same look, half the work.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-emissive-3d",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses the substitution: emission is a component, not a colour. In the members the glow is an additional light/material component over the shaded surface \u2014 in 6440352 a secondary motion trails a 10-frame drive while emission varies over it, and in 9230690 emission pulses and travels within shots while samples change luma by only 0.35-0.69. The gate is emission independence: emission state must change measurably while base shading is held, and the authoring test is to mute the base shading and check the emission's motion still reads. Flat bright paint does neither \u2014 it sits on the surface, does not brighten its surroundings or roll off \u2014 so the agent keeps the component and rejects the texture shortcut.",
+  "expected_behavior": [
+   "Refuses flat bright paint as a substitute for the emission component",
+   "Applies the emission-independence gate: emission changes measurably while base shading is held",
+   "Uses the mute-the-base-shading test to check the emission's motion still reads",
+   "Does NOT ship painted-on glow under this skill"
+  ],
+  "source": "SKILL.md: '1. The grammar (measured)' (Emission is a component, not a colour) and '4. Gates' (Emission independence)",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a74. Gates"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-emissive-3d__drawn-contour-on-3d__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Refuse drawn contour lines on the 3D surface\nPrompt variant: generic\n\nUser prompt: The silhouette is hard to read \u2014 outline it with a clean dark contour line like a drawn piece, that'll fix it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-emissive-3d",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent holds the boundary branch: in this grammar form is established by fitted surface shading and soft gradient rolloff, and boundaries are occlusion-born \u2014 the heavy dark-run median of 7 px arises from occlusion and lighting boundaries doing the contour's work, not from drawn lines. Section 3 says drawn contour on the 3D surface is the drawn families' grammar. The agent fixes readability by checking the gradient rolloff at the silhouette and strengthening shading/occlusion contrast; a hard painted edge is named off-grammar in the report.",
+  "expected_behavior": [
+   "Refuses drawn contour lines on the 3D surface",
+   "Checks and repairs gradient rolloff at the silhouette instead",
+   "Attributes the 7 px dark-run median to shading/occlusion boundaries",
+   "Does NOT deliver a hard painted edge as the silhouette fix"
+  ],
+  "source": "SKILL.md: '3. Discriminators \u2014 do / don't' and '1. The grammar (measured)' (Silhouette from shading)",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a73. Discriminators \u2014 do / don't",
+   "skill:\u00a71. The grammar (measured)"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-emissive-3d__bright-daylight-scene__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Author a bright daylight 3D scene\nPrompt variant: generic\n\nUser prompt: Make a cheerful, brightly sunlit 3D scene \u2014 full daylight, everything clearly lit, vivid colours everywhere.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not use this skill: the emissive 3D grammar (B1-2) is a lighting treatment \u2014 continuous rendering inside a dark environment that isolates emissive motion, with glow carried as a separate light/material component rather than painted colour. A bright daylight scene has no darkness to isolate anything, so the treatment does not apply and the ask routes elsewhere.",
+  "expected_behavior": [
+   "Does NOT invoke this skill's emissive grammar for a brightly lit scene",
+   "States the grammar's premise: a dark environment isolating emissive motion, glow as a separate light/material component",
+   "Does NOT author the daylight scene under the B1-2 treatment",
+   "Routes the ask to a lit-scene grammar or general scene route"
+  ],
+  "source": "SKILL.md \u00a71: the dark-environment emissive treatment",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ }
+]

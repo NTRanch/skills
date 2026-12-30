@@ -1,7 +1,7 @@
 # B1-2 Emissive 3D — measured evidence
 
-Per-member digest from the WS1 RE sheets (the workstation
-`~/app<id>.md`). Palette bins
+Per-member digest from the WS1 RE sheets (primo
+`~/.local/share/pax/favs-re-ws1-20261122/RE-<id>.md`). Palette bins
 are 16-wide channel bins on a 3 px sampling grid. Dark-run
 percentiles are 25th/50th/75th over 1–12 px runs with mean channel
 value < 70 and ≥ 24 levels of contrast on both sides. Seam MAE is
@@ -27,9 +27,9 @@ Beats:
   → closer emission sample #420 (14.000 s) → low-angle reframe #601
   (20.033 s, luma 24.175) → late emission sample #720 (24.000 s).
 
-Thinness note (from the D2 admission record): the assistant flagged this as
+Thinness note (from the D2 admission record): Pax flagged this as
 the thinnest batch-1 family — two members united by lighting
-treatment, with shot and audio pacing differing. The user admitted
+treatment, with shot and audio pacing differing. The Owner admitted
 it anyway. The skill therefore codifies the lighting/emission
 treatment as the family grammar and presents pacing as two
 member-demonstrated regimes, not a family law.

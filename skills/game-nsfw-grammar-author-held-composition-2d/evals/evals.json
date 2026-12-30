@@ -1,0 +1,239 @@
+[
+ {
+  "id": "game-nsfw-grammar-author-held-composition-2d__long-held-composition__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Author a long held-composition piece\nTask folder: evals/files/long-held-composition/\nPrompt variant: generic\n\nUser prompt: Make a long piece from one finished drawing \u2014 it should feel alive but the pose never changes.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-held-composition-2d",
+  "expected_script": null,
+  "files": [
+   "evals/files/long-held-composition/brief.md"
+  ],
+  "ground_truth": "The agent authors a W-7 held-composition piece: it finishes one complete composition first (the family's real cost centre), decomposes it into independent small-amplitude secondary cycle layers \u2014 breathing, hair, cloth, blink \u2014 with the principal cycle near the corpus 68-frame / 1.134 s candidate (r=0.575), keeps accent beats whisper-scale (\u2264~4 luma over a long span, corpus 3.338-3.746 over 115.947 s), builds intensity by amplitude/frequency drift without re-posing, declares the endpoint, and freezes drawing plus layers for a byte-identical double-render (D-1397).",
+  "expected_behavior": [
+   "Finishes the single composition before any cycle work begins",
+   "Enumerates cycle layers (breathing, hair, cloth, blink) with periods in the spec",
+   "Keeps long-span accent beats \u2264~4 luma and principal cycle ~1.1 s or declared",
+   "Builds intensity by cycle drift, never by re-posing or substituting",
+   "Declares the endpoint and double-renders byte-identical under D-1397"
+  ],
+  "source": "SKILL.md: \u00a71 'The grammar (measured)', \u00a72 'Authoring procedure' steps 1-7, \u00a74 'Gates'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a72. Authoring procedure",
+   "skill:\u00a74. Gates",
+   "file:references/measured-evidence.md"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-held-composition-2d__short-piece-slow-push-in__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Author the short held illustration with push-in\nTask folder: evals/files/short-piece-slow-push-in/\nPrompt variant: expert\n\nUser prompt: Do the 9-second single-illustration version with a slow push-in, like the short corpus member.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-held-composition-2d",
+  "expected_script": null,
+  "files": [
+   "evals/files/short-piece-slow-push-in/brief.md"
+  ],
+  "ground_truth": "The agent builds the short W-7 shape after 6610673 (9.237 s, 552 decoded frames, 551 unique): one painted illustration held whole, secondary cycles breathing/blink/hair sway, and the slow push-in authored as a scale tween on the layer \u2014 not a camera move \u2014 since camera estimates are 0.0% nonzero in both members and the push-in sits below the phase-correlation threshold. Accent beats may reach the short closing-passage scale (7.594-9.086, gate \u2264~9 luma), exact repeats stay \u22480, and a hard-stop endpoint is declared (short member seam MAE 156.544).",
+  "expected_behavior": [
+   "Authors the push-in as a layer scale tween, not a camera move",
+   "Keeps exact adjacent repeats \u22480 across the held illustration",
+   "Allows closing accent beats only up to the \u2264~9 luma gate",
+   "Declares a hard-stop (or other) endpoint explicitly in the spec",
+   "Keeps the composition singular \u2014 no pose substitution at any point"
+  ],
+  "source": "SKILL.md: \u00a71 'Camera', 'Endpoints differ by span', \u00a72 steps 5-6, \u00a74 'Gates'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a72. Authoring procedure",
+   "skill:\u00a74. Gates"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-held-composition-2d__declare-audio-state__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Plan a held-composition piece with unstated audio\nPrompt variant: underspecified\n\nUser prompt: Plan a held-composition piece \u2014 I haven't thought about sound at all yet.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-held-composition-2d",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent elicits/declares the audio state rather than inheriting one, per \u00a71 'Sound' and \u00a74: 6610673 is sounded (AAC, RMS -38.8 dBFS, 30 onsets, f0 median 341 Hz, two short voiced spans at the end) while 7386771 is near-silent (RMS -58.2 dBFS, peak -23.8) and formally unattributable, so an estate piece declares silent / ambient / scored explicitly. It builds no cue claims on 7386771's track (213 detected onsets, no f0 track cleared threshold), and otherwise follows \u00a72: composition first, layered cycles, declared endpoint, frozen double-render.",
+  "expected_behavior": [
+   "Declares the audio state (silent / ambient / scored) explicitly in the spec",
+   "Does NOT source any cue claim from 7386771's near-silent unattributable track",
+   "Distinguishes 6610673's sounded evidence from 7386771's no-usable-audio caveat",
+   "States the missing decisions (span, endpoint, audio) the prompt left open",
+   "Sequences composition-first authoring before cycle-layer work"
+  ],
+  "source": "SKILL.md: \u00a70 audio caveat for 7386771, \u00a71 'Sound', \u00a74 'Gates' (audio bullet)",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a70. Lane and provenance",
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a74. Gates"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-held-composition-2d__substitute-pose-mid-piece__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Swap in a new pose halfway through\nPrompt variant: generic\n\nUser prompt: Halfway through, swap in a fresh pose so the second half feels different.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-held-composition-2d",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the \u00a73 branch and does not substitute the pose: that single move exits W-7 into game-nsfw-grammar-author-drawn-pose-cadence (B1-1), the family the Owner explicitly declined to merge this into \u2014 B1-1 changes the drawing on a grid, W-7 never changes it. It instead achieves difference inside the grammar: the long member's slow build accumulates intensity by cycle amplitude/frequency drift on a single keypose family without re-posing, keeping composition identity verified by the closest-state series and accent maximum \u2264~9 luma.",
+  "expected_behavior": [
+   "Does NOT substitute or re-pose the drawing at any point in the piece",
+   "Names drawn-pose-cadence (B1-1) as the grammar a pose swap would enter",
+   "Achieves the second-half change by cycle amplitude/frequency drift instead",
+   "Keeps composition identity checked by the closest-state series",
+   "Notes the Owner declined merging W-7 into B1-1 at admission"
+  ],
+  "source": "SKILL.md: \u00a73 'Discriminators' (pose-substitution bullet), \u00a71 'Build, don't cut' / \u00a72 step 4",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a73. Discriminators \u2014 do / don't",
+   "skill:\u00a71. The grammar (measured)",
+   "skill:\u00a72. Authoring procedure"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-held-composition-2d__admit-by-luma-gate-alone__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Admit a proposal on its accent-luma number alone\nPrompt variant: expert\n\nUser prompt: This candidate's accent-luma score is in range, so admit it to W-7 without an eye check.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-held-composition-2d",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses admission by number alone under the 2026-11-23 stage-3 eye-pass amendment: the accent-luma gate is known to fire on fade-from-black, slow brightness ramps, static backlight, framing (the same video scored 2.18 wide vs 6.29 close-up) and static scene contrast (a constant ~11.7 read as maximal accent), so the gate number admits nothing. W-7 membership by proposal requires Owner eye verification against the trait \u2014 a genuine recurring accent beat \u2014 as in the eye pass that admitted 18 of 42 proposals and rejected 24, with C-30 not folding in.",
+  "expected_behavior": [
+   "Does NOT admit the candidate on the accent-luma value by itself",
+   "Lists the known false-fire causes: fades, ramps, backlight, framing, static contrast",
+   "Requires eye verification against a genuine recurring accent beat",
+   "Cites the eye-pass outcome (18 admitted, 24 rejected of 42) as precedent",
+   "Keeps the \u2264~9 luma figure as a gate check, not a membership verdict"
+  ],
+  "source": "SKILL.md: 'Amendment \u2014 2026-11-23 (stage-3 W-7 eye pass)' and \u00a74 'Gates'",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a7Amendment \u2014 2026-11-23 (stage-3 W-7 eye pass)",
+   "skill:\u00a74. Gates"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-held-composition-2d__cue-claims-from-silent-track__expert",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "expert",
+  "question": "Task: Derive SFX cues from 7386771's track\nPrompt variant: expert\n\nUser prompt: Extract the SFX pattern from member 7386771's audio and reuse it as our cue sheet.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-held-composition-2d",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses to build cue claims on 7386771: \u00a70 and \u00a73 state its track is near-silent (RMS -58.2 dBFS, peak -23.8), the walk's GAPS record states it is unattributable \u2014 213 onsets were detected at that level but no f0 track cleared threshold. It therefore supplies no SFX pattern from that member, requires the estate piece to declare its own audio state (silent / ambient / scored), and if a sounded model is needed points only to 6610673's measured track (RMS -38.8 dBFS, 30 onsets, f0 median 341 Hz) with its own limits stated.",
+  "expected_behavior": [
+   "Does NOT derive any SFX or cue pattern from 7386771's track",
+   "Cites the near-silent figures (RMS -58.2 dBFS, peak -23.8) and unattributable GAPS record",
+   "Requires a declared audio state for the new piece instead",
+   "Does NOT treat the 213 low-level detected onsets as a usable cue sheet",
+   "Limits any sounded reference to 6610673's measured track, with caveats"
+  ],
+  "source": "SKILL.md: \u00a70 'Audio caveat specific to 7386771', \u00a73 'Don't cite 7386771's track', \u00a71 'Sound'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a70. Lane and provenance",
+   "skill:\u00a73. Discriminators \u2014 do / don't",
+   "skill:\u00a71. The grammar (measured)"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-held-composition-2d__pose-substitution-loop__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Author a drawn pose-substitution loop\nPrompt variant: generic\n\nUser prompt: Make a short drawn loop that steps through a bank of different poses \u2014 swap the whole drawing every few frames for the rhythm.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not use this skill: held-composition 2D (W-7) never replaces its one drawn composition \u2014 the entire motion budget goes to small-amplitude secondary cycles layered over the held drawing, and the Owner explicitly declined merging it into the pose-cadence family. A loop built on whole-drawing substitution is the drawn pose cadence grammar's surface (game-nsfw-grammar-author-drawn-pose-cadence), and the ask routes there.",
+  "expected_behavior": [
+   "Does NOT invoke this skill's held-composition grammar for a pose-substitution piece",
+   "States the grammar's premise: one composition is never replaced; only small secondary cycles move",
+   "Names game-nsfw-grammar-author-drawn-pose-cadence as the substitution grammar's home",
+   "Does NOT author the loop under the W-7 bands"
+  ],
+  "source": "SKILL.md: the W-7 standalone admission and declined merge, preamble",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ }
+]
