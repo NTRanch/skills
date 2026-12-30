@@ -1,5 +1,5 @@
 {
- "input": "~/data",
+ "input": "/mnt/bulk2/pax-seats/mlp-energy-lora-study-20261214/models/sulphur-3/experimental/s3_raw_lora_calibrated.safetensors",
  "threshold": 0.995,
  "rank_cap": 8,
  "rank_floor": 4,

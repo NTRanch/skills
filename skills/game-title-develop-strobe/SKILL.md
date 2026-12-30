@@ -13,7 +13,15 @@ description: >-
   third-party assets) and game-title-strobe-publish (shipping it).
   Trigger keywords: strobe game, strobe-core, phone hub,
   Response Corruption, frequency, heroine arc, strobe stories,
-  golden hash, C# parity.
+  golden hash, C# parity. Do not use for screening third-party assets (game-title-screen-strobe-assets) or for publication preparation (game-title-strobe-publish) — this skill develops the Strobe game itself.
+compatibility: Requires the Strobe repo of record on primo (~/.GH/NTRanch/Strobe — the Rust+Bevy workspace rust/, stories/CHARACTERS.md, TRACKER.md) and the Rust toolchain for the parity and golden-hash gates.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: ntranch
+  content_label: nsfw
 ---
 
 # Strobe — core game development
@@ -22,7 +30,7 @@ Strobe (repo `NTRanch/Strobe`): ten heroines (all adults, 24–31),
 each with a hidden kink, a six-stage arc (Unaware → flip →
 choosing), and two portraits — the woman she performs and the
 woman she becomes. Everything runs through one in-fiction phone.
-Demo : `v0.1.0-demo` (Vivienne's first chapter, GitHub
+Demo of record: `v0.1.0-demo` (Vivienne's first chapter, GitHub
 Releases). `TRACKER.md` is the workstream record; bars move only
 on gated evidence.
 
@@ -64,7 +72,7 @@ Crates: `strobe-core` (pure model: session, progression,
 response_track, phone_hub, heroine_profile/state, campaign_clock,
 surface_beat, w5_stage, toy_output), `strobe-game` (Bevy 0.20,
 pinned `=0.20.0`, builds `--locked`), `strobe-bridge` (Lovense
-pass — see `game-title-integrate-lovense-api` / `ai-mcp-mcp-skill-over-mcp-async-operate-ache` safety contract:
+lane — see `game-title-integrate-lovense-api` / `ai-mcp-mcp-skill-over-mcp-async-operate-ache` safety contract:
 master OFF by default, hard ceiling = min(personal, tier,
 absolute 20), synchronous stop, 5 s watchdog, no resume),
 `strobe-tui` (dev/ops console). The `game/` Unity scaffold
@@ -79,7 +87,7 @@ The C# core is the **executable specification**: where Rust and
 C# disagree about a number, the C# as-built wins until a ruling
 changes it. Verified case-by-case against the C# suite (82 cases;
 81 runtime tests in Rust plus `RecordClear_NullStateThrows`
-discharged by construction). Gate  (TRACKER 2026-11-06):
+discharged by construction). Gate of record (TRACKER 2026-11-06):
 **124 passed / 0 failed, clippy + fmt clean, golden determinism
 hash `631d1066…` reproduced from fresh state twice**, demo
 packages byte-identical to the gated build. Any core change
@@ -90,13 +98,26 @@ hash change without a C#-side or ruling-side cause is a stop.
 
 - Stories: `stories/01-vivienne.md` … `10-sadie.md`, one file per
   heroine, in cast order.
-- Cast book: `CHARACTERS.md` (text 10/10 ); the game
+- Cast book: `CHARACTERS.md` (text 10/10 of record); the game
   book renders from `book.toml` (mdBook).
 - Portraits: Begin/End pairs, keeper workflow — Vivienne's pair
-   is Begin C1 + End E2. The second portrait is known by
+  of record is Begin C1 + End E2. The second portrait is known by
   her eyes; keep the two-selves design, never merge them.
 - Cast law: Strobe heroines are different women from the Light
   Show cast — never key Strobe content to Light Show names.
   Manon's vector is bimbofication by her own escalating request;
   feeding/dancer material is superseded wherever it survives.
 - Third-party assets enter only via `game-title-screen-strobe-assets`.
+
+## Guardrails
+
+- Preconditions: the heroine, track (Voice/Gaze/Touch/Rhythm) and stage are named from stories/CHARACTERS.md, and the change's parity surface (Rust core vs the C# reference) is stated.
+- Forbidden: a seventh phone app (the hub is six, hard cap D7); stat-stick Store items (purchases are new verbs); installing a desire a heroine does not have; skipping Aftercare at a session's close.
+- Stop conditions: the Rust-vs-C# parity proof or the golden hash fails, or a comfort limit is hit in play — the session ends gracefully to Aftercare and the change does not land.
+- Owner escalation: cast-book canon, stage/season structure changes, and demo release decisions are the Owner's acts; TRACKER.md bars move only on gated evidence.
+
+## Outputs
+
+- Artefacts and homes: strobe-core/-game/-bridge/-tui changes with their parity evidence, heroine story content in stories/, and TRACKER.md bar movements backed by gate output.
+- Verification: the port parity proof passes, golden hashes match, and the six-app hub cap and Response x Corruption frequency law are read in the artefact.
+- Failure output: a failed parity or hash gate is recorded in TRACKER.md with its diff — the change is re-worked, never landed on a partial proof.

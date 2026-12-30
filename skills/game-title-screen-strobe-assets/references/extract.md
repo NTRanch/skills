@@ -1,6 +1,6 @@
 # Extraction — the standing two-pass block
 
-Run inside `~/strobe-trials/inbox/` on the workstation. 7-Zip 26
+Run inside `~/strobe-trials/inbox/` on primo. 7-Zip 26
 covers zip/7z/tar/tar.gz/tar.bz2/rar. Each archive extracts
 into a folder named after itself so nothing collides.
 

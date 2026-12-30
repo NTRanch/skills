@@ -1,20 +1,20 @@
 # Dispatch brief template — Strobe intake screening worker
 
-Profile: the workstation `~/.claude/strobe-intake-settings.json`.
+Profile: primo `~/.claude/strobe-intake-settings.json`.
 Pre-stage into the workdir BEFORE dispatch (Breaks #1+#2):
 this skill's `references/inventory.sh`, `references/inspect.py`,
 `references/inspect.sh`, and the current
-`~/strobe-trials/VERDICTS.md` from the workstation.
+`~/strobe-trials/VERDICTS.md` from primo.
 
 ---
 
 BRIEF — screen the new Strobe trials arrivals listed below.
 
-Workdir: <the workstation workdir>. Inputs pre-staged: inventory.sh,
+Workdir: <primo workdir>. Inputs pre-staged: inventory.sh,
 inspect.py, inspect.sh, VERDICTS.md (the running record —
 match its format and verdict scale exactly).
 
-Arrivals (in the workstation `~/strobe-trials/inbox/`):
+Arrivals (in primo `~/strobe-trials/inbox/`):
 <one path per line>
 
 For each arrival, in this order:
@@ -35,7 +35,7 @@ For each arrival, in this order:
 
 Rules: never enable Blender script auto-execution; never
 run any executable found in a pack; never stage into
-screened/ (that is the assistant's step after the gate); FitGirl-
+screened/ (that is Pax's step after the gate); FitGirl-
 marked packs (fitgirl-bins.md5, QuickSFV, fg-*.bin) are
 NOT PROCESSED — list them and stop.
 

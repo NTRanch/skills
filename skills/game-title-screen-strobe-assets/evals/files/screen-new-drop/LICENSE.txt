@@ -1,0 +1,3 @@
+LICENSE (excerpt of the pack's own terms file, for the eval fixture)
+
+The licensor permits embedding the model and textures in a finished commercial game, provided attribution is given in the form recorded in ATTRIBUTION.txt, the assets are not repackaged or redistributed as a standalone pack, and no AI likeness of the original performer is created.

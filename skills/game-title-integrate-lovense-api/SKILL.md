@@ -7,7 +7,10 @@ description: >-
   design, toy discovery, ports-as-config, and the full contract tables in
   references/API-REFERENCE.md. Use when building, reviewing, or debugging
   any Lovense integration for Strobe, or for any question about what the
-  Lovense APIs can and cannot do.
+  Lovense APIs can and cannot do. Do not use for Strobe session design or tuning (game-title-develop-strobe) or for any non-Lovense haptics surface — this skill is the Lovense API contract for Strobe only.
+compatibility: Requires the distilled contract in references/API-REFERENCE.md in this skill (the S1 research home on primo is not extant — see the provenance note in the body) and, for live work, Lovense Remote with Game Mode LAN enabled on the user's network.
+metadata:
+  content_label: nsfw
 ---
 # Lovense API for Strobe
 
@@ -18,9 +21,17 @@ discovery, or any question about what the Lovense APIs can and cannot do.
 
 Full contract tables, payload examples, and error codes live in
 `references/API-REFERENCE.md` (distilled from the official docs via
-Azoth's S1 research report, the workstation `~/strobe-research/s1-lovense-api.md`,
+Azoth's S1 research report, primo `~/strobe-research/s1-lovense-api.md`,
 accessed 2026-10-18, plus the platform-API page read 2026-10-19).
 Read the reference before writing transport code.
+
+> **Provenance note (grill, 2026-12-30):** the S1 research home
+> (primo `~/strobe-research/`) and the C2 bridge home
+> (primo `~/strobe-stage2/plugin/`) cited below were verified NOT
+> EXTANT on primo at grill time, with no successor located; the
+> loss is recorded here, not repointed. The distilled contract in
+> `references/API-REFERENCE.md` stands in-tree as the evidence of
+> record for this skill's API claims.
 
 ## The surfaces — pick the right one
 
@@ -45,7 +56,7 @@ Lovense publishes several unrelated API families. Strobe uses exactly one.
    over the LAN (PC Remote: domain `127-0-0-1.lovense.club`, httpsPort
    30010). This is how you DISCOVER ports instead of assuming them.
    NOT adopted for Strobe yet — adopting it means developer-token
-   custody + a callback listener; that decision is the assistant's, with the user.
+   custody + a callback listener; that decision is Pax's, with the Owner.
 3. **Standard API — server route. REJECTED for Strobe.** Commands relay
    through `api.lovense-api.com/api/lan/v2/command` with the developer
    token + user uid. Extra internet round trip (latency), token custody,
@@ -89,7 +100,7 @@ These come from the Strobe brief (W4) and the C2 gate. The C2 bridge
 (`~/strobe-stage2/plugin/`, LovenseBridge state machine, 38 tests) is
 the reference implementation; the real transport plugs into it.
 
-- **Local transport only** (route 1; route 2 only if the assistant adopts it).
+- **Local transport only** (route 1; route 2 only if Pax adopts it).
   No cloud relay, no developer token inside the plugin.
 - **Master toggle defaults OFF.** Nothing connects, scans, or outputs
   until the player turns it on. Toggle state is re-checked on arm and
@@ -104,12 +115,12 @@ the reference implementation; the real transport plugs into it.
   connect + explicit arm. Reconnect NEVER resumes output.
 - **Connection loss / heartbeat timeout → safe zero**, then
   Disconnected. No retry storm: bounded backoff, player-visible state.
-- **the user's developer credentials are his.** The API key/token is never
+- **the Owner's developer credentials are his.** The API key/token is never
   requested in chat, never logged, never written into plugin config or
-  this skill. If a future route needs it, the user enters it locally.
-- **Real transport stays behind the assistant's gate.** Until the assistant opens it, the
+  this skill. If a future route needs it, the Owner enters it locally.
+- **Real transport stays behind Pax's gate.** Until Pax opens it, the
   transport is the mock; tests run against the mock only. Testing
-  against a real device is live work and needs the user's explicit go.
+  against a real device is live work and needs the Owner's explicit go.
 - **Photosensitivity pairing:** toy patterns are designed alongside the
   strobe-reduction toggle's semantics — reduced mode reduces BOTH
   visual strobe and pattern intensity steps. (Design rule; enforce in
@@ -132,8 +143,21 @@ the reference implementation; the real transport plugs into it.
 ## Sources
 - Official docs: developer.lovense.com — Standard API page (fetched in
   full by S1, 2026-10-18); platform-API App Info page (read
-  2026-10-19). S1 report: the workstation `~/strobe-research/s1-lovense-api.md`.
+  2026-10-19). S1 report: primo `~/strobe-research/s1-lovense-api.md`.
 - Third-party protocol write-ups (buttplug.io) and forum posts exist;
   they are NOT sources of fact for this skill — where they disagreed
   with the docs (e.g. X-platform optional vs required), the docs won
   and the disagreement is noted in the reference.
+
+## Guardrails
+
+- Preconditions: the API family is picked from the surfaces section before any transport code is written, and ports are read as configuration, never assumed.
+- Forbidden: the server route (rejected for Strobe — token custody plus latency); the App Gallery platform API as Strobe's surface; hard-coding the current ports (20010 / 30010) as trusted defaults; proposing the QR + callback LAN route without new evidence and a token-custody decision.
+- Stop conditions: the transport cannot discover the Remote app's real ports, or a command family is undocumented on the chosen route — the integration stops rather than guessing payloads.
+- Owner escalation: adopting the QR + callback route (developer-token custody plus a callback listener) is a decision for Pax with the Owner; developer-token custody is never an agent act.
+
+## Outputs
+
+- Artefacts and homes: Lovense bridge transport code against the Game Mode LAN route, pattern designs within the documented bounds, and error-code mappings from references/API-REFERENCE.md.
+- Verification: the bridge's test suite passes against the contract tables (payload shapes, ports-as-config, error codes) in references/API-REFERENCE.md.
+- Failure output: an undocumented or failing command is recorded with its error code against the contract table — never papered over with an invented payload.

@@ -12,16 +12,24 @@ description: >-
   track, working moondeep-slint/APK packaging, or cutting a demo.
   Trigger keywords: MoonDeep slice, build a MoonDeep slice,
   moondeep-core, G0-G6, conditioning track, Slint shell, MoonDeep festival.
+compatibility: Requires the MoonDeep repo of record on primo (~/.GH/NTRanch/MoonDeep — docs/roadmap.md, docs/design-conditioning-tracks.md, docs/design-hypnosis.md, docs/slint-android-architecture.md) and the Slint 1.19.1 Android shell toolchain for shell and festival work.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: ntranch
+  content_label: nsfw
 ---
 
 # MoonDeep — slice, gate, shell, and shipping (central promotion)
 
-> **Provenance:** Promoted centrally 2026-12-02 from the repo-local skill `skills/moondeep/SKILL.md` in `NTRanch/MoonDeep` (the workstation mirror `~/MoonDeep`), refreshed there 2026-11-27. The repo file stays the source of truth; this central copy adapts its frontmatter to central conventions and adds the centrally-uncovered sections (§ Shell, § Track-data authoring, § Festival/demo shipping) from `docs/slint-android-architecture.md`, `docs/design-conditioning-tracks.md`, and `docs/roadmap.md`. If the two disagree, flag it — do not silently pick one. Heroine : **Solenne / Umbra** (the stale README's Odette/Odile + Bevy-only + 'nothing playable' text is superseded; see census C-apps §3).
+> **Provenance:** Promoted centrally 2026-12-02 from the repo-local skill `skills/moondeep/SKILL.md` in `NTRanch/MoonDeep` (primo mirror `~/.GH/NTRanch/MoonDeep`), refreshed there 2026-11-27. The repo file stays the source of truth; this central copy adapts its frontmatter to central conventions and adds the centrally-uncovered sections (§ Shell, § Track-data authoring, § Festival/demo shipping) from `docs/slint-android-architecture.md`, `docs/design-conditioning-tracks.md`, and `docs/roadmap.md`. If the two disagree, flag it — do not silently pick one. Heroine of record: **Solenne / Umbra** (the stale README's Odette/Odile + Bevy-only + 'nothing playable' text is superseded; see census C-apps §3).
 
 
 # MoonDeep — project conventions
 
-> **Refreshed 2026-11-27**:
+> **Refreshed 2026-11-27** (Owner ruling, walk closure):
 > this file was refreshed from its founding snapshot to
 > current canon — the heroine is **Solenne**, her cursed
 > alter ego **Umbra**, and the conditioning tracks are
@@ -40,7 +48,7 @@ cravings with economies and endings; the Untouched Path is the
 abstinence hard mode. The build doubles as the Moonlight Track
 (M1–M8) for Hands-On — building the game is the curriculum.
 
-## Documents 
+## Documents of record
 
 - `docs/roadmap.md` owns the build — architecture, slices
   S0–S9, gates G0–G6, the new-tooling map, and the open forks.
@@ -99,12 +107,12 @@ abstinence hard mode. The build doubles as the Moonlight Track
   gate Gn".
 - Each slice uses the Bevy tooling the roadmap §3 assigns to
   it; that assignment is the learning curriculum, not a
-  suggestion. `bevy_egui` is the debug/inspector pass only and
+  suggestion. `bevy_egui` is the debug/inspector lane only and
   never ships in the release surface.
 
 ## Style, texture, and audio rules
 
-- Art pass: painterly. Characters are dense-mesh rigs over
+- Art lane: painterly. Characters are dense-mesh rigs over
   character-pipeline painted art, driven by the studio rig
   runtime; presentation interpolation is shell work, state is
   not.
@@ -147,6 +155,19 @@ abstinence hard mode. The build doubles as the Moonlight Track
 ## Festival / demo shipping (centrally added)
 
 - Demo doctrine applies: a demo is production-esque — real UI/UX, sound, features; a slice of the finished product, never a systems demo.
-- Festival phase-1 shape : age-gate screen present, silent audio backend (audio silence rule: generation/QC silent, files only, user presses play), Windows route proven by cross-compile with **no real-Windows run** claimed unless one happened.
+- Festival phase-1 shape of record: age-gate screen present, silent audio backend (audio silence rule: generation/QC silent, files only, Owner presses play), Windows route proven by cross-compile with **no real-Windows run** claimed unless one happened.
 - Nothing is called "the game" in public-facing text before the studio play gate **G6** passes — before that it is "the build at gate Gn".
 - Report exactly what ran (tests, clippy, fmt, skipped items); never claim a gate that did not run.
+
+## Guardrails
+
+- Preconditions: the slice and gate set (S0-S9, G0-G6) are named from docs/roadmap.md and the core-first split is stated — moondeep-core decides, shells only draw.
+- Forbidden: putting game decisions in a shell; announcing a slice landed below its gate's test floor; authoring MoonDeep animation under this skill (that is the animation skill's Kotama grammar route).
+- Stop conditions: a gate's test floor is unmet or a shell carries decision logic — the slice does not ship or announce as landed.
+- Owner escalation: canon changes (heroine, track set, gate floors), festival/demo release decisions, and fork resolutions in the roadmap are the Owner's acts.
+
+## Outputs
+
+- Artefacts and homes: the slice's moondeep-core changes with its gate evidence, track-data authoring in the design docs' terms, and festival/demo builds cut from the gated tree.
+- Verification: the named G0-G6 gates pass at their test floors on the artefact itself, and core/shell separation is read in the diff — no decision code in the shell crates.
+- Failure output: a failed gate is recorded with its measurement in the slice record — the slice is re-built to the floor, not announced past it.

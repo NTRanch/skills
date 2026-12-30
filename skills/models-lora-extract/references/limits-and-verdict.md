@@ -1,7 +1,7 @@
-# Limits, the not-demonstrated regime, and the verdict 
+# Limits, the not-demonstrated regime, and the verdict of record
 
-Source: `records/` §2, §4,
-and the user eye verdict appended to it 2026-12-14.
+Source: `~/workspace/mlp-energy-lora-study-20261214/STUDY.md` §2, §4,
+and the Owner eye verdict appended to it 2026-12-14.
 
 ## Where the extraction loses
 
@@ -29,7 +29,7 @@ and the user eye verdict appended to it 2026-12-14.
    lowercased module name). On a new architecture this must be an
    explicit taxonomy, not substring luck — a module whose name
    matches neither is silently dropped as non-MLP, and one matching
-   both is classed MLP. (H3 : `attn.qkv_proj` /
+   both is classed MLP. (H3 of record: `attn.qkv_proj` /
    `attn.out_proj` vs `mlp.fc1` / `mlp.fc2` per block.)
 
 ## The regime where the benefit was NOT demonstrated
@@ -59,18 +59,18 @@ and mechanically tame (base-level flicker) — when a pipeline wants a
 LoRA's MLP-borne character without its attention behaviour and
 accepts the measured fidelity cost.
 
-## The user's eye verdict — usability ruling 
+## The Owner's eye verdict — usability ruling of record
 
-On 2026-12-14 the user judged the study's sample motion clips
+On 2026-12-14 the Owner judged the study's sample motion clips
 (base / original stack / extracted stack) directly and ruled:
 **"this works."** The extracted MLP-energy LoRA arm tracks the
 original stack acceptably by eye, notwithstanding the numeric frame
-correlation (0.528). Per project rule, **the eye verdict governs
+correlation (0.528). Per estate rule, **the eye verdict governs
 usability**: the extraction route is viable as a technique. The
 study's "benefit claim NOT demonstrated" stands as the numeric
 record (about the *stackability* claim, in the regime above) and is
 superseded as a usability verdict by this eye ruling. Neither half
 cancels the other: quote both, for what each is about.
 
-Banked under the user's ruling 2026-12-14 11:51 PT ("bank it as a
+Banked under the Owner's ruling 2026-12-14 11:51 PT ("bank it as a
 reusable extraction skill").

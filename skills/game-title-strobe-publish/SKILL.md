@@ -8,26 +8,34 @@ description: >-
   disclosure, or upload checklist for any of these platforms, or
   when checking what a platform requires. Preparation and
   checklists only: actual submissions, uploads, fee payments,
-  and account/tax acts are user acts and this skill must never
+  and account/tax acts are Owner acts and this skill must never
   present them as agent-executable. Distinct from
   game-title-develop-strobe (building the game) and other titles'
   publish skills, which do not transfer.
   Trigger keywords: strobe publish, strobe steam, PUBLICATION.md,
-  strobe itch upload, butler strobe, erolabs, nutaku, D4 route.
+  strobe itch upload, butler strobe, erolabs, nutaku, D4 route. Do not use for building the Strobe game (game-title-develop-strobe), for screening its assets (game-title-screen-strobe-assets), or for any other title's publication — other titles' publish skills do not transfer.
+compatibility: Requires PUBLICATION.md and TRACKER.md in the Strobe repo of record on primo (~/.GH/NTRanch/Strobe), with platform figures re-verified against the cited official sources before any checklist is acted on.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: ntranch
+  content_label: nsfw
 ---
 
 # Strobe — publication preparation
 
-Source : `PUBLICATION.md` in `NTRanch/Strobe`
+Source of record: `PUBLICATION.md` in `NTRanch/Strobe`
 (requirements compiled 2026-10-20 from each platform's official
 docs; figures there are cited, portal-gated items are marked as
 such — re-verify against the cited sources before acting, terms
-change). Progress : `TRACKER.md` Publication row.
+change). Progress of record: `TRACKER.md` Publication row.
 
 **Boundary, stated plainly: this skill prepares. It does not
 submit.** Actual submissions, uploads (including `butler push`),
 fee payments, Steamworks/partner onboarding, tax interviews,
-and signing any agreement are **user acts**. An earlier itch
+and signing any agreement are **Owner acts**. An earlier itch
 upload authorization (2026-11-06, staged and hash-verified) was
 scoped to that act and is consumed — it does not generalize to
 any new upload.
@@ -44,10 +52,10 @@ channel; it is **not** part of the ruled D4 route.
 
 ## Steam checklist (preparation)
 
-- Prerequisites (user): Steamworks partner account, NDA +
+- Prerequisites (Owner): Steamworks partner account, NDA +
   Steam Distribution Agreement signed, legal identity matching
   bank/tax documents, tax interview (verification up to 30 days).
-- Fee (user pays): Steam Direct **$100 per product**,
+- Fee (Owner pays): Steam Direct **$100 per product**,
   recoupable after $1,000 Adjusted Gross Revenue.
 - Clocks: **21-day wait** after paying the fee before release;
   store page public as Coming Soon for **≥2 weeks**; store page
@@ -63,7 +71,7 @@ channel; it is **not** part of the ruled D4 route.
 - Build via SteamPipe; every feature listed on the store page
   must be implemented in the submitted build; in-game
   transactions must use Steam Wallet.
-- Revenue share : 30% to $10M, 25% $10M–$50M, 20%
+- Revenue share of record: 30% to $10M, 25% $10M–$50M, 20%
   above; payouts monthly by the 30th, $100 minimum.
 
 ## EroLabs and Nutaku (partnership routes)
@@ -81,18 +89,18 @@ is build work under `game-title-develop-strobe`, not a publish act.
 ## itch.io (existing channel, staged-upload pattern)
 
 - Account: NTRanch / "Nice Thoughts Ranch", owned and active.
-- The staged pattern : demo zips built from the gated
+- The staged pattern of record: demo zips built from the gated
   build, **byte-identical and hash-verified** against it, staged
-  on the workstation; the push itself (`butler login` + push + verify) is
-  the user's act.
+  on primo; the push itself (`butler login` + push + verify) is
+  the Owner's act.
 - Page law: mark the project Adult via Metadata »
   Classification (failure can de-index all account pages or
   disable payments); **no explicit cover image**; files ship
   exactly as uploaded (no DRM). Paid-NSFW discovery/indexing is
-  unavailable under the project's standing planning assumption
+  unavailable under the estate's standing planning assumption
   until itch announces resumption — never flip pricing to
   No Payments for indexing.
-- Payouts need a completed, Validated tax interview (user);
+- Payouts need a completed, Validated tax interview (Owner);
   Collected-by-itch mode: $5 minimum, revenue available after
   7 days, staff-reviewed payouts typically 10–14 days.
 
@@ -118,5 +126,18 @@ is build work under `game-title-develop-strobe`, not a publish act.
 Gated build (see `game-title-develop-strobe`: suite green, golden hash
 reproduced) → packages byte-identical to that build, hashes
 recorded → disclosures drafted from the actual build → store
-assets checked against the labeling rules → **stop: user
+assets checked against the labeling rules → **stop: Owner
 performs the submission/upload/payment act.**
+
+## Guardrails
+
+- Preconditions: the platform and its D4 route position are named (Steam first, EroLabs Android, Nutaku phase two; itch.io is the existing channel, not the D4 route), and the checklist is prepared from PUBLICATION.md as compiled.
+- Forbidden: presenting any submission, upload (including butler push), fee payment, partner onboarding, tax act, or agreement signing as agent-executable — those are Owner acts; treating the consumed 2026-11-06 itch authorization as a standing upload authorization.
+- Stop conditions: a platform requirement in PUBLICATION.md no longer matches the platform's current official terms — the checklist stops for re-verification rather than acting on stale figures.
+- Owner escalation: all submissions, uploads, fee payments, Steamworks/partner onboarding, tax interviews, and agreement signings are the Owner's acts, without exception.
+
+## Outputs
+
+- Artefacts and homes: per-platform preparation checklists (store page, build, disclosure, upload checklist) and the TRACKER.md Publication row state, prepared from PUBLICATION.md.
+- Verification: each checklist item traces to PUBLICATION.md or a re-verified official platform source, and every Owner act in it is labelled as such.
+- Failure output: a stale or unverifiable requirement is recorded as such in the checklist — never carried forward as current fact.

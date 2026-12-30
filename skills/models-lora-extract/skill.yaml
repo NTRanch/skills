@@ -1,0 +1,10 @@
+name: models-lora-extract
+title: MLP-energy LoRA extraction
+description: Extract a small LoRA from a full trained LoRA: per MLP module keep the smallest rank (floor 4, cap 8) reaching the energy threshold (0.995), drop attention entirely — the TenStrip MLP-energy method, measured estate-side on MiniMax-H3 LoRAs (1,956 MB → 44.8 MB; 2,386 MB → 86.0 MB), with a three-arm render verification whose gate is the Owner's eye, not the frame correlation.
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

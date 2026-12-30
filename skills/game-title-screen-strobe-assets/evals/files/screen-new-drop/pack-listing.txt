@@ -1,0 +1,6 @@
+PACK LISTING (from the drop, unverified)
+
+heroine_rig_v2.fbx        48,211,904 bytes
+heroine_rig_v2_Textures/  14 PNG files
+LICENSE.txt               present (copy in this folder)
+README.txt                present

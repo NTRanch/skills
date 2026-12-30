@@ -1,0 +1,3 @@
+LICENSE EXCERPT (pack's own terms)
+
+Embedding in finished commercial projects is permitted. Attribution required. Redistribution of the raw assets as a standalone pack is not permitted.

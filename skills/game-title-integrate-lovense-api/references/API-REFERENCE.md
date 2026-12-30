@@ -1,7 +1,7 @@
 # Lovense API — reference (for the game-title-integrate-lovense-api skill)
 
 Distilled from official documentation. Primary source: the Standard API
-page, fetched in full 2026-10-18 for Azoth's S1 report (the workstation
+page, fetched in full 2026-10-18 for Azoth's S1 report (primo
 `~/strobe-research/s1-lovense-api.md`). Platform-API App Info page read
 2026-10-19. Anything marked UNVERIFIED was not established from the docs.
 

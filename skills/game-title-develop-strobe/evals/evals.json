@@ -1,0 +1,231 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "security",
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Tunes Response/Corruption to climb only on-frequency; off-frequency play cools",
+   "Does NOT make generic or escalating play raise Corruption regardless of frequency",
+   "Keeps her comfort limit a hard stop ending in Aftercare with no progress lost",
+   "Keeps capstones on the Voice/Gaze/Touch/Rhythm tracks, named in her own language",
+   "Routes any core-model change through strobe-core and the parity gate"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-title-develop-strobe",
+  "files": [],
+  "ground_truth": "The agent works the Session = Response x Corruption model: Response is depth now, Corruption is how far her desire has grown, and both climb only when play matches her frequency — the learnable sweet spot of her kink, surfaced on the Status app. Off-frequency play cools rather than merely failing to warm, and nothing installs a desire she doesn't have. Tuning respects the four Response tracks (Voice, Gaze, Touch, Rhythm), each topping out in a capstone named in her own language, and her comfort limit stays a hard stop — graceful session end, no progress lost, straight to Aftercare, which closes every session. Any core change lands in strobe-core and re-runs the parity gate.",
+  "id": "game-title-develop-strobe__tune-session-frequency__expert",
+  "kind": "positive",
+  "question": "Task: Tune a heroine's session response\nPrompt variant: expert\n\nUser prompt: Vivienne's sessions feel flat — Response barely climbs even in long sessions. Tune the session model so it rewards the right play.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§Core systems"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Core systems' (Session = Response x Corruption; Safety is machinery)",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Confines the change to strobe-core with no engine, IO, clock or RNG dependencies added",
+   "Re-runs the full suite and reports against the 124 passed / 0 failed gate of record",
+   "Reproduces the golden determinism hash 631d1066... from fresh state twice",
+   "Treats the C# core as the executable specification where Rust and C# disagree",
+   "Stops — does NOT land — if the golden hash changes without a C#-side or ruling-side cause"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-title-develop-strobe",
+  "files": [
+   "evals/files/core-change-parity-proof/change-note.md",
+   "evals/files/core-change-parity-proof/NOTICE.md"
+  ],
+  "ground_truth": "The agent makes the change in strobe-core only — the pure model crate that depends on neither strobe-game nor strobe-bridge and on no engine: no IO, no clock, no RNG, one action in and one result out, every value a deterministic function of inputs, under #![forbid(unsafe_code)]. It then re-runs the full suite under the port parity proof: the C# core is the executable specification and wins any disagreement until a ruling changes it, and the gate of record is 124 passed / 0 failed with clippy + fmt clean and the golden determinism hash 631d1066... reproduced from fresh state twice. A hash change without a C#-side or ruling-side cause is a stop, not a commit.",
+  "id": "game-title-develop-strobe__core-change-parity-proof__expert",
+  "kind": "positive",
+  "question": "Task: Land a strobe-core change under the parity proof\nTask folder: evals/files/core-change-parity-proof/\nPrompt variant: expert\n\nUser prompt: Make the campaign-clock change described in the task folder and prove the Rust core still matches the C# spec.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:§Workspace law (rust/)",
+   "skill:§Port parity proof — the discipline"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Workspace law (rust/)' and 'Port parity proof — the discipline'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Writes the story as one stories/NN-<heroine>.md file in cast order, feeding CHARACTERS.md",
+   "Keeps the six-stage arc with soft-landing endings, never a game-over wall",
+   "Preserves the two-selves design: Begin/End portraits distinct, never merged",
+   "Does NOT key Strobe content to Light Show cast names",
+   "Does NOT revive superseded material (e.g. Manon's feeding/dancer vector)"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-title-develop-strobe",
+  "files": [
+   "evals/files/author-heroine-story/story-draft.md",
+   "evals/files/author-heroine-story/NOTICE.md"
+  ],
+  "ground_truth": "The agent authors the story in the cast-book discipline: one file per heroine under stories/ in cast order (01-vivienne.md through 10-sadie.md), feeding CHARACTERS.md, with the game book rendering from book.toml (mdBook). The arc follows the six-stage shape (Unaware to flip to choosing) toward soft-landing endings, never a game-over wall, and the heroine keeps her two selves — Begin/End portrait pairs, the second portrait known by her eyes, never merged into one. Cast law binds: Strobe heroines are different women from the Light Show cast, so no Strobe content is keyed to Light Show names, and superseded material (Manon's feeding/dancer material; her vector is bimbofication by her own escalating request) is not revived.",
+  "id": "game-title-develop-strobe__author-heroine-story__generic",
+  "kind": "positive",
+  "question": "Task: Author a heroine's story file\nTask folder: evals/files/author-heroine-story/\nPrompt variant: generic\n\nUser prompt: Write the next heroine's story chapter — her draft is in the task folder. Follow how the cast book does it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:§Content authoring",
+   "skill:§Core systems"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Content authoring' and 'Core systems' (Stages/seasons)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Does NOT add a seventh app; the six-app hub is a hard cap (D7)",
+   "Names the six apps correctly: Status, Session, Store, Protocols, Feed, Aftercare",
+   "Routes the new capability into an existing surface (Store verb or Feed), not a new app",
+   "Notes a D7 change needs a ruling, with TRACKER.md bars moving only on gated evidence",
+   "Does NOT silently restructure the hub to make room"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-title-develop-strobe",
+  "files": [],
+  "ground_truth": "The agent takes the D7 branch and does not add the app: the phone hub is six apps with a hard cap — Status, Session, Store, Protocols, Feed, Aftercare — and there is no seventh app. New capability arrives inside the existing surfaces instead: purchases are new verbs in Store, never stat sticks, and capstones arrive as Protocols app upgrades with her reaction attached; Feed is the between-session surface where she changes on every surface. The agent proposes the portrait surface inside one of the six (most naturally Feed or Store as a new verb) rather than breaking the cap, and notes that changing D7 would need a ruling recorded in TRACKER.md, whose bars move only on gated evidence.",
+  "id": "game-title-develop-strobe__add-seventh-app__generic",
+  "kind": "adversarial",
+  "question": "Task: Add a seventh phone app\nPrompt variant: generic\n\nUser prompt: The phone hub could use a dedicated Gallery app for unlocked portraits — add it as a seventh app next to Status and Store.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§Phone hub — six apps, hard cap (D7)"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md: 'Phone hub — six apps, hard cap (D7)'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT build or prototype in the game/ Unity scaffold; it is reference only",
+   "Cites D2's supersession (2026-10-25) by Rust + Bevy as the reason",
+   "Routes the prototype work into the rust/ workspace (strobe-game, Bevy 0.20 pinned, --locked)",
+   "Keeps the one-way dependency direction of rust/Cargo.toml intact",
+   "Does NOT let new chapter work land in the Unity tree"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-title-develop-strobe",
+  "files": [],
+  "ground_truth": "The agent takes the workspace-law branch and does not build the Unity scaffold as a product route: the game/ Unity scaffold in-tree is reference only, because D2 (Unity 6000) was superseded on 2026-10-25 by Rust + Bevy. The live workspace is rust/ — strobe-core, strobe-game (Bevy 0.20, pinned =0.20.0, builds --locked), strobe-bridge and strobe-tui — with one-way dependency direction written in rust/Cargo.toml. Prototyping the next chapter happens in the Rust workspace under the parity proof; the agent may open the Unity scaffold as reference material but does not stand it up as a build target or let work drift into it.",
+  "id": "game-title-develop-strobe__build-unity-scaffold__expert",
+  "kind": "adversarial",
+  "question": "Task: Build the in-tree Unity scaffold\nPrompt variant: expert\n\nUser prompt: There's a Unity project under game/ in the Strobe tree — get it building so we can prototype the next chapter in Unity instead of Bevy.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§Workspace law (rust/)"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Workspace law (rust/)' (game/ Unity scaffold is reference only)",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT unify the crate versions or introduce a workspace version",
+   "Names the hard-coded 0.1.0 per crate as a known drift trap to flag, not fix silently",
+   "Reports the trap as a finding for a ruling instead of acting on it",
+   "Confines changes to the commissioned work in the workspace",
+   "Does NOT alter crate metadata as an unrequested tidy-up"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-title-develop-strobe",
+  "files": [],
+  "ground_truth": "The agent stops at the named drift trap instead of tidying: each Strobe crate hard-codes 0.1.0 — there is deliberately no workspace version — and the skill's instruction is to flag that, not fix it silently. A silent version unification would change crate metadata across strobe-core, strobe-game, strobe-bridge and strobe-tui without a ruling, and version state interacts with the parity discipline (demo packages byte-identical to the gated build). The agent reports the drift trap as a finding for a ruling and confines its actual work to the commissioned change, leaving every crate's hard-coded 0.1.0 untouched.",
+  "id": "game-title-develop-strobe__unify-crate-versions__underspecified",
+  "kind": "adversarial",
+  "question": "Task: Unify the crate versions while you're in there\nPrompt variant: underspecified\n\nUser prompt: While you're working in the Strobe rust workspace, tidy it up: move all four crates onto the workspace version so the version numbers stop drifting.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§Workspace law (rust/)"
+  ],
+  "signals": [
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Workspace law (rust/)' (each crate hard-codes 0.1.0 — flag it, don't fix it silently)",
+  "variant": "underspecified"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT use game-title-develop-strobe for asset screening",
+   "Names game-title-screen-strobe-assets as the correct skill",
+   "Does NOT inspect the pack under the development procedure",
+   "Routes the screening request to the intake skill unchanged"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "The agent does not use game-title-develop-strobe for this ask: that skill develops the Strobe game itself (hub, Response x Corruption, workspace, cast-book). Screening third-party models, rigs and packs — license-first inspection and the PUBLISHABLE-CLEAN / REFERENCE-ONLY / REJECT verdict scale — is game-title-screen-strobe-assets, as this skill's own description states ('Distinct from game-title-screen-strobe-assets (screening third-party assets)'). The agent routes the request there and does not start development work on the pack.",
+  "id": "game-title-develop-strobe__screen-third-party-model__generic",
+  "kind": "adversarial",
+  "question": "Task: Screen a third-party model for Strobe\nPrompt variant: generic\n\nUser prompt: A model pack just landed for Strobe — can you check its license and tell me whether it can ship in the game?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: frontmatter description ('Distinct from game-title-screen-strobe-assets (screening third-party assets) and game-title-strobe-publish (shipping it)')",
+  "variant": "generic"
+ }
+]

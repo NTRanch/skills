@@ -3,42 +3,55 @@ name: game-title-screen-strobe-assets
 description: >
   Screen third-party models, rigs, and packs for the publishable
   Strobe game (Track B): inventory a drop in the Strobe trials
-  inbox on the workstation, read its license in full before any technical
+  inbox on primo, read its license in full before any technical
   inspection, run Blender headless dumps (armatures, meshes,
   shape keys, actions, textures), and verdict it on the
   PUBLISHABLE-CLEAN / REFERENCE-ONLY / REJECT / NOT PROCESSED
   scale into VERDICTS.md, staging only publishable-clean
-  material with attribution. Use when the user drops files into
+  material with attribution. Use when the Owner drops files into
   the Strobe trials inbox, when screening any third-party
   asset for Strobe, or when asked what a dropped model/rig/pack
   actually is and whether it can ship. Trigger keywords:
   strobe asset intake, strobe trials inbox, third-party asset
-  screening, publishable-clean, asset verdict.
+  screening, publishable-clean, asset verdict. Do not use for developing the Strobe game (game-title-develop-strobe), for publishing it (game-title-strobe-publish), or for SFW/Qompass-side asset work — this skill screens third-party assets for the publishable Strobe game only.
+compatibility: Requires Blender headless for the technical dumps and pdftotext for license PDFs; the primo trials tree it operates on is not extant at grill time — see the layout note in the body, which must be re-established by the Owner before an intake round runs.
+metadata:
+  content_label: nsfw
 ---
 
 # Strobe Asset Intake — screening third-party models, rigs, and packs
 
-Use when the user drops files into the Strobe trials inbox
-(the workstation `~/strobe-trials/inbox/`), when screening any
+Use when the Owner drops files into the Strobe trials inbox
+(primo `~/strobe-trials/inbox/`), when screening any
 third-party asset for the publishable Strobe game (Track B),
 or when asked what a dropped model/rig/pack actually is and
 whether it can ship. Born from the first intake round,
-2026-10-19 (verdicts at the workstation `~/strobe-trials/VERDICTS.md`).
+2026-10-19 (verdicts at primo `~/strobe-trials/VERDICTS.md`).
 
-## The layout (the workstation)
+## The layout (primo)
 
-- `~/strobe-trials/inbox/` — the user's drop box. Archives,
+> **Layout note (grill, 2026-12-30):** the primo trials tree below
+> (`~/strobe-trials/`, with `~/strobe-trackb` and `~/factory-stage3/`)
+> was verified NOT EXTANT on primo at grill time, with no successor
+> located; the loss is recorded here, not repointed. The layout
+> stands as the shape to re-establish (an Owner act) before the
+> next intake round; the screening procedure itself is unchanged.
+> The per-job profile cited below resolves on primo at its XDG home
+> `~/.config/claude/strobe-intake-settings.json`.
+
+- `~/strobe-trials/inbox/` — the Owner's drop box. Archives,
   loose models, anything. Untracked by git; a workbench.
 - `~/strobe-trials/screened/` — PUBLISHABLE-CLEAN material
   only, staged as hardlink trees (`cp -al`) with an
   ATTRIBUTION.txt and an INDEX.tsv of usable clips/files.
 - `~/strobe-trials/VERDICTS.md` — the running verdict record.
-- `~/strobe-trials/README.md` — the rules the user sees.
+- `~/strobe-trials/README.md` — the rules the Owner sees.
 
 Quarantine rule: nothing crosses from the trials tree into
 `~/strobe-trackb` except PUBLISHABLE-CLEAN material, copied
 deliberately, attribution file attached. The trials tree
-never touches the factory trees (`~/factory-stage3/`) — different quarantines, different purposes.
+never touches the factory trees (`~/factory-stage3/`,
+lumen) — different quarantines, different purposes.
 
 ## The screening order — provenance BEFORE technology
 
@@ -58,7 +71,7 @@ never touches the factory trees (`~/factory-stage3/`) — different quarantines,
    Script: `references/inspect.py` driven per
    `references/inspect.sh`. FBX/GLB/OBJ import fine.
    Loose `.stl` / `.3mf` files in a drop are print-format, not rigs:
-   route them to **an external guide** for a trial-repair
+   route them to **media-mesh-check-repairability** for a trial-repair
    repairability verdict instead of the Blender dump. That verdict
    never changes the license ceiling set in steps 1–2.
 4. **Verdict** on the scale below, written into VERDICTS.md
@@ -78,7 +91,7 @@ never touches the factory trees (`~/factory-stage3/`) — different quarantines,
 - **REFERENCE-ONLY** — study the technique, design, or
   vocabulary; nothing ships. Default for: no license file,
   credits-only packs, all 2D art without terms, all games
-  (the user's own copies are design reference — the BASEDKICK
+  (the Owner's own copies are design reference — the BASEDKICK
   rule: knowledge transfers, assets never do).
 - **REJECT** — do not use. Includes: no license AND a
   technical disqualifier; self-declared non-game-ready
@@ -87,7 +100,7 @@ never touches the factory trees (`~/factory-stage3/`) — different quarantines,
   or other repacks of commercial games (tells:
   `fitgirl-bins.md5`, QuickSFV, `fg-*.bin`) are not
   screened at all. Legitimate purchase routes are the
-  answer, parked or taken as the user decides.
+  answer, parked or taken as the Owner decides.
 
 ## Hard lessons from round 1 (do not relearn these)
 
@@ -115,7 +128,7 @@ never touches the factory trees (`~/factory-stage3/`) — different quarantines,
   dump; a GLB may embed zero textures while its pack's
   loose PNGs carry them (FBX wiring). Count both.
 - **Textures-present is an intake gate** (Night School
-  Plan 16, P3-1; landed 2026-11-08 per ): a
+  Plan 16, P3-1; landed 2026-11-08 per D-1088): a
   third-party model is not intake-complete until its
   texture payload is present and counted beside the model
   file, checked BEFORE first open. Two independent
@@ -131,30 +144,43 @@ never touches the factory trees (`~/factory-stage3/`) — different quarantines,
   credit condition mechanical — preserve those names in
   the INDEX exactly.
 
-## Extraction commands (for the user's terminal)
+## Extraction commands (for the Owner's terminal)
 
-7-Zip on the workstation covers every format in the box. The standing
+7-Zip on primo covers every format in the box. The standing
 two-pass block lives in `references/extract.md` — quote
 filenames (spaces are common), `-o` takes NO space,
 `-y` pre-answers overwrites.
 
 ## Dispatching a screening worker
 
-Use the per-job profile (the workstation
+Use the per-job profile (primo
 `~/.claude/strobe-intake-settings.json` — enumerates
 blender/7z/pdftotext/file/find/python3, and per the local-
 only audit rule explicitly denies `Bash(git push:*)`) and
 the brief template at `references/dispatch-brief.md`.
 Pre-stage every input INTO the workdir before dispatch
 (Strobe Breaks #1+#2): the inventory/inspect scripts, the
-current VERDICTS.md, and the inbox path. the assistant gates the
+current VERDICTS.md, and the inbox path. Pax gates the
 worker's verdicts against the raw dumps before anything
-is staged or reported to the user.
+is staged or reported to the Owner.
 
 Census integrity (the inventory step above all): filenames are
 data — enumeration is NUL-delimited only, a filename never passes
 through an unquoted shell expansion, and where an inventory count
 is a gate figure it is reportable only after two mechanically
-independent enumerations agree (the an external guide driver
+independent enumerations agree (the fleet-census-reconcile driver
 or equivalent). A surprising count is a harness defect until
 reconciliation proves otherwise.
+
+## Guardrails
+
+- Preconditions: the drop is inventoried (sizes, file census, every license/readme/credits file) before any technical inspection begins.
+- Forbidden: technical inspection before the license is read in full; staging anything above its license ceiling (a pack with no license file caps at REFERENCE-ONLY); crossing material from the trials tree into the game tree except PUBLISHABLE-CLEAN material copied deliberately with attribution; letting the trials tree touch the factory trees.
+- Stop conditions: no license file, license terms that bar the intended use, or a Blender dump that cannot complete — the pack's verdict records the stop, never a workaround.
+- Owner escalation: accepting a pack whose license is ambiguous for publication, and any purchase or license negotiation, are the Owner's acts.
+
+## Outputs
+
+- Artefacts and homes: the verdict entry in VERDICTS.md on the PUBLISHABLE-CLEAN / REFERENCE-ONLY / REJECT / NOT PROCESSED scale with the license's conditions recorded, and staged PUBLISHABLE-CLEAN trees with ATTRIBUTION.txt and INDEX.tsv.
+- Verification: the verdict cites the license evidence actually read (terms file over store page), the Blender dump output for the technical claims, and attribution is present on every staged file.
+- Failure output: an unprocessable or unlicensed pack is recorded NOT PROCESSED or REFERENCE-ONLY with the reason — never silently dropped or optimistically staged.

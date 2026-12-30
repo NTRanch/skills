@@ -3,18 +3,19 @@ name: models-lora-extract
 description: >-
   Extract a small LoRA from a trained LoRA stack member: for each MLP module,
   keep the smallest rank (floor 4, cap 8) whose cumulative
-  squared-singular-value energy reaches the threshold (0.995 ), and
+  squared-singular-value energy reaches the threshold (0.995 of record), and
   drop every attention module entirely — the TenStrip MLP-energy method,
-  project-side, measured on the project's MiniMax-H3 LoRAs (1,956 MB → 44.8 MB;
-  2,386 MB → 86.0 MB). Use when a pipeline wants a LoRA's MLP-borne
+  estate-side, measured on the estate's MiniMax-H3 LoRAs. Use when a pipeline wants a LoRA's MLP-borne
   character/motion seasoning without its attention behaviour, at a fraction of
   the size, and accepts the measured fidelity cost — or when asked to shrink,
-  downrank, or make a LoRA stackable. Verification: three-arm render (base /
-  original stack / extracted stack), frame metrics as diagnostics, user's eye
-  as gate: effect-retention correlation (Pearson 0.528 ) never
-  carries the usability verdict. Trigger keywords: MLP energy LoRA, extract a
+  downrank, or make a LoRA stackable. Verification: three-arm render, frame
+  metrics as diagnostics, Owner's eye as gate. Trigger keywords: MLP energy LoRA, extract a
   small LoRA from a full stack, energy downrank, resize_lora energy mode,
-  attention-free LoRA patch, LoRA stackability.
+  attention-free LoRA patch, LoRA stackability. Do not use for full fine-tuning, for training a LoRA, or where attention behaviour must be kept — this extraction drops every attention module entirely, by design.
+compatibility: Requires Python with safetensors access to the source LoRA stack, the estate study of record on hatch (~/workspace/mlp-energy-lora-study-20261214/), and a render route for the three-arm verification; source artefacts must be model_gate PASS before load.
+metadata:
+  origin_lane: mlp-energy-lora-study-20261214
+  content_label: nsfw
 ---
 
 # MLP-Energy LoRA Extraction
@@ -23,15 +24,15 @@ One job: turn a big trained LoRA into a small, attention-free patch
 that keeps the LoRA's MLP-borne character — and prove, by render,
 what the extraction kept and what it cost.
 
-Banked 2026-12-14 under the user's ruling ("bank it as a reusable
-extraction skill") from the method study :
-`records/` (`STUDY.md`, including
-the user's eye verdict appended 2026-12-14). The method is
+Banked 2026-12-14 under the Owner's ruling ("bank it as a reusable
+extraction skill") from the method study of record:
+`~/workspace/mlp-energy-lora-study-20261214/` (`STUDY.md`, including
+the Owner's eye verdict appended 2026-12-14). The method is
 TenStrip's, described on their MMH3 Sulphur3Eros model card and
 cross-checked against kohya-ss/sd-scripts `networks/resize_lora.py`
 (`index_sv_fro` / `rank_resize`); TenStrip's own weights were not
 downloaded or used (their card states no licence). All study
-artefacts are project-held and were `model_gate.py` PASS before load.
+artefacts are estate-held and were `model_gate.py` PASS before load.
 
 ## References index
 
@@ -45,8 +46,8 @@ Load this body first; open references on demand.
   (the unreachable 0.995 threshold at rank 8, the 49–57% total-energy
   retention, name-based category risk), the regime where the
   stackability benefit was NOT demonstrated numerically, what the
-  extracts are already good for, and the user's eye verdict
-  ("this works", 2026-12-14) as the usability ruling .
+  extracts are already good for, and the Owner's eye verdict
+  ("this works", 2026-12-14) as the usability ruling of record.
 - `references/sample-reports/` — the study's own JSON reports,
   verbatim: `extract_turbo4.json` and `extract_s3cal.json`
   (per-module ranks and capture from `extract_energy.py`),
@@ -157,10 +158,10 @@ hashes at the end of this file).
    - **ORIG** — the original LoRA(s), stacked as intended.
    - **EXTR** — the extract(s), stacked identically.
 
-   `scripts/render.sh` is the study's harness  (musubi-tuner
+   `scripts/render.sh` is the study's harness of record (musubi-tuner
    H3 generator on the A6000 via the heavy broker) — adapt its paths
    and LoRA arguments to the run at hand; it is an example harness,
-   not a turnkey runner. GPU renders go through the the workstation heavy
+   not a turnkey runner. GPU renders go through the primo heavy
    broker, never around it.
 
 7. **Measure, then show.** Extract each arm to a PNG frame directory
@@ -175,7 +176,7 @@ hashes at the end of this file).
    flicker / clipped-fraction / mean RGB, and the effect-retention
    pair (per-frame Pearson between (ORIG−BASE) and (EXTR−BASE)
    deltas; magnitude ratio ‖EXTR−BASE‖/‖ORIG−BASE‖). Note: the
-   study's figures  are a float64 recomputation — the
+   study's figures of record are a float64 recomputation — the
    script's float32 pass agreed on the headline metrics but its
    channel-mean and sharpness reductions were defective on that
    numpy build, so treat those two outputs as provisional until
@@ -183,10 +184,10 @@ hashes at the end of this file).
    10/62/115 of each arm) and keep the full clips.
 
 8. **The eye verdict is the gate.** Present contact sheet + clips to
-   the user. The metrics are diagnostics — they say what the
+   the Owner. The metrics are diagnostics — they say what the
    extraction cost; they never carry the usability verdict. Of
    record: the study's Pearson 0.528 / ratio 0.841 reads poorly and
-   the user's verdict on the same material was "this works"
+   the Owner's verdict on the same material was "this works"
    (2026-12-14); both stand, each for what it is about.
 
 ## Parameters and their measured effects
@@ -200,7 +201,7 @@ hashes at the end of this file).
 
 ## Provenance of the banked scripts
 
-Copied verbatim from `records/`
+Copied verbatim from `~/workspace/mlp-energy-lora-study-20261214/repro/`
 on 2026-12-14; sha256 of each copy verified identical to its source
 at banking time:
 
@@ -214,3 +215,16 @@ at banking time:
 
 If a script is ever edited, it stops being the study's script: note
 the edit and the reason in this section, and re-derive the hashes.
+
+## Guardrails
+
+- Preconditions: the source LoRA is estate-held and model-gate PASS, the threshold (0.995 of record) and rank bounds (floor 4, cap 8) are stated, and the three-arm render regime is staged.
+- Forbidden: keeping attention modules in the extract; quoting frame metrics or the effect-retention correlation (Pearson 0.528 of record) as the usability verdict; downloading or using TenStrip's own weights (their card states no licence).
+- Stop conditions: the 0.995 threshold is unreachable at the rank-8 cap for a module — that module's shortfall is recorded as measured, not hidden by raising the cap silently.
+- Owner escalation: admitting an extract as usable is the Owner's eye verdict on the three-arm render; changing the threshold or rank bounds of record is likewise the Owner's act.
+
+## Outputs
+
+- Artefacts and homes: the extracted attention-free LoRA (per-module ranks at the smallest rank reaching threshold, floor 4 / cap 8), its extraction report in the shape of references/sample-reports/, and the three-arm render set (base / original stack / extracted stack).
+- Verification: the extraction report's per-module capture and energy figures recompute from the artefact, the script and sample-report sha256 pins in the body verify, and the three-arm render is filed for the Owner's eye gate.
+- Failure output: a module that cannot reach threshold, or a render arm that fails, is recorded with its measured numbers — the extract is filed as measured evidence, not passed on metrics alone.

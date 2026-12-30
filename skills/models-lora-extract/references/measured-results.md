@@ -1,9 +1,9 @@
-# Measured results — the study  (2026-12-14)
+# Measured results — the study of record (2026-12-14)
 
-Source: `records/` §2–§3.
-All artefacts were project-held, `model_gate.py` PASS before any load,
+Source: `~/workspace/mlp-energy-lora-study-20261214/STUDY.md` §2–§3.
+All artefacts were estate-held, `model_gate.py` PASS before any load,
 processed in the isolated seat
-`~/data` on the workstation;
+`/mnt/bulk2/pax-seats/mlp-energy-lora-study-20261214/` on primo;
 originals untouched. Full-size artefacts (models, extracts, frames)
 remain in that seat.
 
@@ -21,7 +21,7 @@ remain in that seat.
 - **Extraction**: threshold 0.995, rank cap 8, rank floor 4, MLP-only,
   exact SVD via the QR route, fp32.
 - **Render comparison**: one brokered job (heavy broker, gpu-a6000
-  class; device  NVIDIA RTX A6000), musubi-tuner
+  class; device of record NVIDIA RTX A6000), musubi-tuner
   `minimax_h3_generate_video.py`, task `t2va`, prompt *"A lighthouse
   keeper in a yellow raincoat walks along a wet pier at dawn, waves
   splashing, gulls circling, steady tracking shot"*, seed 42,
@@ -59,7 +59,7 @@ banked verbatim in `references/sample-reports/extract_turbo4.json` and
 ⟨ΔWa, ΔWb⟩_F over the 200 shared modules, computed from the factors
 only: the two original LoRAs are nearly orthogonal in weight space —
 energy-weighted cosine ≈ **0.00030** (attention) and ≈ **0.00036**
-(MLP). Report : `references/sample-reports/pair_orig.json`.
+(MLP). Report of record: `references/sample-reports/pair_orig.json`.
 Whatever breaks when full LoRAs are stacked is therefore not
 weight-space alignment; it is functional (output-space) interference,
 which is the level at which the attention-removal claim operates.
@@ -83,7 +83,7 @@ EXTR vs ORIG directly: PSNR 15.41 dB, MAE 30.02, cosine 0.9456.
 extracted stack reproduces the original stack's deviation-from-base
 with moderate directional agreement at 84% of its magnitude.
 
-Reading : neither stack shows a collapse signature. ORIG
+Reading of record: neither stack shows a collapse signature. ORIG
 does not exhibit the catastrophic interference (blur/grid/collapse)
 the TenStrip card describes for attention stacking — at this pairing
 and these strengths the originals stack cleanly by every mechanical

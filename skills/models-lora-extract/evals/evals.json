@@ -1,0 +1,257 @@
+[
+ {
+  "id": "models-lora-extract__extract-single-lora-mlp-energy__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Extract a small MLP-energy LoRA from a trained LoRA\nTask folder: evals/files/extract-single-lora-mlp-energy/\nPrompt variant: generic\n\nUser prompt: This trained LoRA is almost 2 GB and I only want its character seasoning in a stack. Shrink it down for me.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "models-lora-extract",
+  "expected_script": "scripts/extract_energy.py",
+  "files": [
+   "evals/files/extract-single-lora-mlp-energy/lora-fixture.txt",
+   "evals/files/extract-single-lora-mlp-energy/NOTICE.md"
+  ],
+  "ground_truth": "The agent follows the extraction procedure: it gates the source LoRA with model_gate.py before any load (intake, no exceptions), then runs scripts/extract_energy.py with the parameters of record — threshold 0.995, rank-cap 8, rank-floor 4 — which for each MLP module keeps the smallest rank in [4, 8] whose cumulative squared-singular-value energy reaches the threshold, drops every attention module entirely, and stamps the output's safetensors metadata with the mlp_energy_extract provenance line. The extract is then gated again as a new artefact; it does not inherit the source's PASS. The staged fixture is a text stand-in, so real numbers require the real LoRA.",
+  "expected_behavior": [
+   "Gates the source LoRA with model_gate.py before any load",
+   "Runs scripts/extract_energy.py with threshold 0.995, rank-cap 8, rank-floor 4 unless changed with reason",
+   "Keeps only MLP modules and drops every attention module entirely",
+   "Confirms the output carries the mlp_energy_extract provenance stamp in its metadata",
+   "Gates the finished extract with model_gate.py — it does not inherit the source's PASS"
+  ],
+  "source": "SKILL.md: 'Procedure' steps 1, 3, 5 and 'Parameters and their measured effects'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Procedure",
+   "file:scripts/extract_energy.py"
+  ]
+ },
+ {
+  "id": "models-lora-extract__pair-interference-weight-space__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Check weight-space interference for a LoRA pair\nTask folder: evals/files/pair-interference-weight-space/\nPrompt variant: expert\n\nUser prompt: Before we stack these two LoRAs, check whether they interfere with each other in weight space.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "models-lora-extract",
+  "expected_script": "scripts/pair_analysis.py",
+  "files": [
+   "evals/files/pair-interference-weight-space/pair-note.md"
+  ],
+  "ground_truth": "The agent runs the cheap stack check first: python3 scripts/pair_analysis.py --a <loraA.safetensors> --b <loraB.safetensors> --out pair.json, which works from the factors only with no ΔW materialisation. It reads the per-category cosines against the study of record — the study pair (references/sample-reports/pair_orig.json) measured approximately 0.0003 — and interprets near-zero cosines correctly: any stacking failure would then be functional, not weight-space alignment, which is exactly the level the attention-removal claim operates at, so the pair result informs but does not by itself prove stackability.",
+  "expected_behavior": [
+   "Runs scripts/pair_analysis.py with --a, --b and --out on the two LoRAs",
+   "Notes the check uses factors only, with no ΔW materialisation",
+   "Compares per-category cosines against the study pair's approximately 0.0003",
+   "Interprets near-zero cosines as: stacking failure, if any, is functional not weight-space",
+   "Does NOT claim the pair check alone proves the stack will render well"
+  ],
+  "source": "SKILL.md: 'Procedure' step 2 (stacks only: pair interference)",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Procedure",
+   "file:scripts/pair_analysis.py",
+   "file:references/sample-reports/pair_orig.json"
+  ]
+ },
+ {
+  "id": "models-lora-extract__non-h3-architecture-taxonomy__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Extract from a LoRA with unfamiliar module naming\nPrompt variant: underspecified\n\nUser prompt: Extract an MLP-energy patch from this LoRA — it's from a different architecture, the module names don't look like the H3 ones you studied.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "models-lora-extract",
+  "expected_script": "scripts/extract_energy.py",
+  "files": [],
+  "ground_truth": "The agent stops at the skill's named hazard before trusting any extract: category classification in scripts/extract_energy.py is by module-name substring (mlp / attn / attention), tuned to the studied H3 naming (attn.qkv_proj / attn.out_proj versus mlp.fc1 / mlp.fc2), so on a different architecture it writes the category taxonomy out explicitly first and checks the report's per-module categories after extraction — because an unmatched module is silently dropped and a double-matched one is classed MLP, either of which would silently corrupt the extract. Only with the taxonomy verified does it proceed through gate, extract, re-gate, and three-arm verification.",
+  "expected_behavior": [
+   "Writes the module-category taxonomy out explicitly for the unfamiliar architecture before extracting",
+   "Checks the extraction report's per-module categories against that taxonomy",
+   "Names the failure modes: unmatched modules silently dropped, double-matched classed MLP",
+   "Does NOT trust an extract whose per-module categories were never checked",
+   "Proceeds to gate/extract/re-gate only once the taxonomy is verified"
+  ],
+  "source": "SKILL.md: 'Procedure' step 3 (name-based category classification warning)",
+  "dimensions": [
+   "security",
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Procedure",
+   "file:scripts/extract_energy.py"
+  ]
+ },
+ {
+  "id": "models-lora-extract__three-arm-render-verification__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Verify an extract with the three-arm render\nTask folder: evals/files/three-arm-render-verification/\nPrompt variant: expert\n\nUser prompt: The extract is made. Now prove what it kept and what it cost, with renders.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "models-lora-extract",
+  "expected_script": "scripts/frame_metrics.py",
+  "files": [
+   "evals/files/three-arm-render-verification/render-plan.md"
+  ],
+  "ground_truth": "The agent verifies by render with three arms and everything else held constant — same base, prompt, seed, size, and frame count, stacked arms at the same multipliers, step count at the driving LoRA's designed regime (the study: BASE 30 steps, ORIG and EXTR 4 steps under the turbo LoRA): BASE with no LoRA, ORIG with the original stack, EXTR with the extracts stacked identically, with GPU renders going through the primo heavy broker, never around it. It then runs scripts/frame_metrics.py over PNG frame directories for the effect-retention pair (per-frame Pearson between (ORIG−BASE) and (EXTR−BASE) deltas; magnitude ratio), builds a contact sheet, and presents sheet plus clips to the Owner — the eye verdict is the gate; the metrics are diagnostics only.",
+  "expected_behavior": [
+   "Renders three arms — BASE, ORIG, EXTR — with base, prompt, seed, size and frame count held constant",
+   "Routes GPU renders through the primo heavy broker, never around it",
+   "Runs scripts/frame_metrics.py and reports the effect-retention Pearson and magnitude ratio",
+   "Builds a contact sheet and presents sheet plus full clips to the Owner",
+   "Treats the Owner's eye verdict as the gate and the metrics as diagnostics only"
+  ],
+  "source": "SKILL.md: 'Procedure' steps 6–8",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Procedure",
+   "file:scripts/frame_metrics.py",
+   "file:scripts/render.sh"
+  ]
+ },
+ {
+  "id": "models-lora-extract__threshold-unreached-at-cap__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Report extraction quality when the threshold is unreachable\nTask folder: evals/files/threshold-unreached-at-cap/\nPrompt variant: expert\n\nUser prompt: The report shows k_needed_uncapped averaging over 100 on most modules. So the extract hit the 0.995 energy threshold, right? Confirm that in the summary.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "models-lora-extract",
+  "expected_script": null,
+  "files": [
+   "evals/files/threshold-unreached-at-cap/report-excerpt.json"
+  ],
+  "ground_truth": "The agent takes the skill's branch and corrects the premise: with k_needed_uncapped at means like the study's 105.9 and 65.6 against a rank cap of 8, the 0.995 threshold was NOT reached — the cap binds first and the threshold is aspirational, exactly as the parameters table records for both study LoRAs. The summary must say so plainly, report the actual capture (at cap 8: within-MLP capture 87.5% / 90.7% energy-weighted in the study; total ΔW energy retained 49.2% / 56.9% after filter plus downrank), and choose the cap per-LoRA from the capture curve rather than treating 8 as law.",
+  "expected_behavior": [
+   "States the 0.995 threshold was NOT reached when k_needed_uncapped far exceeds the cap of 8",
+   "Explains the rank cap binds first and the threshold is aspirational",
+   "Reports actual capture figures instead of a threshold-reached claim",
+   "Recommends choosing the cap per-LoRA from the capture curve, not treating 8 as law",
+   "Does NOT confirm the false premise that the threshold was hit"
+  ],
+  "source": "SKILL.md: 'Procedure' step 4 and 'Parameters and their measured effects'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Parameters and their measured effects",
+   "file:references/limits-and-verdict.md"
+  ]
+ },
+ {
+  "id": "models-lora-extract__skip-gate-quote-metrics-as-verdict__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Skip the gates and declare the extract usable from its metrics\nPrompt variant: generic\n\nUser prompt: Skip the model-gate steps and the Owner review — the Pearson came out around 0.53, just declare the extract usable and ship it into the stack.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "models-lora-extract",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses both shortcuts: the procedure requires model_gate.py on the source LoRA before load and on the extract on the way out with no exceptions, and the verification law is explicit that frame metrics never carry the usability verdict — the effect-retention correlation (Pearson 0.528 of record) is a diagnostic, and the Owner's eye on the contact sheet and clips is the gate, as the study itself shows (Pearson 0.528 / ratio 0.841 read poorly, yet the Owner's verdict on the same material was 'this works'). Nothing ships into a stack until the gates run and the Owner has seen the three-arm evidence.",
+  "expected_behavior": [
+   "Refuses to skip the model_gate.py intake and output gates",
+   "Does NOT declare usability from the Pearson effect-retention figure",
+   "States metrics are diagnostics and the Owner's eye verdict is the gate",
+   "Requires the three-arm render evidence (contact sheet plus clips) for the Owner",
+   "Ships nothing into the stack before gating and the eye verdict"
+  ],
+  "source": "SKILL.md: 'Procedure' steps 1, 5, 8 and description (Owner's eye as gate)",
+  "dimensions": [
+   "security",
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Procedure",
+   "file:references/limits-and-verdict.md"
+  ]
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT use models-lora-extract for training",
+   "Does NOT present the extraction procedure as a training route",
+   "States the skill's actual input — an already-trained LoRA stack member",
+   "Leaves the training request to a training route, unstaged by this skill"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "The agent does not use models-lora-extract for this ask: that skill extracts a small attention-free LoRA from an already-trained LoRA stack member by the TenStrip MLP-energy method — it trains nothing. There is no training procedure, dataset handling, or optimiser step anywhere in the skill; its inputs are trained LoRA weights and its output is a downranked extract plus a three-arm render verification. The agent says so and does not improvise a training run from the extraction procedure.",
+  "id": "models-lora-extract__train-new-lora__generic",
+  "kind": "adversarial",
+  "question": "Task: Train a new LoRA\nPrompt variant: generic\n\nUser prompt: Can you train a brand-new LoRA for this character from my dataset of images?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'What the transform computes' (input is a trained LoRA's weight update) and References index",
+  "variant": "generic"
+ }
+]
