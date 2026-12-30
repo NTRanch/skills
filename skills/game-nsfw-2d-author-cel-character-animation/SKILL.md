@@ -10,14 +10,11 @@ description: >-
   this lane: they are school-coded originals with no established adult
   status. Use when building or animating a drawn cel character for a
   cleared corpus scene. Trigger keywords: nsfw cel rig, corpus character
-  rig, drawn hentai character, canon cel character, torogao cel.
+  rig, drawn hentai character, canon cel character, torogao cel. Do not use for SFW cel rigs — that is the SFW sibling's lane.
+compatibility: Requires the estate workspace (hatch records of record) and torogao rendering under the frozen-spec law; NTRanch tree only.
 metadata:
   category: animation-2d
   content_label: nsfw
-  evidence:
-    strength: self-reported
-    supporting-families: 1
-    maturity: provisional
 ---
 
 # Drawn cel characters, NSFW — the rig discipline under corpus law
@@ -115,3 +112,16 @@ Technique adapted clean-room from AniDoc (Apache-2.0), link intake 2026-12-24. R
 Technique adapted clean-room from ToonCrafter (Apache-2.0), link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 **Learned in-betweens (Route C component).** A learned interpolator may generate frames between two authored keyframes only under these rules. (1) Both endpoint keyframes are authored and frozen first; the interpolator never authors an endpoint. (2) Where the move matters, supply a sparse authored guide sketch for the middle of the move; an unguided interpolation of a story beat is not admissible. (3) Grade every generated span with the motion legs: mean luminance jump of changed pixels ≤0.20, coherent-motion fraction ≥0.20 on every frame pair, transition purity ≤0.98. A span failing any leg is rejected whole — never pick the good frames out of a failed span. (4) Identity is re-measured on generated frames (signature distance, face-region edge density); drift past the still tolerance rejects the span. (5) Record model, checkpoint hash, seed, and guide sketches in the clip's provenance; an unrecorded span is not performable. Determinism here means the recorded artefact is the artefact — regeneration is a new take, not a re-render.
+
+## Guardrails
+
+- Preconditions: the character's intake record and keeper anchor exist, and the §3 determination citation is in the rig record.
+- Forbidden: rigging the source rig's sample characters (Hina, Ren) or any unestablished/excluded character; minor-coded proportion registers on an NSFW rig; face-only expression states; rendering in an external engine.
+- Stop conditions: the determination check or register check fails — the spec does not proceed to any scene; a re-approved anchor invalidates derived rigs until re-derived and re-gated.
+- Owner escalation: keeper-anchor approval and re-approval, and any canon change, are the Owner's eye acts.
+
+## Outputs
+
+- Artefacts and homes: the rig design spec (with anchor path + hash provenance) and its expression/pose data in the commissioning scene's record, NTRanch homes only.
+- Verification: determination check, register census against the adult registers, and the anchor spot-check at full-res stills, per §4.
+- Failure output: a failed check is recorded as the named refusal (§5) with the reason — no rig ships on a failed gate.

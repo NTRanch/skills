@@ -1,0 +1,3 @@
+LINE 041 (shrine, morning): 'I said I'd wait, and I keep what I say.'
+LINE 112 (market): 'Tch. Fine — but you owe me tea for this.'
+LINE 208 (confession): 'Don't make me say it twice. Please.'

@@ -4,7 +4,7 @@ description: >-
   Run a per-girl finish tranche on the Prima pilot template: author an
   append-only lightmap UV (TEXCOORD_2 — the pin's TEXCOORD_1 is a live
   toon data channel and is never overwritten), bake AO in Cycles behind
-  a planted control and cross-check it against the project estimator,
+  a planted control and cross-check it against the estate estimator,
   audit the hair per girl against her own keeper (the D-H1 pattern),
   prove toon integration by pixel-diff, and preserve the rig by
   accessor byte-identity — with frame-class captioning (rule 9)
@@ -12,7 +12,15 @@ description: >-
   tranche for a cast member, authoring a lightmap UV set, or baking AO
   for a pin GLB. Trigger keywords: finish tranche, TEXCOORD_2,
   lightmap UV, AO bake, occlusionTexture, D-H1 hair audit, toon
-  integration, finished-class.
+  integration, finished-class. Do not use to build a rig from a spec — that is game-nsfw-character-build-fleet-parametric's surface.
+compatibility: Requires primo Blender (the Cycles AO route) and the finish-programme records of record on hatch; the per-girl keeper portrait is required for the hair audit.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: ntranch
+  content_label: nsfw
 ---
 
 # Finish Tranches — the Prima pilot template, per girl
@@ -22,7 +30,7 @@ grade to finished grade. Construction grade on the pilot was
 measured to be a **surface deficit**, not a geometry or rig deficit:
 bare `baseColorFactor` skin/cloth, no baked occlusion anywhere.
 The pilot (Prima, 2026-12-01) proved finished grade is achievable
-in this project; hair construction is the one surface that did not
+in this estate; hair construction is the one surface that did not
 reach it, for a measured geometric reason (§4).
 
 **Canon pin first:** her admitted pin GLB + blend + bundle manifest
@@ -38,22 +46,22 @@ never templated. Rules 9/10/13 in force throughout.
   (Body / Face / Garment / Hair bands) and is the toon path's live
   data channel; measured as a lightmap set it fails outright
   (multi-claim 0.9124). Overwriting it would break the toon
-  integration gate (§5). The B3-era finding "project GLBs carry no
+  integration gate (§5). The B3-era finding "estate GLBs carry no
   TEXCOORD_1" was measured on an older artefact and does not
   transfer to pins — re-measure on the serving artefact.
 - Author the lightmap set **append-only as TEXCOORD_2**, following
-  the project tool's island rule: islands = vertex-connected
+  the estate tool's island rule: islands = vertex-connected
   components; flattening = projection onto the covariance
   eigen-plane (the other two eigen-planes as deterministic
   fallbacks; an island refusing all three is a named refusal);
   shelf packing at uniform density; FacePlate islands at a density
   weight (Prima: 2× — a Prima-shaped constant, re-derive).
-- The project tool `render3d-lightmap-uv` authors TEXCOORD_1 and
+- The estate tool `render3d-lightmap-uv` authors TEXCOORD_1 and
   refuses (fail-closed, correctly) both a pre-existing set and a
   hair island it cannot flatten. Hair handling: the target set is
   the skin/face/garment primitives (Prima: 31); hair is excluded
-  from the authored set, and its missing hair-exclusion mode
-  is a named follow-on for its owning pass, not a reason to force it.
+  from the authored set, and the tool's missing hair-exclusion mode
+  is a named follow-on for its owning lane, not a reason to force it.
 - **Bar (multi-claim, texel-exact census at 1024² —
   `render3d-finish census --in <glb> --texcoord 2 --grid 1024`):
   ≤ 0.01 per surface group.** Prima achieved: Body **0.0055**, Face **0.0000**,
@@ -70,7 +78,7 @@ never templated. Rules 9/10/13 in force throughout.
 - Two authoring designs were measured and rejected on Prima
   (per-part two-plane: multi-claim 0.119; four-chart per-vertex:
   0.160, seam-stretch dominated) — the island rule is what passes,
-  which corroborates the project tool's design. Do not substitute a
+  which corroborates the estate tool's design. Do not substitute a
   cheaper unwrap without measuring it against the bar.
 
 ## (b) AO bake — Cycles, control first, cross-checked
@@ -83,7 +91,7 @@ never templated. Rules 9/10/13 in force throughout.
   with the gap the control passes (grounded 0.0108, floating 1.0000,
   open 1.0000). Investigate-and-reproduce: no bake is trusted until
   its control passes in the same session.
-- **Cross-check Cycles against the project estimator**
+- **Cross-check Cycles against the estate estimator**
   (`render3d-ao-bake`) on a shared part/UV set before the full bake:
   Prima's torso check read median |Δ| 0.0000, Pearson 0.9373, mean
   |Δ| 0.0248 — agreement on par with the B3 gate's own standard.
@@ -104,11 +112,11 @@ never templated. Rules 9/10/13 in force throughout.
   FAIL the no-bare-factor check by name.
   - ~~Prima: mean 0.9615, 3.90% < 0.60 — pass~~ — **STRUCK
     2026-12-01 (rule 13):** those two floats are irreproducible
-    from the task's own artefacts by any route tried (uv1/uv2
+    from the lane's own artefacts by any route tried (uv1/uv2
     masks × uv1/uv2 bakes, flips, rotation, transpose, inversion,
     and re-running the surgery script's own arithmetic). Evidence:
-    build-out #1 pass F3,
-    `records/`.
+    build-out #1 lane F3,
+    `~/workspace/skill-card-audit-20261201/buildout/F3.md`.
   - **Artefact-true statistics (F3, measured on the finished
     GLB's embedded AO image; census mask bit-identical):** mean
     occlusion **0.3688**, **67.30%** of covered texels < 0.60
@@ -123,15 +131,15 @@ never templated. Rules 9/10/13 in force throughout.
     (and `evidence/surgery-report.json`'s) remains **owed by the
     finish programme** (F3 remainder R1); this skill records the
     strike, it does not rewrite that record.
-- **Tooling finding 1 — CURED (2026-12-01, F2 pass): the
+- **Tooling finding 1 — CURED (2026-12-01, F2 lane): the
   identical `--uv-set` grids were a stale-build artefact, not a
-  tool defect.** The Prima pass's probes ran a pre-`--uv-set`
+  tool defect.** The Prima lane's probes ran a pre-`--uv-set`
   binary (`f48f6e57`) that silently ignored the flag; at the
   census ref the sets genuinely differ (lightmap GLB: set 0
   63,864 covered / 63,864 multi-claimed vs set 1 5,276 / 0 at
-  256²), and the task-era numbers reproduce byte-exact only at
-  the task-era ref. Full evidence:
-  `records/`;
+  256²), and the lane-era numbers reproduce byte-exact only at
+  the lane-era ref. Full evidence:
+  `~/workspace/skill-card-audit-20261201/buildout/F2.md`;
   PRIMA-RECORD's finding 1 carries the rule-13 correction.
   Standing caution that survives: a bake manifest without a
   `uv_set` field is from a pre-`--uv-set` build and its set
@@ -143,7 +151,7 @@ never templated. Rules 9/10/13 in force throughout.
   0.000 of pixels). Therefore verdict-pack AFTER frames apply the
   bound AO as a **base-colour multiply in a render-only scene** —
   the glTF spec's occlusion semantics — **and are captioned as
-  such**. The GLB  carries the spec binding; engines that
+  such**. The GLB of record carries the spec binding; engines that
   implement occlusionTexture consume it directly.
 
 ## (c) Hair audit — per girl, against her own keeper (D-H1 pattern)
@@ -210,8 +218,8 @@ day with D2 volume / D3 fringe as admitted partials).
   included where one honestly exists (the BEFORE set is the
   exemplar for any surface that was flat). AFTER frames wired per
   tooling finding 2 are captioned as render-only AO multiply.
-- The hair gate's judged-size comparison is an **user-eye
-  verdict** (rule 10): the task reports PASS only on the user's
+- The hair gate's judged-size comparison is an **Owner-eye
+  verdict** (rule 10): the lane reports PASS only on the Owner's
   admission; otherwise PARTIAL with the measured gap stated.
 - Per-surface verdicts are PASS / PARTIAL / BLOCKED with
   measurements; anything that cannot honestly reach a gate is a
@@ -228,11 +236,24 @@ standard. Per-girl inputs: her pin GLB, her keeper portrait, her
 material list. Per-girl work that does NOT transfer: the D-H1 hair
 audit (§c), the face density weight, the target-part set.
 
-## Sources 
+## Sources of record
 
-`records/` (gate set,
+`~/workspace/finish-programme-20261201/PROGRAMME.md` (gate set,
 pilot order, the TEXCOORD_2 amendment) +
 `PRIMA-RECORD.md` (all measurements cited above, tooling findings,
-cast template) · `records/`
-(the project tool's island rule, parameters , bake
+cast template) · `~/workspace/lightmap-uv-20261201/RECORD.md`
+(the estate tool's island rule, parameters of record, bake
 hand-off surface).
+
+## Guardrails
+
+- Preconditions: the girl's pin artefact and her own keeper exist, and the tranche legs (a)–(e) are run on the Prima pilot template's terms.
+- Forbidden: overwriting TEXCOORD_1 (the pin's live toon data channel — lightmap UV is append-only TEXCOORD_2); presenting the contact-structure gate as passed for Prima (it exits 2 on Prima's own inputs; the correction remains owed by the finish programme); claiming a gate the planted control did not register.
+- Stop conditions: a planted control fails or rig accessor byte-identity breaks — the tranche stops at that leg and the strike is recorded, not rewritten.
+- Owner escalation: verdict-pack acceptance under rule 9 and any owed-correction ruling (the Prima contact-gate remainder) are the Owner's / finish programme's acts.
+
+## Outputs
+
+- Artefacts and homes: the finished per-girl artefact (lightmap UV, AO bake, hair audit, toon check, rig preservation evidence) and its verdict pack in the finish workspace of record.
+- Verification: planted-control AO cross-check against the estate estimator, toon integration by pixel-diff, rig preservation by accessor byte-identity, and the D-H1 hair audit against her own keeper.
+- Failure output: a failed leg is recorded as a strike with its control output — the tranche is not called finished over it.

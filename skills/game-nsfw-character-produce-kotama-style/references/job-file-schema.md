@@ -19,7 +19,7 @@ in the staging record.
 | `format` | string | Exactly `kotama-job/1`. |
 | `id` | string | `<character>-<shot-id>`, unique per program. |
 | `version` | integer ≥ 1 | Job-file revision; bump on any edit after a run. |
-| `provenance` | object | `{origin_task, record, date}`, all non-empty. `origin_task` is `records/` for this pipeline's jobs. |
+| `provenance` | object | `{origin_lane, record, date}`, all non-empty. `origin_lane` is `kotama-style-pipeline-20261201` for this pipeline's jobs. |
 | `subject` | object | `{character, keeper}` — see below. |
 | `subject.keeper` | object | `{path, sha256}` — the keeper portrait pin. Path from the cast reference index; sha256 verified before any generation (mismatch = refuse by name, `KEEPER-PIN`). |
 | `style_spec` | object | `{path, sha256}` — the bound STYLE-SPEC pin. Must equal the skill's bound pin (mismatch = stale job, refuse by name, `SPEC-PIN`, until re-pinned). |

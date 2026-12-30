@@ -1,0 +1,7 @@
+{
+  "format": "kotama-job/1",
+  "id": "staged-portrait-001",
+  "subject": {"character": "staged estate character", "keeper": {"path": "STAGED-KEEPER-PATH", "sha256": "STAGED-KEEPER-SHA"}},
+  "shot": {"class": "portrait"},
+  "should": "TO BE ITEMISED BEFORE ANY GENERATION"
+}

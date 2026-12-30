@@ -2,21 +2,29 @@
 name: game-nsfw-character-build-fleet-parametric
 description: >-
   Build a fleet character's rig parametrically: foundry spec of record
-  → the parametric builder (build_character.py) → panel
+  → the D-654 parametric builder (build_character.py) → panel
   completion (36 → 57 Fac_ targets by panel algebra) → springs payload
-  derived by key and probed in the project harness → A10.2 census +
+  derived by key and probed in the estate harness → A10.2 census +
   A10.1 bend battery gates → pin artefacts (blend + GLB). Keeper
   portraits govern specs; pins are evidence. Use when building a rig
   for a cast member who has a spec but no 3D artefact, running a fleet
   rig batch, completing a face panel, or deriving a springs payload.
   Trigger keywords: parametric build, fleet rig, build_character.py,
-  panel completion, foundry spec build, pin admission,
-  springs derive and probe.
+  D-654 builder, panel completion, foundry spec build, pin admission,
+  springs derive and probe. Do not use for finish work on an existing pin — that is game-nsfw-character-run-finish-tranche's surface.
+compatibility: Requires the D-654 builder of record (build_character.py, torogao-models-20261104 build tree, hash-pinned copy) and the estate rig harness on primo (torogao-rig SoftbodySim probe).
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: ntranch
+  content_label: nsfw
 ---
 
 # Fleet Parametric Builds — spec → builder → panel → springs → gates → pin
 
-This is the project's standing rig-production route (14 fleet bodies
+This is the estate's standing rig-production route (14 fleet bodies
 in two batches plus Alma, 2026-12-01, all gate-passed). It replaces
 the fit-a-skeleton-onto-a-likeness-mesh chain wherever the subject
 has a foundry spec: **a parametric build carries its rig by
@@ -25,7 +33,7 @@ morph panel from the spec in one pass, so there is no transfer step
 and the fit-lane gates become the verification surface.
 
 Read the rig-lessons ledger before building
-(`records/`); append before
+(`~/workspace/rig-lessons-20261127/LESSONS.md`); append before
 closing. Official Blender 5.3.0 build throughout.
 
 ## 0. Governance and intake
@@ -35,7 +43,7 @@ closing. Official Blender 5.3.0 build throughout.
   of record. Pin measurements remain artefact evidence; where
   portrait and pin conflict, the conflict is reported and the
   portrait governs the canon entry. Cross-keeper rulings bind
-  per trait (Alma's hair is governed by the keeper, not the
+  per trait (Alma's hair is governed by the D-064 keeper, not the
   cow-maid keeper).
 - **L-159 (spec ≠ artefact): a spec of record is not a mesh
   artefact — census the artefact class the lane consumes before
@@ -50,10 +58,10 @@ closing. Official Blender 5.3.0 build throughout.
   her canonical pin, the shared build inputs, the defaults table
   v1.1.0. A hash mismatch stops the girl, not the batch.
 
-## 1. Parametric build
+## 1. Parametric build (D-654 builder)
 
-- Builder of record: `build_character.py` (torogao project-records
-  `records/`; hash-pin the copy you run —
+- Builder of record: `build_character.py` (torogao estate-records
+  `torogao-models-20261104/build/`; hash-pin the copy you run —
   batch 1 ran `b50faeb2…`, batch 2 a lane copy `70d2e685…`; record
   which). It built every principal's pin and every fleet body.
 - **Invocation (the entry point of record).** The builder is
@@ -69,8 +77,8 @@ closing. Official Blender 5.3.0 build throughout.
   controls → springs → probe. **The builder has no versioned
   repo home yet** — it lives only as hash-pinned lane copies
   (batch 1 `b50faeb2…`, batch 2 `70d2e685…`, §1 bullet above);
-  giving it a repo home is user item T7 in the D2 audit
-  (`records/`
+  giving it a repo home is Owner item T7 in the D2 audit
+  (`~/workspace/skill-card-audit-20261201/buildout/D2.md`
   §4) — do not invent a home for it, and hash-pin the copy
   you run.
 - Run it on her keeper-admitted foundry spec. It authors the
@@ -122,9 +130,9 @@ base-only keys by **panel algebra** (panel-completion-cure record):
 
 ## 3. Springs payload — derive by key, then probe
 
-Project rule (MATRIX rule 5): a softbody payload is **derived by key
+Estate rule (MATRIX rule 5): a softbody payload is **derived by key
 from the defaults table (never copied values) AND probed in the
-project harness**; a spec-side binding without payload + probe is
+estate harness**; a spec-side binding without payload + probe is
 PARTIAL.
 
 - Derivation bound by key to defaults-table v1.1.0 per her spec's
@@ -132,7 +140,7 @@ PARTIAL.
   PASS. Where a spec carries stale convenience digits, the key
   governs and the drift is recorded in her derivation record
   (Sloane/Lux stale pair).
-- Probe in the project harness (torogao-rig SoftbodySim): all
+- Probe in the estate harness (torogao-rig SoftbodySim): all
   regions in the declared band, equilibria stable. Planted
   controls **C1** (parser refusal `TRG-EXT-001`) and **C2**
   (drag-0, out of band as designed) TRIPPED per girl.
@@ -176,7 +184,7 @@ The panel-completed blend + GLB hashes are her pin artefacts of
 record; the raw build blend/GLB are retained beside them as the
 build artefact. Old pins are untouched and remain superseded
 evidence-of-record (cleanup exclusion applies). Rule-13 strike in
-the same act: project pin listings are re-pointed at the new hashes
+the same act: estate pin listings are re-pointed at the new hashes
 with the landing record cited.
 
 ## 6. Ledger lessons that bind this route
@@ -186,7 +194,7 @@ with the landing record cited.
   two entries carry L-159)** — a parametric build carries its rig
   by construction; the fit-lane gates become the verification
   surface; a missing scale dial is derivable only where the
-  project's own convention or the shared frame supplies the
+  estate's own convention or the shared frame supplies the
   measurement (§8).
 - **L-160 (neutral_bone)** — §4 above.
 - **L-161 (pb_underbust is a pure underbust lever)** — probing the
@@ -241,14 +249,14 @@ Her pin and spec deliberately lack `radial_scale`/`z_scale`. The
 admitted spec is **not edited**; the derivation lives in the lane
 record:
 
-- **z_scale = 1.0000** by the project convention z_scale = spec
+- **z_scale = 1.0000** by the estate convention z_scale = spec
   height / 1.68 — validated against the recorded population (it
   reproduces all eight other second-cast z_scales to 4 dp);
   her height is 1.68 → 1.68/1.68 = 1.0000.
 - **radial_scale = 1.0000** — every radial row of her spec is
   identical to the shared parametric base frame; the measured
   ratio of her pin geometry to the base is exactly 1.0000 on every
-  radial measure, corroborated by her pilot build reading
+  radial measure, corroborated by her D-654 pilot build reading
   her spec at face value.
 - Honest limit: radial_scale is an authoring dial; for the other
   eight girls it is not recoverable from geometry either (same
@@ -273,23 +281,36 @@ record:
 
 ## Sources of record
 
-`records/` (fleet census,
+`~/workspace/fleet-buildout-20261201/MATRIX.md` (fleet census,
 completion definition, rule 5) · `RIGS-BATCH1-RECORD.md` +
 `RIGS-BATCH2-RECORD.md` (the chain per girl, gate results,
 Vivienne's derivation) · `PRINCIPALS-RECORD.md` (the Alma pattern
 §2, springs §3, L-160–L-162 evidence) ·
-`records/` (panel
+`~/workspace/panel-completion-cure-20261201/RECORD.md` (panel
 algebra, construction table, landing shapes) · rig-lessons ledger
 L-159–L-162.
 
 ## Intake addendum 2026-12-24 — Cage topology audit as a §4 pre-battery leg
 
-Technique adapted clean-room from BYORig (MIT; generation stage excluded by doctrine), link intake 2026-12-24; SFW counterpart in `game-3d-rigify-blender`. Record: link intake 2026-12-24.
+Technique adapted clean-room from BYORig (MIT; generation stage excluded by doctrine), link intake 2026-12-24; SFW counterpart in `game-3d-rigify-blender`. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 Before the A10.1 bend battery spends a run, the parametric cage passes a topology audit: diamond hinge construction at every hinge joint (three outer rings, one inner), at least four uniform axial rings on every twist segment, concentric buffer rings at the shoulder/armpit, zero non-manifold edges or degenerate faces, and a landmark check that each named joint's rings sit at the joint's measured position. A cage failing the audit is rebuilt — weights are never painted around a topology defect, and the battery is not run to discover what the audit already names.
 
 ## Intake addendum 2026-12-24 — Skin audit as a §4 pre-battery leg
 
-Technique adapted clean-room from SkinTokens / TokenRig (MIT code; learned proposers are model intakes, gated before first load), link intake 2026-12-24; SFW counterpart in `game-3d-rigify-blender`. Record: link intake 2026-12-24.
+Technique adapted clean-room from SkinTokens / TokenRig (MIT code; learned proposers are model intakes, gated before first load), link intake 2026-12-24; SFW counterpart in `game-3d-rigify-blender`. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 Any rig entering §4 — hand-built or proposed by a learned auto-rigger — is first graded on five named skin measures: bone containment, joint coverage, skin sparsity at the archetype cap, deformation smoothness (no single-vertex weight spikes), and cross-part bleeding (no weight shared between disconnected parts). A learned proposal failing any measure is rejected whole, never hand-repaired into admissibility; a hand-built rig failing one is cured at the weights, with the failing measure named in the record. The audit is an earlier, cheaper gate — A10.1/A10.2 still decide admission.
+
+## Guardrails
+
+- Preconditions: a foundry spec of record exists for the cast member and her keeper portrait governs the spec; the builder copy is hash-pinned before it runs.
+- Forbidden: treating the spec as a mesh (the builder builds from the spec, the spec is not the artefact); deriving springs by any route but derive-by-key then probe; admitting a pin whose A10 gates have not run.
+- Stop conditions: the A10.2 census or A10.1 bend battery fails, or the springs probe disagrees with the derived payload — the pin is not admitted.
+- Owner escalation: pin admission acceptance and any spec/canon change are the Owner's / gate lane's acts; the keeper portrait governs, judged by the Owner's eye.
+
+## Outputs
+
+- Artefacts and homes: the pin artefacts (blend + GLB) in the fleet build tree of record, with the spec, panel and springs evidence beside them.
+- Verification: A10.2 census + A10.1 bend battery, the springs probe in the estate harness, and the hand-off checklist completed.
+- Failure output: a failed gate is recorded with its census/battery output — the artefact is not called a pin over a failed gate.

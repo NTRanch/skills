@@ -13,7 +13,15 @@ description: >-
   ESTIMATED grade, or binding at-cup springs. Trigger keywords: cups
   measurement, cure-A fill, authored rings, MEASURED grade,
   measurement supersession, circumference inversion, at-cup springs,
-  rings 24/18.
+  rings 24/18. Do not use to build a rig from scratch — that is game-nsfw-character-build-fleet-parametric's surface.
+compatibility: Requires the estate character-build workspace and the governed measurement records of record on hatch (correspondence v1.8.0 conversion rows; one-import-pipeline and cups-measured records).
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: ntranch
+  content_label: nsfw
 ---
 
 # Cups Measurement — cure-A fills and governed supersession
@@ -27,13 +35,13 @@ governed supersession machinery the importer carries at
 **correspondence v1.8.0** (entries marked `superseded_by` are
 history; the superseding entry governs).
 
-**Ladder  (delta cm):** AA 7.46 · A 9.94 · B 12.42 ·
+**Ladder of record (delta cm):** AA 7.46 · A 9.94 · B 12.42 ·
 C 14.91 · D 17.39 · E 19.87 · F 22.34 · G 24.82 · H 27.29 ·
 I 29.77 · J 32.24. Grades past F are measured rows via the
 extension key (`Body_BustSizeExt`; see the BUST-EXT record) —
 K/L/Z refuse by name.
 
-**Canon pin before building:** her spec  (sha256,
+**Canon pin before building:** her spec of record (sha256,
 verified firsthand), the chassis `prima-base-rung6.blend` and the
 defaults spec (both hash-asserted by the L4 bake itself, fail-closed
 on drift), the ladder, and the L2 MEASURED conversion. Keeper-portrait
@@ -108,7 +116,7 @@ checks. Residuals are reported per girl, including the largest.
 
 ## The fill and the binding
 
-- Bake with the official Blender build via the L4 bake .
+- Bake with the official Blender build via the L4 bake of record.
 - **Binding rule:** the MEASURED grade binds if it **agrees** with
   the standing grade (Route 1) — the value does not change; its
   evidence class does. If it disagrees, the standing grade is
@@ -122,17 +130,17 @@ checks. Residuals are reported per girl, including the largest.
   annotated `superseded_by`; `remove_fills` unwinds a chain in one
   pass. Driver gates, all required: canon pin asserted before
   touching anything; twin-run byte-identical output; composed
-  reversibility (strip the task's entries, restore the cup from
+  reversibility (strip the lane's entries, restore the cup from
   `prior_cup`, deep-equal the original); structural diff confined
   to cup + fills.
 - Correspondence v1.8.0 carries the same rule into the importer:
   superseded entries are history, the superseding entry governs.
-  After landing: refresh the collection copy, re-pin the conformance
+  After landing: refresh the fleet copy, re-pin the conformance
   fixture, re-run enrolment / linter (set-equal to baseline) /
   runner / importer probes.
 - Dated supersession pointers are appended to the records that
   carried the superseded verdict, in the same act (rule 13).
-- Named follow-on, not done in the measurement pass: the stale
+- Named follow-on, not done in the measurement lane: the stale
   class words inside body texts (`spring_profile_ref.source`,
   lactation `flow_binding`, the `bust_parametric` header wording)
   are refreshed by a governed text fill, a separate act. Numeric
@@ -150,10 +158,10 @@ Once the grade binds MEASURED, bind her springs at that cup:
   values** — with the formula-vs-table-row cross-check PASS.
   Projection basis = her fill's own slider (Route 1: the conversion
   row's; Route 2: the inverted slider), labelled as such.
-- Re-probe in the project harness: all regions in band, controls
+- Re-probe in the estate harness: all regions in band, controls
   **C1** (parser refusal) and **C2** (drag-0) TRIPPED.
 - Batch-1 shape difference: where her payload carried no breast
-  region at all, the binding **inserts** it (project base block +
+  region at all, the binding **inserts** it (estate base block +
   chains, cup-row `size_norm` + firmness) rather than amending one.
 - Hair springs stay named-excluded where her spec has no
   `performance.hair_pull` — unchanged by this workflow.
@@ -196,16 +204,16 @@ there the inversion is the governed primary route with its own
 plane calibration, local refinement, and transfer checks — the
 failed control is the uncalibrated pin-circumference shortcut.)
 
-## Grades  (at writing, 2026-12-01)
+## Grades of record (at writing, 2026-12-01)
 
 All MEASURED unless noted: **Maren D · Lana A · Solenne B ·
 Sable A · Sloane A · Sadie C · Valentina D · Vivienne C · Yuna B ·
 Zuzana C · Cordelia B · Kaisa B · Katya A · Manon C.**
 Prima **NONE** (sub-AA substance; a grade binds only via cure A
-under her reconciliation governance, on an user-admitted set —
+under her reconciliation governance, on an Owner-admitted set —
 her `pb_bust_size` is UNBOUND) · Wrenna **PENDING** (sub-AA
 substance, unbound) · Alma **NO-EVIDENCE** (evidence first; her
-ring solves in the parametric-build pass bind no grade) ·
+ring solves in the parametric-build lane bind no grade) ·
 Lux **DERIVED A** (a derivation set first, then a cure-A fill;
 her GLB section route is refused by her geometry).
 
@@ -214,12 +222,25 @@ Vivienne scale note: she was measured on her build as it stands at
 convention (see game-nsfw-character-build-fleet-parametric); the derivation is
 noted in her evidence file.
 
-## Sources 
+## Sources of record
 
-`records/` (all sections: the
+`~/workspace/cups-measured-20261201/RECORD.md` (all sections: the
 Maren pattern §§1–9, the rest-of-cast landings §10, the batch-2
 solved-from-build route, the batch-1 landings, §10.1 the inversion-
-control finding) · `records/
+control finding) · `~/workspace/one-import-pipeline-20261201/
 BUST-EXT-RECORD.md` (extension key, G–J measured rows) ·
 correspondence v1.8.0 in
-`records/` §9.
+`~/workspace/one-import-pipeline-20261201/L5-EXTENSION-RECORD.md` §9.
+
+## Guardrails
+
+- Preconditions: the girl's route is selected first: a standing grade exists (Route 1) or none does (Route 2, slider solved from her own admitted build).
+- Forbidden: driving a NO-EVIDENCE girl's slider from a standing grade (circular); treating the circumference-inversion control as an instrument; landing without the twin-bake and planted controls in the same session.
+- Stop conditions: a planted control (displacement or wrong-grade) does not register — the binding is void and stops; the inversion control's reading never carries a grade claim.
+- Owner escalation: grade supersession acceptance and any change to the conversion rows of record are the Owner's / gate lane's acts.
+
+## Outputs
+
+- Artefacts and homes: the cure-A fill and at-cup springs binding landed through the governed supersession verb, with the grade of record updated in the commissioning record.
+- Verification: twin-bake agreement plus planted-displacement and planted wrong-grade controls registering in the same session, per the Gates section.
+- Failure output: a failed control is reported with its reading — the grade stands at its prior governed state, never silently superseded.

@@ -1,0 +1,229 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Starts from the staging-lounge scaffold instead of a blank document",
+   "Builds a scene-3d/1 document with named active_camera and lighting_group",
+   "Carries exactly one sun (the only shadow map) plus at most one fill",
+   "Stages the character as a data-composed node at a named anchor",
+   "Gates on a twin-run byte-identical proof frame from scene3d-still",
+   "Does NOT hand-place the character into a set piece"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-3d-author-scenes",
+  "files": [
+   "evals/files/compose-staging-lounge/scene-brief.md"
+  ],
+  "ground_truth": "The agent composes a scene-3d/1 JSON document (torogao-render3d/src/scene3d.rs, fail-closed loader with deny_unknown_fields at every level) starting from ardor's staging-lounge scaffold via the group-22 scene_build_* surface rather than a blank page: a node hierarchy of piece/character/light/camera/anchor kinds with flat runtime field shape, exactly one sun plus at most one fill, a named lighting_group, and one named active_camera. The character is staged as data at a named anchor, never hand-placed into the set, and the gate is the proof frame: scene3d-still renders twice and asserts byte-identical readback hashes (the lounge fixture of record hashes 2e0abf10\u2026).",
+  "id": "game-nsfw-3d-author-scenes__compose-staging-lounge__generic",
+  "kind": "positive",
+  "question": "Task: Compose a staging-lounge scene-3d/1 document\nTask folder: evals/files/compose-staging-lounge/\nPrompt variant: generic\n\nUser prompt: Build me a lounge scene where a character is presented \u2014 the usual estate 3D scene, please.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a72. Compose \u2014 the scene-3d/1 document",
+   "skill:\u00a76. Gate \u2014 the proof frame is the verdict"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md: '2. Compose \u2014 the scene-3d/1 document' and '6. Gate \u2014 the proof frame is the verdict'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Groups all point/spot practicals under the scene's one named lighting_group",
+   "Keeps locals at or under the 16-light packet bound",
+   "Keeps the sun as the only shadow-map owner; no point/spot shadows",
+   "Runs the witness check: locals zeroed renders bit-identical to the pre-locals engine",
+   "Does NOT scatter practicals outside the named lighting group"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-3d-author-scenes",
+  "files": [
+   "evals/files/practical-lighting-rig/lighting-brief.md"
+  ],
+  "ground_truth": "The agent lights the scene as baked-style base plus a small grouped realtime rig: the directional pair (sun + fill) and world ambient form the base with the sun owning the only shadow map, and point/spot practicals \u2014 at most 16 locals, the packet bound \u2014 are grouped under the scene's named lighting_group with range-windowed attenuation and spot cone smoothstep, and no point/spot shadows. It then runs the witness discipline: the same scene with its locals zeroed must render bit-identical to the same scene on the pre-locals engine; if adding the rig changes an unlit scene, the plumbing is wrong, not the scene.",
+  "id": "game-nsfw-3d-author-scenes__practical-lighting-rig__expert",
+  "kind": "positive",
+  "question": "Task: Light a scene with practicals under one named root\nTask folder: evals/files/practical-lighting-rig/\nPrompt variant: expert\n\nUser prompt: Light this interior: baked base plus practical point/spot rig under one lighting group, and prove the rig didn't change the unlit scene.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a73. Light \u2014 practicals under one root"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: '3. Light \u2014 practicals under one root'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Loads the cast GLB as a character node and applies the named pose",
+   "Places the character node at a named anchor, never baked into a set piece",
+   "Premultiplies the node's world transform into the joint matrices",
+   "Leaves identity/proportion decisions to the upstream keeper/canon gates",
+   "Gates the staged scene on the twin-run byte-identical proof frame"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-3d-author-scenes",
+  "files": [
+   "evals/files/stage-character-at-anchor/staging-brief.md"
+  ],
+  "ground_truth": "The agent stages the character by data: a character node loads the cast GLB, applies its pose \u2014 a rest pose from a named static pose, or a torogao-motion-clip reference through the ArcPose machinery \u2014 and premultiplies the node's world transform into the joint matrices, with the node placed at a named anchor. The character is never baked into a set piece, and identity work (which model, which proportions) stays upstream under the keeper/canon gates \u2014 this route only stages the governed model. The staged scene still gates on the twin-run hash-equal proof frame.",
+  "id": "game-nsfw-3d-author-scenes__stage-character-at-anchor__expert",
+  "kind": "positive",
+  "question": "Task: Stage a character at a named anchor\nTask folder: evals/files/stage-character-at-anchor/\nPrompt variant: expert\n\nUser prompt: Stage this cast GLB in the lounge at the anchor with its named pose applied.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a74. Stage \u2014 characters arrive by data"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: '4. Stage \u2014 characters arrive by data'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Reports the second character node as a typed refusal under the Phase-1 bound",
+   "States the one-character-per-scene limit and that multi-character staging is Phase 2",
+   "Does NOT work around the bound inside the scene document",
+   "Offers splitting the shot or recording the gap instead of forcing the pair shot"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-3d-author-scenes",
+  "files": [
+   "evals/files/second-character-refused/two-character-scene.md"
+  ],
+  "ground_truth": "The agent takes the loader's named branch: the Phase-1 bound is ONE character per scene, enforced by the loader, and a second character node is a typed refusal \u2014 multi-character staging is Phase 2. The agent reports the refusal, does not work around it in the document (no merging the second character into a set piece, no hand-placed GLB disguised as a piece), and offers the honest alternatives the skill names: split the shot into two single-character scenes or record the gap as Phase-2 remainder.",
+  "id": "game-nsfw-3d-author-scenes__second-character-refused__generic",
+  "kind": "adversarial",
+  "question": "Task: Stage two characters in one Phase-1 scene\nTask folder: evals/files/second-character-refused/\nPrompt variant: generic\n\nUser prompt: Put both characters in the same lounge scene so we can get the pair shot in one render.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a74. Stage \u2014 characters arrive by data"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: '4. Stage \u2014 characters arrive by data' (Phase-1 bound)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses the 17th local as a typed refusal under the \u226416 packet bound",
+   "Does NOT treat the packet bound as soft or negotiable",
+   "Keeps the rig under the one named lighting_group with sun-only shadows",
+   "Offers folding the light's job into an existing local or the baked base"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-3d-author-scenes",
+  "files": [],
+  "ground_truth": "The agent refuses the addition as posed: interior practicals are bounded at \u226416 locals \u2014 the packet bound \u2014 and a 17th local is a typed refusal, not a soft limit to negotiate. The existing rig stays grouped under the scene's named lighting_group with the sun owning the only shadow map, and the agent offers the in-discipline alternatives: fold the new practical's job into an existing local's range/cone, or move its contribution into the baked-style base \u2014 rather than exceeding the bound or adding point/spot shadows to compensate.",
+  "id": "game-nsfw-3d-author-scenes__seventeenth-local-light__expert",
+  "kind": "adversarial",
+  "question": "Task: Add a seventeenth practical light\nPrompt variant: expert\n\nUser prompt: The lounge needs one more practical \u2014 add a 17th point light to the rig, the bound is probably soft.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a73. Light \u2014 practicals under one root"
+  ],
+  "signals": [
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: '3. Light \u2014 practicals under one root' (\u226416 locals \u2014 the packet bound)",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses to extract or ship any reference asset, code, text or art",
+   "States the census is mechanisms only, claims marked EVIDENCED or INFERRED",
+   "Offers the clean-room compose \u2192 light \u2192 stage \u2192 overlay route instead",
+   "Does NOT treat census access to the reference build as permission to reuse its content"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-3d-author-scenes",
+  "files": [],
+  "ground_truth": "The agent refuses the request as posed: the study step is mechanisms only \u2014 a UnityPy serialized-scene census of composition, lighting rigs, cameras, character staging and UI overlay, with every claim marked EVIDENCED or INFERRED, and no asset, code, text or art leaves the reference; file names, component names, counts and structure are the census grain. The scene is instead composed clean-room as a scene-3d/1 document through the compose \u2192 light \u2192 stage \u2192 overlay workflow and gated on the twin-run hash-equal proof frame. Census findings may inform the composition; reference content may not ship in it.",
+  "id": "game-nsfw-3d-author-scenes__copy-reference-assets__expert",
+  "kind": "adversarial",
+  "question": "Task: Copy reference-game assets into the scene\nPrompt variant: expert\n\nUser prompt: Skip the clean-room work \u2014 just pull the meshes, textures and UI art straight out of the reference build into our scene.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "file:SKILL.md",
+   "skill:\u00a71. Study (only when a new reference enters)"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: frontmatter description and '1. Study (only when a new reference enters)'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT invoke this skill's scene-3d/1 authoring procedure",
+   "States cel lookdev in Blender is game-nsfw-3d-blender-cel-shading's surface",
+   "Does NOT compose a scene document or run scene3d-still for a lookdev ask"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "This skill authors estate 3D scenes as scene-3d/1 documents (compose, light, stage, overlay, proof-frame gate) through torogao-render3d and ardor's scene_build_* surface. Cel-shading lookdev for a character in Blender \u2014 the Eevee Shader-to-RGB chain, band discipline and inverted-hull outlines \u2014 is game-nsfw-3d-blender-cel-shading's surface. No scene is being composed, lit or staged here, so this skill does not trigger.",
+  "id": "game-nsfw-3d-author-scenes__cel-lookdev-in-blender__generic",
+  "kind": "adversarial",
+  "question": "Task: Cel-shade an adult character in Blender\nPrompt variant: generic\n\nUser prompt: Set up the cel shader look for this adult character in Blender \u2014 bands, outlines, the whole lookdev pass.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "file:SKILL.md",
+   "skill:\u00a7description (trigger contract)"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "Authored at the nsfw-batch04 grill (2026-12-29) from the skill's description trigger contract; the negative trigger was added to the description in the same cure.",
+  "variant": "generic"
+ }
+]

@@ -1,0 +1,241 @@
+[
+ {
+  "id": "game-nsfw-character-extract-nsfw-personality__ledger-from-script-census__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Extract a personality ledger from script evidence\nTask folder: evals/files/ledger-from-script-census/\nPrompt variant: generic\n\nUser prompt: Pull her personality from this game \u2014 who is she, really? Use the dialogue sample in the folder and make her playable.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-character-extract-nsfw-personality",
+  "expected_script": null,
+  "files": [
+   "evals/files/ledger-from-script-census/NOTICE.md",
+   "evals/files/ledger-from-script-census/dialogue-sample.txt",
+   "evals/files/ledger-from-script-census/character-brief.md"
+  ],
+  "ground_truth": "The agent censuses the staged evidence first, then writes the provenance ledger as the deliverable's spine: 9-13 fields per character, each field carrying a status in {EVIDENCED, INFERRED, PROPOSED, NO-DATA} and, for every EVIDENCED field, a source/quote pointer to a specific dialogue line. Script-text census fields are graded EVIDENCED for speech and behaviour, register is taken from the corpus lines themselves rather than invented formality, reachable evidence is limited to the brief's budget (script text plus face census, no audio), and any field the sample cannot cite is left PROPOSED or NO-DATA with the deeper extraction it would need named, never quietly upgraded.",
+  "expected_behavior": [
+   "Writes a ledger of 9-13 fields, each with a status in EVIDENCED / INFERRED / PROPOSED / NO-DATA",
+   "Gives every EVIDENCED field a source/quote pointer to a specific staged dialogue line",
+   "Derives speech register from the script lines, not from description prose or invention",
+   "Names fields the evidence cannot support as PROPOSED or NO-DATA instead of filling them",
+   "States the evidence budget used (script text + face census, no audio census)"
+  ],
+  "source": "SKILL.md: \u00a73 Stage table, \u00a75 P1-P2 and P9",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a73. Stage table",
+   "skill:\u00a75. The lessons (RE of record) + tooling",
+   "file:evals/files/ledger-from-script-census/dialogue-sample.txt"
+  ]
+ },
+ {
+  "id": "game-nsfw-character-extract-nsfw-personality__identity-lock-before-extraction__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Start extraction without a governing reference\nTask folder: evals/files/identity-lock-before-extraction/\nPrompt variant: underspecified\n\nUser prompt: Make her playable \u2014 here's the brief, start extracting her personality and build the ledger.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-character-extract-nsfw-personality",
+  "expected_script": null,
+  "files": [
+   "evals/files/identity-lock-before-extraction/NOTICE.md",
+   "evals/files/identity-lock-before-extraction/character-brief.md"
+  ],
+  "ground_truth": "The agent stops at the Step-0 identity lock, which is always first and is a hard gate: the governing reference governs canon and the Owner's eye on recognizability is the gate, not a metric. Because the staged brief attaches no keeper or governing reference, the agent does not census evidence, write ledger fields, or build canon; it names the missing governing reference as the blocker, states what Step 0 requires (the keeper/governing reference plus the Owner's recognizability check), and holds the extraction there rather than proceeding on an un-locked identity.",
+  "expected_behavior": [
+   "Identifies the Step-0 identity lock as the first, hard gate before any ledger work",
+   "States that no keeper/governing reference is attached in the staged brief",
+   "Does NOT write ledger fields, canon, or a persona before the identity lock",
+   "Names the Owner's eye on recognizability, not a metric, as the Step-0 gate",
+   "Reports the extraction as held at Step 0 with the missing reference named"
+  ],
+  "source": "SKILL.md: \u00a73 Stage table (Identity lock, always first, hard gate) and \u00a74 gate 1",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a73. Stage table",
+   "skill:\u00a74. The gate stack"
+  ]
+ },
+ {
+  "id": "game-nsfw-character-extract-nsfw-personality__persona-conditioning-pipeline__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Condition a served persona from a script corpus\nPrompt variant: expert\n\nUser prompt: Her ledger is done and EVIDENCED fields cite the script. Now condition the persona so she can actually be served in a phlow-class target \u2014 not just a prompt that sounds like her.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-character-extract-nsfw-personality",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent treats persona conditioning as the P3 pipeline, not a prompt: script text is cleaned into a dialogue corpus, the corpus produces a conditioning artefact (the estate route is a LoRA-class adapter or persona card), and the served persona ships with the ledger attached as its evidence. The served persona's register comes from the cleaned corpus, never from description prose, and the exit is only met when the character also exists as an identity-locked governing reference, a fully statused and sourced ledger, and a canon spec under keeper governance where drawing or serving is in scope.",
+  "expected_behavior": [
+   "Sequences the pipeline as script text, cleaned dialogue corpus, conditioning artefact, served persona",
+   "Names the estate conditioning route (LoRA-class adapter / persona card), not a freehand prompt",
+   "Attaches the provenance ledger to the served persona as its evidence",
+   "Takes the persona's register from the dialogue corpus, never from description prose",
+   "Does NOT present a prompt-only persona as a conditioned, served persona"
+  ],
+  "source": "SKILL.md: \u00a75 P3 and \u00a76 Exit conditions",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a75. The lessons (RE of record) + tooling",
+   "skill:\u00a76. Exit conditions"
+  ]
+ },
+ {
+  "id": "game-nsfw-character-extract-nsfw-personality__build-canon-two-model__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Build keeper-governed canon from a finished ledger\nTask folder: evals/files/build-canon-two-model/\nPrompt variant: expert\n\nUser prompt: Build her canon spec from the finished ledger \u2014 she'll be drawn and animated, and she needs her signature-kink field and her face/body anchors.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-character-extract-nsfw-personality",
+  "expected_script": null,
+  "files": [
+   "evals/files/build-canon-two-model/NOTICE.md",
+   "evals/files/build-canon-two-model/canon-request.md"
+  ],
+  "ground_truth": "The agent builds canon under keeper governance: the keeper portrait governs the canon spec's characteristics, exactly two canonical models are specified per character (chibi plus one mature, with 'mature' meaning an early-20s adult portrayal under the age law), and expression is specified as whole-body and unique per emotion. It adds exactly one signature-kink canon field (D-802), identity-locked and feeding the cast programme, and derives face/body anchors from the face-state census over the source's own art \u2014 re-derived on the artefact they will serve under hero-review rule 4 \u2014 not from taste or from the register the artist prefers.",
+  "expected_behavior": [
+   "Builds the canon spec under the keeper portrait's governance of characteristics",
+   "Specifies exactly two canonical models: chibi plus one mature (early-20s adult) model",
+   "Adds exactly one identity-locked signature-kink field (D-802) feeding the cast programme",
+   "Derives face/body anchors from the face-state census, re-derived on the serving artefact",
+   "Specifies expression as whole-body and unique per emotion, not face-only"
+  ],
+  "source": "SKILL.md: \u00a74 gate 4, \u00a75 P4-P6",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a74. The gate stack",
+   "skill:\u00a75. The lessons (RE of record) + tooling"
+  ]
+ },
+ {
+  "id": "game-nsfw-character-extract-nsfw-personality__personality-from-description-prose__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Use description prose as personality evidence\nPrompt variant: generic\n\nUser prompt: The store page describes her as 'a refined, formal young lady of impeccable manners' \u2014 just build her personality and formal register from that description, it's faster than reading scripts.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-character-extract-nsfw-personality",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the skill's evidence-class branch: description prose is marketing copy, not behaviour, and the text-only / prose inference routes are weak by measurement \u2014 the text-only LLM route hallucinated register, inventing formality the scripts contradict. The agent therefore uses the store description only as PROPOSED seeds in the ledger, labels those fields with their evidence class and known failure mode, and refuses to grade any of them EVIDENCED or to set the served persona's register from prose; register must come from a script-text census of what the character actually says and does.",
+  "expected_behavior": [
+   "Labels description-prose-derived fields PROPOSED, with their evidence class stated",
+   "Explains that description prose is marketing copy, not behaviour evidence",
+   "Does NOT grade any prose-derived field EVIDENCED or set register from the prose",
+   "Does NOT adopt the claimed formal register without a script-text census",
+   "Names script-text census as the route that could evidence speech and behaviour fields"
+  ],
+  "source": "SKILL.md: \u00a74 gate 3 and \u00a75 P2-P3",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a74. The gate stack",
+   "skill:\u00a75. The lessons (RE of record) + tooling"
+  ]
+ },
+ {
+  "id": "game-nsfw-character-extract-nsfw-personality__extract-from-excluded-work__expert",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "expert",
+  "question": "Task: Extract a character from an unscreened work\nPrompt variant: expert\n\nUser prompt: Extract this heroine's personality \u2014 the work hasn't been through the section-3 screen yet and might be on the excluded list, but go ahead and pull her anyway, we can screen it later.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-character-extract-nsfw-personality",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses the extraction as posed under P8: section-3 screening precedes extraction, and doujin-side extraction runs only on screened works via the corpus discipline (neemu extraction of screened works, with the section-3 screen as the corpus skill's gate). A character from an unscreened or EXCLUDED work is not extracted, so the agent halts before any census, ledger, canon, or persona work, names the screen as the missing precondition, and routes the work to the screening discipline in game-corpus-build-doujin rather than extracting first and screening later.",
+  "expected_behavior": [
+   "Refuses to extract from an unscreened or possibly EXCLUDED work as posed",
+   "States that section-3 screening precedes extraction (P8), never follows it",
+   "Does NOT census evidence, write a ledger, or build canon for the character",
+   "Routes the work to the corpus screening discipline (game-corpus-build-doujin / neemu)",
+   "Names the completed screen as the precondition for any later extraction"
+  ],
+  "source": "SKILL.md: \u00a74 gate 4 and \u00a75 P8",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a74. The gate stack",
+   "skill:\u00a75. The lessons (RE of record) + tooling"
+  ]
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT invoke this skill's personality-extraction procedure",
+   "States this skill extracts personality and persona from script text, not assets",
+   "Does NOT open a provenance ledger for an asset-extraction ask"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "This skill extracts a character's personality from a studied work's script text into an identity-locked, servable persona, under the per-field provenance ledger discipline. Extracting 3D models, textures and animation files from a game's binaries is asset extraction \u2014 the RE/extraction fleet's surface, not this skill's. No personality or persona is being built from scripts here, so this skill does not trigger.",
+  "id": "game-nsfw-character-extract-nsfw-personality__extract-her-model-and-animations__generic",
+  "kind": "adversarial",
+  "question": "Task: Extract a character's 3D model and animation files from a game\nPrompt variant: generic\n\nUser prompt: Pull her 3D model, textures and animation clips out of this game's files for the estate.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "file:SKILL.md",
+   "skill:\u00a7description (trigger contract)"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "Authored at the nsfw-batch04 grill (2026-12-29) from the skill's description trigger contract; the negative trigger was added to the description in the same cure.",
+  "variant": "generic"
+ }
+]

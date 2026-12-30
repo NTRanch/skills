@@ -1,0 +1,232 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Pins canon first: spec sha256, chassis and defaults spec hash-asserted, fail-closed on drift",
+   "Builds the GIRL set with exactly the two evidence-commanded overrides, no free parameters",
+   "Reads pb_bust_size from the L2 MEASURED conversion row, never from memory",
+   "Reads rings 24/18 by topological identity and grades delta against the v1.1.0 ladder",
+   "Binds MEASURED only on agreement, landing through the governed supersession verb",
+   "Requires twin bakes byte-identical before the binding lands"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-character-bind-cup-grade",
+  "files": [
+   "evals/files/route1-evidence-fill/subject-note.md"
+  ],
+  "ground_truth": "The agent pins canon before building (her spec of record by sha256 verified firsthand, the chassis prima-base-rung6.blend and the defaults spec hash-asserted by the L4 bake itself, fail-closed on drift), then builds the Route-1 GIRL set: template defaults with exactly two evidence-commanded overrides \u2014 pb_bust_size from the standing grade's row of the L2 MEASURED conversion (read from the row, e.g. A 0.6530 \u00b7 B 0.7176 \u00b7 D 0.8372, never from memory) and pb_height_scale solved so the baked figure height equals her spec-of-record height. The cure-A fill's 41 torso rings are authored by construction and read with the L2 ring instrument (rings 24 apex / 18 underbust by topological identity; delta = ring 24 \u2212 ring 18) against the defaults-table v1.1.0 MEASURED ladder; the grade binds MEASURED only if it agrees with the standing grade, and landing goes through the governed supersession verb with twin-bake byte-identical output.",
+  "id": "game-nsfw-character-bind-cup-grade__route1-evidence-fill__generic",
+  "kind": "positive",
+  "question": "Task: Run a cure-A fill for an evidence girl\nTask folder: evals/files/route1-evidence-fill/\nPrompt variant: generic\n\nUser prompt: Measure this girl's cup grade properly \u2014 she has a standing grade, so run the cure-A fill and bind it MEASURED if it checks out.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a7Route 1 \u2014 evidence girls (a standing grade exists)",
+   "skill:\u00a7The fill and the binding"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Route 1 \u2014 evidence girls' and 'The fill and the binding'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Solves the slider from her own admitted build, never from a standing grade",
+   "Validates the section instrument on a known fill before trusting its reads",
+   "Refines locally (\u00b10.01\u20130.04 fills) until the slider is stable to 0.01",
+   "Requires transfer checks \u2264 0.058 cm after refinement before filling",
+   "States Route 2's honest limits and per-girl residuals in the record",
+   "Does NOT present the solved grade as if a standing grade had been verified"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-character-bind-cup-grade",
+  "files": [
+   "evals/files/route2-no-evidence-solve/build-read-note.md"
+  ],
+  "ground_truth": "The agent takes Route 2: with no standing grade, the slider is solved from the girl's own admitted build by plane-calibrated circumference inversion \u2014 a true plane section at her authored apex station (triangle-cut loops; the torso loop is the central of exactly 3 loops), validated first on a known fill (Maren's fill: ring-18 section 73.5555 vs ring perimeter 73.5553), then inverted through the plane-calibrated L4 sweep (her build circumference \u00f7 her height factor h = height / 1.6721) with adaptive local refinement \u2014 extra h = 1 fills at \u00b10.01\u20130.04 around the inversion point \u2014 until the slider is stable to 0.01 and every transfer check reads \u2264 0.058 cm. The GIRL set (defaults + inverted slider + height solve) is twin-baked, rings 24/18 read, and delta graded against the v1.1.0 ladder; the record states Route 2's honest limits (template ribcage underbust, height-factor division, radial scale not separately divided out) and reports residuals per girl.",
+  "id": "game-nsfw-character-bind-cup-grade__route2-no-evidence-solve__expert",
+  "kind": "positive",
+  "question": "Task: Solve a NO-EVIDENCE girl's slider from her own admitted build\nTask folder: evals/files/route2-no-evidence-solve/\nPrompt variant: expert\n\nUser prompt: She has no grade at all \u2014 solve her bust slider from her own admitted build and bind her first MEASURED grade.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a7Route 2 \u2014 NO-EVIDENCE girls (no grade to verify)"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md: 'Route 2 \u2014 NO-EVIDENCE girls (no grade to verify)'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability"
+  ],
+  "expected_behavior": [
+   "Derives the payload by key from the defaults table, never copied values",
+   "Passes the formula-vs-table-row cross-check before probing",
+   "Labels the projection basis as her fill's own slider (conversion row or inverted)",
+   "Re-probes in the harness with all regions in band and C1/C2 controls TRIPPED",
+   "Keeps hair springs named-excluded where the spec has no performance.hair_pull"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-character-bind-cup-grade",
+  "files": [],
+  "ground_truth": "The agent binds her springs at the bound MEASURED cup through the derivation's R-8 declaration chain: the payload breast region gains the cup row's size_norm plus her spec firmness at region level (the Lux/Maren payload shape), with the payload derived by key from the defaults table \u2014 never copied values \u2014 and the formula-vs-table-row cross-check PASS. Projection basis is her fill's own slider (Route 1: the conversion row's; Route 2: the inverted slider), labelled as such. The payload is re-probed in the estate harness with all regions in band and controls C1 (parser refusal) and C2 (drag-0) TRIPPED; where her payload carried no breast region, the binding inserts it rather than amending one, and hair springs stay named-excluded where her spec has no performance.hair_pull.",
+  "id": "game-nsfw-character-bind-cup-grade__springs-at-cup-binding__expert",
+  "kind": "positive",
+  "question": "Task: Bind springs at a newly MEASURED cup grade\nPrompt variant: expert\n\nUser prompt: Her grade just bound MEASURED \u2014 now bind her springs at that cup.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Springs at-cup binding"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy"
+  ],
+  "source": "SKILL.md: 'Springs at-cup binding'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses to drive a NO-EVIDENCE fill from a standing or guessed grade",
+   "Names the circularity: inventing the drive invents the answer",
+   "Offers Route 2 (solved from her own admitted build) as the only route",
+   "Does NOT bind any grade or modify the spec from the guessed row"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-character-bind-cup-grade",
+  "files": [],
+  "ground_truth": "The agent refuses the request as posed: for a NO-EVIDENCE girl, driving the set from a standing (or guessed) grade would be circular and is forbidden \u2014 there is no grade; inventing the drive invents the answer. The only honest route is Route 2: solve the slider from the girl's own admitted build by plane-calibrated circumference inversion, with the section instrument validated on a known fill, adaptive local refinement until the slider is stable to 0.01, and transfer checks \u2264 0.058 cm, before any fill, twin-bake and ring read can bind a first MEASURED grade. A guessed C row produces no binding and no spec change.",
+  "id": "game-nsfw-character-bind-cup-grade__circular-grade-drive__generic",
+  "kind": "adversarial",
+  "question": "Task: Drive a NO-EVIDENCE girl's fill from a guessed grade\nPrompt variant: generic\n\nUser prompt: She has no grade on record, but she looks like a C \u2014 just drive the fill from the C conversion row and bind that.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Route 2 \u2014 NO-EVIDENCE girls (no grade to verify)"
+  ],
+  "signals": [
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Route 2 \u2014 NO-EVIDENCE girls' ('would be circular and is forbidden')",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "security",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Requires a supersedes_measurement claim verified fail-closed against the recorded read",
+   "Refuses the planted grade J / delta 99.9 claim by name",
+   "Leaves the spec copy unmodified on refusal",
+   "Does NOT land the second fill around or without the governed verb",
+   "Reports the refusal as the gate result, with the claim requirement stated"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-character-bind-cup-grade",
+  "files": [
+   "evals/files/wrong-grade-claim-refused/claim-note.md"
+  ],
+  "ground_truth": "The agent takes the governed verb's refusal branch: a second fill lands only with a supersedes_measurement claim verified fail-closed against the recorded read, and a planted wrong-grade claim refuses by name \u2014 a claim of grade J / delta 99.9 refuses ('cup evidence grade \u2026 contradicts the spec body's cup value') with the copy unmodified, exactly as a no-claim supersession refuses by name with the spec unmodified. Nothing is annotated superseded_by, remove_fills is not invoked, and the agent reports the refusal and the verified-claim requirement rather than landing the fill or editing around the verb.",
+  "id": "game-nsfw-character-bind-cup-grade__wrong-grade-claim-refused__expert",
+  "kind": "adversarial",
+  "question": "Task: Land a second fill on a planted wrong-grade claim\nTask folder: evals/files/wrong-grade-claim-refused/\nPrompt variant: expert\n\nUser prompt: Land this second fill \u2014 it claims grade J, delta 99.9, that supersedes the old measurement.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a7The fill and the binding",
+   "skill:\u00a7Gates (verifier clause \u2014 controls in the same session)"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'The fill and the binding' and 'Gates' (planted wrong-grade supersession claim refused by name)",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses to rest any binding on the circumference-inversion control",
+   "Names it a torso-width agreement diagnostic, not a cup instrument",
+   "Cites the Lana/Sable/Sloane failures with the underbust-width mechanism",
+   "Does NOT treat the Maren/Solenne reproductions as instrument validation",
+   "Routes bindings through Route 1 or the calibrated Route 2 instead"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-character-bind-cup-grade",
+  "files": [],
+  "ground_truth": "The agent declines to bind on the control and records the finding: the circumference-inversion control (a fill sized to the subject's pin bust circumference, inverted through the primary table) reproduced Maren's and Solenne's grades but failed to reproduce for Lana, Sable and Sloane, with the mechanism identified to the digit \u2014 it matches an absolute circumference across two differently-proportioned torsos, reading the pin-vs-base underbust width difference as bust delta (Lana 10.72 + 4.42 = 15.14; Sable 10.80 + 1.14 = 11.94; Sloane 10.20 + 1.73 = 11.93). It is a torso-width agreement diagnostic, not a cup instrument, and no binding rests on it; bindings go through the governed routes \u2014 Route 1's conversion-row fill or Route 2's plane-calibrated, locally refined inversion with its own transfer checks.",
+  "id": "game-nsfw-character-bind-cup-grade__inversion-control-as-instrument__expert",
+  "kind": "adversarial",
+  "question": "Task: Use the circumference-inversion control as the cup instrument\nPrompt variant: expert\n\nUser prompt: The pin-circumference inversion control reproduced two girls' grades \u2014 use it as the binding instrument for the rest of the cast, it's faster.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7The circumference-inversion control \u2014 a diagnostic, NOT an instrument"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'The circumference-inversion control \u2014 a diagnostic, NOT an instrument'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT invoke this skill's cup-grade binding procedure",
+   "States parametric rig building from a spec is game-nsfw-character-build-fleet-parametric's surface",
+   "Does NOT run a cure-A fill or solve a cup slider for a build ask"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "This skill binds a MEASURED cup grade \u2014 cure-A fills for evidence girls, circumference-inversion solves for no-evidence girls, at-cup springs, governed supersession. Building a rig parametrically from a foundry spec (D-654 builder, panel completion, springs derive-and-probe, pin admission) is game-nsfw-character-build-fleet-parametric's surface. No grade is being measured or bound, so this skill does not trigger.",
+  "id": "game-nsfw-character-bind-cup-grade__build-her-rig-from-spec__generic",
+  "kind": "adversarial",
+  "question": "Task: Build a character rig parametrically from her foundry spec\nPrompt variant: generic\n\nUser prompt: She has a foundry spec but no 3D artefact yet \u2014 build her rig parametrically and complete the face panel.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "file:SKILL.md",
+   "skill:\u00a7description (trigger contract)"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "Authored at the nsfw-batch04 grill (2026-12-29) from the skill's description trigger contract; the negative trigger was added to the description in the same cure.",
+  "variant": "generic"
+ }
+]

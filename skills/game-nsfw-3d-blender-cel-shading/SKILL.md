@@ -12,14 +12,11 @@ description: >-
   canon proportions, or when porting a character from the SFW cel pipeline
   into an adult production. Trigger keywords: NSFW cel shading, adult
   anime character blender, mature proportions, toon shader torogao,
-  character canon cel, Shader to RGB adult character.
+  character canon cel, Shader to RGB adult character. Do not use for SFW characters — that is the SFW sibling's lane.
+compatibility: Requires primo /opt/Blender/bin/blender 5.3.0 (Eevee) for the oracle route and the torogao cel route of record (torogao-render3d cel mode via ardor's cel stack).
 metadata:
   category: scene-3d
   content_label: nsfw
-  evidence:
-    strength: self-reported
-    supporting-families: 1
-    maturity: provisional
 ---
 
 # Blender Cel Shading — Adult Characters (NSFW sibling)
@@ -269,3 +266,16 @@ Rules:
   on sight (§5).
 - **Shader-to-RGB in Cycles** — Eevee-only node; Cycles takes Toon
   BSDF and a fresh census.
+
+## Guardrails
+
+- Preconditions: the character is an unambiguously established adult (§0) and her keeper portrait of record is open before any shading.
+- Forbidden: any minor-coded or age-ambiguous character; Subsurface Weight above 0 on skin; non-CONSTANT ramp interpolation; proportion drift from the keeper; the moe eye/proportion grammar on an adult character.
+- Stop conditions: the value census finds a live gradient source (hundreds of low-share values) — kill the source and re-census; a canon-gate failure stops the render from shipping regardless of the census.
+- Owner escalation: the canon gate is the Owner's eye verdict; proportion-register changes are canon decisions recorded against the character, never per-render taste calls.
+
+## Outputs
+
+- Artefacts and homes: the cel lookdev renders in the production workspace of record, with the value-census result and the canon-gate outcome recorded beside them.
+- Verification: the §8 two gates: value census (≤40 distinct values, top 8 ≥95% of subject pixels, ≥2 band colours per material) and the canon comparison against the keeper portrait.
+- Failure output: a census failure names the gradient source; a canon failure is recorded as a canon defect, not a shading defect — neither ships.

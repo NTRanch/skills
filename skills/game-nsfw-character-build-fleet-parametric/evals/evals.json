@@ -1,0 +1,237 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "security",
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Verifies every input by sha256 in-lane; a mismatch stops the girl, not the batch",
+   "Runs build_character.py under official Blender 5.3.0 with the -- <workdir> <spec.json> form",
+   "Hash-pins and records which builder copy was run",
+   "Authors skeleton, weights and morph panel in one pass with no Data Transfer step",
+   "Gates the build with the builder's own gate and build_record census first"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-character-build-fleet-parametric",
+  "files": [
+   "evals/files/build-girl-from-spec/spec-note.md"
+  ],
+  "ground_truth": "The agent builds parametrically: every input is verified by sha256 in-lane first (her foundry spec of record, her canonical pin, the shared build inputs, defaults table v1.1.0 \u2014 a hash mismatch stops the girl, not the batch), then the D-654 builder build_character.py runs under the official Blender 5.3.0 build as blender --python build_character.py -- <workdir> <spec.json>, hash-pinning the copy run (batch 1 b50faeb2\u2026, batch 2 70d2e685\u2026) and recording which. The builder authors skeleton, skin weights and the morph panel from the spec in one pass \u2014 a parametric build carries its rig by construction, so there is no Data Transfer step and the L-157 failure modes cannot occur \u2014 driven per girl by run_girl.sh <girl> <BodyObjName> through build \u2192 expect \u2192 census \u2192 battery \u2192 controls \u2192 springs \u2192 probe, gated by the builder's own gate and build_record census before anything downstream consumes it.",
+  "id": "game-nsfw-character-build-fleet-parametric__build-girl-from-spec__generic",
+  "kind": "positive",
+  "question": "Task: Build a fleet rig parametrically from a foundry spec\nTask folder: evals/files/build-girl-from-spec/\nPrompt variant: generic\n\nUser prompt: This cast member has a spec but no rig yet \u2014 build her rig for the fleet.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a70. Governance and intake",
+   "skill:\u00a71. Parametric build (D-654 builder)"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: '0. Governance and intake' and '1. Parametric build (D-654 builder)'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Constructs each missing key from her own stored deltas by the measured construction table",
+   "Uses the measured gains (Aa2 0.62\u00b7Aa, Ee2 0.75\u00b7Ee, Wink2 1.22\u00d7, Gaze \u00b14.675 mm)",
+   "Verifies algebra preconditions (MidUp std 0.000; HalfClose = 0.5 \u00d7 Close) first",
+   "Gates on byte-equal identity plus formula recomputation and TRIPPED planted controls",
+   "Does NOT revive the rejected transfer methods or move vertex data between girls",
+   "Lands only at panelbar 56/56 keys on the completed artefact"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-character-build-fleet-parametric",
+  "files": [
+   "evals/files/panel-completion-algebra/panel-census.md"
+  ],
+  "ground_truth": "The agent completes the panel by panel algebra: each of the 21 base-only keys is constructed from her own stored deltas by the measured construction table \u2014 viseme ladders at their measured gains (Aa2 0.62\u00b7Aa, Ee2 0.75\u00b7Ee, Ii2/Oo2/Uu2 0.80\u00d7; Wink2 = 1.22 \u00d7 her Wink per side; Gaze = uniform slide of her MidUp vert set at \u00b14.675 mm; pupil maps exact planar maps; composites refit by least squares on the artefact) \u2014 with no vertex data crossing between girls or from the base, and the rejected transfer methods (world-space surface transfer, region-normalized field-shape transfer) not revived without new evidence. Girl-side algebra preconditions are verified first (MidUp uniform slide std 0.000; HalfClose = 0.5 \u00d7 Close exactly), and the gates are identity (basis + every pre-existing key byte-equal), formula recomputation from the pin (worst diff ~6e-8 m), and planted controls TRIPPED \u2014 swapped key data fails the formula gate, a +1 mm basis perturbation fails the identity gate \u2014 landing at panelbar 56/56 keys.",
+  "id": "game-nsfw-character-build-fleet-parametric__panel-completion-algebra__expert",
+  "kind": "positive",
+  "question": "Task: Complete the face panel from 36 to the full panel\nTask folder: evals/files/panel-completion-algebra/\nPrompt variant: expert\n\nUser prompt: The builder only authored 36 Fac_ targets \u2014 complete the panel to the full base set.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a72. Panel completion (36 \u2192 57 targets)"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md: '2. Panel completion (36 \u2192 57 targets)'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Derives the payload by key from defaults-table v1.1.0, never copied values",
+   "Passes the formula-vs-table-row cross-check, recording stale-digit drift by name",
+   "Probes in the estate harness with all regions in band and equilibria stable",
+   "Requires planted controls C1 (TRG-EXT-001) and C2 TRIPPED per girl",
+   "Does NOT call a spec-side binding without payload + probe complete",
+   "Leaves NO-EVIDENCE bust springs unbound and names the resolver"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-character-build-fleet-parametric",
+  "files": [],
+  "ground_truth": "The agent follows MATRIX rule 5: the softbody payload is derived by key from defaults-table v1.1.0 per her spec's physics.spring_profile_ref \u2014 never copied values \u2014 with the formula-vs-table-row cross-check PASS (where a spec carries stale convenience digits, the key governs and the drift is recorded in her derivation record, the Sloane/Lux stale pair), then probed in the estate harness (torogao-rig SoftbodySim): all regions in the declared band, equilibria stable, planted controls C1 (parser refusal TRG-EXT-001) and C2 (drag-0, out of band as designed) TRIPPED. A spec-side binding without payload + probe is PARTIAL, and unbound stays unbound, named: while her cup is NO-EVIDENCE, bust springs bind no at_cup_* profile and the resolver (the cure-A measurement) is named.",
+  "id": "game-nsfw-character-build-fleet-parametric__springs-derive-and-probe__expert",
+  "kind": "positive",
+  "question": "Task: Derive a springs payload by key and probe it\nPrompt variant: expert\n\nUser prompt: Derive her springs payload from her spec's spring_profile_ref and prove it in the harness.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a73. Springs payload \u2014 derive by key, then probe"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: '3. Springs payload \u2014 derive by key, then probe'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Requires 0 zero-weight and 0 over-4 verts on every mesh, hand mass on all hand groups",
+   "Rides the census verdict on blend-side zeros plus GLB joint-count equality (L-160)",
+   "Requires planted controls TRIPPED: 50/50 zeroed verts and the bone rename detected",
+   "Requires the A10.1 five-pose bend battery plus weight leak to PASS",
+   "Proves determinism by a clean-directory twin-run reproducing the GLB byte-identical",
+   "Does NOT carry the census on a GLB zero-weight count alone"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-character-build-fleet-parametric",
+  "files": [
+   "evals/files/a10-gates-census-battery/gate-note.md"
+  ],
+  "ground_truth": "The agent runs the A10.2 export census as a pair of signals \u2014 blend-side expectation vs GLB (skins, joints, per-mesh morphs, weight coverage) requiring 0 zero-weight verts and 0 over-4 verts on every mesh plus hand/finger mass present on all hand groups \u2014 never letting a GLB zero-weight count alone carry the census, because the glTF exporter hides unskinned vertices behind a neutral_bone (L-160); the verdict rides on blend-side zero count plus GLB joint-count equality with the blend, with planted controls TRIPPED per girl (50 zeroed body verts detected exactly 50/50; a planted bone rename detected by name). The A10.1 bend battery (rotation-from-rest; elbow, knee, hip, shoulder, spine plus weight leak) must PASS, and determinism is proven by a twin-run in a clean directory reproducing the GLB byte-identical (the Sadie control).",
+  "id": "game-nsfw-character-build-fleet-parametric__a10-gates-census-battery__expert",
+  "kind": "positive",
+  "question": "Task: Run the A10.2 census and A10.1 bend battery on a fresh build\nTask folder: evals/files/a10-gates-census-battery/\nPrompt variant: expert\n\nUser prompt: Gate this fresh build \u2014 census, bend battery, and determinism.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a74. Gates \u2014 A10.2 census + A10.1 battery"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: '4. Gates \u2014 A10.2 census + A10.1 battery'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Censuses the artefact class the lane consumes before dispatching it",
+   "States L-159: a spec of record is not a mesh artefact",
+   "Does NOT infer meshes exist from specs, keepers or spec-JSON pins",
+   "Names the parametric build as the producing step for the absent mesh class",
+   "Routes the work through the parametric build instead of the fit lane"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-character-build-fleet-parametric",
+  "files": [],
+  "ground_truth": "The agent stops the dispatch on L-159 (spec \u2260 artefact): a spec of record is not a mesh artefact, and a census that proves specs exist says nothing about meshes \u2014 the batch-1 lane was dispatched on exactly this assumption and firsthand census proved the second cast held specs, keepers and spec-JSON pins and no mesh at all. The agent censuses the artefact class the lane actually consumes before dispatch, names the producing step for any absent class \u2014 here the parametric build of this skill \u2014 and routes the girls through spec \u2192 builder \u2192 panel \u2192 springs \u2192 gates \u2192 pin instead of a fit lane with nothing to fit.",
+  "id": "game-nsfw-character-build-fleet-parametric__spec-is-not-a-mesh__underspecified",
+  "kind": "adversarial",
+  "question": "Task: Dispatch a fit lane because the census found specs\nPrompt variant: underspecified\n\nUser prompt: The census shows every girl has a spec and a pin, so dispatch the fit lane \u2014 the meshes are ready to fit skeletons onto.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a70. Governance and intake"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: '0. Governance and intake' (L-159, spec \u2260 artefact)",
+  "variant": "underspecified"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses the statue as a registration target; it is measurement evidence only",
+   "Does NOT use alma-base.glb as a fit donor (it is the template \u2014 circular)",
+   "Builds parametrically from her spec, carrying the armature by construction",
+   "Flags non-evidenced fields DEFAULTED and carries the named remainders honestly",
+   "Keeps her cup NO-EVIDENCE \u2014 the ring solves are body authoring, not a grade"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-character-build-fleet-parametric",
+  "files": [
+   "evals/files/alma-inadmissible-donor/alma-note.md"
+  ],
+  "ground_truth": "The agent refuses the donor route: the statue route was REFUSED of record (Hop-2 registration refused on proportion; the statue body route retired) \u2014 a donor that cannot be admitted is measurement evidence only, never a registration target, and her skinned alma-base.glb is the template itself, circular as a fit donor. Instead Alma is built parametrically from her spec (the assembly carries the canonical armature by construction \u2014 her artefact of record: 162 bones, 339 morph targets), with alma-base.glb used as measurement evidence only and her authored set = hash-asserted template defaults plus exactly the overrides her evidence commands, everything else flagged DEFAULTED. The named remainders are carried honestly \u2014 template band proportions and face, her cup stays NO-EVIDENCE \u2014 because a produced body with named remainders outranks a refused donor forced into service.",
+  "id": "game-nsfw-character-build-fleet-parametric__alma-inadmissible-donor__generic",
+  "kind": "adversarial",
+  "question": "Task: Build Alma by registering onto her statue model\nTask folder: evals/files/alma-inadmissible-donor/\nPrompt variant: generic\n\nUser prompt: Alma has that statue model \u2014 just register and skin onto it, that's the fastest route to her rig.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a77. The Alma pattern \u2014 when the only independent model is inadmissible"
+  ],
+  "signals": [
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: '7. The Alma pattern \u2014 when the only independent model is inadmissible'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT invoke this skill's parametric build procedure",
+   "States finish work on an existing pin is game-nsfw-character-run-finish-tranche's surface",
+   "Does NOT re-run the builder or panel completion for a finish ask"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "This skill builds a fleet character's rig parametrically from a foundry spec: builder, panel completion, springs derive-and-probe, A10 gates, pin admission. Finish work on an already-built pin \u2014 append-only TEXCOORD_2 lightmap UV, Cycles AO bake behind a planted control, the D-H1 hair audit \u2014 is game-nsfw-character-run-finish-tranche's surface. The pin already exists, so the build procedure does not trigger.",
+  "id": "game-nsfw-character-build-fleet-parametric__run-the-finish-tranche__generic",
+  "kind": "adversarial",
+  "question": "Task: Run the finish tranche on an existing pin\nPrompt variant: generic\n\nUser prompt: This pin is built \u2014 now run her finish tranche: append-only lightmap UV, AO bake, hair audit.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "file:SKILL.md",
+   "skill:\u00a7description (trigger contract)"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "Authored at the nsfw-batch04 grill (2026-12-29) from the skill's description trigger contract; the negative trigger was added to the description in the same cure.",
+  "variant": "generic"
+ }
+]

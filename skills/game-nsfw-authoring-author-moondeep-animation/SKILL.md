@@ -14,13 +14,22 @@ description: >-
   interaction scene, or admitting a clip to the library. Trigger
   keywords: MoonDeep animation, Kotama grammar, motion-clip freeze,
   ADMITTED_CLIPS, CANON_PIN, emphasis pulse, grammar-timed transition,
-  plate ceiling, contest staging.
+  plate ceiling, contest staging. Do not use for general NSFW scene production — that is game-nsfw-animation-produce-anime-scenes' surface.
+compatibility: Requires the MoonDeep/Kotama records of record on hatch (kotama-re-20261201 grammar, moondeep-kotama-battle-20261201 build record) and the playback library of record (ADMITTED_CLIPS).
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: ntranch
+  category: animation-motion
+  content_label: nsfw
 ---
 
 # MoonDeep Animation — Kotama grammar in, freeze-hash admission out
 
 MoonDeep's animation is authored in `torogao-motion-clip/2` from a
-**measured grammar ** — the Kotama census — not from
+**measured grammar of record** — the Kotama census — not from
 generic cadence intuition. MoonDeep's battle is the Descent contest
 (`contest.rs`: the decision layer is MoonDeep's own; presentation is
 what this skill owns), and admitted clips play through the frozen
@@ -53,7 +62,7 @@ clips by unique authored actions — copy the phase grammar *and*
 budget the dressing; either alone diverges.
 
 Context discipline: these are battle values. The compressed
-card-game staging pass (battle T1) runs its own project-derived
+card-game staging pass (battle T1) runs its own estate-derived
 parameter table (P-ANT 6f, Travel 4f, P-CON 2f, hitstop 3f +2f per
 chain tier, Reaction 6f / fixation 9f, P-REC 8f, P-SET 12f floor)
 with the fold-in retune at 24 fps (anticipation 24f / recovery 30f /
@@ -73,7 +82,7 @@ skeletons, 127 animations)
 - Nuance channels: slots (colour/blush/visibility — 112 animations)
   and attachments (59); **deform timelines: 0** — faces are swaps,
   not warps.
-- user direction : Kotama quality **minus the flashy
+- Owner direction of record: Kotama quality **minus the flashy
   particle effects** — vivid, nuanced character animation instead.
   The interaction system segregates its spectacle (film + ambient
   particles are a separate layer), so dropping it costs the grammar
@@ -97,7 +106,7 @@ The pre-grammar clips (11.8f spans) **fail all three bands**: the
 gate separates the restage from its baseline, and that failing
 control ships in the same run. (Instrument lesson, L-169: 10–90%
 crossing widths mis-measure — plateau blinks and in-ramp overshoot
-corrupt them; span measurement is the instrument .)
+corrupt them; span measurement is the instrument of record.)
 
 ## 3. The emphasis pulse
 
@@ -130,8 +139,8 @@ approach/settle-after/end, held flush bounded; flat-blush clips
   `canon_pin_matches_the_admitted_set` test). Admitted set as of
   record: **12 admitted on MoonDeep main (CANON_PIN
   `1074e6db…`)**; the 12 → 14 emulation admission (pin
-  `a0267874…`) exists on the interaction-T1 branch in the the workstation
-  mirror, unmerged, pending the user's eye on the emu pack
+  `a0267874…`) exists on the interaction-T1 branch in the primo
+  mirror, unmerged, pending the Owner's eye on the emu pack
   (G-I7).
 - **Non-admitted clips are refused by name** — in the battle stage,
   only `ADMITTED_CLIPS` are ever referenced and a planted
@@ -139,7 +148,7 @@ approach/settle-after/end, held flush bounded; flat-blush clips
   gates, one mutated byte in frozen clip bytes refuses admission
   (G-I1).
 - A freeze can itself refuse: the 128-byte op_log limit refused a
-  freeze in the Solenne follow-on pass — a refusal is a result to
+  freeze in the Solenne follow-on lane — a refusal is a result to
   record, not to route around.
 - The admitted library is the production set (per girl: idle_breath,
   blink_look, mouth_patterns + her technique clip; scene clips
@@ -157,8 +166,8 @@ approach/settle-after/end, held flush bounded; flat-blush clips
 
 Every staged or performed sequence passes the OE-1b census before
 any pack is cut: adjacent-frame full-frame mean-luminance step
-≤ 0.08 of full scale (the operationalised project threshold, stated
-in the pack manifest for the user's overrule), polarity cycles
+≤ 0.08 of full scale (the operationalised estate threshold, stated
+in the pack manifest for the Owner's overrule), polarity cycles
 counted only on amplitude-gated reversals (≥ 0.04 excursion;
 face-series instrument: amplitude floor 8/255, half-cycle ≤ 20f).
 A planted strobe control must fail the census in the same run —
@@ -207,7 +216,7 @@ fidelity the plates cannot carry.
 
 ## 7. Verdict-pack discipline
 
-- Packs asking for the **user's eye show near-final form**
+- Packs asking for the **Owner's eye show near-final form**
   (textured, lit, recognizable). MoonDeep plate packs are
   **construction-class proof composites** — mechanism evidence,
   captioned by class (rule 9), with no quality claim made for
@@ -218,21 +227,34 @@ fidelity the plates cannot carry.
   small to read at judged size — a plate-vocabulary limit, not a
   timing failure). Reference frames are reference-only,
   construction class; no reference pixel ships in the emulation.
-- Clips for the user's viewing are phone-playable MP4 (H.264,
+- Clips for the Owner's viewing are phone-playable MP4 (H.264,
   yuv420p, silent AAC track, +faststart); links' expiry stated.
-- The user's verdict is recorded verbatim with its caveats
+- The Owner's verdict is recorded verbatim with its caveats
   (battle T1: KEEPER — "the staging carries", 2026-12-01, on a
   pack predating the fold-in retune, with Umbra a static plate —
   both caveats in front of him when he ruled).
 
-## Sources 
+## Sources of record
 
-`records/` +
-`INTERACTION-ANIMATION.md` (the grammar ) ·
-`records/`
-(stage parameters, G1–G8 gates, user verdict) +
+`~/workspace/kotama-re-20261201/BATTLE-GRAMMAR.md` +
+`INTERACTION-ANIMATION.md` (the grammar of record) ·
+`~/workspace/moondeep-kotama-battle-20261201/BUILD-T1-RECORD.md`
+(stage parameters, G1–G8 gates, Owner verdict) +
 `EMULATION-RESTAGE-RECORD.md` (grammar-timed transitions, the
 pulse, admission 12 → 14 + CANON_PIN, the §5 plate-ceiling
 feasibility) · MoonDeep design facts: `contest.rs` (battle = the
 Descent contest), `playback.rs` (frozen clips, 24 fps,
 ADMITTED_CLIPS).
+
+## Guardrails
+
+- Preconditions: the clip's grammar inputs are the measured Kotama grammar of record, and the admission target library and CANON_PIN state are identified.
+- Forbidden: promising plate-route fidelity past the measured ceiling; playing or shipping a non-admitted clip; hand-editing the admission library instead of the freeze-hash admission route.
+- Stop conditions: the OE-1b gates fail or the freeze hash does not admit — the clip is refused by name and does not enter the library.
+- Owner escalation: admitting a clip class that changes the canon pin, and any verdict-pack acceptance, are the Owner's / gate lane's acts.
+
+## Outputs
+
+- Artefacts and homes: the authored clip and its verdict pack in the MoonDeep workspace of record; admitted clips enter ADMITTED_CLIPS by the freeze-hash route only.
+- Verification: freeze-hash admission with CANON_PIN re-derived on admission, and the OE-1b gate battery on the clip.
+- Failure output: a refused clip is named with its failed gate — never admitted by hand or presented as shipped.

@@ -1,22 +1,26 @@
 ---
 name: game-nsfw-character-produce-kotama-style
 description: >-
-  Produce artwork of the project's own cast in the Kotama-style register —
+  Produce artwork of the estate's own cast in the Kotama-style register —
   a codified stage of the character-art pipeline that re-renders an
   identity-locked character in a measured style grammar (palette, line,
   cel/shading structure, lighting, composition, proportions) without ever
   touching identity. Clean-room: style grammar only, never the source
   artist's characters, assets, or compositions. Driven by a per-character
   job file (prompts-as-data) that a driver executes mechanically or a
-  human runs by hand. Trigger when the user asks for cast artwork "in the
+  human runs by hand. Trigger when the Owner asks for cast artwork "in the
   Kotama style", a Kotama-register portrait / full-body / expression
-  piece, or to enrol / extend the Kotama-style pipeline.
+  piece, or to enrol / extend the Kotama-style pipeline. Do not use for any other style register, or to copy a source artist's characters.
+compatibility: Requires the kotama-style-pipeline records of record on hatch (STYLE-SPEC, cast reference index, pipeline build record) and the estate generation route of record; a per-piece job file is required.
+metadata:
+  origin_lane: kotama-style-pipeline-20261201
+  content_label: nsfw
 ---
 
 # Kotama-Style Register — style grammar over identity lock
 
-NTRanch pass (origin_task: records/,
-content_label: nsfw). Commissioned by the user 2026-12-01 20:55 PT:
+NTRanch lane (origin_lane: kotama-style-pipeline-20261201,
+content_label: nsfw). Commissioned by the Owner 2026-12-01 20:55 PT:
 the Kotama art style becomes a first-class, repeatable stage of the
 torogao character pipeline.
 
@@ -32,23 +36,23 @@ statement, and recorded in a keeper chain.
 ## Where this stage sits
 
 This skill is the **"Kotama-style register" stage** of the character
-pipeline owned by `an external guide`. It sits beside
+pipeline owned by `game-character-produce-character-art`. It sits beside
 that pipeline's existing artwork routes (portraits, face sets,
 whole-body expression portraits, chibi sheets, idle strips, and the
 `media-manga-produce-pages` route) and consumes the same upstream artefacts:
 
 - **Stage 0/1 outputs are prerequisites, not inputs to redo.** The
   character's canonical governance and her anchor/keeper portrait
-  come from `an external guide` Stages 0–1. This stage
+  come from `game-character-produce-character-art` Stages 0–1. This stage
   never re-litigates identity; if the keeper is contested or absent,
   stop and route back to Stage 0 (the no-keeper path there governs:
   no keeper admitted → no Kotama-register piece for that character).
 - **Mechanics are inherited, not reinvented.** Iteration discipline
-  is `an external guide` (style authority, snapshot chaining,
+  is `media-art-direction-run-loop` (style authority, snapshot chaining,
   one focused change per edit, keeper chain). Measurement and verdict
-  discipline is the project visual-evaluation doctrine (see Gates).
+  discipline is the estate visual-evaluation doctrine (see Gates).
   Media conformance, where a piece ships as audio/video, is
-  `an external guide`.
+  `media-qa-run-gate`.
 - **Downstream is unchanged.** A Kotama-register keeper is an artwork
   artefact in the program staging record; deployment into a game repo
   remains its own authorized step (character-art-production Stage 6).
@@ -64,9 +68,9 @@ whole-body expression portraits, chibi sheets, idle strips, and the
 2. **Never the source's characters or assets.** No source character,
    costume, prop, scene, composition, or image is reproduced,
    traced, img2img'd, or used as a generation reference. Census
-   sample images are measurement evidence for the census pass only;
+   sample images are measurement evidence for the census lane only;
    they are never generation inputs in this stage.
-3. **Our identity locks govern.** The subject is always a project
+3. **Our identity locks govern.** The subject is always an estate
    character under her keeper portrait. Where the style grammar and
    the keeper conflict (e.g. proportion system vs. the character's
    governed proportions), the conflict is reported in the job record
@@ -75,11 +79,11 @@ whole-body expression portraits, chibi sheets, idle strips, and the
 
 ## Style spec — bound (canon pin)
 
-> **BOUND 2026-12-01** by the pipeline-build pass, at the spec's
+> **BOUND 2026-12-01** by the pipeline-build lane, at the spec's
 > landing. This section is the register's canon pin; every job file
 > pins the sha256 below in its `style_spec` block.
 >
-> - **Spec:** `records/`
+> - **Spec:** `~/workspace/kotama-style-pipeline-20261201/STYLE-SPEC.md`
 > - **Spec sha256:** `caa9f4a45259a2d88ceb45ab51280bb6ac26264002c84a12d332c8d821ddae42`
 > - **Spec status:** SPEC OF RECORD — adopted by the pipeline
 >   coordinator 2026-12-01 from the census draft, after the Lana
@@ -93,10 +97,10 @@ whole-body expression portraits, chibi sheets, idle strips, and the
 >   assembled-rig measurement follow-on — proportion items are
 >   judged leniently until that follow-on lands.
 > - ~~**Superseded pin (struck 2026-12-01, coordinator re-pin):**
->   census draft `records/`,
+>   census draft `~/workspace/kotama-style-pipeline-20261201/census/STYLE-SPEC-DRAFT.md`,
 >   sha256 `7d6beb6d2199382a123bda709bc1cd33879544efa6e114c8443ddb36e5a1e8f1`,
 >   bound at first landing as a DRAFT; superseded in the same act
->   that adopted the spec  above. The draft file remains
+>   that adopted the spec of record above. The draft file remains
 >   on disk as census evidence.~~
 > - **Pin law:** a job whose `style_spec.sha256` does not match the
 >   pin above is stale and refuses to run (`SPEC-PIN`) until
@@ -109,7 +113,7 @@ whole-body expression portraits, chibi sheets, idle strips, and the
 >   says, so a spec revision moves the register without rewriting
 >   the pipeline.
 > - **Cast index (still pending at bind time):**
->   `records/`
+>   `~/workspace/kotama-style-pipeline-20261201/census/CAST-REFERENCE-INDEX.md`
 >   had not landed when this bind was made. Until it lands, keeper
 >   pins come from each character's Stage 0/1 record (see Inputs);
 >   when it lands, record its path + sha256 here in the same act.
@@ -120,7 +124,7 @@ whole-body expression portraits, chibi sheets, idle strips, and the
    sha256, taken from the cast reference index
    (`CAST-REFERENCE-INDEX.md`, path above) once it lands; until
    then, from the character's Stage 0/1 record in
-   `an external guide`. The keeper portrait is the
+   `game-character-produce-character-art`. The keeper portrait is the
    identity authority; pin measurements are evidence only.
 2. **Style spec** — the bound STYLE-SPEC (see slot above), pinned by
    sha256 in the job file.
@@ -130,12 +134,12 @@ whole-body expression portraits, chibi sheets, idle strips, and the
    source-work costumes), and the written SHOULD-be-seen statement
    (Gates §1). All of it lives in the job file, not in chat.
 
-## The job file — dual usability (project doctrine)
+## The job file — dual usability (estate doctrine)
 
 Every piece runs from ONE per-character job file:
 `kotama-job/1` (schema: `references/job-file-schema.md`; blank
 template: `references/kotama-job-template.json`). This is the
-dual-usability surface required by the project doctrine (the user,
+dual-usability surface required by the estate doctrine (the Owner,
 2026-12-01): the same file is —
 
 - **Code surface (surgical):** a driver executes it mechanically —
@@ -150,7 +154,7 @@ dual-usability surface required by the project doctrine (the user,
   stub for the other.
 
 A job file carries, at minimum: `format` (`kotama-job/1`), `id`,
-`version`, `provenance` (origin pass, record, date), `subject`
+`version`, `provenance` (origin lane, record, date), `subject`
 (character id + keeper `{path, sha256}`), `style_spec`
 (`{path, sha256}`), `shot` (class, framing, pose family, outfit,
 canvas), `should` (the SHOULD-be-seen statement, itemised),
@@ -161,7 +165,7 @@ never silently ignored.
 
 ## Generation route (art-direction loop, register-bound)
 
-The route is `an external guide` with a TWO-PART style
+The route is `media-art-direction-run-loop` with a TWO-PART style
 authority, recorded before the first generation:
 
 | Authority | Governs | Source |
@@ -203,7 +207,7 @@ in the verdict pack — never as a single summary verdict.
    family, limb inventory for full-body).
 2. **Human read at judged size.** Stills are judged at the size
    they will be seen (deployment size; crops at 2× for face and
-   hands). The coordinator/user eye is the final gate; an agent
+   hands). The coordinator/Owner eye is the final gate; an agent
    PASS is a claim, not a result, and every disclosure (a drifted
    trait, a thin margin, a nit) travels with it.
 3. **Identity census.** Per SHOULD identity item: does the piece
@@ -224,7 +228,7 @@ in the verdict pack — never as a single summary verdict.
 6. **Structural audits.** Figure count, framing/crop against the
    shot spec, canvas/format conformance.
 7. **Media-QA (when applicable).** Pieces shipping as video or
-   with audio pass `an external guide` before delivery; stills
+   with audio pass `media-qa-run-gate` before delivery; stills
    skip it by name (recorded NOT APPLICABLE, not omitted).
 
 Deterministic repair before regeneration (character-art-production
@@ -255,12 +259,12 @@ prescribed move.
 ```
 
 **Remote-storage delivery rule:** in-chat images do not render for
-The user on Android. Verdict packs and keeper stills are therefore
+The Owner on Android. Verdict packs and keeper stills are therefore
 delivered as files via Muse remote storage
-(`/opt/the authoring machine/bin/remote-storage upload-file --path <file>`),
+(`/opt/hatch/bin/remote-storage upload-file --path <file>`),
 returned as sandbox Markdown links with the link's `expires_at`
 noted, one file per line — never as bare in-chat image embeds the
-user cannot see. (Muse links expire and anyone with the link can
+Owner cannot see. (Muse links expire and anyone with the link can
 open the file; say so when delivering NSFW packs.)
 
 ## Failure taxonomy (style-transfer specific)
@@ -284,9 +288,9 @@ the driver and checkable by hand — same file, both surfaces.
 
 ## Boudoir enrolment — templates staged, enrolment pending
 
-user ruling (2026-12-01): templatable things from NSFW workflows
-go to boudoir (NTRanch/boudoir); `an external guide` is the
-enrolment skill . This pipeline's templatable artefacts
+Owner ruling (2026-12-01): templatable things from NSFW workflows
+go to boudoir (NTRanch/boudoir); `ai-mcp-mcp-skill-over-mcp-async-enrol-boudoir-templates` is the
+enrolment skill of record. This pipeline's templatable artefacts
 are authored and staged in this skill's `references/`, ready for
 enrolment under a new **kotama-style family** following the manga
 enrolment precedent (structure first, then instance):
@@ -297,8 +301,8 @@ enrolment precedent (structure first, then instance):
 | Per-character job-file template (the `kotama-job/1` vocabulary + an admitted-shape instance skeleton) | `references/kotama-job-template.json` (`kotama-job/1`) | instance entry against the structure, family `kotama-style` |
 
 **Enrolment state at this skill's build (2026-12-01): STAGED,
-NOT ENROLLED — blocker recorded in the task record**
-(`records/`).
+NOT ENROLLED — blocker recorded in the lane record**
+(`~/workspace/kotama-style-pipeline-20261201/census/PIPELINE-BUILD-RECORD.md`).
 Enrolment runs through boudoir's own `Store::enrol` /
 `template_enrol` with planted-control gates and a full-suite-green
 landing; a new family additionally needs its registry/readers and
@@ -323,6 +327,19 @@ document uses against the structure's admitted vocabulary.
 - Canon pins carried in every record: keeper portrait sha256,
   style-spec sha256, job-file freeze (canonical-JSON sha256 of
   the job file as run).
-- : origin_task `records/`,
+- Bloch: origin_lane `kotama-style-pipeline-20261201`,
   content_label `nsfw` on every record and enrolment from this
   stage. Nothing from this stage crosses to a qompassai surface.
+
+## Guardrails
+
+- Preconditions: the character is identity-locked (keeper of record) and the style spec pin is current — a stale spec pin stops the piece.
+- Forbidden: copying the source artist's characters, assets or compositions (clean-room law: style grammar only); producing a piece with no keeper; hand-editing boudoir's catalogue/catalogue.json to fake an enrolment.
+- Stop conditions: the spec pin is stale or no keeper exists — no piece is produced; a gate failure under the visual-evaluation doctrine stops delivery.
+- Owner escalation: keeper approval and any style-spec re-pin are the Owner's eye acts.
+
+## Outputs
+
+- Artefacts and homes: the Kotama-register piece plus its verdict pack, delivered per the Delivery section (verdict pack + remote storage), with the job file beside it.
+- Verification: the Gates section's visual-evaluation doctrine: identity lock checked against the keeper, register conformance against the bound style spec.
+- Failure output: a failed gate is recorded in the failure taxonomy with its class — the piece is not delivered over it.

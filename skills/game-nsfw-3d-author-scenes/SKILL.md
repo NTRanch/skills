@@ -13,16 +13,24 @@ description: >-
   group 22 scene_build_* + MCP Tasks jobs; scaffolds
   staging-lounge/tutorial-overlay; boudoir templates, 5 recurring
   scene shapes. Use: build/review/extend 3D scenes, 3D title
-  presentation, project 3D scene capability. Trigger keywords: 3d
+  presentation, estate 3D scene capability. Trigger keywords: 3d
   scene, scene-3d/1, scene_build, scene3d-still, staging lounge,
   tutorial overlay, practical lights, portrait capture rig, additive
-  environment, clean-room scene, Hypno Worker manner.
+  environment, clean-room scene, Hypno Worker manner. Not for SFW scenes.
+compatibility: Requires primo — the torogao mirror of record (torogao-render3d, scene3d-still) and the ardor group-22 scene_build_* surface; the hatch census records of record.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: cleanroom-3d-capability-20261211
+  content_label: nsfw
 ---
 
 # 3D Scene Authoring — the clean-room scene route
 
-The project's 3D scene route, built 2026-12-11 (programme record:
-`records/`; censuses in
+The estate's 3D scene route, built 2026-12-11 (programme record:
+`~/workspace/cleanroom-3d-capability-20261211/RECORD.md`; censuses in
 the same directory: `census-references.md`, `census-torogao.md`,
 `census-ardor.md`). References: none — this body is complete; the
 census files above are the evidence it stands on.
@@ -62,8 +70,8 @@ Both references (Unity 6 + URP, mechanisms only — census §3):
 
 ### 1. Study (only when a new reference enters)
 
-Census the build's serialized scenes with UnityPy (project venv on
-the workstation has it): scene roles, light counts by type, camera set,
+Census the build's serialized scenes with UnityPy (estate venv on
+primo has it): scene roles, light counts by type, camera set,
 character anchors/spawners, canvas organisation, asset containers.
 Mark every claim EVIDENCED or INFERRED. Mechanisms only — no asset,
 code, text, or art leaves the reference; file names, component
@@ -149,7 +157,7 @@ per title, both are scene shapes, neither is code in the scene.
 ### 6. Gate — the proof frame is the verdict
 
 - Render with `scene3d-still --scene <doc> --out <png>` (torogao
-  `main` @ 86ab6ff7): it renders TWICE and
+  `pax/scene3d-runtime-20261211` @ 86ab6ff7): it renders TWICE and
   asserts byte-identical readback hashes. The lounge fixture of
   record hashes `2e0abf10…` — a composed interior (set + staged
   character + warm point practical + cool spot key + directional
@@ -183,3 +191,16 @@ glasses fitting on generated meshes · the TRELLIS→real-time
 decimation recipe (voxel remesh first — never collapse decimation
 on the raw blockout) · a finished-class face/hair/garment path for
 the parametric canonical base.
+
+## Guardrails
+
+- Preconditions: the scene's shape is one of the five recurring shapes (or a new reference has been censused under §1), and the maker/engine config of record is identified.
+- Forbidden: copying any reference asset, code, text or art out of a studied build (mechanisms only); hand-placing a character into a set piece; a second character node in a Phase-1 document; claiming any Phase-2 remainder item as proven.
+- Stop conditions: the twin-run proof frame is not byte-identical, or the engine and ardor loaders disagree — the engine loader is the contract and the scene does not land.
+- Owner escalation: admitting a new scene shape or a Phase-2 capability claim is the Owner's / gate lane's act.
+
+## Outputs
+
+- Artefacts and homes: the scene-3d/1 JSON document in the title workspace of record, plus its proof-frame PNG from scene3d-still.
+- Verification: scene3d-still renders twice and asserts byte-identical readback hashes; through the maker, a completed non-degraded scene_build_job whose PNG is byte-identical to a direct engine run.
+- Failure output: a non-identical proof frame or a loader disagreement is reported with its hashes/findings — the scene is not called done.

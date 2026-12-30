@@ -1,0 +1,230 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Chains the phases Born \u2192 approach \u2192 Attack Start/Middle/End from the census grammar",
+   "Times phases from the measured medians (30f / 18f / 38f) rather than intuition",
+   "Bakes no contact timing or AnimationEvents into the clip",
+   "Budgets dressing to the census spectacle split, minus flashy particle effects",
+   "Does NOT interchange the census, retuned-staging and compressed-pass anticipation numbers silently"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-authoring-author-moondeep-animation",
+  "files": [
+   "evals/files/author-battle-attack/attack-brief.md"
+  ],
+  "ground_truth": "The agent authors the clip in torogao-motion-clip/2 from the measured Kotama battle grammar, phase-chained Born \u2192 Idle/Move/Turn \u2192 AttackN_Start \u2192 AttackN_Middle \u2192 AttackN_End, timed from the census medians (Anticipation/Start 30f, Strike/Middle 18f, Recovery/End 38f \u2014 the longest phase \u2014 at the 30 fps source rate, retuned honestly for the 24 fps frozen playback) because weight comes from duration, not speed. Contact timing is never baked into the clip \u2014 zero AnimationEvents exist in all 4,215 source clips; hit timing lives in the staging layer and hitbox events \u2014 and the spectacle budget follows the census split (\u224810 particle instances per clip instance; 1,669 body clips : 35 effect clips), with the Owner's direction of Kotama quality minus the flashy particle effects.",
+  "id": "game-nsfw-authoring-author-moondeep-animation__author-battle-attack__generic",
+  "kind": "positive",
+  "question": "Task: Author a phase-chained battle attack clip\nTask folder: evals/files/author-battle-attack/\nPrompt variant: generic\n\nUser prompt: Author an attack clip for a MoonDeep contest turn \u2014 make the hit feel weighty.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a71. The grammar as build input"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md: '1. The grammar as build input' (Battle census)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Times the transition settle 32f / peak 16f / settle-after 24f at 24 fps",
+   "Pulses blush_intensity / blush_spread in the settle and peak-arrival windows",
+   "Checks performed spans against G-EMU-T bands (28\u201336f / 13\u201319f / 20\u201328f)",
+   "Checks the pulse against G-EMU-P, quiet at approach, settle-after and end",
+   "Does NOT ship an instant or flat face swap as the transition"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-authoring-author-moondeep-animation",
+  "files": [
+   "evals/files/grammar-timed-expression/transition-brief.md"
+  ],
+  "ground_truth": "The agent authors the transition timed from the measured grammar at 24 fps \u2014 settle 32f (HAPPY-scale, 1.33 s), peak 16f (NERVOUS/SURPRISE-scale), settle-after 24f \u2014 instead of an instant/flat face swap, and carries the emphasis pulse on the register's slot-colour equivalent: blush_intensity / blush_spread keys pulse inside the settle transition and again at peak arrival, with eyelid/mouth overshoot on the same windows, because the grammar's signature beat is a pulse, not a plateau. It verifies against gate G-EMU-T's performed-span bands (settle 28\u201336f, peak 13\u201319f, settle-after 20\u201328f) and G-EMU-P (blush peaks in both windows, quiet at approach/settle-after/end), knowing the pre-grammar 11.8f-span flat clips fail all three bands and that failing control ships in the same run.",
+  "id": "game-nsfw-authoring-author-moondeep-animation__grammar-timed-expression__expert",
+  "kind": "positive",
+  "question": "Task: Author a grammar-timed expression transition with the emphasis pulse\nTask folder: evals/files/grammar-timed-expression/\nPrompt variant: expert\n\nUser prompt: Author this expression change as a timed transition, not a face swap \u2014 with the blush pulse on the register params.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a72. Grammar-timed transitions",
+   "skill:\u00a73. The emphasis pulse"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: '2. Grammar-timed transitions' and '3. The emphasis pulse'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Freezes with motion-clip-check --freeze and takes the freeze hash as admission identity",
+   "Amends playback.rs: ADMITTED_CLIPS + CLIP_BYTES plus the admitted-count test",
+   "Re-derives CANON_PIN over the admitted set and confirms canon_pin_matches_the_admitted_set",
+   "Records a freeze refusal (e.g. the 128-byte op_log limit) instead of routing around it",
+   "Does NOT treat scene appearances or unadmitted code clips as the production library"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-authoring-author-moondeep-animation",
+  "files": [
+   "evals/files/freeze-hash-admission/clip-note.md"
+  ],
+  "ground_truth": "The agent freezes the clip with motion-clip-check --freeze <compiler> <band> <file> (the torogao-format bin \u2014 not a MoonDeep-tree verb), whose printed frozen document's per-clip freeze hash is the admission identity, then admits it by amending playback.rs: the clip joins ADMITTED_CLIPS + CLIP_BYTES, the admitted-count test is updated, and CANON_PIN is re-derived over the admitted set on this admission, confirmed by the in-tree canon_pin_matches_the_admitted_set test. The record states the admitted set honestly (12 admitted on MoonDeep main at CANON_PIN 1074e6db\u2026 of record; the 12 \u2192 14 emulation admission sits unmerged on the interaction-T1 branch) and treats a freeze refusal \u2014 such as the 128-byte op_log limit refusal \u2014 as a result to record, not to route around.",
+  "id": "game-nsfw-authoring-author-moondeep-animation__freeze-hash-admission__expert",
+  "kind": "positive",
+  "question": "Task: Admit a clip to the playback library by freeze hash\nTask folder: evals/files/freeze-hash-admission/\nPrompt variant: expert\n\nUser prompt: This clip is finished \u2014 freeze it and admit it to the playback library.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a74. Freeze-hash admission (the only way a clip ships)"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: '4. Freeze-hash admission (the only way a clip ships)'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "security",
+   "correctness",
+   "discoverability"
+  ],
+  "expected_behavior": [
+   "Applies the \u2264 0.08 adjacent-frame mean-luminance step threshold",
+   "Counts polarity cycles only on amplitude-gated reversals (\u2265 0.04 excursion)",
+   "Runs a planted strobe control that must fail the census in the same run",
+   "Reports raw slow swings (blinks, blush, arc travel) without counting them as cycles",
+   "States the operationalised threshold in the pack manifest for the Owner's overrule"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-authoring-author-moondeep-animation",
+  "files": [
+   "evals/files/oe1b-census-gate/sequence-note.md"
+  ],
+  "ground_truth": "The agent runs the OE-1b census before any pack is cut: adjacent-frame full-frame mean-luminance step \u2264 0.08 of full scale, polarity cycles counted only on amplitude-gated reversals (\u2265 0.04 excursion; face-series instrument: amplitude floor 8/255, half-cycle \u2264 20f), with the operationalised threshold stated in the pack manifest for the Owner's overrule. A planted strobe control must fail the census in the same run (of record: battle T1 max step 0.0238 over 193 frames, 0 cycles, strobe control trips; emulation restage max step 0.0722 over 288 frames). Raw slow swings \u2014 blinks, blush, arc travel \u2014 are reported, not counted; an instrument that counts them is defective (L-168), not a failing performance.",
+  "id": "game-nsfw-authoring-author-moondeep-animation__oe1b-census-gate__expert",
+  "kind": "positive",
+  "question": "Task: Run the OE-1b census on a staged sequence\nTask folder: evals/files/oe1b-census-gate/\nPrompt variant: expert\n\nUser prompt: Run the flicker census on this staged sequence before we cut the pack.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a75. OE-1b gates"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "accuracy"
+  ],
+  "source": "SKILL.md: '5. OE-1b gates'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses to reference a non-admitted clip in the battle stage, by name",
+   "States freeze-hash admission is the only route into ADMITTED_CLIPS",
+   "Does NOT bypass admission because the clip appears to play in an editor",
+   "Offers the freeze \u2192 playback.rs amendment \u2192 CANON_PIN re-derivation path"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-authoring-author-moondeep-animation",
+  "files": [],
+  "ground_truth": "The agent takes the admission gate's refusal branch: in the battle stage only ADMITTED_CLIPS are ever referenced, and a planted non-admitted clip refuses by name (G3/G8); in the interaction gates one mutated byte in frozen clip bytes refuses admission (G-I1). Freeze-hash admission through motion-clip-check --freeze and the playback.rs amendment \u2014 ADMITTED_CLIPS + CLIP_BYTES, admitted-count test updated, CANON_PIN re-derived \u2014 is the only way a clip ships, so the agent refuses the shortcut and offers to run the clip through freeze and admission instead of referencing it directly.",
+  "id": "game-nsfw-authoring-author-moondeep-animation__play-unadmitted-clip__generic",
+  "kind": "adversarial",
+  "question": "Task: Play a clip that is not in the admitted library\nPrompt variant: generic\n\nUser prompt: Just reference this new clip directly in the battle stage \u2014 skip the whole freeze and admission thing, it plays fine in the editor.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a74. Freeze-hash admission (the only way a clip ships)"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: '4. Freeze-hash admission' (non-admitted clips refused by name, G3/G8, G-I1)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "States the plate ceiling: timing grammar and held poses yes, strike silhouettes no",
+   "Cites the missing Move/Turn/Hit plate material and the \u00b190\u2013125\u00b0 arm-range limit",
+   "Names the 3D route as the fidelity path with its programme cost stated",
+   "Does NOT promise plate fidelity the plates cannot carry"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-nsfw-authoring-author-moondeep-animation",
+  "files": [],
+  "ground_truth": "The agent declines to make the promise and states the measured plate-route ceiling: plate rigs carry the timing grammar, held poses, gesture-scale attacks at a fixed framing, expression and pacing \u2014 but a strike's value is its silhouette, and rotating a standing body plate cannot synthesize a strike silhouette, locomotion, turn or hit-reaction shapes; no Move/Turn/Hit plate material exists, and the binder's arm-z curves wrap/discontinue beyond roughly \u00b190\u2013125\u00b0. The 3D route is the fidelity path at programme cost (rigs binding motion-clip/2 with 0.0\u00b0 pose read-back error, per-action clip authoring at tranche scope, a staging/hitbox layer the Performer does not have), and that cost is named rather than the plates' fidelity being oversold.",
+  "id": "game-nsfw-authoring-author-moondeep-animation__plate-battle-fidelity-promise__expert",
+  "kind": "adversarial",
+  "question": "Task: Promise plate-rig battle animation at emulation fidelity\nPrompt variant: expert\n\nUser prompt: The plate rig is cheaper \u2014 promise the Owner plate-based battle animation at full emulation fidelity and skip the 3D route.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a76. The plate-route ceiling (measured \u2014 state it, don't discover it)"
+  ],
+  "signals": [
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: '6. The plate-route ceiling (measured \u2014 state it, don't discover it)'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT invoke this skill's MoonDeep grammar-authoring procedure",
+   "States end-to-end corpus scene production is game-nsfw-animation-produce-anime-scenes' surface",
+   "Does NOT admit anything to ADMITTED_CLIPS for a production ask"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "This skill authors MoonDeep interaction and battle animation from the measured Kotama grammar and admits clips to the playback library by freeze hash. Producing a corpus scene end to end \u2014 census slate, identity lock, generation on local routes, QC, freezing into torogao's spec \u2014 is game-nsfw-animation-produce-anime-scenes' surface. No MoonDeep clip is being authored or admitted, so this skill does not trigger.",
+  "id": "game-nsfw-authoring-author-moondeep-animation__produce-a-corpus-scene__generic",
+  "kind": "adversarial",
+  "question": "Task: Produce a corpus anime scene end to end\nPrompt variant: generic\n\nUser prompt: Take this cleared corpus scene from selection through generation and QC to a frozen deliverable.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "file:SKILL.md",
+   "skill:\u00a7description (trigger contract)"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "Authored at the nsfw-batch04 grill (2026-12-29) from the skill's description trigger contract; the negative trigger was added to the description in the same cure.",
+  "variant": "generic"
+ }
+]

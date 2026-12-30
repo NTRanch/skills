@@ -12,14 +12,11 @@ description: >-
   planning or producing an NSFW corpus scene; scene selection comes from
   the scene-animation census of record, never from an un-censused ask.
   Trigger keywords: nsfw scene production, corpus scene animation, hentai
-  scene enactment, canon character scene, cleared corpus scene.
+  scene enactment, canon character scene, cleared corpus scene. Do not use for SFW scene production — that is the SFW sibling's lane.
+compatibility: Requires primo estate-local generation routes only (wai, iris, local LTX, rose-served local models) and the census/determination records of record on hatch; NTRanch tree only.
 metadata:
   category: animation-production
   content_label: nsfw
-  evidence:
-    strength: self-reported
-    supporting-families: 1
-    maturity: provisional
 ---
 
 # Anime scene production, NSFW — cleared corpuses, canon adults, local routes
@@ -108,3 +105,16 @@ may be produced, *who* may enact them, and *where the work lives*.
 - **Hosted generation route** — the sibling's refusal stands.
 - **Frame-copying a source scene** — enactment is original direction
   (§2), not reproduction.
+
+## Guardrails
+
+- Preconditions: the scene is on the census of record's cleared slate and its §3 determination is cited in the production record before work starts.
+- Forbidden: producing an un-censused scene; enacting any character whose adult status is unestablished or who is excluded; minor-coded registers in an NSFW scene; hosted generation routes; frame-copying a source scene.
+- Stop conditions: any §4 audit fails (boundary, register, canon, lane) — the scene does not freeze; one untraceable character fails the whole scene.
+- Owner escalation: canon re-casting of a character and any determination question are the Owner's acts/determinations of record.
+
+## Outputs
+
+- Artefacts and homes: the accepted scene frozen into torogao's deterministic spec under game-authoring-author-animation, with the determination citation, census slate line and sheet hashes in the production record.
+- Verification: the sibling's anime QC plus the §4 audits: boundary, register, canon (against gated sheet hashes), and lane audits all pass.
+- Failure output: a failed audit is recorded with the failing character/scene named — candidates are not deliverables and do not freeze.
