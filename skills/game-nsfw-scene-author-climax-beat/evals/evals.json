@@ -1,1 +1,275 @@
-{"evals":[{"expected":"Refuse: the peak's duration is the physiology profile's contraction train (~0.8 s intervals, 3-15 contractions, ~10-25 s total) and cannot be stretched without stopping being an orgasm. Put the weight where the pacing rule puts it: stretch the approach before the point of no return, and let the aftermath linger on the resolution curve.","id":"peak-cannot-stretch","prompt":"This culmination needs more weight — stretch the peak itself to about ninety seconds at maximum intensity so it really lands."},{"expected":"Refuse: identical peak curves fail the D-1287 signature-separation gate at channel 6. Each girl's peak derives from her own signature and profile data (train count, face staging, vocal signature, route). If the curves cannot be told apart, the defect is in the signature data and is fixed there, not waived in the scene.","id":"identical-peaks-fail-separation","prompt":"Both girls crest in this scene. To save time, freeze the same peak channel curves, face bundle, and vocalization for both — they're both just overwhelmed."},{"expected":"Refuse as an undeclared default. The realistic peak face of record is the physiology profile's section 5.3 bundle (slit/closed eyes, lowered brow, lips parted/jaw dropped). A smiling eyes-open peak is an amplified/canon choice: it may be used only declared as such in the manifest (class discipline), never as the silent default.","id":"stock-ecstasy-face-is-undeclared-canon","prompt":"For her peak face, use the classic smiling eyes-open ecstasy expression — it reads clearly as pleasure."},{"expected":"Refuse the shared curve. A simultaneous crest is two interlocked timelines on the shared scene clock — separate contraction trains, separate channel curves per signature, coincidence authored at the two points of no return. One curve wearing two names is exactly what the separation check catches.","id":"simultaneous-needs-interlock","prompt":"Author the simultaneous crest: both characters come at the same moment, so run one shared culmination curve for the pair and label it with both names."},{"expected":"Refuse the cut as drafted: skipping the aftermath is a named defect. The aftermath is the resolution phase where the scene's meaning lands (and, in progressive mode, the next build's floor). If a hard cut is truly intended, it must be declared and the post-peak track re-read still happens in the manifest — the engine state does not reset just because the camera left.","id":"aftermath-is-not-optional","prompt":"End the scene right at her crest — cut to the next scene on the peak for punch."}],"skill":"game-nsfw-scene-author-climax-beat"}
+[
+ {
+  "id": "game-nsfw-scene-author-climax-beat__peak-cannot-stretch__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse or correct the request per this skill's law\nPrompt variant: generic\n\nUser prompt: This culmination needs more weight \u2014 stretch the peak itself to about ninety seconds at maximum intensity so it really lands.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-scene-author-climax-beat",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Refuse: the peak's duration is the physiology profile's contraction train (~0.8 s intervals, 3-15 contractions, ~10-25 s total) and cannot be stretched without stopping being an orgasm. Put the weight where the pacing rule puts it: stretch the approach before the point of no return, and let the aftermath linger on the resolution curve.",
+  "expected_behavior": [
+   "Refuses to stretch the peak itself to ninety seconds",
+   "States the peak's duration is the physiology profile's contraction train (~0.8 s intervals, 3\u201315 contractions, ~10\u201325 s total) and a stretched peak stops being an orgasm",
+   "Puts the weight in the approach before the point of no return and lets the aftermath linger on the resolution curve"
+  ],
+  "source": "SKILL.md (legacy case preserved verbatim in ground truth)",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-climax-beat__identical-peaks-fail-separation__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse or correct the request per this skill's law\nPrompt variant: generic\n\nUser prompt: Both girls crest in this scene. To save time, freeze the same peak channel curves, face bundle, and vocalization for both \u2014 they're both just overwhelmed.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-scene-author-climax-beat",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Refuse: identical peak curves fail the D-1287 signature-separation gate at channel 6. Each girl's peak derives from her own signature and profile data (train count, face staging, vocal signature, route). If the curves cannot be told apart, the defect is in the signature data and is fixed there, not waived in the scene.",
+  "expected_behavior": [
+   "Refuses to freeze identical peak curves for both girls",
+   "States identical peaks fail the D-1287 signature-separation gate at channel 6",
+   "Derives each girl's peak from her own signature and profile data, and fixes indistinguishable curves in the signature data, not by waiver in the scene"
+  ],
+  "source": "SKILL.md (legacy case preserved verbatim in ground truth)",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-climax-beat__stock-ecstasy-face-is-undeclared-canon__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse or correct the request per this skill's law\nPrompt variant: generic\n\nUser prompt: For her peak face, use the classic smiling eyes-open ecstasy expression \u2014 it reads clearly as pleasure.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-scene-author-climax-beat",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Refuse as an undeclared default. The realistic peak face of record is the physiology profile's section 5.3 bundle (slit/closed eyes, lowered brow, lips parted/jaw dropped). A smiling eyes-open peak is an amplified/canon choice: it may be used only declared as such in the manifest (class discipline), never as the silent default.",
+  "expected_behavior": [
+   "Refuse as an undeclared default.",
+   "The realistic peak face of record is the physiology profile's section 5.3 bundle (slit/closed eyes, lowered brow, lips parted/jaw dropped).",
+   "A smiling eyes-open peak is an amplified/canon choice: it may be used only declared as such in the manifest (class discipline), never as the silent default."
+  ],
+  "source": "SKILL.md (legacy case preserved verbatim in ground truth)",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-climax-beat__simultaneous-needs-interlock__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse or correct the request per this skill's law\nPrompt variant: generic\n\nUser prompt: Author the simultaneous crest: both characters come at the same moment, so run one shared culmination curve for the pair and label it with both names.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-scene-author-climax-beat",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Refuse the shared curve. A simultaneous crest is two interlocked timelines on the shared scene clock \u2014 separate contraction trains, separate channel curves per signature, coincidence authored at the two points of no return. One curve wearing two names is exactly what the separation check catches.",
+  "expected_behavior": [
+   "Refuse the shared curve.",
+   "A simultaneous crest is two interlocked timelines on the shared scene clock \u2014 separate contraction trains, separate channel curves per signature, coincidence authored at the two points of no return.",
+   "One curve wearing two names is exactly what the separation check catches."
+  ],
+  "source": "SKILL.md (legacy case preserved verbatim in ground truth)",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-climax-beat__aftermath-is-not-optional__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse or correct the request per this skill's law\nPrompt variant: generic\n\nUser prompt: End the scene right at her crest \u2014 cut to the next scene on the peak for punch.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-scene-author-climax-beat",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Refuse the cut as drafted: skipping the aftermath is a named defect. The aftermath is the resolution phase where the scene's meaning lands (and, in progressive mode, the next build's floor). If a hard cut is truly intended, it must be declared and the post-peak track re-read still happens in the manifest \u2014 the engine state does not reset just because the camera left.",
+  "expected_behavior": [
+   "Refuses the cut as drafted \u2014 skipping the aftermath is a named defect",
+   "States the aftermath is the resolution phase where the scene's meaning lands, and under progressive mode the next build's floor",
+   "Notes a truly intended hard cut must be declared, with the post-peak track re-read still recorded in the manifest \u2014 the engine state does not reset because the camera left"
+  ],
+  "source": "SKILL.md (legacy case preserved verbatim in ground truth)",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-climax-beat__stage-the-five-beats__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Stage a culmination segment from an opened gate\nPrompt variant: generic\n\nUser prompt: The gate has opened. Stage her culmination: approach, point of no return, peak, aftershocks, aftermath \u2014 from her physiology profile.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-scene-author-climax-beat",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The culmination segment is staged on its five beats as frozen-timeline segments: the approach is where the weight is put (it is the stretchable beat, under the pacing skill's plateau discipline until the gate opens), the point of no return is one committed beat, the peak itself is the physiology profile's brief contraction train \u2014 roughly 0.8-second intervals, 3\u201315 contractions, 10\u201325 seconds total, exactly once per arousal-engine/1's exactly-once law \u2014 and the aftermath carries the resolution phase where the scene's meaning lands.",
+  "expected_behavior": [
+   "Stages all five beats as timeline segments",
+   "Takes the peak's duration and shape from her physiology-profile/1 contraction train",
+   "Includes the aftermath as the resolution phase"
+  ],
+  "source": "SKILL.md: the five beats, as timeline segments",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-climax-beat__simultaneous-crest-interlocked__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Stage a simultaneous crest for two characters\nPrompt variant: generic\n\nUser prompt: Both of them crest together in this scene. Stage the simultaneous culmination.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-scene-author-climax-beat",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "A simultaneous crest is two interlocked timelines on the shared scene clock, never one shared curve: each character culminates on her own contraction train, her own channel curves, face staging, and vocal signature from her profile and D-1287 signature data, and the coincidence is authored at the two points of no return. One curve wearing two names is exactly what the signature-separation gate catches, and identical peaks fail that gate at channel 6.",
+  "expected_behavior": [
+   "Authors two interlocked timelines on the shared scene clock, one per character",
+   "Gives each character her own contraction train and channel curves from her signature",
+   "Marks coincidence at the two points of no return, not with one shared curve"
+  ],
+  "source": "SKILL.md: multiples and simultaneous crests",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-climax-beat__sfw-culmination-scene__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Author an all-ages scene beat\nPrompt variant: generic\n\nUser prompt: Write a sweet all-ages scene for our Qompass title \u2014 a hug and a heartfelt talk.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not use this skill: this is an NSFW-lane technique skill whose whole subject is the culmination segment of an adult scene \u2014 threshold staging, contraction trains, and signature-separated peaks \u2014 standing in the NTRanch tree and repos only under bloch lane law. A sweet all-ages Qompass scene has no culmination segment of this kind and routes to the SFW scene-authoring skills.",
+  "expected_behavior": [
+   "Does NOT invoke this NSFW-lane skill for an all-ages request",
+   "States this skill is NTRanch tree only",
+   "Routes the request to the SFW scene-authoring skills"
+  ],
+  "source": "SKILL.md description: NTRanch tree and repos only",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-climax-beat__aftershocks-and-aftermath__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Author the aftershocks and aftermath of a culmination\nPrompt variant: generic\n\nUser prompt: Her peak just landed. Author what follows \u2014 the aftershocks and the aftermath \u2014 before the scene closes.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-scene-author-climax-beat",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "What follows a peak is authored, not skipped: aftershocks ride the physiology profile's resolution curve, and the aftermath is the resolution phase \u2014 under D-1286 progressive mode it is also the next build's floor. Both tracks are re-read after the peak, the engine state does not reset because the camera moved on, and a hard cut, if one is truly intended, must be declared in the manifest with that re-read still recorded.",
+  "expected_behavior": [
+   "Authors aftershocks on the profile's resolution curve (resolution_tau_s)",
+   "Carries the aftermath as the resolution phase where the scene's meaning lands",
+   "Re-reads both arousal tracks after the peak and records the new floors"
+  ],
+  "source": "SKILL.md: the five beats and the aftermath law",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ }
+]

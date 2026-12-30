@@ -2,27 +2,28 @@
 name: game-nsfw-scene-author-formats
 description: >-
   Author, convert and validate the scene-matched audio programme's
-  three published formats: scene-timeline/1 (who does what, when, how
-  hard — character actions/reactions, machine-checkable),
-  audio-scene-spec/1 (per-beat voice performance with contour
+  three published formats: scene-timeline/1,
+  audio-scene-spec/1 (per-beat voice performance with G-1 contour
   targets, SFX cues and music cues bound to timeline events, the
   timeline cited by content hash), and scene-params/1 (every tool's
   tunable surface as versioned, hashable data, cited by specs and
-  stamped onto renders). Includes the atlas-draft converter and the
-  measurement command (per-second RMS, hole census, crest,
-  contour correlation). Use when a scene needs its audio specified
+  stamped onto renders). Includes the atlas-draft converter and the G-1 measurement command. Use when a scene needs its audio specified
   before any driver renders it, when a timeline or spec must be
   checked (a spec that does not validate does not render), when
   drafting a timeline from an animation-atlas measurement, or when a
   render's provenance (which spec, which parameter sets) is in
   question. Trigger keywords: scene timeline, audio scene spec,
-  scene-params, contour targets, validate the spec, harness input.
+  scene-params, contour targets, validate the spec, harness input. Do not use to render a scene — a spec that does not validate does not render, and rendering belongs to the driver lanes.
+compatibility: Requires the estate workspace on hatch — the audio-scene-build tools workspace of record (scene-core and scene-cli, built with the hatch Rust toolchain) and the taxonomy data of record.
+metadata:
+  content_label: nsfw
+  category: audio-scene
 ---
 
 # Audio Scene Formats — the spec layer every scene render stands on
 
 Built 2026-12-17 by the scene-matched audio build programme
-(audio-scene build programme, 2026-12-17; record there).
+(hatch `~/workspace/audio-scene-build-20261217/`; record there).
 The formats are the interface between scene knowledge and audio
 rendering: the harness lane consumes them as its input surface,
 and the driver tranches (voice, SFX, music, assembler) render
@@ -30,10 +31,10 @@ only what a valid spec says.
 
 ## The tools
 
-Workspace: the audio-scene build tools directory
-(`scene-core` = format law + validators + measurement;
+Workspace: hatch `~/workspace/audio-scene-build-20261217/tools/`
+(`scene-core` = format law + validators + G-1 measurement;
 `scene-cli` = the hand surface). Build:
-`cargo build --workspace` (workstation: `PATH="$HOME/.cargo/bin:$PATH"`,
+`cargo build --workspace` (hatch: `PATH="$HOME/.cargo/bin:$PATH"`,
 `RUSTC_WRAPPER=`). Binary: `tools/target/debug/scene-cli`.
 
 - `scene timeline validate <file>` — every timeline defect, named.
@@ -49,7 +50,7 @@ Workspace: the audio-scene build tools directory
   (49 `vox.*` + 35 `sfx.*` ids of record), contour law.
 - `scene params hash <set.json>` / `scene params check <spec>
   --dir <dir>` — parameter-set identity and citation checking.
-- `scene measure <wav> [--floor 0.004]` — the measurement report as JSON.
+- `scene measure <wav> [--floor 0.004]` — the G-1 report as JSON.
 
 ## The law
 
@@ -70,14 +71,14 @@ Workspace: the audio-scene build tools directory
 - **Formats are published and stable.** Any change is a named
   event in the programme record; the harness lane hears about it
   there, never by silent edit.
-- Vocabulary is the project's own: stages S0–S4, `vox.*` / `sfx.*`
+- Vocabulary is the estate's own: stages S0–S4, `vox.*` / `sfx.*`
   taxonomy ids (TAXONOMY.md / TAXONOMY-SFX.md in
-  the torogao-vocalization workdir).
+  hatch `~/workspace/torogao-vocalization-20261127/`), G-1 measurement.
   Do not invent parallel names.
 
 ## Worked example
 
-The audio-scene build fixtures directory holds a full
+hatch `~/workspace/audio-scene-build-20261217/fixtures/` holds a full
 pair transcribed from the Prima V1 arc cue sheet of record:
 `prima-v1.timeline.json` (11 hand events over 42.176 s) +
 `prima-v1.spec.json` (11 beats, real taxonomy ids, a crest
@@ -88,6 +89,19 @@ learn the defect codes.
 
 ## Intake addendum 2026-12-24 — Driving-channel taxonomy (parity mirror)
 
-Technique adapted clean-room from EasyVtuber's input-channel design (MIT), link intake 2026-12-24; SFW counterpart in `game-authoring-run-mocap-pipeline`. Record: link intake 2026-12-24.
+Technique adapted clean-room from EasyVtuber's input-channel design (MIT), link intake 2026-12-24; SFW counterpart in `game-authoring-run-mocap-pipeline`. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 Scene performances driven from capture use the same normalised channel vector the SFW mocap skill defines — head pitch/yaw/roll, eye openness L/R, gaze X/Y, mouth open, mouth form, brow L/R — with the same source fallback ladder (structured-light phone capture → webcam landmarks → audio amplitude → pointer). A scene spec names channels, never a capture device: the source used is recorded in the run record, and the recorded channel stream is the performance — replaying it through any estimator reproduces the scene identically.
+
+## Guardrails
+
+- Preconditions: the scene's timeline facts (who does what, when, how hard) are known or measured, and the taxonomy and parameter sets in play are the versions of record.
+- Forbidden: rendering from an unvalidated spec; re-citing a changed timeline by hand-waving its hash; authoring a non-zero contour target below the floor instead of 0 for a rest; putting behaviour in code where a parameter set should carry it.
+- Stop conditions: validation returns defects — they are fixed in one pass against the named codes, and nothing downstream consumes the spec until it validates.
+- Owner escalation: changing a published format shape (scene-timeline/1, audio-scene-spec/1, scene-params/1) or its taxonomy of record is the Owner's act at a programme pass.
+
+## Outputs
+
+- Artefacts and homes: the validated format artefacts (timeline, spec, parameter sets) with their content hashes and render stamps, in the commissioning production's record.
+- Verification: the format validators pass with zero defects and every hash citation re-verifies at check time (SP_TIMELINE_HASH discipline).
+- Failure output: a defect list is recorded with its stable codes — the artefact is not called valid and does not render.

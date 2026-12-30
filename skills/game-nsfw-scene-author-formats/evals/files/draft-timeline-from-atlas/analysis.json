@@ -1,0 +1,14 @@
+{
+  "scene": "eval-atlas-1",
+  "events": [
+    {
+      "t_s": 0.0,
+      "kind": "onset"
+    },
+    {
+      "t_s": 2.5,
+      "kind": "peak"
+    }
+  ],
+  "note": "synthetic starter"
+}

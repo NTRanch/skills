@@ -11,7 +11,10 @@ description: >-
   involves breast/chest attention as more than a passing beat, when
   setting a girl's ch4 sensitivity or route data, or when repairing
   breast play that reads as footnote, one-size, or agency-free.
-  NTRanch tree and repos only.
+  NTRanch tree and repos only. Do not use where breast attention is a passing beat only, or for SFW scenes — this is the NSFW channel-4 technique layer, NTRanch tree only.
+compatibility: Requires the estate canon of record on hatch — the D-1285 seven-channel model and D-1287 sensitivity map with the character's ch4 signature data; estate-local routes only, no hosted service.
+metadata:
+  content_label: nsfw-pure
 ---
 
 # Breast play — channel-4 technique
@@ -273,3 +276,16 @@ maps) and composed by
 `game-nsfw-scene-author-nsfw-intimate-scenes`; culminations reached
 through this skill's classes are staged by
 `game-nsfw-scene-author-climax-beat`.
+
+## Guardrails
+
+- Preconditions: every character involved is an established adult under the estate canon or a cited §3 determination, and her ch4 gain and route data are read from her signature before authoring.
+- Forbidden: authoring at a universal sensitivity gain; minor-coded presentation; importing lactation technique from the adapted source (the estate extension stands on D-1285 canon only); changing signature data per-scene instead of in its home.
+- Stop conditions: adult status is unestablished, or the scene needs a route her signature data does not carry — authoring stops or the signature change is made first as a canon act.
+- Owner escalation: signature-data changes, new canon anchors for the lactation extension, and judged-size eye verdicts are the Owner's acts.
+
+## Outputs
+
+- Artefacts and homes: the authored scene beats with their stimulus classes, channel effects, and couplings stated, in the commissioning production's scene record.
+- Verification: each beat's class and gain check against the character's signature data of record, and the scene passes the production eye gates at judged size.
+- Failure output: a defect (footnote, one-size, or agency-free breast play) is recorded with its named class — the scene is re-authored, not passed on resemblance.

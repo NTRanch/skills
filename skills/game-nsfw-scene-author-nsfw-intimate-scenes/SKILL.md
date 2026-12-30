@@ -10,7 +10,11 @@ description: >-
   judged-size eye gates. Trigger when building, animating, or judging a
   two-character intimate scene, a sex scene, a paired loop, or when the
   request is vague — "animate them together", "make the scene work",
-  "their hands don't meet".
+  "their hands don't meet". Do not use for a single-character scene or an SFW scene — this skill is the two-body NSFW discipline, and its gates are the verdict, not a style pass.
+compatibility: Requires the estate engines of record on primo — torogao and ardor installs with the paired-scene surface, and the character rigs with their anchor sets declared.
+metadata:
+  content_label: nsfw-pure
+  category: animation-motion
 ---
 
 # NSFW Intimate Scenes — declared contact, solved, verdicted
@@ -18,7 +22,7 @@ description: >-
 ## 1. Plain-English version
 
 Intimate scenes fail at contact: hands that miss, bodies that
-interpenetrate, faces and voices at different stages. The project's
+interpenetrate, faces and voices at different stages. The estate's
 studied games never solve this with physics — they author contact as
 named anchor relations and correct toward baked goals. This skill
 routes a paired scene through that discipline: declare the contact,
@@ -44,7 +48,7 @@ GREEN, with the eye gates passed at judged size.
 | Choose method per problem | the Plans 19/20 split (§5) | contact vs phase vs hands vs penetration |
 | Author the scene | paired-scene document + clips | drive shared, partner lagged |
 | Solve | `paired-scene-solve` output (baked clips) | before the freeze, always |
-| Couple reactions | contact events →  parameters | the scene has performance beats |
+| Couple reactions | contact events → G-2 parameters | the scene has performance beats |
 | Verdict | the 17-criterion pack | before anything ships |
 
 ## 4. The gate stack
@@ -52,7 +56,7 @@ GREEN, with the eye gates passed at judged size.
 1. **Contact census** — authored contact in band; unexplained
    interpenetration = 0; holds in contact ≥99% of span (A1–A6).
 2. **Determinism** — solve / freeze / eval twins byte-identical
-   ( discipline).
+   (D-1397 discipline).
 3. **Stage coherence** — face, body, voice, SFX on the same S0–S4
    stage at every beat; a mismatch is a defect by law (§5, I-11).
 4. **Eye gates at judged size** (C1–C6) — stills + phone-spec clip;
@@ -60,9 +64,9 @@ GREEN, with the eye gates passed at judged size.
 5. **Controls void the run** — any planted-control (TS-4) failure
    voids every other A number in the run.
 
-## 5. The lessons (RE ) + tooling
+## 5. The lessons (RE of record) + tooling
 
-Tooling  (verified live on the workstation 2026-12-16): torogao
+Tooling of record (verified live on primo 2026-12-16): torogao
 `/opt/torogao/bin/torogao` (server; paired-scene + clip surface),
 `paired-scene-solve` (torogao-format bin, branch build — §5 I-3),
 ardor `/opt/ardor/bin/ardor` for maker-side staging.
@@ -70,15 +74,15 @@ ardor `/opt/ardor/bin/ardor` for maker-side staging.
 - **I-1. Contact is a declared relation, never emergent physics.**
   Hypno pins characters at 22 named anchor roots and corrects with
   FinalIK; Papakatsu spawns from presets and corrects with hand-IK
-  toward baked goals. Project form: anchors are rig property (identical
+  toward baked goals. Estate form: anchors are rig property (identical
   name set on both rigs), roles are scene property; pair modes
   `hold` / `press` / `approach` / `clear`; authored zones distinguish
   expected insideness (a grip) from unexplained interpenetration.
   Sibling: `game-nsfw-scene-judge-two-body` owns the discipline.
-  (records/ design + RECORD, 2026-12-11.)
+  (animation-gap-g9-20261211 design + RECORD, 2026-12-11.)
 - **I-2. The bounded corrector: fixed order, capped, reported.**
   Root offsets first (single pass; the iterative mean-axis form is
-  rejected ), then  IK limbs (`hold` pairs first), then
+  rejected of record), then G-4 IK limbs (`hold` pairs first), then
   look-at for `approach` pairs, then stop. Residue is reported by
   pair/zone/frames/depth, never absorbed. (Two-body-verdict §corrector.)
 - **I-3. Compile-time contact solving is the landed cure.** The solve
@@ -90,8 +94,8 @@ ardor `/opt/ardor/bin/ardor` for maker-side staging.
   hand-to-hand 0.354–0.371 m out-of-band on 121/121 frames → baked
   0.0485–0.0510 m, 0/121 out, census GREEN; F1/F2/F4 byte-identical.
   Named refusals (`TG-SCENE-SOLVE-*`); two-body only, no self-contact,
-  no Hips translation. (records/,
-  2026-12-16 — branch `main`, not yet
+  no Hips translation. (quality-gap3-contact-20261216/RECORD.md,
+  2026-12-16 — branch `pax/quality-gap3-contact-20261216`, not yet
   merged: name that when routing a build to it.)
 - **I-4. Method is chosen per problem, from identical measurements.**
   Plans 19/20 split: contact lock → solved-registration; phase/reaction
@@ -105,16 +109,16 @@ ardor `/opt/ardor/bin/ardor` for maker-side staging.
   chains ride varied carriers, never static. (Atlas §10.)
 - **I-6. Contact events couple into performance.** The measure step
   emits per-pair contact events (enter/hold/release + pressure proxy);
-  couplings bind them into either role's  parameters (grip pressure
+  couplings bind them into either role's G-2 parameters (grip pressure
   → `tense`/`recoil`/`settle`; ear-lean hold → `mouth_shape` gate,
   `eyelid_aperture`, `pupil_dilate`, `breath_depth`). The contact layer
   never writes morphs; provenance is named (`contact:grip.L`).
-  (Two-body-verdict §reaction coupling; records/)
+  (Two-body-verdict §reaction coupling; solenne-sable-scene-20261130.)
 - **I-7. The worked paired scene:** drive shared between the pair,
   partner lagged (−0.6 rad), translations shared so waist contact
   rides the drive; hands by authored pose + FK grid search are
   pre-solver craft, superseded in kind by I-3.
-  (records/ RECORD + FOLLOWON, 2026-11-30/12-01.)
+  (solenne-sable-scene-20261130 RECORD + FOLLOWON, 2026-11-30/12-01.)
 - **I-8. Cadence is measured on the action, with stated instrument
   limits** (autocorrelation reads T/2 — double raw figures before
   citing; cycle counting on luminance only under the L-168 conditions;
@@ -150,7 +154,7 @@ its reason. A scene that only reads well in the editor is not an exit.
 
 ## 7. Failure-mode catalogue pointer
 
-Thin spots  (harvest H2, 2026-12-16): the  skill carries
+Thin spots of record (harvest H2, 2026-12-16): the G-9 skill carries
 no solver (I-3's stage is the cure, unreconciled into one skill);
 contact solving is two-body/limb-only with no grip-conformation solve
 (C4 stays an eye gate); there is NO measured intimate-act cadence
@@ -158,3 +162,16 @@ family and no act-scene corpus — harvested scenes are a tableau and a
 greeting, and HV grammar is episode-scale staging from stills reads;
 the F3 exceed tier fails on authored scenes and is untested on
 extracted material. Name these in any scene plan that leans on them.
+
+## Guardrails
+
+- Preconditions: the pair, contact set, stage arc, and loop shape are set before starting (the §2 parameters), and every character is an established adult under the determinations of record.
+- Forbidden: emergent-physics contact in place of declared anchor relations; shipping on stills alone over a measurement failure; interpenetration left unexplained; face, body, voice, and SFX authored at different stages.
+- Stop conditions: the contact census is not GREEN, determinism twins differ, or a planted control fails — the run is void and the scene does not ship.
+- Owner escalation: waiving any residue, admitting a new two-body method, and the judged-size eye verdicts are the Owner's acts.
+
+## Outputs
+
+- Artefacts and homes: the frozen paired scene with its contact set, solve output, and 17-criterion verdict pack, in the commissioning production's record.
+- Verification: contact census GREEN on the artefact itself, determinism twins byte-identical, and all 17 criteria read in the verdict pack.
+- Failure output: a failed criterion is recorded with its measurement — the scene is re-authored or the residue is named as waived with its reason, by the Owner only.

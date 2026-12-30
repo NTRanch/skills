@@ -1,7 +1,7 @@
 ---
 name: game-nsfw-image-matte-harness
 description: >-
-  The project matting harness (matte, ) on the workstation: neural
+  The estate matting harness (matte, D-747) on primo: neural
   background removal (character stills/cel sources) under pinned,
   licence-cleared weights. Refusal discipline (banned weights refused
   by name at request layer; hosted/cloud sessions refused via same
@@ -10,43 +10,49 @@ description: >-
   library's default cutout (premultiplies RGB against black);
   background colour estimated from SOURCE border ring, never a cutout;
   guarantee probability alpha (sigmoid on out-of-range arrays) before
-  normalisation. A/B fixture protocol: hash-verified fixtures of
-  record, coverage vs recorded numbers, semi-band definitions stated
-  before any share compared. Use: matting stills, changing harness,
+  normalisation. A/B fixtures are hash-verified and compared on semi-band definitions stated in advance. Use: matting stills, changing harness,
   judging models/rungs, reviewing outputs for edge defects. Trigger
   keywords: matte, matting, rembg, birefnet, background removal,
   cutout, premultiplied alpha, edge mode, decontaminate, cloud session
-  refusal, A/B fixtures.
+  refusal, A/B fixtures. Do not use for SFW matting work — this harness skill is the NSFW-lane record.
+compatibility: Requires primo with the matte harness of record and its pinned, licence-cleared weights — the harness home on primo and the hatch A/B fixture tree; GPU work pins the card by UUID, never by index.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: rembg-followons-20261216
+  content_label: nsfw
 ---
 
-# Matte — the project matting harness ()
+# Matte — the estate matting harness (D-747)
 
-Canonical harness: the workstation `~/app`
+Canonical harness: primo `~/.local/share/pax/matting/`
 (`bin/matte` wrapper → `matte.py`, `model_pins.json`,
-`MODELS.md`). Document : `MODELS.md` in the harness
-home (the authoring machine copy: `records/`).
+`MODELS.md`). Document of record: `MODELS.md` in the harness
+home (hatch copy: `~/workspace/matting-ab-20261103/MODELS.md`).
 This skill is the operating protocol; MODELS.md carries the
 licence texts and pin table. Current harness: **matte/2**
-(2026-12-16). Proof : the authoring machine
-`records/` (sealed
-`672551e0…`); A/B evidence: the authoring machine
-`records/` (AB-NOTES.md, stats.json).
+(2026-12-16). Proof of record: hatch
+`~/workspace/rembg-followons-20261216/RECORD.md` (sealed
+`672551e0…`); A/B evidence: hatch
+`~/workspace/matting-ab-20261103/` (AB-NOTES.md, stats.json).
 
-**There must never be a bare `rembg` call in project work.**
+**There must never be a bare `rembg` call in estate work.**
 Upstream rembg's default session is BRIA RMBG-2.0
-(non-commercial weights,  ban) — a naive invocation mattes
+(non-commercial weights, D-747 ban) — a naive invocation mattes
 with banned weights without naming them. Always call `matte`.
 
 ## Pins, models, GPU
 
-- Models , pin-enforced at run time from
+- Models of record, pin-enforced at run time from
   `model_pins.json` (SHA-256 mismatch = refusal):
-  `birefnet-general` (MIT; the production model — user's A/B
-  verdict ) and `isnet-anime` (Apache-2.0; retired as the
+  `birefnet-general` (MIT; the production model — Owner's A/B
+  verdict D-788) and `isnet-anime` (Apache-2.0; retired as the
   cel option, kept as a control). Any other model name gets the
   allow-list error (exit 2).
 - GPU is pinned **by UUID** in the wrapper (the 4070 Laptop).
-  Never pin by index on the workstation: CUDA enumeration puts the A6000
+  Never pin by index on primo: CUDA enumeration puts the A6000
   first, so an index pin silently runs on the wrong card — the
   first A/B pass did exactly this, was caught, discarded, and
   re-run. Verify the card from the session's allocation, not
@@ -55,7 +61,7 @@ with banned weights without naming them. Always call `matte`.
   (`matting:model`, `matting:weights_sha256`,
   `matting:source_sha256`, `matting:edge_mode`,
   `matting:edge_background_rgb`, …) plus a `.provenance.json`
-  sidecar. An unstamped matte is not a project matte.
+  sidecar. An unstamped matte is not an estate matte.
 
 ## The refusal gate — one mechanism, extended, never forked
 
@@ -63,7 +69,7 @@ All refusals run through the single `check_ban` pass over the
 raw request strings, before any other work, exit 3 with a named
 `MATTE-REFUSAL`:
 
-- **Licence ban ():** any `--model` string or `--weights`
+- **Licence ban (D-747):** any `--model` string or `--weights`
   filename containing `bria` / `rmbg` → refused. (The banned-hash
   set ships empty deliberately: BRIA's weights are gated, and
   harvesting a hash would mean accepting the gate's terms. The
@@ -73,7 +79,7 @@ raw request strings, before any other work, exit 3 with a named
   variants, case-insensitive), matched against the model string
   AND any weights filename → refused, citing the no-egress
   reason: a cloud session sends the image to a third party's
-  servers, and screened/NSFW project material never leaves the
+  servers, and screened/NSFW estate material never leaves the
   box for matting.
 
 When a new hosted backend or a newly-banned family appears,
@@ -115,7 +121,7 @@ generalise to any matting/segmentation library, not just rembg:
    source per alpha bucket — premultiplied output darkens
    toward black as alpha falls; a true cutout's band RGB is
    the foreground's own colour. (matte/1's outputs in the wild
-   are premultiplied in the band — evidence , not
+   are premultiplied in the band — evidence of record, not
    rewritten; consumers compositing them should know.)
 2. **Background colour comes from the SOURCE, never a
    cutout.** A cutout's transparent-region RGB is padding,
@@ -134,14 +140,14 @@ generalise to any matting/segmentation library, not just rembg:
 
 ## A/B fixture protocol (judging any matting change)
 
-- Fixtures  live in the authoring machine
-  `records/` (8 sources; the e2e pair
+- Fixtures of record live in hatch
+  `~/workspace/matting-ab-20261103/` (8 sources; the e2e pair
   is 01-valentina, painted/coloured background, sha256
   `9a8aa905…`, and 05-kaisa, cel source, sha256 `4b43b304…`).
   **Hash-verify fixtures after any transfer** before running;
   a drifted fixture invalidates the comparison silently.
 - Run the candidate through the wrapper on the fixtures and
-  compare coverage against the numbers  (01 = 60.93%,
+  compare coverage against the numbers of record (01 = 60.93%,
   05 = 79.99% under the default rung). A change that cannot
   reproduce the recorded coverage on unchanged settings has
   changed behaviour — name that before judging its edges.
@@ -150,11 +156,11 @@ generalise to any matting/segmentation library, not just rembg:
   fixture whose 2026 A/B stats (a different band edge) said
   0.82 — definitional, not drift. Band shares from different
   definitions are not comparable numbers.
-- Numbers support the sheets, never the reverse (): the
-  verdict on edge quality is the user's eye on composites;
+- Numbers support the sheets, never the reverse (D-221): the
+  verdict on edge quality is the Owner's eye on composites;
   coverage and band statistics are the supporting evidence.
 
-## Known limits ( not discovered per-run)
+## Known limits (of record, not discovered per-run)
 
 - Neither pinned model removes painted background content that
   touches the figure (cast shadows, furniture) — scene sources
@@ -168,6 +174,19 @@ generalise to any matting/segmentation library, not just rembg:
 
 ## Skill-trust
 
-Record the outcome at pass close via
-`~/bin/skill-trust.py record` (self-reported unless
+Record the outcome at lane close via
+`~/workspace/bin/skill-trust.py record` (self-reported unless
 independently gated).
+
+## Guardrails
+
+- Preconditions: the source still is estate material cleared for this lane, the model name is on the pin allow-list, and the fixtures in play are hash-verified before any comparison.
+- Forbidden: any bare rembg call; banned weights (the BRIA/RMBG family) by any name; hosted or cloud matting sessions — screened and NSFW material never leaves the box for matting; taking a library default cutout as an output.
+- Stop conditions: a pin hash mismatches, a fixture hash drifts, or the requested rung is unpinned (vitmatte) — the run refuses with its named code and no substitute rung is used silently.
+- Owner escalation: pinning a new model or rung, lifting a weight ban, or the edge-quality verdict on composites is the Owner's act (the Owner's eye, D-221).
+
+## Outputs
+
+- Artefacts and homes: the matte PNG with its provenance text chunks and .provenance.json sidecar, in the commissioning production's staging home; A/B comparisons as coverage and band figures against the numbers of record.
+- Verification: provenance stamps present on every output, coverage reproduced against the recorded fixture numbers, and the semi-band definition stated with every share figure.
+- Failure output: a refusal is recorded with its named MATTE-REFUSAL reason — no unstamped or silently substituted matte ships.

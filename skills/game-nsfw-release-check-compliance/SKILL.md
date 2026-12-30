@@ -8,7 +8,13 @@ description: >-
   before a title goes on sale, when putting samples on our own site, or when
   a store or payment company asks. Not for picking a store's content
   settings or for judging whether an image is explicit.
+compatibility: Requires python3 with the skill's own checker — scripts/check_scope.py and its test suite in the skill tree; official sources are read live at check time, as the rules move.
 license: Apache-2.0
+metadata:
+  author: NTRanch
+  category: security-crypto
+  content_label: nsfw
+  phi_handling: none
 ---
 
 # Adult Release Compliance
@@ -78,9 +84,9 @@ and a claim of compliance.
 
 ## Provenance
 
-Clean-room adaptation, written 2026-12-17 for the assistant's instruction set 7. The
+Clean-room adaptation, written 2026-12-17 for Pax's instruction set 7. The
 privacy chapters of one collection were read for how to record a scoping
-answer. The adult-specific questions are project work, from official pages
+answer. The adult-specific questions are estate work, from official pages
 found on 2026-12-17. No source text, code or file was copied, and no
 source code was run.
 
@@ -88,9 +94,22 @@ source code was run.
   Hedemark, read at commit 61f5575)
 
 Each source skill was audited first with the skill-content audit: CLEAN,
-every file used was read. Pass record: `references/CENSUS.md`. Where the
-project's rules differ from the sources, the project's rules win:
+every file used was read. Lane record: `references/CENSUS.md`. Where the
+estate's rules differ from the sources, the estate's rules win:
 
 - Every answer needs an official source checked within 90 days, and a
   claim of compliance is refused.
 - The subject is our own. The source does not cover adult publishing.
+
+## Guardrails
+
+- Preconditions: the release is described in one sentence (title, sales route, own-site samples) and every depicted participant's adult status and consent position is established — doubt on either stops the title outright.
+- Forbidden: treating this check as legal advice; claiming compliance from a blog or secondary source; keeping a buyer list beyond payout; hiding what is sold from the payment company; asking for identity documents directly instead of through a specialist checker.
+- Stop conditions: adult status or real-person consent is in doubt, or a question in the instrument set answers unknown with no owner — the release does not proceed on that route.
+- Owner escalation: the talk with counsel, any route change after a store or payment refusal, and the final release decision are the Owner's acts.
+
+## Outputs
+
+- Artefacts and homes: the completed scope record (templates/scope.json answered against references/instruments.json, each question with its deciding fact, owner, and next step), kept with the release.
+- Verification: scripts/check_scope.py passes on the completed scope record and the checker's own test suite passes — the script pin is sha256 d1a1b35207c2b95fb388e72693173b1e8c191fb97426e1f1a53cc3c0282b270f, verified at grill time.
+- Failure output: a failed or incomplete record is kept with its failing questions named — the title is not described as checked.

@@ -11,7 +11,10 @@ description: >-
   next build's floor). Use when a scene's gate opens (see the
   dual-track pacing skill), when repairing a culmination that reads
   generic, stretched, or skipped, or when staging multiples or a
-  simultaneous crest. NTRanch tree and repos only.
+  simultaneous crest. NTRanch tree and repos only. Do not use before a scene's dual-track gate opens, or for SFW scenes — this skill owns the culmination segment only, NTRanch tree only.
+compatibility: Requires the estate canon of record on hatch — physiology-profile/1, the D-1285/D-1287/D-1288 channel and signature data, and arousal-engine/1; estate-local routes only.
+metadata:
+  content_label: nsfw-pure
 ---
 
 # The climax beat — culmination as a staged segment
@@ -214,3 +217,16 @@ consumed by `game-nsfw-scene-author-nsfw-intimate-scenes` as the
 culmination segment of a composed scene. Aftercare and post-scene
 state belong to the pacing skill's post-peak re-read and the scene's
 own aftermath authoring — this skill ends at the re-read.
+
+## Guardrails
+
+- Preconditions: the dual-track gate has opened for the scene, and each character's contraction train and peak configuration are read from her profile and signature data.
+- Forbidden: stretching the peak itself; copying one character's peak curves, face, or vocalization onto another; a stock ecstasy face as a silent default; cutting the aftermath without declaring it and re-reading both tracks in the manifest.
+- Stop conditions: two characters' peaks cannot be told apart — the separation gate fails and the defect is fixed in the signature data, not waived in the scene.
+- Owner escalation: signature or profile data changes, declared canon choices for the peak face, and judged-size eye verdicts are the Owner's acts.
+
+## Outputs
+
+- Artefacts and homes: the culmination segment as frozen-timeline beats (approach, point of no return, peak, aftershocks, aftermath) with per-character trains and curves, in the commissioning production's scene record.
+- Verification: the segment checks against the profile's contraction numbers and the D-1287 signature-separation gate, with the aftermath present or its cut declared.
+- Failure output: a generic, stretched, or skipped culmination is recorded with its named defect — the segment is re-authored against the profile.

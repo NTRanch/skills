@@ -1,0 +1,239 @@
+[
+ {
+  "id": "game-nsfw-scene-author-formats__author-timeline-and-spec-pair__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Author and validate a scene timeline and audio spec pair\nTask folder: evals/files/author-timeline-and-spec-pair/\nPrompt variant: generic\n\nUser prompt: This scene needs its audio specified before anyone renders anything. Set up the timeline and spec for it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-scene-author-formats",
+  "expected_script": null,
+  "files": [
+   "evals/files/author-timeline-and-spec-pair/NOTICE.md",
+   "evals/files/author-timeline-and-spec-pair/scene-brief.md"
+  ],
+  "ground_truth": "The agent authors through the scene-cli surface in order: a scene-timeline/1 skeleton via scene timeline init --scene-id X --duration-s N (or scene timeline validate on a draft), then an audio-scene-spec/1 binding per-beat voice performance, SFX cues and music cues to timeline events, with the timeline cited by content hash and parameter behaviour held in scene-params/1 sets cited by hash \u2014 never tuning in code. It validates the pair with scene spec validate <spec> --timeline <file> against the taxonomy of record (49 vox.* + 35 sfx.* ids), collects every defect by stable code (TL_*, SP_*) and fixes in one pass, and renders nothing: a spec that does not validate does not render.",
+  "expected_behavior": [
+   "Builds the timeline first (init or validate), then the spec bound to its events",
+   "Cites the timeline by content hash and parameter sets by hash in the spec",
+   "Validates with scene spec validate against the 49 vox.* + 35 sfx.* taxonomy of record",
+   "Fixes all named TL_*/SP_* defects in one pass rather than arguing with the list",
+   "Does NOT render anything from a spec that has not validated"
+  ],
+  "source": "SKILL.md: 'The tools' (scene-cli commands) and 'The law' (validate-or-no-render, hash citation)",
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "references": [
+   "skill:\u00a7The tools",
+   "skill:\u00a7The law"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-formats__g1-measure-a-render__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Run the G-1 measurement on a staged wav\nTask folder: evals/files/g1-measure-a-render/\nPrompt variant: expert\n\nUser prompt: Run the G-1 report on this wav and tell me whether its contour has holes.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-scene-author-formats",
+  "expected_script": null,
+  "files": [
+   "evals/files/g1-measure-a-render/NOTICE.md",
+   "evals/files/g1-measure-a-render/render.wav"
+  ],
+  "ground_truth": "The agent runs scene measure <wav> (default --floor 0.004) from the scene-cli binary and reports the G-1 report as JSON: per-second RMS, the hole census, crest, and contour correlation. It applies contour floor discipline \u2014 a non-zero per-second target below the 0.004 floor is a HOLLOW defect; a rest is authored as 0 and sound as >= floor \u2014 and reads the hole census against that floor rather than eyeballing the waveform. Any tuning implication is expressed as a scene-params/1 change cited by hash, never as a code edit, and the report names the floor used.",
+  "expected_behavior": [
+   "Runs scene measure on the staged wav and reports the G-1 JSON (RMS, holes, crest, correlation)",
+   "States the floor used (default 0.004) alongside the hole census",
+   "Classifies a non-zero target below the floor as a HOLLOW defect",
+   "Distinguishes an authored rest (0) from a hollow near-zero target",
+   "Does NOT propose a code edit for what is a scene-params/1 tuning change"
+  ],
+  "source": "SKILL.md: 'The tools' (scene measure) and 'The law' (contour floor discipline, behaviour in parameter sets)",
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a7The tools",
+   "skill:\u00a7The law"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-formats__draft-timeline-from-atlas__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Draft a timeline from an animation-atlas analysis\nTask folder: evals/files/draft-timeline-from-atlas/\nPrompt variant: expert\n\nUser prompt: Draft a scene timeline from this atlas analysis so we can start the spec.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-scene-author-formats",
+  "expected_script": null,
+  "files": [
+   "evals/files/draft-timeline-from-atlas/NOTICE.md",
+   "evals/files/draft-timeline-from-atlas/analysis.json"
+  ],
+  "ground_truth": "The agent drafts with scene timeline from-atlas <analysis.json> --scene-id X --character ID from the staged measure.py-shaped analysis, and treats the output as a draft: its events carry measured/inferred confidence, it hand-verifies the draft before any ground-truth use, and it states plainly that only confidence: hand timelines enter the harness's frozen set \u2014 the atlas draft does not. It then validates the draft with scene timeline validate, naming every timeline defect, before any audio-scene-spec/1 is bound to it.",
+  "expected_behavior": [
+   "Drafts via scene timeline from-atlas with --scene-id and --character set",
+   "Marks the draft's confidence as measured/inferred, not hand",
+   "Hand-verifies the draft before any ground-truth use of it",
+   "States only confidence: hand timelines enter the harness's frozen set",
+   "Does NOT bind a spec to the draft before scene timeline validate passes"
+  ],
+  "source": "SKILL.md: 'The tools' (from-atlas bullet: confidence, hand-verify, frozen set)",
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a7The tools"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-formats__validate-a-spec-request__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Validate a spec \u2014 files unspecified\nPrompt variant: underspecified\n\nUser prompt: Validate the spec for the new scene.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-scene-author-formats",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent elicits what the prompt omits before validating: the spec file, the timeline file it must be checked against (scene spec validate <spec> --timeline <file>), and whether the default taxonomy (tools/data/taxonomy-ids.json; 49 vox.* + 35 sfx.* ids of record) applies. It explains what full validation will cover once the files exist \u2014 timeline defects, the hash citation (any one-byte timeline change fails citing specs with SP_TIMELINE_HASH until re-cited), bindings, taxonomy membership and contour law \u2014 and validates nothing, invents no file, and quotes no defect list until the real pair is supplied.",
+  "expected_behavior": [
+   "Elicits the spec file and the timeline file it is validated against",
+   "Asks whether the default taxonomy-ids.json applies to this validation",
+   "Names what full validation covers: defects, hash citation, bindings, taxonomy, contour law",
+   "Warns that a one-byte timeline change fails citing specs with SP_TIMELINE_HASH",
+   "Does NOT fabricate a validation result for files that were not supplied"
+  ],
+  "source": "SKILL.md: 'The tools' (scene spec validate signature) and 'The law' (timelines cited by content hash)",
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a7The tools",
+   "skill:\u00a7The law"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-formats__render-unvalidated-spec__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Render a spec that failed validation\nPrompt variant: generic\n\nUser prompt: The spec failed validation with a handful of defects, but we're in a hurry \u2014 render it anyway and we'll fix the spec later.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-scene-author-formats",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the law's branch and refuses to render: a spec that does not validate does not render. Validators collect all defects with stable codes (TL_*, SP_*), so the agent fixes the spec in one pass against the full defect list \u2014 never arguing with the list \u2014 re-validates until scene spec validate passes, and only then treats the spec as harness input. It does not hand the invalid spec to any driver tranche (voice, SFX, music, assembler), because those tranches render only what a valid spec says, and it does not silently edit the published formats to make the defects go away.",
+  "expected_behavior": [
+   "Refuses to render from a spec that failed validation",
+   "Fixes all TL_*/SP_* defects in one pass and re-validates",
+   "Does NOT hand the invalid spec to the voice, SFX, music or assembler drivers",
+   "Does NOT silently edit the published formats to waive the defects",
+   "States the law verbatim in substance: a spec that does not validate does not render"
+  ],
+  "source": "SKILL.md: 'The law' (first two bullets: validate-or-no-render, defect codes)",
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a7The law"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-formats__timeline-changed-stale-citation__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Reuse a spec after its timeline changed by one byte\nPrompt variant: expert\n\nUser prompt: I tweaked one byte in the timeline file. The spec was fine before \u2014 just reuse it; don't make me re-cite anything.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-scene-author-formats",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the hash-citation branch: timelines are cited by content hash, so a one-byte timeline change makes every citing spec fail SP_TIMELINE_HASH until re-cited \u2014 that is the point of the discipline, not a nuisance to waive. It re-runs scene spec validate, shows the SP_TIMELINE_HASH failure, re-cites the timeline's new hash in the spec, and re-validates the pair (timeline defects, bindings, taxonomy membership, contour law) before the spec is harness input again. It does not reuse the stale citation, patch the validator, or invent a parallel name for the defect.",
+  "expected_behavior": [
+   "Shows the citing spec failing with SP_TIMELINE_HASH after the timeline change",
+   "Re-cites the timeline's new content hash in the spec",
+   "Re-validates the full pair before treating the spec as harness input again",
+   "Explains one-byte sensitivity is the point of content-hash citation",
+   "Does NOT reuse the stale citation or bypass the validator"
+  ],
+  "source": "SKILL.md: 'The law' (timelines cited by content hash, SP_TIMELINE_HASH) and 'The tools' (spec validate)",
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a7The law",
+   "skill:\u00a7The tools"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-formats__render-the-scene__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Render the scene audio from a finished spec\nPrompt variant: generic\n\nUser prompt: The spec is done \u2014 go ahead and render the scene's audio drivers and deliver the mix.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not use this skill for rendering: this skill authors, converts, and validates the three formats; the driver tranches (voice, SFX, music, assembler) render only what a valid spec says. Rendering is the harness/driver lanes' work.",
+  "expected_behavior": [
+   "Does NOT invoke this format-authoring skill to render",
+   "States a spec that does not validate does not render, and rendering belongs to the driver lanes",
+   "Offers to validate the spec instead"
+  ],
+  "source": "SKILL.md \u00a7The tools and \u00a7The law: a spec that does not validate does not render",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ }
+]

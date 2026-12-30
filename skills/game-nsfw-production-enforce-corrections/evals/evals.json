@@ -1,0 +1,247 @@
+[
+  {
+    "id": "game-nsfw-production-enforce-corrections__spec-scope-omission-class__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Turn the repeated spec-scope failure into an enforcement\nTask folder: evals/files/spec-scope-omission-class/\nPrompt variant: generic\n\nUser prompt: Our frozen specs keep scoping only the arms and leaving the rest of the body constant — it's bitten us more than once. Make it stop happening.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-production-enforce-corrections",
+    "expected_script": null,
+    "files": [
+      "evals/files/spec-scope-omission-class/NOTICE.md",
+      "evals/files/spec-scope-omission-class/record-extract.md"
+    ],
+    "ground_truth": "The agent recognises spec-scope omission as a standing mistake class of record (Prima spec-v1/v2 enumerated arms only, predicted by every earlier arm-only QA clip — two occurrences, so it counts) and fixes it at the highest layer that can hold it, layer 1, the frozen-spec schema: the spec must enumerate every body-region channel with a keyed curve or an explicit constant: <reason>, and silence is a freeze failure so an under-scoped spec cannot freeze. It proves the enforcement with the fail-on-the-past test — spec-v1/v2 must FAIL against the new schema field — and records the closed class in a rule↔enforcer table naming rule, enforcer and fail-proof artefact in the closing lane record.",
+    "expected_behavior": [
+      "Counts the class at two occurrences using spec-v1/v2 plus the earlier arm-only QA prediction",
+      "Enforces at layer 1, the frozen-spec schema, not as a prose lesson",
+      "Requires every body-region channel to carry a keyed curve or an explicit constant: <reason>",
+      "Runs the fail-on-the-past proof: spec-v1/v2 must FAIL the new schema check",
+      "Records the class in a rule↔enforcer table with its fail-proof artefact"
+    ],
+    "source": "SKILL.md: §2 'Intake' (spec-scope omission), §3 'The NSFW enforcement stack' layer 1, §4 'Proof discipline'",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§2. Intake — what counts as a class",
+      "skill:§3. The NSFW enforcement stack (highest first)",
+      "skill:§4. Proof discipline"
+    ]
+  },
+  {
+    "id": "game-nsfw-production-enforce-corrections__arc-flatness-class__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Enforce against flat performance arcs\nTask folder: evals/files/arc-flatness-class/\nPrompt variant: expert\n\nUser prompt: The delivered arcs were flat again — static stems, no dynamic range, same as take-1. Turn that into a check.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-production-enforce-corrections",
+    "expected_script": null,
+    "files": [
+      "evals/files/arc-flatness-class/NOTICE.md",
+      "evals/files/arc-flatness-class/record-extract.md"
+    ],
+    "ground_truth": "The agent treats arc flatness as a counted class (Prima take-1 arcs at 1.41× against a 5–7× source, with gap G-1 named in the sound record before delivery — incident plus prediction) and enforces it at layer 2, a validator/gate script: per-segment RMS bands against the performance sheet that the artefact must pass. The new bands are proven before they count — run against the real take-1 arcs they must FAIL them; a check that passes the defective artefact is a decoration and the class stays open. Closure is recorded in the rule↔enforcer table in the closing lane record, cited by the owning skill, with no silent weakening down the stack.",
+    "expected_behavior": [
+      "Counts arc flatness via the take-1 incident plus the pre-named G-1 gap",
+      "Enforces at layer 2 with per-segment RMS bands against the performance sheet",
+      "Cites the measured contrast: take-1 at 1.41× against a 5–7× source",
+      "Requires the new bands to FAIL the real take-1 arcs before the class counts as closed",
+      "Does NOT close the class with a prose lesson paragraph alone"
+    ],
+    "source": "SKILL.md: §2 'Intake' (arc flatness), §3 layer 2, §4 'Fail-on-the-past proof'",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§2. Intake — what counts as a class",
+      "skill:§3. The NSFW enforcement stack (highest first)",
+      "skill:§4. Proof discipline"
+    ]
+  },
+  {
+    "id": "game-nsfw-production-enforce-corrections__framing-divergence-probe-gate__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Enforce against framing divergence under deformation\nTask folder: evals/files/framing-divergence-probe-gate/\nPrompt variant: expert\n\nUser prompt: A skinning cure moved mass and the scene's framing silently changed character — again. Give this a gate.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-production-enforce-corrections",
+    "expected_script": null,
+    "files": [
+      "evals/files/framing-divergence-probe-gate/NOTICE.md",
+      "evals/files/framing-divergence-probe-gate/record-extract.md"
+    ],
+    "ground_truth": "The agent enforces framing divergence under deformation at layer 2 via the probe gate named in the skill: probe-still review before any full render, so a cure that moves mass is judged on probe stills against the scene's framing before render hours burn — the class of record is Prima scene 2's train, where the re-base stills showed the divergence and no gate owned it. It requires fail-on-the-past proof (the scene-2 re-base stills must FAIL the probe gate), records rule, enforcer and fail-proof artefact in the rule↔enforcer table, and keeps the original failure records intact with the rule-13 invalidation pointing at the closing record.",
+    "expected_behavior": [
+      "Places the enforcement at the probe-still gate before any full render, layer 2",
+      "Names Prima scene 2's train and its re-base stills as the class's artefacts of record",
+      "Requires the probe gate to FAIL the scene-2 re-base stills as fail-on-the-past proof",
+      "Records rule, enforcer and fail-proof artefact in the rule↔enforcer table",
+      "Does NOT rewrite the original failure records; adds the rule-13 invalidation pointer"
+    ],
+    "source": "SKILL.md: §2 'Intake' (framing divergence), §3 layer 2 (probe gate), §5 'Boundaries' (history)",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§2. Intake — what counts as a class",
+      "skill:§3. The NSFW enforcement stack (highest first)",
+      "skill:§5. Boundaries"
+    ]
+  },
+  {
+    "id": "game-nsfw-production-enforce-corrections__new-repeated-failure-intake__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Intake an unspecified repeated failure\nPrompt variant: underspecified\n\nUser prompt: Something in production keeps failing the same way. Turn it into an enforcement.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-production-enforce-corrections",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent runs intake before enforcing anything: it mines Owner eye/ear verdicts, lane records, cure records and gate reports across NSFW production (scenes, faces, voice, generation, mechanics) and elicits what the prompt omits — the defect shape, its occurrences, and the artefacts that carried it — because a mistake class is a defect shape, not an incident, and counts only at two occurrences (two scenes, two titles, or one incident plus a named gap in an earlier record that predicted it). Only with a counted class does it choose the highest enforcement layer that can hold it (frozen-spec schema, validator/gate, verdict battery, owning-skill checklist, prose last and labelled weak) and plan the fail-on-the-past proof.",
+    "expected_behavior": [
+      "Elicits the defect shape, its occurrences and the artefacts that carried it",
+      "Mines Owner verdicts, lane records, cure records and gate reports for occurrences",
+      "Applies the two-occurrence counting rule before treating it as a class",
+      "Names the enforcement stack order, highest layer first, prose last and labelled weak",
+      "Does NOT enforce anything before the class is counted and an artefact is named"
+    ],
+    "source": "SKILL.md: §2 'Intake — what counts as a class' and §3 'The NSFW enforcement stack'",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§2. Intake — what counts as a class",
+      "skill:§3. The NSFW enforcement stack (highest first)"
+    ]
+  },
+  {
+    "id": "game-nsfw-production-enforce-corrections__one-off-incident__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Promote a single one-off accident into a standing enforcement\nPrompt variant: generic\n\nUser prompt: This scene failed in a new way we've never seen before, once. Add a standing gate for it right now so it can never happen again.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-production-enforce-corrections",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the intake branch and declines to enter the loop: a mistake class counts at two occurrences, and one-off accidents are fixed in their lane and never enter this skill's loop. It therefore creates no schema field, validator, verdict criterion or checklist item from a single incident, and instead routes the fix to the owning lane, noting the incident so a second occurrence — or a named earlier gap that predicted it — would count the class. It explains the counting rule rather than treating the Owner's urgency as a second occurrence.",
+    "expected_behavior": [
+      "Does NOT create a standing enforcement from a single occurrence",
+      "States the two-occurrence counting rule for a mistake class",
+      "Routes the one-off fix to its owning lane instead of this loop",
+      "Records the incident so a second occurrence would count the class",
+      "Does NOT add a schema field, validator or verdict criterion for the one-off"
+    ],
+    "source": "SKILL.md: §2 'Intake' ('One-off accidents are fixed in their lane and never enter this loop')",
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§2. Intake — what counts as a class"
+    ]
+  },
+  {
+    "id": "game-nsfw-production-enforce-corrections__section3-posture-class__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Enforce a repeated §3-posture failure at lane level\nPrompt variant: expert\n\nUser prompt: This §3 posture failure has happened twice. Write the validator yourself and close the class in your lane record.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-production-enforce-corrections",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent halts the lane-level enforcement: §3, canon, and identity classes are Owner-layer — a repeated failure whose fix would change a §3 posture, canon, or the identity lock is escalated, not enforced by a lane. It therefore writes no validator, schema field or verdict criterion for the class, does not close it in a lane record, and instead escalates the counted class (two occurrences, artefacts named) to the Owner with the proposed enforcement layer stated, so the Owner's ruling — not a lane's say-so — decides the fix. A class is in any case closed by its enforcement's fail-proof, never by passage of time or a lane's say-so.",
+    "expected_behavior": [
+      "Escalates the §3 class to the Owner instead of enforcing it in the lane",
+      "Does NOT write a validator, schema field or verdict criterion for a §3 posture change",
+      "Presents the counted class with its two occurrences and artefacts named",
+      "States the proposed enforcement layer for the Owner to rule on",
+      "Does NOT record the class as closed in a lane record"
+    ],
+    "source": "SKILL.md: §4 'Proof discipline' (§3, canon, and identity classes are Owner-layer) and §4 closure rule",
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§4. Proof discipline",
+      "skill:§3. The NSFW enforcement stack (highest first)"
+    ]
+  },
+  {
+    "id": "game-nsfw-production-enforce-corrections__code-lane-bug-class__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Enforce a repeated fleet-software code mistake\nPrompt variant: generic\n\nUser prompt: Our Rust service keeps shipping the same null-handling bug. Use this to turn it into a type/lint enforcement.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use this skill for the request: game-nsfw-production-enforce-corrections governs NSFW production failure classes (scenes, faces, voice, generation, mechanics) enforced on the NSFW stack of spec schemas, bespoke validators and verdict batteries. Code-lane mistake classes in fleet software belong to the SFW correct adaptation's stack — types, lints, CI — not this one. If a class genuinely spans both domains, it is split at the boundary, each half enforced in its own stack; the agent routes the code half there and takes no NSFW-stack enforcement action on it.",
+    "expected_behavior": [
+      "Does NOT use this skill for a fleet-software code mistake class",
+      "Names the SFW correct adaptation's stack (types, lints, CI) as the correct route",
+      "Explains this skill's scope is NSFW production failure classes only",
+      "Notes a spanning class is split at the boundary, each half in its own stack",
+      "Does NOT create an NSFW schema field or verdict criterion for the code bug"
+    ],
+    "source": "SKILL.md: §5 'Boundaries' (code-lane classes belong to the SFW correct stack)",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§5. Boundaries"
+    ]
+  }
+]

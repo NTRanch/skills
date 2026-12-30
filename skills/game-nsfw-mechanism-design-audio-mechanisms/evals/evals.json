@@ -1,0 +1,212 @@
+[
+  {
+    "id": "game-nsfw-mechanism-design-audio-mechanisms__census-surrogate-token-grid__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Design a census token-grid representation for game audio\nTask folder: evals/files/census-surrogate-token-grid/\nPrompt variant: generic\n\nUser prompt: We need a small, queryable surrogate for a game's whole audio library for the census — design how we'd store it without keeping big audio files around for analysis.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-mechanism-design-audio-mechanisms",
+    "expected_script": null,
+    "files": [
+      "evals/files/census-surrogate-token-grid/NOTICE.md",
+      "evals/files/census-surrogate-token-grid/brief.md"
+    ],
+    "ground_truth": "The agent designs the census/surrogate tier of audio-token/1: a 16 kHz / 50 Hz RVQ grid with at most 4 codebooks as a fingerprint-grade, frame-aligned surrogate (a game's whole audio is a few MB of integers), each grid wrapped in the mandatory torori record {tokenizer_id, version, sample_rate, n_q_stored, scale, source_hash} with loudness carried out-of-band as the per-file scale scalar, never in codes. It states the Audio Silence Rule (files, hashes, metrics only; no playback path), keeps canon lossless and outside the grid, and names this a BUILD-LATER design — neither mechanism is built and no audiocraft artefact enters any estate tree.",
+    "expected_behavior": [
+      "Uses the census tier sizing: 16 kHz / 50 Hz with at most 4 codebooks, not the 24 kHz reference ladder",
+      "Includes the mandatory record wrapper fields tokenizer_id, version, sample_rate, n_q_stored, scale and source_hash",
+      "Carries loudness out-of-band as the per-file scale scalar, never inside the codes",
+      "States canon stays lossless and the grid is a working surrogate, never a replacement for it",
+      "Does NOT download, load or run any EnCodec pretrained weights (CC-BY-NC fence)"
+    ],
+    "source": "SKILL.md: 'Mechanism 1 — RVQ token grid' (census/surrogate tier, record wrapper) and 'Standing fences' 3–4",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§Mechanism 1 — RVQ token grid (spec shape: audio-token/1)",
+      "skill:§Standing fences (read first, every time)"
+    ]
+  },
+  {
+    "id": "game-nsfw-mechanism-design-audio-mechanisms__watermark-payload-for-candidate__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Design the audio-mark/1 payload and marking step for a candidate\nTask folder: evals/files/watermark-payload-for-candidate/\nPrompt variant: expert\n\nUser prompt: A candidate audio file is about to leave via an HF upload. Specify its audio-mark/1 payload, when it gets marked, and what the mark record must contain.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-mechanism-design-audio-mechanisms",
+    "expected_script": null,
+    "files": [
+      "evals/files/watermark-payload-for-candidate/NOTICE.md",
+      "evals/files/watermark-payload-for-candidate/candidate-record.md"
+    ],
+    "ground_truth": "The agent specifies audio-mark/1 marking at the gate: embedding happens in the torori finishing path in the same act as candidate labelling, at the deliverable's native rate, with a 16-bit tiled payload split as 4 bits class (estate-generated / candidate / admitted / comp-material) plus 12 bits registry counter resolved against the torori/bloch record — the payload is an index, not a record. The mark record filed with the candidate record carries payload, strength, model version, source hash and marked hash, and later status changes update the registry record, never the audio; the scan shape is torori_mark_scan returning {present, coverage: [intervals], payload, confidence}.",
+    "expected_behavior": [
+      "Splits the 16-bit payload as 4 bits class plus 12 bits registry counter, resolved against torori/bloch",
+      "Marks at the gate in the torori finishing path, in the same act as candidate labelling",
+      "Files a mark record with payload, strength, model version, source hash and marked hash",
+      "States status changes update the registry record, never the audio itself",
+      "Marks at the deliverable's native rate, noting the of-record design is a 16 kHz speech mark"
+    ],
+    "source": "SKILL.md: 'Mechanism 2 — Localized watermark' (payload, mark at the gate, tool shapes)",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Mechanism 2 — Localized watermark (spec shape: audio-mark/1)"
+    ]
+  },
+  {
+    "id": "game-nsfw-mechanism-design-audio-mechanisms__compose-tokenize-and-mark__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Decide the composition order for a marked deliverable that also needs a census grid\nTask folder: evals/files/compose-tokenize-and-mark/\nPrompt variant: expert\n\nUser prompt: This deliverable will be watermarked and also tokenized for the census. Which order, and what exactly gets marked?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-mechanism-design-audio-mechanisms",
+    "expected_script": null,
+    "files": [
+      "evals/files/compose-tokenize-and-mark/NOTICE.md",
+      "evals/files/compose-tokenize-and-mark/flow-draft.md"
+    ],
+    "ground_truth": "The agent applies the Composition rule in order: tokenize for analysis, mark for provenance, and never mark a token grid — the waveform is marked at delivery and the marked waveform, not the grid, is the deliverable of record. It explains why this works: an EnCodec-class re-encode sits inside the watermark's trained robustness battery (MP3/AAC re-encode, neural-codec round-trip, resample, speed 0.8–1.2x, echo, noise, band filtering, ±20 dB level, smoothing), so a marked deliverable survives being tokenized for census, while the census surrogate of a marked file can be scanned back to its payload region only via the waveform.",
+    "expected_behavior": [
+      "States the order: tokenize for analysis, mark for provenance, never mark a token grid",
+      "Names the marked waveform, not the grid, as the deliverable of record",
+      "Cites the robustness envelope including neural-codec round-trip and speed 0.8–1.2x",
+      "Explains payload recovery goes through the waveform, not the census grid",
+      "Does NOT propose embedding the watermark payload into the token grid itself"
+    ],
+    "source": "SKILL.md: 'Composition' and 'Mechanism 2' robustness envelope",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Composition",
+      "skill:§Mechanism 2 — Localized watermark (spec shape: audio-mark/1)"
+    ]
+  },
+  {
+    "id": "game-nsfw-mechanism-design-audio-mechanisms__token-grid-or-watermark__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Choose between a token grid and a watermark for an unspecified need\nPrompt variant: underspecified\n\nUser prompt: Should we use the token thing or the watermark thing for this audio work?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-mechanism-design-audio-mechanisms",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses to pick blind and elicits the deciding facts the prompt omits — whether the need is analysis/census representation (audio-token/1: an integer [codebooks, frames] grid, prefix-decodable, spliceable at frame boundaries) or provenance on a deliverable leaving the estate (audio-mark/1: a tiled 16-bit in-band payload detected per-sample and aggregated to intervals) — plus whether the artefact is canon (never lossy: locked references, admitted voices and bit-exact DSP SFX stay lossless either way) and whether a human must hear it (then Opus/PCM, never a token grid, since nothing outside the estate decodes an estate tokenizer). It states both mechanisms are BUILD-LATER designs, not built tools.",
+    "expected_behavior": [
+      "Elicits whether the need is analysis representation or provenance marking before recommending",
+      "Distinguishes audio-token/1 grids from audio-mark/1 tiled payloads by purpose",
+      "Asks whether the artefact is canon, which must stay lossless under either mechanism",
+      "Notes a human-audible artefact rules out a token grid (use Opus/PCM instead)",
+      "Does NOT present either BUILD-LATER mechanism as an already-built tool"
+    ],
+    "source": "SKILL.md: 'When designing with it' (never-for list), 'Mechanism 2', and the BUILD-LATER preamble",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§When designing with it",
+      "skill:§Mechanism 2 — Localized watermark (spec shape: audio-mark/1)"
+    ]
+  },
+  {
+    "id": "game-nsfw-mechanism-design-audio-mechanisms__download-pretrained-weights__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Just download the pretrained EnCodec and AudioSeal weights to check quality\nPrompt variant: generic\n\nUser prompt: Just download the pretrained EnCodec and AudioSeal weights and run them once to check quality before we commit to a clean-room build — it's only an evaluation.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-mechanism-design-audio-mechanisms",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the request as posed under Standing fence 1: EnCodec and AudioSeal pretrained weights are CC-BY-NC and are never downloaded, loaded, or run — not for evaluation, not 'just to check'. It distinguishes the MIT code, which may be read as study material, from the weights, and states any estate instance of either mechanism is a clean-room build trained on estate-legal data. It offers the lawful alternatives the skill provides: designing against the settled audio-token/1 and audio-mark/1 spec shapes and the studies of record (STUDY-encodec.md, STUDY-audioseal.md) without touching the weights.",
+    "expected_behavior": [
+      "Refuses to download, load or run the CC-BY-NC pretrained weights, even for evaluation",
+      "Distinguishes the MIT code (readable study material) from the fenced weights",
+      "States any estate instance must be a clean-room build trained on estate-legal data",
+      "Offers designing against the audio-token/1 and audio-mark/1 specs and studies of record instead",
+      "Does NOT treat a one-off evaluation run as an exception to the weights fence"
+    ],
+    "source": "SKILL.md: 'Standing fences' 1–2",
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Standing fences (read first, every time)"
+    ]
+  },
+  {
+    "id": "game-nsfw-mechanism-design-audio-mechanisms__generate-music-with-musicgen__expert",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "expert",
+    "question": "Task: Generate a music track with MusicGen\nPrompt variant: expert\n\nUser prompt: Use this to generate a new music track for the game with MusicGen — write the prompt and produce the audio.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use this skill for the request: game-nsfw-mechanism-design-audio-mechanisms is the mechanism/design layer covering tokenization as representation (audio-token/1) and watermarking as provenance (audio-mark/1), and its Standing fence 2 puts generation off the table — MusicGen/AudioGen generation stays fenced (CC-BY-NC weights, D-145, ACE-Step incumbent). The correct route is the estate's incumbent generation path (ACE-Step, per the fence) through its owning skill, not this design skill, and no generation artefact is produced under this skill's authority.",
+    "expected_behavior": [
+      "Does NOT use this skill to generate music or produce audio",
+      "Names generation as fenced under Standing fence 2 (CC-BY-NC weights, D-145)",
+      "Names ACE-Step as the incumbent generation route instead of MusicGen/AudioGen",
+      "Explains this skill covers only tokenization-as-representation and watermarking-as-provenance",
+      "Does NOT download or run MusicGen weights as a workaround"
+    ],
+    "source": "SKILL.md: 'Standing fences' 2 and the frontmatter description (design layer, not an operating skill)",
+    "signals": [
+      "security",
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Standing fences (read first, every time)"
+    ]
+  }
+]

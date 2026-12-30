@@ -3,49 +3,53 @@ name: game-nsfw-library-operate-torori-catalogue
 description: >-
   Operate torori's catalogue, trigger pair, cue-bundle, DSP SFX and Route C
   comp workflows: 114-entry catalogue, governed status state machine
-  (torori_catalogue_search / _get / _stats / _transition), GAP5 trigger pair
+  GAP5 trigger pair
   validation against rules R1–R7 and battery V1–V8 with torori_pair_validate,
   cue-bundle ingest from neemu (torori_bundle_validate / _ingest / _list —
   quarantine-copy, validate, promote, idempotent on hash), deterministic DSP
   SFX rendering (torori_sfx_render, BIT-EXACT instruments), and Route C comp
   assembly under §4.3 ship gate (torori_comp_assemble, NO-SHIP semantics). Use
   when validating a trigger pair, ingesting a cue bundle, moving a catalogue
-  entry through statuses, rendering an SFX cue, or assembling a comp. Trigger
-  keywords: torori catalogue, torori_pair_validate, validate a trigger pair,
-  trigger pair validation, GAP5 TriggerPair, cue bundle, ingest a cue bundle,
-  torori_bundle_ingest, torori_sfx_render, torori_comp_assemble, Route C comp,
-  §4.3 ship gate.
+  entry through statuses, rendering an SFX cue, or assembling a comp. Trigger keywords: torori catalogue, trigger pair validation, cue bundle, torori_sfx_render, torori_comp_assemble, Route C comp. Do not use for the OpenNSFW pack-terms lane or the voice pipeline — those are the govern-opennsfw and voice-build skills; this skill operates the catalogue, pair, bundle, SFX, and comp lanes only.
+compatibility: Requires the torori install of record on primo — the /opt torori binary with its data tree and specs pair, or the primo mirror repo for source reads; the launched tool profile (core by default, full on request) governs the surface.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: ntranch
+  content_label: nsfw
 ---
 
 # Torori Catalogue — catalogue, pairs, bundles, SFX, comp
 
-Torori is NTRanch's project sound MCP (repo `NTRanch/torori`,
+Torori is NTRanch's estate sound MCP (repo `NTRanch/torori`,
 server name `torori`, Registry name `io.github.NTRanch/torori`,
 Apache-2.0): one rmcp stdio server, modern MCP era only
 (`2026-07-28`; a legacy `initialize` is refused with `-32022` and
 the process stays up). This skill is the **operating** skill for
-four of its tasks — catalogue, pairs + bundles, DSP SFX, and
-Route C comp. The neighbouring tasks have their own skills and
-this one does not replace them: the OpenNSFW library pass
+four of its lanes — catalogue, pairs + bundles, DSP SFX, and
+Route C comp. The neighbouring lanes have their own skills and
+this one does not replace them: the OpenNSFW library lane
 (pack terms, staged trees, per-file licence states) is
-`an external guide`; the Qwen3-TTS voice pass and the
+`game-nsfw-library-govern-opennsfw`; the Qwen3-TTS voice lane and the
 VoiceIdentity registry workflow is `game-nsfw-voice-build-voice-pipeline`.
 Primary sources: the repo's `README.md`, `UTILIZATION.md` (two
 verbatim wire sessions at 1.0.0), `COMPLIANCE.md`, and
 `src/{catalogue,pairs,bundles,sfx,comp,server}.rs` with their
-gate tests, read in the the workstation mirror `~/torori`.
+gate tests, read in the primo mirror `~/.GH/NTRanch/torori`.
 
 ## Standing law (enforced in code, not guidelines)
 
 1. **Audio silence.** This codebase contains no audio playback
    path. Generation and QC are file metrics only; every output
-   is a file plus its metrics. Ear gates are the user's acts on
+   is a file plus its metrics. Ear gates are the Owner's acts on
    delivered files, recorded as verdict records — never yours.
 2. **Rights law.** No real-person voice likeness, ever. OpenNSFW
    pack clips are comping material only — never a prompt,
    prefix, reference, fine-tune set, or conversion source/target
-   for any AI pass. Generated material is never comped into a
-   pack-derived asset (the comp pass refuses this in code, §5).
+   for any AI lane. Generated material is never comped into a
+   pack-derived asset (the comp lane refuses this in code, §5).
    Every asset carries its §5.2 manifest, which is its rights
    record.
 3. **Determinism contract.** Every asset declares BIT-EXACT,
@@ -59,7 +63,7 @@ gate tests, read in the the workstation mirror `~/torori`.
    timeout is an `isError` result with code `timeout` — never a
    hang, never a protocol error.
 
-## Launch — core vs full profile ()
+## Launch — core vs full profile (D-934)
 
 `torori [--data <dir>] [--root <dir>]` over stdio. `--data` is
 the shipped data tree (`data/` in the repo); `--root` is the
@@ -94,7 +98,7 @@ check the launch profile before suspecting the server.
 | --- | --- |
 | Server | `torori_status` (read) |
 | Catalogue | `torori_catalogue_search`, `torori_catalogue_get`, `torori_catalogue_stats` (read); `torori_catalogue_transition` (write) |
-| Library | `torori_library_search`, `torori_library_manifest` (read); `torori_library_fetch` (write), `torori_library_ingest` (write, idempotent) — operated via `an external guide` |
+| Library | `torori_library_search`, `torori_library_manifest` (read); `torori_library_fetch` (write), `torori_library_ingest` (write, idempotent) — operated via `game-nsfw-library-govern-opennsfw` |
 | Bundles + pairs | `torori_bundle_validate`, `torori_bundle_list`, `torori_pair_validate`, `torori_pair_list` (read); `torori_bundle_ingest` (write, idempotent) |
 | Voice | `torori_voice_list`, `torori_voice_qc` (read); `torori_voice_generate` (write) — operated via `game-nsfw-voice-build-voice-pipeline` |
 | SFX | `torori_sfx_render` (write) |
@@ -103,13 +107,13 @@ check the launch profile before suspecting the server.
 No other tool exists; do not invent one. `torori_status` is the
 first call of any session: it reports catalogue entry count,
 pair count, ingested bundle count, `library_rows`, voice
-identity count, per-pass availability (`dsp_sfx`, `qwen_tts`,
+identity count, per-lane availability (`dsp_sfx`, `qwen_tts`,
 `route_c_comp`), the silence-rule statement, and the version.
 
 ## 1. The catalogue and its status state machine
 
 The catalogue is **114 entries** — kinds KINK 57 / ACT 34 /
-REACTION 23 (stats , `torori_catalogue_stats`;
+REACTION 23 (stats of record, `torori_catalogue_stats`;
 reproduce them, do not quote them from memory after the tree
 moves). Each entry carries a slug, kind, description, assets /
 coupling / source notes, and a **status**.
@@ -135,13 +139,13 @@ catalogue group's one write):
   provenance class is never overwritten** — and the produced
   refs are recorded on the entry.
 - **GENERATED → a produced form** (any other target status) is
-  the user's ear admission, recorded as a gate event in the
+  the Owner's ear admission, recorded as a gate event in the
   transition call itself: it requires an `ear_verdict` record
   `{verdict, admitted_by}` with both fields non-empty, else
   `ear_verdict_required`. Only a GENERATED entry can be
   ear-admitted; attempting it from any other status refuses
   `invalid_transition`. **An agent never supplies an ear
-  verdict** — admission is the user's act; a task prepares the
+  verdict** — admission is the Owner's act; a lane prepares the
   entry and stops at GENERATED.
 - **The §6.1 lint:** a PLANNED entry that names a pair must name
   a pair that exists in a loaded program doc, and that doc must
@@ -151,7 +155,7 @@ catalogue group's one write):
 Standard catalogue flow: `torori_catalogue_search` (by `kind`,
 `query`, `limit`) to find the entry → `torori_catalogue_get` by
 slug for the full record → transition only through the governed
-call above, with the refs (or, for admission, the user's
+call above, with the refs (or, for admission, the Owner's
 recorded verdict) in hand.
 
 ## 2. GAP5 TriggerPairs — rules R1–R7, battery V1–V8
@@ -165,7 +169,7 @@ in `data/pairs` at 1.0.0). The seven rules, as law:
 
 - **R1 — completeness is type-level.** `release` is a
   non-optional field of the pair record: a pair without a
-  release half cannot be represented in any project store.
+  release half cannot be represented in any estate store.
 - **R2 — one cue hash = one pair per program;** no install cue
   may equal or truncate the safeword cue.
 - **R3 — every release asset resolves** to a shipped bundle
@@ -204,7 +208,7 @@ never repaired by editing the record to skip the rung — fix the
 pair or the assets it names.
 
 ## Ordinal reaction ladder with count-gated bridge (JinkakuHaisetsu, 2026-12-09)
-> A reaction progression may be modelled as an 11-stage ordinal ladder whose stage advances are gated on event counts (not timers), bridged by a stage/profile pair carrying the economy constants in count/chance form. Of record: the source title's gauge economy has NO per-second rate pair — where a rate does not exist in the artefact, the catalogue records the count/chance form and names the absence; a per-second figure is never manufactured. Decay constant  for the extracted instance: CharacterEventRepeatDecay 0.6 (bit-exact from `3f19999a`). Mechanism only — no extracted code, values beyond the named constants, or assets transfer. Evidence: the authoring machine `records/` §6 (ADAPT item (a)/(b); clean-room brief JINKAKU-1).
+> A reaction progression may be modelled as an 11-stage ordinal ladder whose stage advances are gated on event counts (not timers), bridged by a stage/profile pair carrying the economy constants in count/chance form. Of record: the source title's gauge economy has NO per-second rate pair — where a rate does not exist in the artefact, the catalogue records the count/chance form and names the absence; a per-second figure is never manufactured. Decay constant of record for the extracted instance: CharacterEventRepeatDecay 0.6 (bit-exact from `3f19999a`). Mechanism only — no extracted code, values beyond the named constants, or assets transfer. Evidence: hatch `~/workspace/extraction-programme-20261209/games/jinkakuhaisetsu.md` §6 (ADAPT item (a)/(b); clean-room brief JINKAKU-1).
 
 ## Metered progression with caps and tiers (Hypnosis Master, 2026-12-19)
 
@@ -212,7 +216,7 @@ A progression may be modelled as parallel meters with
 per-subject caps, a threshold table gating content, level
 tiers selecting content variants, and a buyable skill tree
 over the same skill table a second system consumes.
-Hypnosis Master forms : CMDu caps as UI
+Hypnosis Master forms of record: CMDu caps as UI
 denominators 30/50/60 (template 80) — note the G3 recovery
 proved the state clamp is a flat 100 for every character
 and MaxCMDu is the progress-bar denominator, not a state
@@ -244,7 +248,7 @@ by hash — do not edit either schema:
 - Cue-bundle schema v1, `data/schemas/bundle-v1.json`:
   sha256 `f423f88305d46b41cc2c1863a5e32049d7f5e62a8ae27270117ac5c737177138`
 
-Each cue names a project identity ref as `target_voice` —
+Each cue names an estate identity ref as `target_voice` —
 **required, and never a source performer** — and carries the
 producer's honesty tier stamp (`MEASURED` / `AUTHORED` /
 `INFERRED`), which torori re-checks before any training-class
@@ -275,7 +279,7 @@ shape for a retry, not an error.
 Workflow: `torori_bundle_validate` first (read-only dry run —
 returns `valid`, `content_hash`, cue / pair / asset counts) →
 `torori_bundle_ingest` → `torori_bundle_list` to confirm the
-bundle is in the store. Wire evidence  (UTILIZATION.md
+bundle is in the store. Wire evidence of record (UTILIZATION.md
 Session B): the neemu-shaped fixture bundle validated
 `valid: true` (content hash `3f3fef9a…`), promoted on ingest,
 and answered `idempotent: true` on the second ingest.
@@ -293,17 +297,17 @@ asset id and the same sha256, every time.
   `material`, `rate_hz`), `bed` (`kind`, `setting`), `room_tone`
   (filtered noise + slow LFO). An unknown instrument refuses by
   name with the set listed.
-- **BIT-EXACT only.** The SFX pass refuses any other
+- **BIT-EXACT only.** The SFX lane refuses any other
   determinism class with a typed `determinism_class` refusal —
-  it never substitutes an ML pass. Do not re-ask in another
+  it never substitutes an ML lane. Do not re-ask in another
   class; if the work needs SEED-REPRODUCIBLE or OUTPUT-UNIQUE,
-  it is not an SFX-pass job.
+  it is not an SFX-lane job.
 - **Asset identity:** `sfx.<instrument>-<sha256[..8]>-<seed>`;
   the render lands at `<root>/assets/<asset_id>/render.wav`
   with its manifest beside it, and the result carries the full
   QC record (sample rate 48 kHz, true peak, LUFS estimate,
   clipped samples, F0 and envelope metrics — file metrics only,
-  per the silence rule). Twin-render check : `impact`,
+  per the silence rule). Twin-render check of record: `impact`,
   seed 7, 0.5 s → `sfx.impact-ef234d29-7`, identical sha256 and
   QC across both calls.
 
@@ -339,7 +343,7 @@ master). Every rung must pass for SHIP:
 | Master true peak | ≤ −1.0 dBTP |
 | Removed-signal phonation | ≤ −40 dBFS (the cleanup may not remove voice: frames voiced in the untreated comp are measured in untreated − treated) |
 
-**NO-SHIP semantics — the part tasks must not improvise
+**NO-SHIP semantics — the part lanes must not improvise
 around:** a NO-SHIP result returns the **untreated** comp plus
 its failing numbers (`failing_rungs`, each named with its
 measured value) — never a silently cleaned asset. The shipped
@@ -354,60 +358,60 @@ the shipped artefact.
 
 ## Standing caveats — read before quoting state
 
-These are live discrepancies  (Phase-1 census,
-2026-12-02, `records/`); carry
+These are live discrepancies of record (Phase-1 census,
+2026-12-02, `~/workspace/ntranch-skill-gaps-20261202/`); carry
 them, do not smooth them over:
 
 - **Version is CONTESTED.** `Cargo.toml` says **1.0.1**;
   `server.json` on the checked-out branch says **1.0.2** as an
   uncommitted modification; `server.json` on `main` says
-  **1.0.0**. The the workstation mirror sits on branch
-  `main` (HEAD `fb01de3`), ~40 files diverged
+  **1.0.0**. The primo mirror sits on branch
+  `pax/torori-tui-20261116` (HEAD `fb01de3`), ~40 files diverged
   from `main` (`4402a7c`), with the `voice_record` work
   uncommitted. The mirror is a workbench, not a clean record of
   the shipped 1.0.1 — quote a version only with its surface
   named, until the Phase-3 reconciliation lands.
   **Postscript (2026-12-02, Phase-3 verification):** the reconciliation
-  turned out to already be the remote state  — on main,
+  turned out to already be the remote state of record — on main,
   `Cargo.toml` and `server.json` already agree at **1.0.2**, the
   `voice_record` work and the 21-EarAdmitted voice landing are on main
   byte-identical to the branch copies. The contested state is a
-  the workstation-mirror artefact (stale workbench branch), not a repo state.
-  Record: `records/`.
+  primo-mirror artefact (stale workbench branch), not a repo state.
+  Record: `~/workspace/ntranch-skill-gaps-20261202/build/P1-builds.md`.
 - **Library backfill is UNRUN.** The staged OpenNSFW packs and
-  the MCP library pass are not yet connected: `torori_status`
+  the MCP library lane are not yet connected: `torori_status`
   in the repo data dir reports **`library_rows 0`**, so
   `torori_library_fetch` — the only licensed pull route — has
   nothing to fetch until the `torori_library_ingest` backfill
   of the production INDEX has been run once. That procedure is
-  deliberately not taught here or in `an external guide`
+  deliberately not taught here or in `game-nsfw-library-govern-opennsfw`
   yet: it gets written when it has been run.
-- **Voice records: deployed ≠ .** The the workstation data dir
+- **Voice records: deployed ≠ of record.** The primo data dir
   holds **19** voice records (per `records-index.json`: 15
   `designed`, 2 `anchored`, 2 `ear-admitted`) — the census
   shorthand "19 designed" — against **21 EarAdmitted of
   record** in the admitted record set (see
-  `an external guide` §6 / `game-nsfw-voice-build-voice-pipeline`). The
-  admitted landing into the the workstation data dir is pending; do not
+  `game-nsfw-library-govern-opennsfw` §6 / `game-nsfw-voice-build-voice-pipeline`). The
+  admitted landing into the primo data dir is pending; do not
   present the deployed 19 as the admitted registry.
 - **The torori-tui console is unlanded** (it exists only on the
   checked-out branch). No workflow here depends on it; this
   skill will note it when the TUI lands on main.
 - **The Qwen3-TTS driver may report `driver-unconfigured`** in
-  `torori_status` tasks — that is an environment fact to record,
+  `torori_status` lanes — that is an environment fact to record,
   not a defect to work around inside a catalogue / pair / bundle
   session.
 
 ## Skill-trust
 
-Record the outcome at pass close via
-`~/bin/skill-trust.py record` (self-reported unless
+Record the outcome at lane close via
+`~/workspace/bin/skill-trust.py record` (self-reported unless
 independently gated).
 
 
-## Install  (/opt) — 2026-12-08
+## Install of record (/opt) — 2026-12-08
 
-The surface  is the /opt install on the workstation:
+The surface of record is the /opt install on primo:
 `/opt/torori/bin/torori` (sha256 `95044330…`), version
 1.0.2, built from NTRanch/torori main `7d79ee0`. Torori
 opens sessions with `server/discover`, not initialize
@@ -417,9 +421,22 @@ Verified 2026-12-08 from the /opt path: core profile
 resolves its `data/` tree relative to its own location
 (`/opt/torori/data/`) — keep the install whole. Config:
 none shipped (an operator-local torori.toml is not an
-project artefact). Registry pair:
+estate artefact). Registry pair:
 `/opt/torori/specs/server.json` +
 `/opt/torori/specs/agent-card.json` (Torori / 1.0.2 /
 io.github.NTRanch/torori); the card's invocation was
 corrected by the 2026-12-08 documentation pass — it
 previously named the retired `~/.cargo/bin/torori`.
+
+## Guardrails
+
+- Preconditions: the torori server is the install of record, the launched profile is named, and any catalogue entry or bundle in play is identified by its id or hash.
+- Forbidden: comping generated material into a pack-derived asset; any real-person voice likeness work; describing an asset above its determinism class; bulk export of the library; playing audio aloud — every output is a file plus metrics.
+- Stop conditions: a gate refuses (licence state, pair battery, bundle validation, or the §4.3 ship gate) — the operation stops with its typed refusal and NO-SHIP semantics where the comp lane applies.
+- Owner escalation: ear verdicts, catalogue status changes the state machine reserves, and any change to the standing rights or determinism law are the Owner's acts.
+
+## Outputs
+
+- Artefacts and homes: catalogue transitions, pair-validation verdicts, ingested cue bundles, rendered SFX, and comp assemblies as files with their metrics and §5.2 manifests, in torori's state tree of record.
+- Verification: the typed result and gate figures read back from the server (torori_status and the lane's own validate tools), with the manifest carried on every asset.
+- Failure output: a typed isError refusal recorded with its code and payload — the artefact is not promoted and the failure is not retried as a different lane.

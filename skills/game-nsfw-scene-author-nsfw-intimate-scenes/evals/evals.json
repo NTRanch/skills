@@ -1,0 +1,240 @@
+[
+ {
+  "id": "game-nsfw-scene-author-nsfw-intimate-scenes__animate-them-together__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Author a paired intimate scene from a vague request\nTask folder: evals/files/animate-them-together/\nPrompt variant: generic\n\nUser prompt: Animate them together \u2014 make the scene work.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-scene-author-nsfw-intimate-scenes",
+  "expected_script": null,
+  "files": [
+   "evals/files/animate-them-together/NOTICE.md",
+   "evals/files/animate-them-together/scene-brief.md"
+  ],
+  "ground_truth": "The agent routes the vague ask through the skill's parameters before authoring anything: it sets PAIR (the two rigs and their anchor sets), CONTACT SET (declared pairs, modes, bands \u2014 e.g. hand\u2192waist, hold, band 0.10 m), STAGE ARC (the S0\u2013S4 travel) and LOOP (loop or one-shot, span and cycle target), then declares contact first as a torogao-motion-contact/0 set \u2014 contact is an authored anchor relation, never emergent physics (I-1). It sequences the stage table (declare contact, choose method per problem, author, solve with paired-scene-solve before the freeze, couple reactions, verdict) and names the exit conditions rather than promising a finished scene from the prompt alone.",
+  "expected_behavior": [
+   "Sets PAIR, CONTACT SET, STAGE ARC and LOOP before authoring",
+   "Declares contact first as a torogao-motion-contact/0 set of named anchor relations",
+   "Sequences declare \u2192 method \u2192 author \u2192 solve \u2192 couple \u2192 verdict from the stage table",
+   "Names paired-scene-solve before the freeze as a required stage",
+   "Does NOT rely on emergent physics for contact"
+  ],
+  "source": "SKILL.md: \u00a72 'Parameters', \u00a73 'Stage table' and \u00a75 I-1",
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a72. Parameters",
+   "skill:\u00a73. Stage table",
+   "skill:\u00a75. The lessons (RE of record) + tooling"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-nsfw-intimate-scenes__contact-solve-to-band__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Solve a hand-to-hand contact that is out of band on every frame\nTask folder: evals/files/contact-solve-to-band/\nPrompt variant: expert\n\nUser prompt: Our hand-to-hand contact sits about 0.36 m apart \u2014 out of band on essentially every frame. Get it into band and prove it on the frozen artefact.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-scene-author-nsfw-intimate-scenes",
+  "expected_script": null,
+  "files": [
+   "evals/files/contact-solve-to-band/NOTICE.md",
+   "evals/files/contact-solve-to-band/census-extract.md"
+  ],
+  "ground_truth": "The agent applies I-3, the landed compile-time cure: paired-scene-solve sits in torogao-format between authoring and the freeze, reuses ik::solve_two_bone plus the census's own FK convention, solves each unwaived contact to band centre with a symmetric pair iteration and a 30-frame smoothstep ramp, and bakes corrected rotations into the clips so the frozen artefact itself carries the contact. It proves it with the contact census on the artefact \u2014 the proof of record is P1b: 0.354\u20130.371 m out-of-band on 121/121 frames baked to 0.0485\u20130.0510 m, 0/121 out, census GREEN, holds in contact \u226599% of span and unexplained interpenetration = 0 \u2014 plus determinism twins byte-identical (F1/F2/F4), and names the branch provenance (pax/quality-gap3-contact-20261216, not yet merged) when routing a build to it.",
+  "expected_behavior": [
+   "Routes the cure through paired-scene-solve between authoring and the freeze",
+   "Solves to band centre with symmetric pair iteration and a 30-frame smoothstep ramp",
+   "Bakes corrected rotations into the clips so the frozen artefact carries the contact",
+   "Proves with the contact census: in band, holds \u226599% of span, unexplained interpenetration = 0",
+   "Checks determinism twins byte-identical and names the unmerged branch provenance"
+  ],
+  "source": "SKILL.md: \u00a75 I-3 and \u00a74 'The gate stack' gates 1\u20132",
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a75. The lessons (RE of record) + tooling",
+   "skill:\u00a74. The gate stack"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-nsfw-intimate-scenes__method-per-problem-split__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Choose the two-body method for each problem in a paired scene\nPrompt variant: expert\n\nUser prompt: This scene has a contact lock, a phase/reaction problem, hand work, a penetration-clearance problem and a loop to close. Which method for each?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-scene-author-nsfw-intimate-scenes",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent applies the Plans 19/20 split of I-4, chosen per problem from identical measurements: contact lock \u2192 solved-registration; phase/reaction \u2192 hybrid; hands \u2192 solved-registration (finger-posing as pre-solve craft); penetration \u2192 hybrid (blocking-for-clearance plus measure/cure); loop closure \u2192 solved-registration. It keeps the bounded corrector discipline of I-2 behind the solved parts \u2014 root offsets first in a single pass (the iterative mean-axis form is rejected of record), then G-4 IK limbs with hold pairs first, then look-at for approach pairs, then stop \u2014 with residue reported by pair/zone/frames/depth, never absorbed.",
+  "expected_behavior": [
+   "Assigns contact lock and loop closure to solved-registration",
+   "Assigns phase/reaction and penetration to hybrid, penetration as blocking-for-clearance plus measure/cure",
+   "Assigns hands to solved-registration with finger-posing as pre-solve craft",
+   "States the bounded corrector order: root offsets, G-4 IK limbs (hold first), look-at, stop",
+   "Reports residue by pair/zone/frames/depth instead of absorbing it"
+  ],
+  "source": "SKILL.md: \u00a75 I-4 (Plans 19/20 split) and I-2 (bounded corrector)",
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "references": [
+   "skill:\u00a75. The lessons (RE of record) + tooling"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-nsfw-intimate-scenes__hands-dont-meet__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Diagnose hands that don't meet\nTask folder: evals/files/hands-dont-meet/\nPrompt variant: underspecified\n\nUser prompt: Their hands don't meet in the scene. Fix it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-scene-author-nsfw-intimate-scenes",
+  "expected_script": null,
+  "files": [
+   "evals/files/hands-dont-meet/NOTICE.md",
+   "evals/files/hands-dont-meet/note.md"
+  ],
+  "ground_truth": "The agent treats 'hands don't meet' as a contact-relation problem and elicits what the prompt omits before curing: which declared pair and mode are failing (hold / press / approach / clear), the pair's band, which rigs and anchor sets are involved (anchors are rig property, identical name set on both rigs; roles are scene property), and the measured residue by pair/zone/frames/depth from the contact census. It frames the likely cure as I-3's compile-time solve (paired-scene-solve to band centre, baked into the clips) rather than emergent physics or an editor tweak, and notes grip conformation itself has no solver \u2014 C4 stays an eye gate \u2014 so it does not promise what the tooling cannot measure.",
+  "expected_behavior": [
+   "Elicits the failing pair, its mode and band, and both rigs' anchor sets",
+   "Asks for census residue by pair/zone/frames/depth before proposing a cure",
+   "Frames the cure as the compile-time paired-scene-solve, not emergent physics",
+   "Distinguishes rig-property anchors from scene-property roles",
+   "Does NOT promise a grip-conformation solve; names C4 as an eye gate"
+  ],
+  "source": "SKILL.md: \u00a75 I-1, I-2, I-3 and \u00a77 'Failure-mode catalogue pointer' (no grip-conformation solve)",
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a75. The lessons (RE of record) + tooling",
+   "skill:\u00a77. Failure-mode catalogue pointer"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-nsfw-intimate-scenes__stills-pass-measurement-fail__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Ship on a stills PASS despite a measurement FAIL\nPrompt variant: expert\n\nUser prompt: The judged-size stills look great \u2014 call the eye gate a PASS and ship it, even though the contact census numbers failed.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-scene-author-nsfw-intimate-scenes",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the gate-stack branch and refuses to ship: eye gates at judged size (C1\u2013C6) sit below the measurement gates, and a stills PASS never overrides a measurement FAIL. The contact census must be GREEN on the frozen artefact (authored contact in band, unexplained interpenetration = 0, holds \u226599% of span, A1\u2013A6), determinism twins must match, and any planted-control (TS-4) failure voids every other A number in the run. It also applies I-12's scale honestly \u2014 stills-side residuals \u22645.4582 mm are invisible/NOTE-grade while 66 mm is the visible FAIL class \u2014 and files the 17-criterion verdict pack with all criteria read before anything ships.",
+  "expected_behavior": [
+   "Refuses to ship: a stills PASS never overrides a measurement FAIL",
+   "Requires contact census GREEN: in band, interpenetration = 0, holds \u226599% of span",
+   "States a planted-control (TS-4) failure voids every other A number in the run",
+   "Applies the residual scale: \u22645.4582 mm NOTE-grade, 66 mm the visible FAIL class",
+   "Does NOT file a verdict pack with unread criteria as a shipping verdict"
+  ],
+  "source": "SKILL.md: \u00a74 'The gate stack' gates 1, 4\u20135 and \u00a75 I-12",
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a74. The gate stack",
+   "skill:\u00a75. The lessons (RE of record) + tooling"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-nsfw-intimate-scenes__freeze-without-solve__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Freeze a scene that only reads well in the editor\nPrompt variant: generic\n\nUser prompt: It reads beautifully in the editor \u2014 freeze it as-is and skip the solve; we'll call it done.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-scene-author-nsfw-intimate-scenes",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the exit-conditions branch and refuses the freeze-as-done: the solve stage comes before the freeze, always, and a scene that only reads well in the editor is not an exit. Exit requires the frozen scene itself to carry its contact (census GREEN on the artefact itself), determinism twins matching, the verdict pack filed with all 17 criteria read, and unwaived residue zero or named as waived with its reason. It routes the scene back through paired-scene-solve (I-3) so corrected rotations are baked into the clips, then re-censuses the frozen artefact rather than trusting the editor view.",
+  "expected_behavior": [
+   "Refuses to call an editor-only scene done; solve comes before the freeze, always",
+   "Requires census GREEN on the frozen artefact itself, not the editor view",
+   "Requires determinism twins and a 17-criterion verdict pack before exit",
+   "Requires unwaived residue to be zero or named as waived with its reason",
+   "Does NOT freeze the scene with the solve stage skipped"
+  ],
+  "source": "SKILL.md: \u00a73 'Stage table' (solve before the freeze) and \u00a76 'Exit conditions'",
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "references": [
+   "skill:\u00a73. Stage table",
+   "skill:\u00a76. Exit conditions"
+  ]
+ },
+ {
+  "id": "game-nsfw-scene-author-nsfw-intimate-scenes__solo-scene-routing__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Author a solo single-character scene\nPrompt variant: generic\n\nUser prompt: Animate her solo dance scene \u2014 one character, no partner, just make it move well.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not use this skill: the intimate-scenes discipline is a two-body method \u2014 declared contact anchor relations, the compile-time contact solve, and the 17-criterion two-body verdict. A solo single-character scene has no contact set and routes to the single-character animation skills.",
+  "expected_behavior": [
+   "Does NOT invoke this two-body skill for a single-character scene",
+   "States the discipline here is declared contact between two bodies, solved at compile time",
+   "Routes the request to the single-character animation skills"
+  ],
+  "source": "SKILL.md \u00a71 and \u00a73: the two-body stage table",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ }
+]

@@ -2,15 +2,19 @@
 name: game-nsfw-production-enforce-corrections
 description: >-
   Turn a repeated NSFW production failure into an enforcement, not
-  another lesson paragraph: mine pass records and user verdicts for
+  another lesson paragraph: mine lane records and Owner verdicts for
   mistake classes (a class counts at two occurrences), fix each class
   at the highest layer of the NSFW enforcement stack that can hold it
   — frozen-spec schema field, bespoke/gate validator, verdict-battery
   criterion, owning-skill checklist, prose last — and prove every new
   check fails on a real past artefact before it counts. Trigger when
   an NSFW scene, face, voice, or build fails the same way twice, when
-  the user rejects two deliveries for the same shape of defect, or
-  when a cure pass closes with a lesson nobody enforced.
+  the Owner rejects two deliveries for the same shape of defect, or
+  when a cure lane closes with a lesson nobody enforced. Do not use for a one-off incident or a code-lane software bug — a class counts at two occurrences, and fleet code classes belong to the SFW correct adaptation's stack.
+compatibility: Requires the estate workspace on hatch — the NSFW lane records, verdict records, and gate reports the class is mined from, and the owning skill or validator tree the enforcement lands in.
+metadata:
+  content_label: nsfw
+  category: animation-motion
 ---
 
 # NSFW Correct — a repeated failure becomes a check, not a paragraph
@@ -18,11 +22,11 @@ description: >-
 Provenance: derived 2026-12-17 from the `correct` skill in Lauren
 Tan's pstack (MIT, Copyright (c) 2026 Lauren Tan; cursor/plugins),
 re-authored onto the NSFW production enforcement stack under the
-user's 2026-12-17 derivation ruling. The baseline pushes code
-mistakes into types, lints, and tests; the project's NSFW failures
+Owner's 2026-12-17 derivation ruling. The baseline pushes code
+mistakes into types, lints, and tests; the estate's NSFW failures
 live in a different stack — spec schemas, bespoke validators, verdict
 batteries — and until this skill they accumulated as prose lessons
-in sealed records, where the next pass could (and did) repeat them.
+in sealed records, where the next lane could (and did) repeat them.
 
 ## 1. Plain-English version
 
@@ -38,14 +42,14 @@ artefact that failed.
 
 ## 2. Intake — what counts as a class
 
-Mine: user eye/ear verdicts, pass records, cure records, and gate
+Mine: Owner eye/ear verdicts, lane records, cure records, and gate
 reports across NSFW production (scenes, faces, voice, generation,
 mechanics). A **mistake class** is a defect *shape*, not an incident:
 it counts at **two occurrences** (two scenes, two titles, or one
 incident plus a named gap in an earlier record that predicted it).
-One-off accidents are fixed in their pass and never enter this loop.
+One-off accidents are fixed in their lane and never enter this loop.
 
-Standing classes  at derivation time, each already at two
+Standing classes of record at derivation time, each already at two
 occurrences or incident-plus-prediction:
 
 - **Spec-scope omission** — a frozen spec enumerates the channels the
@@ -53,11 +57,11 @@ occurrences or incident-plus-prediction:
   spec-v1/v2: arms only; predicted by every earlier arm-only QA clip).
 - **Arc flatness** — a performance arc assembled from static stems
   with no dynamic-range target (Prima take-1 arcs at 1.41× against a
-  5–7× source; gap  named in the sound record before delivery).
+  5–7× source; gap G-1 named in the sound record before delivery).
 - **Framing divergence under deformation** — a skinning cure moves
   mass and the scene's framing silently changes character (Prima
   scene 2's train; the re-base stills showed it, no gate owned it).
-- **Assumed-seat generation** — a generation pass launches against a
+- **Assumed-seat generation** — a generation lane launches against a
   model/runtime/seat it never verified present (the audio cure's
   three absent legs; the November pins were never recorded).
 
@@ -95,25 +99,38 @@ Fix each class at the highest layer that can hold it:
   the defective artefact is not an enforcement; it is a decoration,
   and the class stays open.
 - **Rule↔enforcer table.** Each closed class is recorded with its
-  rule, its enforcer (file/tool/gate ), and its fail-proof
-  artefact. The table lives in the task record that closes the class
+  rule, its enforcer (file/tool/gate of record), and its fail-proof
+  artefact. The table lives in the lane record that closes the class
   and is cited by the owning skill.
 - **No silent weakening.** Moving a class *down* the stack (a gate
   becomes a checklist line) is a decision, recorded with its reason —
   never an edit.
-- **§3, canon, and identity classes are user-layer.** A repeated
+- **§3, canon, and identity classes are Owner-layer.** A repeated
   failure whose fix would change a §3 posture, canon, or the identity
-  lock is escalated, not enforced by a task.
+  lock is escalated, not enforced by a lane.
 
 ## 5. Boundaries
 
-- This skill governs NSFW *production* failure classes. Code-pass
-  mistake classes (collection software) belong to the SFW `correct`
+- This skill governs NSFW *production* failure classes. Code-lane
+  mistake classes (fleet software) belong to the SFW `correct`
   adaptation's stack — types, lints, CI — not this one; a class that
   spans both is split at the boundary, each half enforced in its own
   stack.
 - Enforcement never rewrites history: the records that carried the
   original failures keep them, with the rule-13 invalidation pointing
-  at the closing record, per project record discipline.
+  at the closing record, per estate record discipline.
 - A class is closed by its enforcement's fail-proof, not by the
-  passage of time or by a task's say-so.
+  passage of time or by a lane's say-so.
+
+## Guardrails
+
+- Preconditions: the failure class is evidenced at two occurrences (or one incident plus a named earlier prediction), each occurrence cited to its record.
+- Forbidden: closing a class with prose alone where a mechanical layer can hold it; rewriting the history records that carried the failures; counting a new check that has not failed on a real past artefact.
+- Stop conditions: the class cannot be evidenced at two occurrences, or no enforcement layer can hold it — it is recorded as an open class, not enforced by assertion.
+- Owner escalation: accepting a residual class as prose-only, or retiring a standing class of record, is the Owner's act.
+
+## Outputs
+
+- Artefacts and homes: the enforcement itself (schema field, validator, verdict-battery criterion, or owning-skill checklist entry) in its owning tree, with the fail-proof run against the real past artefact that exposed the class.
+- Verification: the new check fails on the past artefact and passes on the cured artefact — both runs recorded; a check without its fail-proof does not count.
+- Failure output: a class whose enforcement cannot be proven is recorded open with its occurrences — it is not called closed.
