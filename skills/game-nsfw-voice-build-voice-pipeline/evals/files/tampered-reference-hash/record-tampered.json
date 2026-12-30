@@ -1,0 +1,17 @@
+{
+  "admission": {
+    "evidence": null,
+    "state": "Anchored"
+  },
+  "direction": {
+    "evidence": "owner-ear record (eval fixture)",
+    "status": "admitted"
+  },
+  "reference": {
+    "engine": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "file": "audio/qwen/line01.wav",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "state": "candidate",
+  "voice_id": "evaline"
+}

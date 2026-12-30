@@ -1,0 +1,9 @@
+{
+  "pipeline_version": "eval-fixture-1",
+  "scene": "frozen-scene-A",
+  "params": {
+    "onset_offset_ms": 180,
+    "contour_gain": 0.6
+  },
+  "budget": 3
+}

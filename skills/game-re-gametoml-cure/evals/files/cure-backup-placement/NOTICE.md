@@ -1,0 +1,1 @@
+Fixture: an attributed, capture-accounted removal (same shape as the dojo-ntr proof, whose vacated path was declared by the tooling reference part). The graded point is backup placement and diff discipline.

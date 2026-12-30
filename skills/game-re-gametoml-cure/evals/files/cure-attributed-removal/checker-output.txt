@@ -1,0 +1,1 @@
+Fixture checker output (check_game_home.py --full): [REMOVAL-PATH-GONE] parts/holding-tree declared in [removal].paths but absent on disk. Sealed removal record: preflight CLEAN, exact-path, verified absent; capture of record: CAPTURED / RULED, 0 unaccounted.

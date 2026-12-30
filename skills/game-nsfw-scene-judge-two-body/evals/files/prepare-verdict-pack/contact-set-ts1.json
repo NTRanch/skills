@@ -1,0 +1,62 @@
+{
+  "format": "torogao-motion-contact/0",
+  "roles": {
+    "front": "solenne",
+    "behind": "sable"
+  },
+  "pairs": [
+    {
+      "id": "grip.L",
+      "a": "hand_palm.L@sable",
+      "b": "waist.L@solenne",
+      "mode": "hold",
+      "band": {
+        "touch_max_gap": "5mm",
+        "authored_depth_max": "30mm"
+      },
+      "span": [
+        0,
+        300
+      ]
+    },
+    {
+      "id": "grip.R",
+      "a": "hand_palm.R@sable",
+      "b": "waist.R@solenne",
+      "mode": "hold",
+      "band": {
+        "touch_max_gap": "5mm",
+        "authored_depth_max": "30mm"
+      },
+      "span": [
+        0,
+        300
+      ]
+    },
+    {
+      "id": "earlean",
+      "a": "head@sable",
+      "b": "ear.L@solenne",
+      "mode": "approach",
+      "beats": {
+        "f0": 0.166,
+        "f95": 0.114,
+        "f245": 0.08
+      },
+      "span": [
+        60,
+        260
+      ]
+    }
+  ],
+  "authored_zones": [
+    {
+      "pair": "grip.L",
+      "zone": "arm-chain x torso"
+    },
+    {
+      "pair": "grip.R",
+      "zone": "arm-chain x torso"
+    }
+  ]
+}

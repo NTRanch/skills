@@ -1,34 +1,43 @@
 ---
 name: game-nsfw-scene-judge-two-body
 description: >-
-  Judge a two-body (two-character) scene the project way: contact is
+  Judge a two-body (two-character) scene the estate way: contact is
   a declared relation between named anchors on two rigs — authored,
   frozen, and evaluated like a clip — never emergent collision
   physics. A bounded corrector solves toward the declared
-  relations (root offsets →  IK limbs →  look-at head/neck),
-  contact events couple into  state parameters as reaction, and
+  relations (root offsets → G-4 IK limbs → G-4 look-at head/neck),
+  contact events couple into G-2 state parameters as reaction, and
   the verdict pack is judged by 17 criteria in three classes
   (instrument gates / performance measurements / finished-form eye
   gates) with planted controls in the same run. Use when building,
   checking, or preparing a verdict pack for any scene where two
   rigs touch, lean, grip, or nearly touch. Trigger keywords:
   two-body, contact set, anchors, interpenetration, verdict pack,
-  grip, ear-lean, reaction coupling, TS-1, planted controls.
+  G-9, grip, ear-lean, reaction coupling, TS-1, planted controls. Do not use for a single-character scene or an SFW scene — this is the two-body NSFW judging discipline, and its verdict pack is evidence, never a verdict.
+compatibility: Requires the estate workspace on hatch — the G-9 design and verdict-pack spec of record (animation-gap-g9-20261211) with its contact instrument (tools/g9_contact.py, Python with numpy/scipy) and the skill's references/ criteria files.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: animation-gap-g9-20261211
+  category: animation-motion
+  content_label: nsfw
 ---
 
 # Two-Body Verdict — the declared-anchor contact discipline
 
-Prepared 2026-12-11 (gap , preparation only — design +
+Prepared 2026-12-11 (gap G-9, preparation only — design +
 verdict-pack spec + fixtures; **no solver exists yet**). Sources
-: `records/`,
+of record: `~/workspace/animation-gap-g9-20261211/design/DESIGN.md`,
 `design/VERDICT-PACK-SPEC.md`, and `RECORD.md` (Parts I + II,
-sealed `63cd7c6e…`). The sibling pass's probe
-(`tools/g9_contact.py`, a task script — Python, numpy/scipy) is
+sealed `63cd7c6e…`). The sibling lane's probe
+(`tools/g9_contact.py`, a lane script — Python, numpy/scipy) is
 the feasibility evidence: a working measure/classify instrument
 plus a bounded root corrector, validated against the scene
 record's own numbers. It is **not** shared-core code; a solver
-pass's first act is to re-express its instrument law in the
-project's Rust format machinery with the same controls as its
+lane's first act is to re-express its instrument law in the
+estate's Rust format machinery with the same controls as its
 battery.
 
 References index (load on demand, not by default):
@@ -45,7 +54,7 @@ the scene *declares* where they touch, approach, or stay clear,
 in a document that freezes like a clip. Machinery measures every
 frame against those declarations, corrects toward them in a
 fixed bounded order, and reports whatever it cannot fix. Numbers
-gate the instrument; the user's eye gates the scene.
+gate the instrument; the Owner's eye gates the scene.
 
 ## The model
 
@@ -76,13 +85,13 @@ gate the instrument; the user's eye gates the scene.
   body-contact physics solver. Hypno pins characters at 22 named
   anchor roots and corrects with FinalIK toward goals; Papakatsu
   spawns from presets and corrects with a hand-IK toward baked
-  goals. The project builds the layer the references actually
+  goals. The estate builds the layer the references actually
   have. No physics engine is a design goal, ever, for this layer.
 
 ## Evaluation order (per frame, deterministic)
 
-1. **Pose** —  state selection/blending, motion-clip/2
-   evaluation of both rigs. FK convention : local =
+1. **Pose** — G-2 state selection/blending, motion-clip/2
+   evaluation of both rigs. FK convention of record: local =
    T_rest × R_rest × R_key (validated: reproduces the scene
    record's contact numbers exactly; the replace convention
    does not).
@@ -104,15 +113,15 @@ gate the instrument; the user's eye gates the scene.
 ## The bounded corrector (fixed order, capped, reported)
 
 a. **Root offsets** — root-to-root separation along the measured
-   exit direction, depth + 4 mm, single pass. (Form 2 :
+   exit direction, depth + 4 mm, single pass. (Form 2 of record:
    inside-mean 824 → 529, max offset 33.9 mm. The iterative
-   mean-axis Form 1 is REJECTED  — offsets grew and the
+   mean-axis Form 1 is REJECTED of record — offsets grew and the
    recheck worsened.)
-b. ** IK limbs** — arm chains solved toward their pairs'
+b. **G-4 IK limbs** — arm chains solved toward their pairs'
    anchor targets, `hold` pairs first in document order: the
    grip is *kept* by solving the chain to the waist anchor while
    elbow/shoulder absorb the separation the root pass introduced.
-c. ** look-at head/neck** — the approach pair's trajectory as
+c. **G-4 look-at head/neck** — the approach pair's trajectory as
    a lean goal toward the ear anchor along the declared beats.
 d. **Stop.** Iterations counted, capped, identical every run.
    Whatever remains unexplained is *reported*, never silently
@@ -130,7 +139,7 @@ The measure step emits **contact events** per pair (`enter` /
 `hold` / `release`, frame-indexed) plus a **pressure proxy** per
 hold pair (authored insideness depth within band, normalised).
 A contact set's **reaction couplings** bind those signals into
-either role's  parameter space: grip pressure → front role's
+either role's G-2 parameter space: grip pressure → front role's
 `tense`/`recoil`/`settle`; earlean `hold` → behind role's
 `mouth_shape` gate and front role's `eyelid_aperture`/
 `pupil_dilate`/`breath_depth`. This makes the hand-authored
@@ -139,7 +148,7 @@ dilate 0→650, settle 0→500; `mouth_shape` 260 held across the
 lean) machinery instead of authorial habit. The contact layer
 never writes morphs — its contract ends at named parameters with
 named provenance (`contact:grip.L` is a legible author in an
-op_log); facestate () consumes them downstream.
+op_log); facestate (G-3) consumes them downstream.
 
 ## Verdict discipline (the pack is evidence, never a verdict)
 
@@ -154,12 +163,12 @@ op_log); facestate () consumes them downstream.
 - **Five test scenes**: TS-1 tableau replica (300 f), TS-2
   ear-lean beats, TS-3 grip hold under sway looped ×3, TS-4
   planted controls, TS-5 the 977-frame finished-form successor
-  span (specified; the workstation-only inputs).
+  span (specified; primo-only inputs).
 - **Class captioning**: finished-form criteria are judged on
   FINISHED-class frames only, captioned as such; construction-
   class frames, if included at all, sit in a separate labelled
   section.
-- **The user's eye is the final gate.** A pack that passes
+- **The Owner's eye is the final gate.** A pack that passes
   every numbered criterion and fails the eye has failed. The
   pack itself carries no verdict language about the scene's
   quality — it presents evidence, marks every criterion
@@ -170,21 +179,34 @@ op_log); facestate () consumes them downstream.
 ## Honest limits
 
 - **Design + spec + fixtures only.** No solver is built; the
-  corrector's steps (b) and (c) wait on  (IK), the coupling
-  proof on a rendered face waits on  (17 unbound facestate
-  params ), and C6 waits on  springs (finished
+  corrector's steps (b) and (c) wait on G-4 (IK), the coupling
+  proof on a rendered face waits on G-3 (17 unbound facestate
+  params of record), and C6 waits on G-6 springs (finished
   frames are FK-only without it). Only corrector step (a) has a
   measured probe behind it.
 - **The baseline is bad, and that is the point**: the shot-1
-  span  reads 300/300 frames interpenetrating, mean
+  span of record reads 300/300 frames interpenetrating, mean
   824 inside vertices/frame, under the governing instrument.
   A1 (unexplained = 0) is the distance a solver must close; no
   existing artefact meets it.
 - Fixture offset anchors are provisional; A3/B1 distances
   inherit that limit until finished-form staging replaces them
   with measured surface points. TS-5's inputs exist only on
-  the workstation.
+  primo.
 - This layer is **not** a re-authoring tool: structural residue
   (two arm chains authored into the same volume) is named
   precisely — pair, zone, frames, depth — for a human or a
-  re-authoring pass, never "fixed" by inventing poses.
+  re-authoring lane, never "fixed" by inventing poses.
+
+## Guardrails
+
+- Preconditions: the scene's contact set is declared as named anchor relations on both rigs before any judging, and the planted controls for the run are staged in the same run.
+- Forbidden: emergent collision physics in place of declared anchor relations; treating the verdict pack as a verdict; judging on stills over a failed instrument gate; waiving a criterion on resemblance.
+- Stop conditions: a planted control fails, the contact census is not GREEN, or determinism twins differ — the run is void and the scene does not ship.
+- Owner escalation: waiving any residue, admitting a new two-body method, and the finished-form eye verdicts are the Owner's acts.
+
+## Outputs
+
+- Artefacts and homes: the verdict pack (17 criteria in three classes: instrument gates, performance measurements, finished-form eye gates) with its contact census and planted-control results, in the commissioning production's record.
+- Verification: contact census GREEN on the artefact itself, determinism twins byte-identical, planted controls caught in the same run, and all 17 criteria read in the pack.
+- Failure output: a failed criterion is recorded with its measurement — the pack is filed as evidence and the scene is re-authored or the residue is waived by the Owner only.

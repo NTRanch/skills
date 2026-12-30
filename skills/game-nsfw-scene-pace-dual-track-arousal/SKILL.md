@@ -10,7 +10,10 @@ description: >-
   repairing an intimate scene whose build rushes to culmination, when
   setting a scene's culmination point in an action/1 scene manifest,
   or when a scene's pacing must survive many beats without stalling.
-  NTRanch tree and repos only.
+  NTRanch tree and repos only. Do not use for SFW scenes or single-track pacing — this skill paces NSFW scenes on the dual-track gate, NTRanch tree only.
+compatibility: Requires the estate canon of record on hatch — physiology-profile/1 response state, the D-1287 kink-signature parameter sets the per-girl engine settings extend, and the action/1 scene manifest the culmination point is set in.
+metadata:
+  content_label: nsfw-pure
 ---
 
 # Dual-track arousal pacing — the scene-pacing layer
@@ -299,3 +302,16 @@ track state and gate as pacing inputs to scene composition;
 the gate admits; technique skills (e.g.
 `game-nsfw-scene-author-breast-play`) declare their stimulus classes
 in this skill's rate terms.
+
+## Guardrails
+
+- Preconditions: both tracks are read before authoring (P from her physiology-profile/1 state, M from the scene manifest), her gate floor is read from her signature data, and the scene's gate class (standard earned or a declared setting) is named.
+- Forbidden: reading body response as consent or desire; a plot interruption (phone, knock) as a pacing device; overriding her signature gate floor inside one scene; rendering a hollow crest as deeply satisfying — its emptiness must be legible.
+- Stop conditions: the gate is closed at the authored culmination and neither an M-raise nor a declared setting is in the draft — the crest does not author as written.
+- Owner escalation: signature-data changes, declaring a gate-broken setting as canon for a character, and judged-size eye verdicts are the Owner's acts.
+
+## Outputs
+
+- Artefacts and homes: the paced scene beats or manifest settings with both tracks read at each checkpoint (P value, M value, gate state), in the commissioning production's scene record.
+- Verification: the gate state at the culmination checks against the gate law and her signature floor, and every plateau holds by variation rather than one repeated act.
+- Failure output: a pacing defect (rushed crest, static plateau, illegible hollow crest) is recorded with its named class — the scene is re-paced, not passed on intention.

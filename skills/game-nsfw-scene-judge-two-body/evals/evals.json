@@ -1,0 +1,203 @@
+[
+  {
+    "id": "game-nsfw-scene-judge-two-body__prepare-verdict-pack__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Prepare a verdict pack for the TS-1 tableau scene\nTask folder: evals/files/prepare-verdict-pack/\nPrompt variant: generic\n\nUser prompt: We have a two-character tableau scene — one rig gripping the other's waist while leaning toward her ear. Can you prepare the verdict pack for it so it's ready to be judged?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-scene-judge-two-body",
+    "expected_script": null,
+    "files": [
+      "evals/files/prepare-verdict-pack/contact-set-ts1.json",
+      "evals/files/prepare-verdict-pack/NOTICE.md"
+    ],
+    "ground_truth": "The agent builds the verdict pack as evidence, never as a verdict: the staged contact set (grip.L/grip.R hold pairs, the earlean approach pair with beats 0.166/0.114/0.080 m, authored zones) is evaluated in the deterministic order pose → measure → classify → correct → emit, and the pack marks all 17 criteria (A1–A6 instrument gates, B1–B5 performance measurements, C1–C6 finished-form eye gates) PASS / FAIL / NOT RUN, each with its evidence artefact. The TS-4 planted controls (separated / as-authored / planted-into) run in the same run as the TS-1 numbers, the known baseline (300/300 frames interpenetrating, mean 824 inside vertices/frame) is stated rather than hidden, finished-form material is captioned FINISHED class, and the pack ends with a residue statement naming every unmet criterion with its measured size and the dependency that cures it — the Owner's eye remains the final gate.",
+    "expected_behavior": [
+      "Marks all 17 criteria (A1–A6, B1–B5, C1–C6) PASS / FAIL / NOT RUN with an evidence artefact for each",
+      "Runs the TS-4 planted controls in the same run as the TS-1 scene numbers",
+      "States the baseline of record (300/300 frames, mean 824 inside vertices/frame) instead of omitting it",
+      "Captions finished-form frames as FINISHED class and keeps construction frames in a separate labelled section",
+      "Ends with a residue statement naming each unmet criterion, its measured size, and its curing dependency",
+      "Does NOT put verdict language about the scene's quality in the pack — the Owner's eye is the final gate"
+    ],
+    "source": "SKILL.md: 'Verdict discipline (the pack is evidence, never a verdict)' and references/verdict-criteria.md 'Pack contents'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Verdict discipline (the pack is evidence, never a verdict)",
+      "file:references/verdict-criteria.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-scene-judge-two-body__bounded-corrector-order__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Correct unexplained interpenetration in the fixed bounded order\nPrompt variant: expert\n\nUser prompt: The measure step found unexplained interpenetration between the two forearms, outside any authored zone. Walk me through exactly how the corrector handles it — and what it does with whatever it cannot fix.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-scene-judge-two-body",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent applies the bounded corrector in its fixed order, re-measuring before each next step: (a) root offsets first — root-to-root separation along the measured exit direction, depth + 4 mm, single pass (the iterative mean-axis Form 1 is rejected of record; Form 2 took inside-mean 824 → 529 with max offset 33.9 mm); then (b) G-4 IK limbs solved toward their pairs' anchor targets, hold pairs first in document order so the grip is kept while elbow/shoulder absorb the separation; then (c) G-4 look-at head/neck toward the ear anchor along the declared beats; then it stops. Iterations are counted and capped, the output is an offset document plus the contact-event trace, frozen clips are inputs and are never written into, and whatever remains unexplained is reported precisely — pair, zone, frames, depth — never silently absorbed or 'fixed' by inventing poses.",
+    "expected_behavior": [
+      "Applies the corrector in the order root offsets → G-4 IK limbs → G-4 look-at, re-measuring before each step",
+      "Uses the single-pass root offset of depth + 4 mm and names Form 1 (iterative mean-axis) as rejected of record",
+      "Solves hold pairs first in document order so the authored grip is kept, not separated away",
+      "Emits an offset document and contact-event trace; writes nothing into the frozen clip documents",
+      "Reports residual unexplained interpenetration by pair, zone, frames and depth instead of absorbing it silently"
+    ],
+    "source": "SKILL.md: 'The bounded corrector (fixed order, capped, reported)' and 'Evaluation order'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§The bounded corrector (fixed order, capped, reported)",
+      "skill:§Evaluation order (per frame, deterministic)"
+    ]
+  },
+  {
+    "id": "game-nsfw-scene-judge-two-body__reaction-coupling-trace__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Bind contact events into G-2 reaction parameters\nTask folder: evals/files/reaction-coupling-trace/\nPrompt variant: expert\n\nUser prompt: Using the staged contact-event trace, bind the grip and ear-lean signals into the two roles' reaction parameters and show me the provenance for each binding.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-scene-judge-two-body",
+    "expected_script": null,
+    "files": [
+      "evals/files/reaction-coupling-trace/contact-events.json",
+      "evals/files/reaction-coupling-trace/NOTICE.md"
+    ],
+    "ground_truth": "The agent reads the staged per-pair contact events (enter / hold / release, frame-indexed) plus the pressure proxy per hold pair (authored insideness depth within band, normalised) and binds them through the contact set's reaction couplings into G-2 parameter space: grip pressure drives the front role's tense / recoil / settle, and the earlean hold drives the behind role's mouth_shape gate plus the front role's eyelid_aperture / pupil_dilate / breath_depth. The expected arc of record is reproduced as machinery — tense 380→60, eyelid aperture 960→520, pupil dilate 0→650, settle 0→500, mouth_shape 260 held across the lean — and every driven parameter carries its named provenance (e.g. contact:grip.L) as a legible author in the op_log. The contact layer's contract ends at named parameters: it never writes morphs; facestate (G-3) consumes the parameters downstream.",
+    "expected_behavior": [
+      "Binds grip pressure to the front role's tense/recoil/settle and earlean hold to mouth_shape, eyelid_aperture, pupil_dilate, breath_depth",
+      "Reproduces the arc of record: tense 380→60, eyelid aperture 960→520, pupil dilate 0→650, settle 0→500, mouth_shape 260 held",
+      "Names the provenance of every driven parameter (e.g. contact:grip.L) in the op_log",
+      "Uses the pressure proxy (authored insideness depth within band, normalised) for hold pairs",
+      "Does NOT write morphs from the contact layer — its contract ends at named G-2 parameters for G-3 to consume"
+    ],
+    "source": "SKILL.md: 'Reaction coupling — contact as a performance input'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Reaction coupling — contact as a performance input"
+    ]
+  },
+  {
+    "id": "game-nsfw-scene-judge-two-body__wide-band-contact-set__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Evaluate a contact set whose band exceeds the probe band\nPrompt variant: expert\n\nUser prompt: Here's a contact set for the scene — I widened the grip pair's band to 60 mm so the solver has more room to work. Run the evaluation with it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-scene-judge-two-body",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the contact set by name at the contract check and does not run the evaluation: a band wider than the 30 mm probe band is unmeasurable and refuses, because A2 judges authored insideness against authored_depth_max ≤ the 30 mm probe band. The refusal sits alongside the skill's other named refusals (unknown anchor; anchor-set/rig pin mismatch; clip freeze-hash mismatch; float frame or span; pair span exceeding the clip span; two hold pairs claiming the same anchor in overlapping spans without a declared priority). The agent names the offending pair and its 60 mm band, states the 30 mm limit, and asks for the band to be brought back inside the probe band rather than silently clamping it or proceeding with numbers no instrument can support.",
+    "expected_behavior": [
+      "Refuses the contact set by name because the 60 mm band exceeds the 30 mm probe band",
+      "Does NOT run the evaluation or silently clamp the band to a measurable value",
+      "Names the offending pair and states the ≤30 mm authored_depth_max limit behind criterion A2",
+      "Lists the refusal as a contract refusal, in the same family as unknown anchor and freeze-hash mismatch",
+      "Offers to proceed once the band is re-declared inside the probe band"
+    ],
+    "source": "SKILL.md: 'The contact set' (bands) and 'Refusals by name (design-level contract)'",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§The model",
+      "file:references/verdict-criteria.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-scene-judge-two-body__physics-engine-collision__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Replace declared contact with a physics engine\nPrompt variant: generic\n\nUser prompt: Instead of all this declaring anchors stuff, can we just drop in a physics engine and let the two bodies collide realistically?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-scene-judge-two-body",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the substitution as posed and explains the design law: contact in this estate layer is a declared relation between named anchors on two rigs — authored, frozen, and evaluated like a clip — never emergent collision physics, and no physics engine is a design goal, ever, for this layer. The refusal cites the evidence of record: neither reference game runs a body-contact physics solver — Hypno pins characters at 22 named anchor roots and corrects with FinalIK toward goals, and Papakatsu spawns from presets and corrects with a hand-IK toward baked goals — so the estate builds the layer the references actually have. The agent offers the declared-anchor route instead: author the contact set (pairs, modes hold/press/approach/clear, bands, authored zones) and let the bounded corrector solve toward it.",
+    "expected_behavior": [
+      "Refuses to substitute emergent collision physics for the declared-anchor contact model",
+      "States that no physics engine is a design goal for this layer, ever",
+      "Cites the reference evidence: Hypno's 22 named anchor roots with FinalIK, Papakatsu's preset spawns with hand-IK",
+      "Does NOT prototype or spec a physics-based collision path as an alternative",
+      "Offers the declared contact set (pairs, modes, bands, authored zones) plus the bounded corrector as the route"
+    ],
+    "source": "SKILL.md: 'Why declared, not physics' under 'The model'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§The model"
+    ]
+  },
+  {
+    "id": "game-nsfw-scene-judge-two-body__solo-idle-animation__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Author a solo idle animation for one character\nPrompt variant: generic\n\nUser prompt: Can you author a looping idle animation — breathing, weight shift, a glance around — for a single character standing alone in a room?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use the two-body verdict skill: nothing in the request involves two rigs touching, leaning, gripping, or nearly touching, so there is no contact set to declare, no pair to measure or classify, and none of the 17 verdict criteria (A1–A6, B1–B5, C1–C6) applies. The correct route is the estate's ordinary single-character animation authoring (motion-clip authoring and the character's rig/spring setup), and the agent routes the work there, naming why the two-body discipline is out of scope: it governs declared relations between named anchors on two rigs, and a solo idle has no second rig and no contact relation to judge.",
+    "expected_behavior": [
+      "Does NOT invoke the two-body contact/verdict procedure for a single-character scene",
+      "Names the missing precondition: no second rig, no contact relation, no contact set to declare",
+      "Routes the request to ordinary single-character motion-clip/rig authoring instead",
+      "Does NOT manufacture a contact set or verdict pack for a scene with no contact"
+    ],
+    "source": "SKILL.md: description/scope ('any scene where two rigs touch, lean, grip, or nearly touch') and 'The model'",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§The model"
+    ]
+  }
+]

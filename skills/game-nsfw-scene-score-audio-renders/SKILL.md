@@ -11,24 +11,28 @@ description: >-
   strategies refined by a promotion/demotion rule with HRPO
   group-normalised advantage. Use when gating any audio
   pipeline tranche (voice driver, SFX/music matchers,
-  assembler), building a verdict pack for the user's ear, or
+  assembler), building a verdict pack for the Owner's ear, or
   running the self-proof. Trigger keywords: audio harness,
   scene scoring, failure classes, verdict pack, improve loop,
-  MISBOUND, FLAT, DRIFT, HOLLOW.
+  MISBOUND, FLAT, DRIFT, HOLLOW. Do not use for SFW or Qompass-side audio — the harness and its frozen test set are NTRanch / adult lane only.
+compatibility: Requires the audio scene harness of record on hatch (~/workspace/audio-scene-harness-20261217/, its tool and frozen testset) and the audio-scene-spec/1 specs the renders are scored against.
+metadata:
+  content_label: nsfw
+  category: audio-voice
 ---
 
 # Audio Scene Harness — the gate spine for scene-matched audio
 
-**Scope wall: NTRanch / adult pass only.** The frozen test set
+**Scope wall: NTRanch / adult lane only.** The frozen test set
 is built from §3-CLEARED corpus works; nothing here crosses to
 SFW surfaces.
 
-Home : the authoring machine `records/`
+Home of record: hatch `~/workspace/audio-scene-harness-20261217/`
 (tool, frozen test set + manifest, BARS.md, journal.jsonl,
 strategies.json, RECORD.md). Tool: `tool/audio_scene_harness.py`
 (stdlib-only Python, deterministic). **Audio silence rule:
 files and numbers only — the harness never plays anything.
-The user's ear is the admission gate; these numbers precede
+The Owner's ear is the admission gate; these numbers precede
 it and do not replace it.**
 
 ## What it scores
@@ -41,7 +45,7 @@ truth and `audio-scene-spec/1`:
 - **Timing**: measured burst onset vs spec target onset, ms
   (claim window ±0.75 s; sensitive second pass at 0.008 for
   quiet voice cues).
-- **Contour**: per-second RMS (the  method) vs the spec's
+- **Contour**: per-second RMS (the G-1 method) vs the spec's
   target contour — Pearson r + dynamic ratio. Sub-second sfx
   accents score on peak frame RMS; sub-second voice cues score
   on timing/binding only.
@@ -55,10 +59,10 @@ truth and `audio-scene-spec/1`:
 | MISBOUND | cue bound to the wrong event (realization ≠ spec event_ref; measurement rule as secondary) | binding data |
 | FLAT | contour correlation/dynamic range under bar | spec contour |
 | DRIFT | systematic onset shift | driver timing |
-| HOLLOW | level holes under the  floor (0.004) at target spans | mix levels |
+| HOLLOW | level holes under the G-1 floor (0.004) at target spans | mix levels |
 
 Bars live in `BARS.md`, pre-registered before any scored run;
-they move only by a named user/the assistant ruling. **The loop may
+they move only by a named Owner/Pax ruling. **The loop may
 never edit the frozen test set or move the bars.**
 
 ## The loop (H5–H7)
@@ -103,7 +107,7 @@ never caught anything proves nothing.
 - Frozen test set: 3 scenes from CLEARED works
   (DETERMINATION-002), whole-set sha256 in
   `testset/manifest.json`. Changing it is a named act.
-- Scope ruling (the user, 2026-12-17 07:22 PT): self-generated
+- Scope ruling (Matt, 2026-12-17 07:22 PT): self-generated
   synthetic training data is in scope for a future
   weight-level proposer leg — but in audio a verifier's
   target is the SPEC (dynamics, timing, event grammar),
@@ -113,3 +117,16 @@ never caught anything proves nothing.
   ordering within hand-fixed strategy/parameter spaces,
   scorers, bars, and the diagnosis map. It does not invent
   adjustments, classes, or scorers.
+
+## Guardrails
+
+- Preconditions: the test scene is frozen, its ground-truth event timeline and spec are the versions of record, and the bars for the run were pre-registered before any render was scored.
+- Forbidden: moving a bar after seeing a render; averaging a named failure class (MISBOUND / FLAT / DRIFT / HOLLOW) away into a mean; promoting a parameter set on a single keep reading; editing the append-only score journal.
+- Stop conditions: a render's layer diagnosis cannot be made mechanically, or the journal and the render disagree — the loop halts and the disagreement is recorded, not smoothed.
+- Owner escalation: changing a pre-registered bar, retiring a failure class, and the Owner's-ear verdict-pack admissions are the Owner's acts.
+
+## Outputs
+
+- Artefacts and homes: the score journal entries (append-only) with per-render failure classes and layer diagnoses, and the verdict pack for the Owner's ear where commissioned, in the harness home of record.
+- Verification: scores reproduce from the frozen timeline and spec, failure classes are reported separately, and the improve loop's keep-or-reject decisions cite the journal.
+- Failure output: a rejected render is journalled with its failure class and diagnosis — it is not rescored under a moved bar.

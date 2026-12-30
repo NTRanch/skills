@@ -9,30 +9,30 @@ cast-common SFX bank under the stage curves. This file is the
 operational surface — stage definitions, tuning curves, layering
 law, and the dual (code / by-hand) authoring surface.
 
-**Sources  (cite these; they govern on any conflict):**
-`records/` (the
+**Sources of record (cite these; they govern on any conflict):**
+`~/workspace/torogao-vocalization-20261127/TAXONOMY.md` (the
 `vox.*` sound catalogue, 49 entries) ·
-`records/` (the
+`~/workspace/torogao-vocalization-20261127/TAXONOMY-SFX.md` (the
 `sfx.*` act/body catalogue, 35 entries) ·
-`records/` (the vocal
+`~/workspace/torogao-vocalization-20261127/TUNING.md` (the vocal
 profile parameter table, the render protocol, stage travel, and
-the SFX stage curves) · stage scale :
-`records/`.
+the SFX stage curves) · stage scale of record:
+`~/workspace/kama-programme-20261126/PROFILES.md`.
 
 **Status discipline.** The taxonomy is CANDIDATE: a character's
 *voice* may be admitted (voice-pipeline, Aria discipline), but her
-*vocalization library* is admitted only by the user's ear, entry
+*vocalization library* is admitted only by the Owner's ear, entry
 by entry or as a whole. Staging may be authored against candidate
 libraries; admission is never claimed by a staging spec.
 
-** note.** This file carries mechanism only: the stage
+**Bloch note.** This file carries mechanism only: the stage
 grammar, the parameter names, the curves, the layering law.
 Per-girl profile values, signature assignments, and worked
-examples are NSFW-pure content  in TUNING.md and the
+examples are NSFW-pure content of record in TUNING.md and the
 example sets under the source tree — they are cited, never copied
 into this skill.
 
-**Scope wall:** NTRanch / adult pass only, same as the
+**Scope wall:** NTRanch / adult lane only, same as the
 companion face-states skill.
 
 ## 1. The stage scale (shared with PROFILES.md)
@@ -92,9 +92,9 @@ crossfade) · `one-shot`.
 A profile is a filled parameter table, authored from her
 VOICE-SPECS.md entry (timbre, pitch centre, cadence,
 distinguisher) and her PROFILES.md staging (tells, peak marker,
-crest type). It changes only by user ruling; a profile change
+crest type). It changes only by Owner ruling; a profile change
 re-renders the library, it never patches single files. The
-parameters (TUNING.md is the table ; per-girl values
+parameters (TUNING.md is the table of record; per-girl values
 live there, not here):
 
 | Parameter | What it fixes | Source |
@@ -162,7 +162,7 @@ extended per entry:
 7. **QC without listening** (audio law binds generation *and*
    review): files are checked by measurement — duration inside
    its class, peak under clipping, RMS above silence floor, no
-   DC offset. Whether a render *sounds right* is the user's
+   DC offset. Whether a render *sounds right* is the Owner's
    ear, at admission. Files failing measurement are re-rendered
    once with a strengthened delta and the failure recorded,
    never silently replaced.
@@ -181,10 +181,10 @@ instruction + phonetic text, with the specialist and upgrade
 routes named in TUNING.md. A second-engine clone of the
 reference is the consistency check (it verifies the *profile*
 travels; it never ships library files). Specialist engines
-enter a character's route only by the project adoption
+enter a character's route only by the estate adoption
 discipline: provenance check + behavioural probe first
-(), a candidate render of her signature set, then the
-user's ear. Engine names and tonight's-route specifics are
+(D-1461), a candidate render of her signature set, then the
+Owner's ear. Engine names and tonight's-route specifics are
 TUNING.md's record, not this file's.
 
 ## 6. SFX stage curves (S0→S4) for the parameterized layers

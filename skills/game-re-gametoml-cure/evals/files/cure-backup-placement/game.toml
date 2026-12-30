@@ -1,0 +1,11 @@
+# Fixture re-home game.toml (abridged shape)
+[home]
+slug = "fixture-game-2"
+
+[[parts]]
+name = "tooling-reference"
+path = "parts/tooling-ref"
+provenance = "Captured 2026-12-11; tooling reference tree."
+
+[removal]
+paths = ["parts/tooling-ref"]

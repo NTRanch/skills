@@ -1,9 +1,9 @@
 # Instrument law + the measured baseline
 
-Source: `records/`
-Part I (sealed within `63cd7c6e…`). Probe :
+Source: `~/workspace/animation-gap-g9-20261211/RECORD.md`
+Part I (sealed within `63cd7c6e…`). Probe of record:
 `tools/g9_contact.py` sha256 `5e382dfc…` (standalone Python,
-numpy/scipy; a task script, not shared-core code). Subcommands:
+numpy/scipy; a lane script, not shared-core code). Subcommands:
 validate / controls / parity / check / solve.
 
 ## FK convention (the law everything stands on)
@@ -78,9 +78,9 @@ Sable fingers × Solenne LeftHand (34 across two joints),
 LeftHand × LeftHand (19); head/head + head/neck zones dominate
 the ear-lean measure frames. Authored hand/finger-at-waist
 insideness is present at every measure frame (87–164 verts) and
-is classified authored, as the records  describe.
+is classified authored, as the records of record describe.
 
-Authored-zone rule : torso zone includes `Spine1`
+Authored-zone rule of record: torso zone includes `Spine1`
 (an aux spine joint omitted from the first list — its inclusion
 moved Spine1 × arm-chain pairs into the authored class, where
 they belong); arm-chain × arm-chain and head/torso-press pairs
@@ -99,6 +99,6 @@ remain unexplained by design.
   concentrates in arm-chain × arm-chain zones at the waist,
   which root separation cannot cure without breaking the
   authored grip, plus reduced head/torso counts. **Residue named
-  precisely:** a limb/head-level contact solve needs the 
+  precisely:** a limb/head-level contact solve needs the G-4
   deterministic IK module or contact re-authoring; no root-only
   solve closes this scene's check.

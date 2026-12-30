@@ -1,0 +1,16 @@
+{
+  "admission": {
+    "evidence": null,
+    "state": "Designed"
+  },
+  "direction": {
+    "spec_source": "pack brief (authored, no VOICE-SPECS entry)",
+    "status": "candidate"
+  },
+  "reference": {
+    "engine": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "file": "audio/qwen/line01.wav"
+  },
+  "state": "candidate",
+  "voice_id": "evaline"
+}

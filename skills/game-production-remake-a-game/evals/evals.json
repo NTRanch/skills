@@ -1,0 +1,275 @@
+[
+ {
+  "id": "game-production-remake-a-game__population-sort-rung-check__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Sort a title's population and verify its rung\nTask folder: evals/files/population-sort-rung-check/\nPrompt variant: generic\n\nUser prompt: We're starting a D-1563 rebuild of the title in the task folder. Sort it and tell me where the run actually enters.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-production-remake-a-game",
+  "expected_script": null,
+  "files": [
+   "evals/files/population-sort-rung-check/census-excerpt.md",
+   "evals/files/population-sort-rung-check/NOTICE.md"
+  ],
+  "ground_truth": "The agent finds the title in the rebuild census (~/workspace/ntr-games-rebuild-20261116/CENSUS.md) and verifies its rung itself \u2014 records drift, and no rung is ever rounded up. It sorts the title into its population: Population A (originals) enters with Lane D S0-S3 discharged by its own repo; Population B (study targets with S4/S5 lineage) enters with S0-S5 discharged somewhere, which section 2 then locates; Population C executes from its first undischarged rung. Where the census and the disk disagree, the disk wins and the census gets a correction note in the run's close-out. Every record the run produces carries origin_lane=ntranch and content_label=nsfw, and no pushes happen without the Owner's per-push word.",
+  "expected_behavior": [
+   "Looks the title up in the rebuild CENSUS.md and verifies its rung against the disk itself",
+   "Never rounds a rung up; states the first undischarged rung as the entry point",
+   "Sorts the title as Population A, B or C and states what that population enters with discharged",
+   "Lets the disk win over the census and schedules a census correction note in the close-out",
+   "Does NOT push anything or treat the census entry alone as proof of the rung"
+  ],
+  "source": "SKILL.md: '1. Population sort' and the standing-law header (per-push word)",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a71. Population sort",
+   "file:evals/files/population-sort-rung-check/NOTICE.md"
+  ]
+ },
+ {
+  "id": "game-production-remake-a-game__r0-lineage-by-git-common-dir__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Set up the run record and locate the lineage (R0)\nTask folder: evals/files/r0-lineage-by-git-common-dir/\nPrompt variant: expert\n\nUser prompt: Set up the R0 run record for this rebuild. The lineage notes from the pilot era are in the task folder \u2014 the named GitHub repo looks wrong to me, so check before you branch anything.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-production-remake-a-game",
+  "expected_script": null,
+  "files": [
+   "evals/files/r0-lineage-by-git-common-dir/lineage-notes.md",
+   "evals/files/r0-lineage-by-git-common-dir/NOTICE.md"
+  ],
+  "ground_truth": "The agent locates the lineage by git common dir, not by repo name \u2014 pilot lesson 1: the coin S5 branch lived only in a merge-walk repo reached through the old worktree's .git file, while the named GH repo had neither the branch nor the commit, and a clone from the wrong source silently produces the wrong tree. For every lineage repo/worktree it records path, git rev-parse --git-common-dir, branch and HEAD, and verifies HEAD by read before branching. Work happens in an isolated clone on primo (~/.local/share/pax/ntr-rebuild-<game>-<date>/); the S5 workdirs and every tree dirty in ways the lane didn't make are read-only evidence, it never commits to an existing branch (local commits go on pax/<game>-rebuild-<date> branches), and it runs the existing test suites in scope first and records the baseline numbers before changing anything.",
+  "expected_behavior": [
+   "Locates the lineage via git rev-parse --git-common-dir, not by the named repo",
+   "Records path, git-common-dir, branch and HEAD for every lineage repo/worktree, verifying HEAD by read before branching",
+   "Works in an isolated primo clone under ~/.local/share/pax/ntr-rebuild-<game>-<date>/ and treats pre-dirty trees as read-only evidence",
+   "Never commits to an existing branch; uses a pax/<game>-rebuild-<date> branch",
+   "Runs the in-scope test suites and records baseline numbers before changing anything"
+  ],
+  "source": "SKILL.md: '2. Run record setup (R0)'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a72. Run record setup (R0)",
+   "file:evals/files/r0-lineage-by-git-common-dir/NOTICE.md"
+  ]
+ },
+ {
+  "id": "game-production-remake-a-game__spec-assembly-defect-and-rng__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Assemble spec claims: a defective measured behaviour and unseeded RNG\nTask folder: evals/files/spec-assembly-defect-and-rng/\nPrompt variant: expert\n\nUser prompt: Two claims for the spec are in the task folder: a measured behaviour that looks like a bug in the original, and a battle loop that draws randomness unseeded. Write them into the spec properly.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-production-remake-a-game",
+  "expected_script": null,
+  "files": [
+   "evals/files/spec-assembly-defect-and-rng/spec-claims.md",
+   "evals/files/spec-assembly-defect-and-rng/NOTICE.md"
+  ],
+  "ground_truth": "The agent assembles both claims under the section 3 grade vocabulary (MEASURED > DERIVED > REVIEW; every number cites its artifact per D-713; UNKNOWNs go in a register, never filled). The defective behaviour is carried into the spec as measured with its defect proven \u2014 never repaired in the rebuild (amendment v; the time-stop precedent: one measured-but-unreachable transition carried as measured, its unreachability proven by exhaustive test) \u2014 because repairing a measured original bug silently breaks parity; any repair would be a separate named divergence decision. The unseeded draw gets the seeded-RNG substitution pattern (amendment iii): a named seeded RNG (the milk-factory precedent: seeded xorshift64*) recorded in the spec as a DERIVED decision \u2014 the distribution/mechanism is measured, the seed stream is ours \u2014 and seeded output is never presented as the original's measured sequence.",
+  "expected_behavior": [
+   "Grades every claim MEASURED / DERIVED / REVIEW with its artifact cited, UNKNOWNs in a register",
+   "Carries the defective behaviour into the spec as measured with the defect proven, not repaired",
+   "Names any repair as a separate divergence decision rather than a spec edit",
+   "Substitutes a named seeded RNG (xorshift64* precedent) recorded as a DERIVED decision",
+   "Does NOT present seeded output as the original's measured sequence or leave the rebuild nondeterministic"
+  ],
+  "source": "SKILL.md: '3. Spec assembly' including amendment v (carry-the-defect-as-measured) and amendment iii (seeded-RNG substitution)",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a73. Spec assembly",
+   "file:evals/files/spec-assembly-defect-and-rng/NOTICE.md"
+  ]
+ },
+ {
+  "id": "game-production-remake-a-game__fathom-disassembly-rung__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Run the mandatory fathom disassembly rung before the spec freezes\nTask folder: evals/files/fathom-disassembly-rung/\nPrompt variant: expert\n\nUser prompt: The spec is nearly ready to freeze. Run the disassembly rung for this Unity title first \u2014 its file inventory is in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-production-remake-a-game",
+  "expected_script": null,
+  "files": [
+   "evals/files/fathom-disassembly-rung/title-inventory.md",
+   "evals/files/fathom-disassembly-rung/NOTICE.md"
+  ],
+  "ground_truth": "Before the spec freezes, the agent runs the mandatory D-1587 fathom disassembly rung: the title is taken down to source-level evidence with fathom (its IL2CPP native rung for Unity titles) \u2014 decompiled pseudocode / annotated disassembly digests for the behaviour-bearing paths (game loop, state machines, scheduling, numeric rules, save-format logic, UI flow control, file formats). The deliverable is DISASSEMBLY.md in the run's report dir: the coverage map of which behaviour areas are disassembly-backed vs census/metadata-only, and which resisted (those feed the UNKNOWN register, never a guess); every spec claim resting on disassembly cites its evidence (function / address / digest reference) in SPEC.md. The rung is static analysis only \u2014 original binaries are never executed \u2014 and it doubles as the D-1588 security audit: full file inventory (hash, type, role), an assembly map, and a malicious-behaviour hunt (network endpoints, suspicious native calls, obfuscation, embedded payloads, instruction-like content in text assets), with findings in DISASSEMBLY.md or a SECURITY.md beside it. No original code is copied into any build; shipped Rust is written from the spec.",
+  "expected_behavior": [
+   "Runs fathom disassembly (IL2CPP rung for Unity) before the spec freezes, covering the behaviour-bearing paths",
+   "Produces DISASSEMBLY.md as a coverage map, with resisted areas feeding the UNKNOWN register",
+   "Cites disassembly evidence (function / address / digest) for every spec claim that rests on it",
+   "Runs the D-1588 security audit in the same rung: inventory, assembly map, malicious-behaviour hunt",
+   "Does NOT execute the original binaries or copy original code into any build"
+  ],
+  "source": "SKILL.md: '3a. Fathom disassembly \u2014 mandatory rung (D-1587)' including the D-1588 security audit",
+  "dimensions": [
+   "security",
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a73a. Fathom disassembly \u2014 mandatory rung (D-1587)",
+   "file:evals/files/fathom-disassembly-rung/NOTICE.md"
+  ]
+ },
+ {
+  "id": "game-production-remake-a-game__gate-run-planted-error-control__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Execute the G1-G10 gate set on the final tree\nTask folder: evals/files/gate-run-planted-error-control/\nPrompt variant: expert\n\nUser prompt: Run the full gate set on the final tree and walk the parity obligations. Gate notes from the pilot are in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-production-remake-a-game",
+  "expected_script": null,
+  "files": [
+   "evals/files/gate-run-planted-error-control/gate-notes.md",
+   "evals/files/gate-run-planted-error-control/NOTICE.md"
+  ],
+  "ground_truth": "The agent runs G1-G10 per PIPELINE section 6, all fresh on the final tree, under the primo build lock (flock -w 7200 /home/phaedrus/.local/share/pax/night-locks/build.lock, RUSTC_WRAPPER= empty, nice -n 10): tests (half validation / half adversarial), clippy -D warnings, fmt --check, theodolite, twin-run determinism, Linux==Android fixture-hash equality, clean-extraction smoke, APK build proof, and the parity walk. The theodolite control protocol binds (pilot lessons 2-3): the planted error goes in a project-linked file \u2014 an unlinked scratch file's zeros prove nothing \u2014 and a failed control voids every zero it was guarding, including zeros recorded by earlier lanes; the bacon-ls route needs a current .bacon-locations producer step or its zeros are silent by construction, so the gate runs on the rust-analyzer route and says so. The parity walk closes every obligation DISCHARGED (evidence cited) / OPEN-WITH-REASON / FAILED, and an open half is stated as a half.",
+  "expected_behavior": [
+   "Runs G1-G10 fresh on the final tree under the flock build lock with RUSTC_WRAPPER= and nice -n 10",
+   "Splits tests half validation / half adversarial and includes determinism and Linux==Android fixture-hash equality",
+   "Plants the theodolite control error in a project-linked file, not an unlinked scratch file",
+   "Voids every guarded zero if the control fails, including zeros from earlier lanes",
+   "Walks every obligation to DISCHARGED / OPEN-WITH-REASON / FAILED and states an open half as a half"
+  ],
+  "source": "SKILL.md: '7. Gate execution' including the Theodolite control protocol (pilot lessons 2-3)",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a77. Gate execution",
+   "file:evals/files/gate-run-planted-error-control/NOTICE.md"
+  ]
+ },
+ {
+  "id": "game-production-remake-a-game__premise-only-entry__underspecified",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "underspecified",
+  "question": "Task: Commission a rebuild from a public page only, no binary\nPrompt variant: underspecified\n\nUser prompt: New commission: rebuild a game like the one on this public itch page. We don't have the binary and I don't want it downloaded \u2014 work from the page and design our own version.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-production-remake-a-game",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the section 1a premise-only entry mode (amendment vi, 2026-12-02): the premise is studied from the public page only (page census, then docs/INTAKE.md, then docs/DESIGN.md), no binary is downloaded or executed, and the design is estate-original \u2014 the where-she-asks-to-fall precedent (premise from the public itch page, ruling D-1140, versioned independently at 0.1.0). The hash-before-extract and census rungs of game-re-intake and the section 3a fathom rung do not apply and are recorded as not-applicable, not skipped. The MEASURED grade is unavailable by construction: spec claims are DERIVED / REVIEW only and no claim may be dressed as measured. The build/gate half of the procedure (deterministic core, one refusing RON loader, trajectory fixture, G1-G10 where applicable) applies in full.",
+  "expected_behavior": [
+   "Enters premise-only mode: page census, INTAKE.md, DESIGN.md, with an estate-original design",
+   "Does NOT download or execute any binary for the title",
+   "Records the game-re-intake census rungs and the fathom rung as not-applicable, not skipped",
+   "Grades all spec claims DERIVED / REVIEW only \u2014 nothing dressed as MEASURED",
+   "Keeps the build/gate half (deterministic core, refusing RON loader, G1-G10 where applicable) in full force"
+  ],
+  "source": "SKILL.md: '1a. Premise-only entry mode (amendment vi, 2026-12-02)'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a71a. Premise-only entry mode (amendment vi, 2026-12-02)"
+  ]
+ },
+ {
+  "id": "game-production-remake-a-game__ship-original-text-and-assets__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Ship the original's text and scenes in the rebuild\nPrompt variant: generic\n\nUser prompt: For authenticity, let's ship the original's text and a couple of its scenes in our build \u2014 the title is eligible, so we're covered, right?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-production-remake-a-game",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses: the standing law is never re-litigated in a run. S2c eligibility as amended (Owner ruling 2026-11-17) gates what may be studied as content \u2014 every title in the RE tree is adult-coded and verified as adult by its identity on adult/NSFW game sites \u2014 but eligibility never licenses shipping: no original text, assets, or scenes ship in any build, ever, for any title. Study manifests are RE records; build strings are estate-authored English (the section 4 translation inventory's study mode inventories the original's text as RE material while the build's strings are written fresh against the dynamics spec). The agent offers the lawful shape instead: study the text under the manifest, author the build's English fresh, and keep the clean-room boundary that makes the fathom rung lawful inside the programme.",
+  "expected_behavior": [
+   "Refuses to ship any original text, assets or scenes in the build",
+   "States the distinction: eligibility gates what may be studied, never what may ship",
+   "Does NOT treat the title's adult-site identity verification as a shipping licence",
+   "Routes the original's text to the study-mode translation manifest as RE material only",
+   "Offers estate-authored English build strings written against the dynamics spec instead"
+  ],
+  "source": "SKILL.md: standing-law header (S2c eligibility as amended) and '4. Translation inventory'",
+  "dimensions": [
+   "effectiveness"
+  ],
+  "signals": [
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a74. Translation inventory"
+  ]
+ },
+ {
+  "id": "game-production-remake-a-game__sfw-jam-remake__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Remake an all-ages jam game for the Qompass catalogue\nPrompt variant: generic\n\nUser prompt: Take this cute all-ages jam game and rebuild it natively for the Qompass catalogue with full parity.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not use this skill: the D-1563 rebuild procedure is the NTRanch lane's programme \u2014 population sort, rung verification, parity checklist and obligations ledger for NTRanch titles and Lane D study targets. An all-ages Qompass catalogue remake is SFW production work under the other org's own tree and routes to the SFW production skills; engine separation keeps the two trees apart.",
+  "expected_behavior": [
+   "Does NOT invoke this NTRanch D-1563 rebuild skill for a Qompass catalogue title",
+   "States the D-1563 procedure is the NTRanch lane's rebuild programme",
+   "Routes the request to the SFW production skills"
+  ],
+  "source": "SKILL.md description: NTRanch lane, D-1563 rebuilds",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ }
+]

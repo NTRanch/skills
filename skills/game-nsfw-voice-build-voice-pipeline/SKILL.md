@@ -5,7 +5,7 @@ description: >-
   from canon (VOICE-SPECS entry, or a pack-carried brief where no entry
   exists), generate the lock pack (Qwen3-TTS VoiceDesign primary +
   ZONOS3-Mini clone set), assemble the hash-verified ear-pass pack, take
-  the user's ear admission, and ingest a field-strict voice-record/1
+  the Owner's ear admission, and ingest a field-strict voice-record/1
   record into the torori registry under the admission law
   Designed < Anchored < EarAdmitted — with provisional flags carried
   everywhere and any swap treated as a fresh admission (Aria discipline).
@@ -13,33 +13,41 @@ description: >-
   swapping a voice, or ingesting voice records into torori. Trigger
   keywords: voice pack, ear pass, voice-record/1, voice ingest,
   EarAdmitted, Anchored, Designed, provisional voice, voice lock,
-  torori voice registry.
+  torori voice registry. Do not use for SFW product voices or for staging an admitted voice — staging is the vocalization companion skill; this pipeline locks and admits.
+compatibility: Requires the estate workspace on hatch — the girl-voices pack home and voice-registry of record, the Qwen3-TTS VoiceDesign and ZONOS3-Mini routes, and the torori registry the voice-record/1 ingest lands in.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: ntranch
+  content_label: nsfw
 ---
 
 # Voice Pipeline — pack build → ear pass → voice-record/1 ingest
 
-The project's voice workflow , as run for all 21 registry
-identities (records/). The registry torogao-author's
+The estate's voice workflow of record, as run for all 21 registry
+identities (voice-registry-20261201). The registry torogao-author's
 shippable-build voice gate reads is populated only through this
-pipeline: no pass admits a voice, and no admission exists that is not
+pipeline: no lane admits a voice, and no admission exists that is not
 written into a `voice-record/1` record with its evidence cited.
 
 **Audio Silence Rule governs throughout:** files only, hashes and
-metadata only; nothing is played by any pass. Synthesis runs only
+metadata only; nothing is played by any lane. Synthesis runs only
 against the null/dummy sink posture (file-only synthesis that opens
 no playback device may proceed per the 2026-11-29 refinement; record
-the sink check in the task home either way).
+the sink check in the lane home either way).
 
 ## 1. Canon pin before authoring
 
-- The girl's foundry spec  (the workstation collection home) — re-hash
+- The girl's foundry spec of record (primo fleet home) — re-hash
   firsthand; the hash is the pin.
 - Her keeper portrait (governing canon for characteristics).
-- A sibling pack's manifest as the format pin (the method 
+- A sibling pack's manifest as the format pin (the method of record
   is the sibling packs; diff the current pattern against a recent
-  sibling before authoring — Sable's pass diffed Solenne's scripts
+  sibling before authoring — Sable's lane diffed Solenne's scripts
   against Maren's manifest).
-- `records/` — the direction source where
+- `girl-voices-20261126/VOICE-SPECS.md` — the direction source where
   an entry exists.
 
 ## 2. Direction — authored from canon, marked as authored
@@ -47,7 +55,7 @@ the sink check in the task home either way).
 - If VOICE-SPECS carries her entry, the direction is that entry.
 - If it does not (Sable, Solenne, Wrenna at their build dates), the
   direction is **authored** from canon sources — party personality
-  , keeper-portrait-evidenced expression defaults, role
+  of record, keeper-portrait-evidenced expression defaults, role
   register, and cross-references inside other girls' spec entries
   (Solenne's register is anchored by Umbra's entry: "Solenne's
   register with the vow taken out of it" — Solenne is that register
@@ -62,13 +70,13 @@ the sink check in the task home either way).
 
 ## 3. Pack build (lock-pack layout)
 
-Pack home: `records/<girl>/`, layout
+Pack home: `~/workspace/girl-voices-20261126/locks/<girl>/`, layout
 identical to the sibling packs:
 
 - `MANIFEST.md`, `AUDITION-SHEET.md`
 - `generate_qwen_lock.py`, `generate_zonos_lock.py` (in the pack,
-  sha256 recorded; staged to the workstation via stdin, never a heredoc —
-  the the workstation heredoc $-mangling trap)
+  sha256 recorded; staged to primo via stdin, never a heredoc —
+  the primo heredoc $-mangling trap)
 - `audio/qwen/` — 9 WAVs + `manifest.json`
 - `audio/zonos/` — 9 WAVs + `emb.npy` + `manifest.json`
 
@@ -78,7 +86,7 @@ Soft-close); lines 7–9 are the shared audition lines verbatim
 (neutral / warm / intense) so the ear compares voices, not writing.
 Line 1 is the registry reference position.
 
-**Engines  (publish-clear only):**
+**Engines of record (publish-clear only):**
 
 - Primary: `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign`, snapshot
   `5ecdb67327fd37bb2e042aab12ff7391903235d3`, bf16, seed 42
@@ -86,12 +94,12 @@ Line 1 is the registry reference position.
 - Second: `Zyphra/ZONOS3-Mini` (Apache-2.0), native ggml CLI,
   CPU backend; speaker embedding extracted once from the Qwen
   line-1 render, reused for lines 2–9; seed 42.
-- No new engine is introduced by a pack pass. (Dia-1.6B /
-  Chatterbox status is an user walk item, not a task choice.)
+- No new engine is introduced by a pack lane. (Dia-1.6B /
+  Chatterbox status is an Owner walk item, not a lane choice.)
 
 **Determinism, honestly:** TTS sampling is not bit-deterministic
 across runs; the manifest sha256 of the rendered files is the
-artefact , and admission binds to those hashes, not to
+artefact of record, and admission binds to those hashes, not to
 the script. QA is silent measurement only: format, durations,
 peaks, no clipping, no dead air — every artefact re-hashed against
 both manifests after transfer (19/19 byte-identical is the bar).
@@ -113,9 +121,9 @@ document. No admission is claimed anywhere before the ear acts.
   and reference sha256, and names absences as absences (a girl with
   no pack is a census result, not an omission to fill silently).
 
-## 5. user ear admission
+## 5. Owner ear admission
 
-Admission is the user's ear and no one else's. The verdict is
+Admission is the Owner's ear and no one else's. The verdict is
 recorded verbatim, with date and the reference hash it admits —
 the pack's Qwen line-1 sha256. A bulk verdict ("those voices are
 accepted", 2026-12-01) admits each presented reference on its
@@ -141,43 +149,43 @@ torori's vocabulary.
   is supplied, every cited artefact is re-hashed; mismatch or
   absence refuses (`voice_record_verify`).
 - **Admission law at ingest (the anti-laundering spine):**
-  `EarAdmitted` requires evidence in a form the task cannot mint
-  (a decision id, or a citation of an user-ear record), an
+  `EarAdmitted` requires evidence in a form the lane cannot mint
+  (a decision id, or a citation of an Owner-ear record), an
   admitted direction, and an admitted reference. `Anchored`
   requires an admitted direction + a present candidate reference.
   An admitted direction with a reference at `Designed` refuses as
   inconsistent.
 - Before landing, compare the candidate record set blob-for-blob
-  against live torori main (serialization: another pass's landing
+  against live torori main (serialization: another lane's landing
   may intervene; nothing of theirs is overwritten).
-- **Registry  ≠ the workstation deployed surface (measured
-  2026-12-01, V3/F11):** the registry  carries **21
+- **Registry of record ≠ primo deployed surface (measured
+  2026-12-01, V3/F11):** the registry of record carries **21
   identities, all EarAdmitted** (the admitted record set in
-  `records/`, which
-  ingests cleanly through the verb above). The workstation torori
+  `~/workspace/voice-registry-20261201/records-admitted/`, which
+  ingests cleanly through the verb above). Primo torori
   `data/voices/` holds only **19** records, all at
   `lock_state: designed` in its `records-index.json` (no
   sable.json, no solenne.json; live `torori_status` reports
   `voice_identities: 19`). The "21 registry identities" this
   pipeline has run for is the registry-of-record claim, **not**
-  a claim about what the the workstation data dir currently serves; the
+  a claim about what the primo data dir currently serves; the
   admitted landing into that data dir is pending and is a
-  live-state act outside the skill tasks.
+  live-state act outside the skill lanes.
 
 ## 7. Provisional-flag discipline
 
 A provisional admission is recorded as provisional **everywhere**:
 the record's admission and direction evidence (verbatim quote,
-date, and an explicit note that the user goes with this voice for
+date, and an explicit note that the Owner goes with this voice for
 now and reserves revisiting), the registry record's own section,
-the pack documents (rule-13 strikes), and the collection census cell
+the pack documents (rule-13 strikes), and the fleet census cell
 (`EarAdmitted (PROVISIONAL)`). It is never smoothed into a full
-lock. The flag falls only by a fresh user act — a confirming lock
-or a swap. (Instance : Solenne, 2026-12-01, "lets go with
+lock. The flag falls only by a fresh Owner act — a confirming lock
+or a swap. (Instance of record: Solenne, 2026-12-01, "lets go with
 this voice for now I may come back to it", freeze `21fa0e9f…`.)
 
 **Aria discipline:** any swap of an admitted reference = a fresh
-user admission. There is no pass-level substitution.
+Owner admission. There is no lane-level substitution.
 
 ## 8. Gates (verifier clause — every gate ships its control)
 
@@ -186,7 +194,7 @@ user admission. There is no pass-level substitution.
 - Planted hash tamper refused by name: one digit flipped in a
   cited reference hash → `voice_record_verify` sha256 mismatch,
   no output written — TRIPPED. Aim the flip at the reference field
-  , not at a prose citation copy (the Solenne pass's
+  of record, not at a prose citation copy (the Solenne lane's
   first attempt flipped the evidence citation and the ingest
   correctly passed — the citation is prose, not the citation of
   record).
@@ -204,11 +212,11 @@ user admission. There is no pass-level substitution.
       document.
 - [ ] Ear-pass file delivered (byte-identical, hash-verified).
 - [ ] Record authored + ingested; registry outputs regenerated.
-- [ ] Rule-13 strikes: pack status lines, build record, and collection
+- [ ] Rule-13 strikes: pack status lines, build record, and fleet
       census cell struck/updated in the same act as the admission.
 - [ ] HF/LFS backup of the pack to
       `NiceThoughtsRanch/ntranch-game-assets` — a push; named
-      follow-on when outside the task's scope, never silently
+      follow-on when outside the lane's scope, never silently
       dropped.
 
 ## 10. Staging surface (companion — where an admitted voice is used)
@@ -220,19 +228,32 @@ and its stage travel, the render protocol for library entries,
 and the SFX stage curves + layering law — is the companion
 surface landed 2026-12-04 in `game-nsfw-face-specify-nsfw-face-states`,
 `references/VOCALIZATION-STAGING.md`, from the sources of
-record `records/`,
-`TAXONOMY-SFX.md`, and `TUNING.md`. A pack pass rendering a
+record `~/workspace/torogao-vocalization-20261127/TAXONOMY.md`,
+`TAXONOMY-SFX.md`, and `TUNING.md`. A pack lane rendering a
 vocalization library follows that file's render protocol
 (§5 there), which is this pipeline's lock discipline extended
 per entry.
 
-## Sources 
+## Sources of record
 
-`records/` (format, admission
+`~/workspace/voice-registry-20261201/RECORD.md` (format, admission
 law, gates, the 19→21 identity landings, Sable + Solenne
-admissions) · `records/` (pack
+admissions) · `~/workspace/voice-ear-pass-20261201/INDEX.md` (pack
 assembly + ear-pass result) ·
-`records/` +
+`~/workspace/fleet-buildout-20261201/SABLE-VOICE-RECORD.md` +
 `SOLENNE-VOICE-RECORD.md` (authored-direction pattern, engine pin,
-line set) · `records/` (VOICE-SPECS.md,
+line set) · `~/workspace/girl-voices-20261126/` (VOICE-SPECS.md,
 locks/ pack layout).
+
+## Guardrails
+
+- Preconditions: the direction is pinned to canon before authoring (a VOICE-SPECS entry, or a pack-carried brief where no entry exists, marked authored), and the character is an established adult under the determinations of record.
+- Forbidden: admitting a voice past the Owner's ear; treating a swap as anything but a fresh admission (Aria discipline); dropping a provisional flag anywhere the record travels; ingesting a record that is not field-strict voice-record/1.
+- Stop conditions: the ear-pass pack is not hash-verified, or a record fails the field-strict ingest — admission halts at its current Designed / Anchored state and says so.
+- Owner escalation: ear admission itself, any swap admission, and retiring a locked voice of record are the Owner's acts (the Owner's ear admits).
+
+## Outputs
+
+- Artefacts and homes: the lock pack (Qwen3-TTS + ZONOS sets with manifests), the hash-verified ear-pass pack, and the ingested voice-record/1 record with its admission state and provisional flags, in the pack home and registry of record.
+- Verification: pack hashes verify, the record ingests field-strict, and the admission state reads back from the registry (Designed < Anchored < EarAdmitted) with flags carried.
+- Failure output: a failed gate is recorded at the state it stopped at — the voice is not described as admitted past the gate it passed.

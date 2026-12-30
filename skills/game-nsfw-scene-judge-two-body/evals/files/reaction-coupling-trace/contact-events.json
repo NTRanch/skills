@@ -1,0 +1,36 @@
+{
+  "pairs": {
+    "grip.L": [
+      {
+        "event": "enter",
+        "frame": 12
+      },
+      {
+        "event": "hold",
+        "frame": 13,
+        "pressure_proxy": 0.62
+      }
+    ],
+    "grip.R": [
+      {
+        "event": "enter",
+        "frame": 12
+      },
+      {
+        "event": "hold",
+        "frame": 13,
+        "pressure_proxy": 0.58
+      }
+    ],
+    "earlean": [
+      {
+        "event": "hold",
+        "frame": 60
+      },
+      {
+        "event": "hold",
+        "frame": 245
+      }
+    ]
+  }
+}

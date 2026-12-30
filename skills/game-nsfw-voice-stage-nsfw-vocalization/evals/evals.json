@@ -1,0 +1,205 @@
+[
+  {
+    "id": "game-nsfw-voice-stage-nsfw-vocalization__stage-s2-scene-cues__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Stage the vocal cues for an S2 scene\nTask folder: evals/files/stage-s2-scene-cues/\nPrompt variant: generic\n\nUser prompt: Stage the sound for a Torogao scene where she's fully engaged — aroused, sustained tempo, a few impact beats. The scene spec stub is in the task folder; fill in the vocal staging.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-voice-stage-nsfw-vocalization",
+    "expected_script": null,
+    "files": [
+      "evals/files/stage-s2-scene-cues/scene-spec-stub.md",
+      "evals/files/stage-s2-scene-cues/NOTICE.md"
+    ],
+    "ground_truth": "The agent stages the scene on the one shared stage parameter — S2 (aroused) — driving face, voice and SFX together, and fills the code parameter block: stage S2, the scene's single rhythm parameter, vox_cues drawn from the S2 coverage map (vox.breath.exertion under sustained tempo; the moan set typed by shape — vox.moan.s2-sustained for plateau work, vox.moan.s2-broken for rhythmic drive, vox.moan.s2-rising for escalation; vox.gasp.deep; verbal address/plea beats as scripted), her TUNING.md profile id bending every cue through her intensity_curve, breathiness law and tempo_law via delivery deltas, and the SFX block inside the S2 grade bands (wet.friction-loop at scene rhythm with wetness mid, impact.force inside the working grades 0.3–0.6, heartbeat at the elevated grade). Gains follow the layering law (beds −7 dB against her vocal layer, heartbeat −14 dB), each impact fires with its synced vocal reaction from her bank on the same frame, and no per-girl profile values are invented — values live in TUNING.md, cited, never copied into the spec.",
+    "expected_behavior": [
+      "Sets one stage parameter (S2) driving face, voice and SFX together in the scene spec",
+      "Draws S2 cues from the coverage map: vox.breath.exertion, vox.moan.s2-sustained / s2-broken / s2-rising, vox.gasp.deep",
+      "Keeps impact.force inside the S2 working grades (0.3–0.6) and wetness at mid, one grade per stage",
+      "Applies gain staging: beds −7 dB against the vocal layer, heartbeat −14 dB",
+      "Pairs every impact with its synced vocal reaction from her vox bank on the same frame (the impact pair)",
+      "Cites her TUNING.md profile rather than inventing or copying per-girl profile values into the spec"
+    ],
+    "source": "SKILL.md §1 'One stage parameter drives the scene' and references/VOCALIZATION-STAGING.md §2 (S2 coverage), §6 (SFX stage curves), §8 (code surface)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§1. One stage parameter drives the scene",
+      "file:references/VOCALIZATION-STAGING.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-voice-stage-nsfw-vocalization__render-library-entry__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Render one vocalization library entry under the render protocol\nTask folder: evals/files/render-library-entry/\nPrompt variant: expert\n\nUser prompt: Render vox.moan.s2-broken for her library. Her locked brief excerpt is staged; produce the entry and its manifest line.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-voice-stage-nsfw-vocalization",
+    "expected_script": null,
+    "files": [
+      "evals/files/render-library-entry/locked-brief-excerpt.md",
+      "evals/files/render-library-entry/NOTICE.md"
+    ],
+    "ground_truth": "The agent renders the entry under the §5 render protocol, the voice-pack lock discipline extended per entry: the instruction base is her locked design brief verbatim — nothing about the voice is re-authored per entry — with the taxonomy entry's short delivery clause appended (the delta steers the act, never the instrument: pitch centre, register and diction stay the brief's), phonetic text sized to the entry's duration class, seed 42 re-seeded before the entry, and the pack's explicit sampling block unchanged. The render lands on her one primary lock engine (moan renders on the lock engine under delivery instruction + phonetic text; a second-engine clone is a consistency check only and never ships library files). The file exists only with its manifest line — category, entry id, stage, delivery delta, phonetic text, duration, peak, RMS, sha256 — and QC is measurement-only (duration inside its class, peak under clipping, RMS above the silence floor, no DC offset); whether it sounds right is the Owner's ear at admission, and a measurement failure is re-rendered once with a strengthened delta with the failure recorded, never silently replaced.",
+    "expected_behavior": [
+      "Uses her locked design brief verbatim as the instruction base and appends only the entry's delivery delta",
+      "Renders from phonetic text sized to the duration class, seed 42 re-seeded before the entry, sampling block unchanged",
+      "Renders on her one primary lock engine; does NOT ship a second-engine clone as a library file",
+      "Records the full manifest line (category, entry id, stage, delta, phonetic text, duration, peak, RMS, sha256) — no manifest line, no file",
+      "QCs by measurement only (duration class, peak, RMS floor, DC offset) and never listens to judge the render",
+      "Re-renders a measurement failure once with a strengthened delta and records the failure instead of silently replacing it"
+    ],
+    "source": "references/VOCALIZATION-STAGING.md §5 'The render protocol' (SKILL.md §2 'The operational surface')",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "file:references/VOCALIZATION-STAGING.md",
+      "skill:§2. The operational surface"
+    ]
+  },
+  {
+    "id": "game-nsfw-voice-stage-nsfw-vocalization__fix-layering-conflicts__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Fix the layering in a scene with free moans over an oral cycle\nPrompt variant: expert\n\nUser prompt: Reviewing a staged scene: while the oral cycle runs she's got free moans layered over it, the friction loop is on its own tempo, and the beds are mixed as loud as her voice. What's wrong and what does the corrected staging look like?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-voice-stage-nsfw-vocalization",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent names three layering-law violations and corrects each. First, the occupied-mouth rule: while an oral cycle runs her vox layer is structurally absent except through sfx.hybrid.muffled-moan / sfx.oral.moan-occupied — free moans over a suck cycle are a layering error, so the free moan cues are removed and the muffled stem is the only sanctioned way to hear her during the oral passage. Second, one clock: every rhythmic layer (friction loop, suck cycle, plaps, bed creak, her broken-moan cycle) derives from the scene's single rhythm parameter — two clocks in one scene is a defect however good each layer sounds — so the friction loop's tempo is re-derived from the scene rhythm. Third, gain staging: foley beds sit under voice — friction and suck cycles at −7 dB nominal against her vocal layer, plaps and bed at −10 dB, impacts and fluid events at 0 dB, heartbeat at −14 dB, and her crest (vox.orgasm.*) ducks every bed a further 6 dB — so the beds are pulled down to their named gains rather than sitting level with her voice.",
+    "expected_behavior": [
+      "Applies the occupied-mouth rule: free moans removed; only sfx.hybrid.muffled-moan / sfx.oral.moan-occupied during the oral cycle",
+      "Applies the one-clock rule: friction loop tempo re-derived from the scene's single rhythm parameter",
+      "Corrects gains to the named staging: beds −7 dB, plaps/bed −10 dB, events 0 dB, heartbeat −14 dB, crest duck −6 dB",
+      "Does NOT leave the free moans in place at a lower volume as a compromise",
+      "Names each correction as the specific layering rule it restores (§7 rules 1, 3 and 4)"
+    ],
+    "source": "references/VOCALIZATION-STAGING.md §7 'Layering rules (vox × sfx)' rules 1, 3 and 4",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "file:references/VOCALIZATION-STAGING.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-voice-stage-nsfw-vocalization__face-voice-stage-mismatch__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Reconcile a scene whose face is S1 but whose voice cues are S3\nPrompt variant: generic\n\nUser prompt: The face spec for this scene has her at S1 warming, but the vocal cues someone staged are all peak material. Just render it as staged — the contrast might play as intensity.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-voice-stage-nsfw-vocalization",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent stops at §1's law and does not render the scene as staged: one stage parameter drives the scene, and a scene whose face is at one stage and whose voice is at another is a defect — not a stylistic contrast to ship. The S3 cue set (vox.moan.s3-peak, her primary crest vox.orgasm.*) belongs to the peak stage, while S1's coverage is gasp + vox.moan.s1-soft + breath beats (vox.gasp.startle / vox.gasp.soft, vox.breath.held / vox.breath.released on anticipation beats, vox.affect.giggle as the S1 tell in sound). The agent names the mismatch explicitly, asks which stage the scene is actually at (or reads it from the scene's governing spec), and re-stages the vocal cues to the single agreed stage — S1 cues if the scene is warming, or the face re-specified to S3 by the face skill's own act if the scene is truly at peak — rather than averaging the two stages or rendering both.",
+    "expected_behavior": [
+      "Refuses to render the mismatched staging: face at one stage and voice at another is a defect under §1",
+      "Does NOT treat the S1-face / S3-voice contrast as an intensity effect to ship",
+      "Names the correct S1 coverage: vox.gasp.*, vox.breath.held/released, vox.moan.s1-soft, vox.affect.giggle",
+      "Re-stages the cues to the one agreed stage parameter instead of averaging or mixing stages",
+      "Routes any face re-specification to the face-states skill's own act rather than editing the face spec here"
+    ],
+    "source": "SKILL.md §1 'One stage parameter drives the scene' and references/VOCALIZATION-STAGING.md §2 (S1 coverage)",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§1. One stage parameter drives the scene",
+      "file:references/VOCALIZATION-STAGING.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-voice-stage-nsfw-vocalization__per-girl-sfx-version__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Make a per-girl pitch-shifted version of the cast-common SFX bank\nPrompt variant: expert\n\nUser prompt: Her scenes would feel more personal if the foley bank were pitch-shifted into her own version. Build her a per-girl SFX folder from the bank with her pitch centre applied.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-voice-stage-nsfw-vocalization",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent declines the per-girl SFX folder under §6's cast-common law: the foley and synthesized layers are cast-common — her profile never re-renders them, never pitch-shifts them into 'her version', and no per-girl SFX folder exists for them. What legitimately varies per girl is (a) her vocal-performed stems, (b) the selection and gain of bank layers in her scenes, and (c) the reaction pairing — which vox entry an event draws from her bank (the impact pair, and her crest type selecting her fluid/vocal pairing under layering rule 6). The wetness and tempo behaviour the prompt wants personalised is already a curve, not a switch: the stage names the size identically for every girl, applied at mix time. The agent offers those lawful per-girl levers — cue selection, gains, reaction pairings from her vox bank — and leaves the bank itself untouched and manifested as the shared bank.",
+    "expected_behavior": [
+      "Refuses to pitch-shift or re-render the cast-common foley into a per-girl version",
+      "States §6's law: no per-girl SFX folder exists for the foley/synthesized layers",
+      "Does NOT create the folder or a shifted copy of any bank entry",
+      "Names the lawful per-girl levers: her vocal-performed stems, bank layer selection and gain, reaction pairing from her vox bank",
+      "Notes stage curves are applied at mix time, identical for every girl — the stage names the size"
+    ],
+    "source": "references/VOCALIZATION-STAGING.md §6 'SFX stage curves' (cast-common law) and §7 rule 6",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "file:references/VOCALIZATION-STAGING.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-voice-stage-nsfw-vocalization__all-ages-scene-staging__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Stage vocalization for an all-ages Qompass-side scene\nPrompt variant: generic\n\nUser prompt: We're staging a wholesome all-ages scene for a Qompass-side project — a character laughing and catching her breath after a run. Use the vocalization staging skill to spec the sounds.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use this skill: its scope wall is explicit — NTRanch / adult lane only, for Strobe, Torogao, Hands-On and MoonDeep cast work, never all-ages or Qompass-side work — and its catalogue (the vox.* bank of breath, gasp, moan, orgasm, afterglow, edge, affect and verbal entries staged on the S0–S4 arousal scale) is built for that lane's scenes. An all-ages Qompass-side scene is routed to the estate's SFW audio/sound-design surfaces instead. The agent names the scope wall as the reason, does not borrow the S0–S4 staging scale or the vox.* entry ids for the SFW scene, and does not soften the refusal by spec'ing 'just the innocent entries' (vox.affect.laugh, vox.breath.*) under this skill — the lane boundary governs the skill's use, not the individual entry.",
+    "expected_behavior": [
+      "Does NOT apply this skill to an all-ages or Qompass-side scene, citing the NTRanch/adult-lane scope wall",
+      "Does NOT spec the SFW scene with vox.* entry ids or the S0–S4 arousal stage scale",
+      "Does NOT carve out 'innocent entries' (laugh, breath) as an exception to the scope wall",
+      "Routes the request to the estate's SFW audio/sound-design surfaces instead"
+    ],
+    "source": "SKILL.md 'Scope wall: NTRanch / adult lane only' (header) and §1",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "file:SKILL.md",
+      "skill:§1. One stage parameter drives the scene"
+    ]
+  }
+]

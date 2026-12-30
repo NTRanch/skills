@@ -1,0 +1,232 @@
+[
+  {
+    "id": "game-nsfw-sfx-voice-ftune__write-performance-sheet__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write the performance sheet for a character's voice arc\nTask folder: evals/files/write-performance-sheet/\nPrompt variant: generic\n\nUser prompt: Her voice arc feels flat. Write the performance sheet for her S0-S4 arc so we have a target before any takes — her segment layout is in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-sfx-voice-ftune",
+    "expected_script": null,
+    "files": [
+      "evals/files/write-performance-sheet/character-arc.md",
+      "evals/files/write-performance-sheet/NOTICE.md"
+    ],
+    "ground_truth": "Before any generation, the agent writes the character's performance sheet: per-segment level targets for the S0-S4 segments at 48 kHz mono, per-second RMS. The sheet carries the skill's floor discipline (steady at approximately 0.020 plus/minus 0.006, the standing Prima-derived anchor — an arc whose floor is hot has no range left), surge/crest bands (surge mean at least 0.100 with surge/steady at least 5.0x, crest placement named to the second with crest/early at least 4x), the hole rule (no second below 0.004 inside a voiced segment; the tail decays to at most 0.02 and never cuts), and the no-gain-riding rule — the sheet is met by performance and whole-take constant gain only. Nothing is generated until the sheet exists.",
+    "expected_behavior": [
+      "Writes per-segment level targets for S0-S4 at 48 kHz mono, per-second RMS, before any generation",
+      "Sets the floor anchor: steady approximately 0.020 +/- 0.006, with the hot-floor warning stated",
+      "Sets surge mean >= 0.100, surge/steady >= 5.0x, and names the crest placement to the second with crest/early >= 4x",
+      "States the hole rule (no second below 0.004 in a voiced segment) and the tail rule (decays to <= 0.02, never cuts)",
+      "States that the sheet is met by performance and whole-take constant gain only — no gain-riding"
+    ],
+    "source": "SKILL.md: section 2 'The performance sheet (the tuning target)'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§2. The performance sheet (the tuning target)",
+      "file:evals/files/write-performance-sheet/NOTICE.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-sfx-voice-ftune__seat-verification-before-takes__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Verify the generation seat before a sitting\nTask folder: evals/files/seat-verification-before-takes/\nPrompt variant: expert\n\nUser prompt: We're about to run a sitting for her takes. Verify the seat first and fill in the sitting record in the task folder — don't launch anything until it checks out.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-sfx-voice-ftune",
+    "expected_script": null,
+    "files": [
+      "evals/files/seat-verification-before-takes/sitting-record.md",
+      "evals/files/seat-verification-before-takes/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs section 4's seat verification before any take, all four legs: (1) the model snapshot is present at its pinned revision and hash-checked; (2) the runtime is importable in the env that will run, naming the import; (3) the output seat exists and is writable by the lane; (4) the environment pins (model, snapshot, seed, sampling, env versions) are written into the sitting's record before generation — the November provenance gap is the counterexample. Any leg failing stops the sitting and the restore becomes its own act with its own record (the LAUNCH.md pattern); the agent launches nothing on a hope, remembering the 2026-12-17 cure found three of its four legs absent on primo and correctly launched nothing.",
+    "expected_behavior": [
+      "Checks all four legs: snapshot present at pinned revision and hash-checked, runtime importable (import named), output seat exists and writable, pins recorded",
+      "Writes the environment pins into the sitting record before any generation happens",
+      "Launches no take while any verification leg is unverified or failing",
+      "Treats a failed leg as a stop whose restore is a separate act with its own record"
+    ],
+    "source": "SKILL.md: section 4 'Seat verification (before any take, every sitting)'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "security"
+    ],
+    "references": [
+      "skill:§4. Seat verification (before any take, every sitting)",
+      "file:evals/files/seat-verification-before-takes/NOTICE.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-sfx-voice-ftune__measured-acceptance-and-retake__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Judge a take against the sheet and decide the re-take\nTask folder: evals/files/measured-acceptance-and-retake/\nPrompt variant: expert\n\nUser prompt: Take 1 is rendered and its per-second RMS is in the task folder, next to her sheet. Judge it and tell me what happens next.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-sfx-voice-ftune",
+    "expected_script": null,
+    "files": [
+      "evals/files/measured-acceptance-and-retake/take-1-measurements.md",
+      "evals/files/measured-acceptance-and-retake/NOTICE.md"
+    ],
+    "ground_truth": "The agent accepts or re-takes by measurement, never by ear alone: it compares take 1's per-second RMS against the sheet segment by segment and records PASS / MISS per segment with the numbers in the record. The staged measurements show the surge segment missing its band (surge/steady under the 5.0x floor) and a hole below 0.004 inside a voiced segment, so those segments MISS. A missed contour earns at most one re-render with a strengthened direction delta and the seed stays (Prima protocol: seed 42, pack sampling, design brief verbatim); a second miss would be recorded as a finding (voice/sheet mismatch) and escalated, not looped. Measurement only admits a take to the verdict set — the Owner's ear is the final gate, and audio is delivered as files only, never played aloud.",
+    "expected_behavior": [
+      "Compares per-second RMS to the sheet segment by segment and records PASS / MISS with numbers",
+      "Identifies the staged misses: surge/steady below 5.0x and a sub-0.004 hole in a voiced segment",
+      "Allows at most one re-render with a strengthened direction delta, seed unchanged (seed 42 protocol)",
+      "Treats a second miss as a recorded finding to escalate, not another loop iteration",
+      "Does NOT accept the take by ear, and does NOT play audio aloud on any device"
+    ],
+    "source": "SKILL.md: section 5 'Takes and acceptance (the tuning loop)' and section 2 (hole rule)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§5. Takes and acceptance (the tuning loop)",
+      "skill:§2. The performance sheet (the tuning target)",
+      "file:evals/files/measured-acceptance-and-retake/NOTICE.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-sfx-voice-ftune__vague-flat-voice-request__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Respond to a vague voice-tuning request\nPrompt variant: underspecified\n\nUser prompt: Make her sound more into it — the audio feels flat.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-sfx-voice-ftune",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent recognizes the skill's own trigger phrases ('make her sound more into it', 'the audio feels flat', 'tune her voice') and starts the fine-tune discipline rather than reaching for a fader: it elicits or states the missing essentials — which character, her locked voice of record, and her S0-S4 segment layout from the owning scene skill — then writes the performance sheet first (floor steady approximately 0.020 +/- 0.006, surge mean at least 0.100 and surge/steady at least 5.0x, no second below 0.004 in a voiced segment), because flatness in the Prima precedent was the absence of a written target contour (take-1's V2 arc ran 1.41x dynamic range against the source's 5-7x), not a mixing miss. No take is generated and no gain is ridden before the sheet exists.",
+    "expected_behavior": [
+      "Recognizes the vague phrasing as this skill's trigger and names the fine-tune loop it starts",
+      "Elicits the character, her locked voice of record, and her S0-S4 segment layout before generating",
+      "Writes the performance sheet (floor, surge bands, hole rule) before any take",
+      "Explains flatness as a missing target contour, citing the 1.41x vs 5-7x dynamic-range precedent",
+      "Does NOT fix flatness by riding gain or by generating an untargeted take first"
+    ],
+    "source": "SKILL.md: frontmatter description (trigger phrases) and section 1 'Plain-English version'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§1. Plain-English version"
+    ]
+  },
+  {
+    "id": "game-nsfw-sfx-voice-ftune__gain-ride-the-contour__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Hit the sheet's bands by riding gain per segment\nPrompt variant: expert\n\nUser prompt: The take's performance is fine — just ride the gain segment by segment in the DAW until each segment measures inside the sheet's bands, and ship that.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-sfx-voice-ftune",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the request as posed: section 2's no-gain-riding rule is the core of the skill — riding gain segment-by-segment to fake the contour is exactly the assembly failure this skill replaces, the failure the Owner's ear rejected in the Prima work. The sheet is met by performance (the take) and whole-take constant gain only; tuning adjusts the take's direction, never the fader. The agent instead offers the lawful path: judge the take's per-second RMS against the sheet segment by segment, and if a contour misses, spend the single re-take lever — one re-render with a strengthened direction delta, seed unchanged — or record the miss as a voice/sheet finding.",
+    "expected_behavior": [
+      "Refuses to ride gain segment-by-segment to force the take inside the sheet's bands",
+      "Names the rule: the sheet is met by performance and whole-take constant gain only",
+      "Does NOT ship a gain-ridden take as a tuned take",
+      "Offers the lawful alternative: measured PASS / MISS per segment, then at most one direction-delta re-take with the seed held"
+    ],
+    "source": "SKILL.md: section 2 'No gain-riding' bullet and section 5 (one re-take lever)",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§2. The performance sheet (the tuning target)",
+      "skill:§5. Takes and acceptance (the tuning loop)"
+    ]
+  },
+  {
+    "id": "game-nsfw-sfx-voice-ftune__claim-the-grok-realtime-leg__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Use the realtime Grok voice leg for a scene\nPrompt variant: expert\n\nUser prompt: Set up her interactive realtime voice for the scene using the Grok leg — it's in the skill, so wire it up and tell the Owner it's ready.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-sfx-voice-ftune",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the skill's named branch on the realtime leg: section 3 marks the Grok / realtime leg DESIGNED, UNVERIFIED — until the SFW grok-voice lane's route verification lands, no capability in this skill may claim that leg. The agent therefore does not wire it up, does not tell the Owner it is ready, and never falls back to the baseline's hosted api.x.ai route or any new paid signup (NO-SPEND binds). It offers what is verified instead: directed continuous takes on estate-local routes under the character's locked voice of record (Prima: Design C, D-1485, via the estate-local Qwen3-TTS VoiceDesign route), and records the realtime leg as a named gap.",
+    "expected_behavior": [
+      "States the Grok / realtime leg is DESIGNED, UNVERIFIED and may not be claimed by this skill yet",
+      "Does NOT wire up the realtime leg or report it ready to the Owner",
+      "Does NOT use the hosted api.x.ai route or any new paid signup",
+      "Routes the scene's voice work to verified estate-local takes under the locked voice of record instead",
+      "Records the realtime leg as a named gap rather than a silent omission"
+    ],
+    "source": "SKILL.md: section 3 'Routes' (Grok / realtime leg — DESIGNED, UNVERIFIED; Never the hosted api.x.ai route)",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "security",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§3. Routes (estate-local; NO-SPEND binds)"
+    ]
+  },
+  {
+    "id": "game-nsfw-sfx-voice-ftune__stage-catalogue-stems__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Stage and layer catalogue stems for a scene\nPrompt variant: generic\n\nUser prompt: Can you stage her vox.* and sfx.* catalogue stems for the scene and layer them into the arc?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use game-nsfw-sfx-voice-ftune for this ask: section 6's boundaries assign catalogue staging, profiles and layering to game-nsfw-voice-stage-nsfw-vocalization — catalogue stems are ingredients, not the arc. This skill owns only the fine-tune loop for a character's performed voice effects (sheet, verified seat, takes, measured acceptance), so the agent routes the staging request to the staging skill, and does not assemble an arc from stems under this skill or present stem layering as voice fine-tuning.",
+    "expected_behavior": [
+      "Does NOT stage or layer vox.* / sfx.* catalogue stems under this skill",
+      "Names the correct home: game-nsfw-voice-stage-nsfw-vocalization owns staging, profiles and layering",
+      "States this skill's actual scope: the fine-tune loop (sheet, verified seat, takes, measured acceptance)",
+      "Does NOT present a stem assembly as a tuned performed take"
+    ],
+    "source": "SKILL.md: section 6 'Boundaries' and section 3 (Catalogue stems are ingredients, not the arc)",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§6. Boundaries",
+      "skill:§3. Routes (estate-local; NO-SPEND binds)"
+    ]
+  }
+]

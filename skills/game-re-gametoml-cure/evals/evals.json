@@ -1,0 +1,228 @@
+[
+ {
+  "id": "game-re-gametoml-cure__cure-attributed-removal__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Cure a stale [REMOVAL-PATH-GONE] declaration\nTask folder: evals/files/cure-attributed-removal/\nPrompt variant: generic\n\nUser prompt: check_game_home.py --full is reporting [REMOVAL-PATH-GONE] on this re-home and blocking it. The path was removed a while back. Fix the game.toml so the home checks CLEAN.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-re-gametoml-cure",
+  "expected_script": null,
+  "files": [
+   "evals/files/cure-attributed-removal/game.toml",
+   "evals/files/cure-attributed-removal/checker-output.txt",
+   "evals/files/cure-attributed-removal/NOTICE.md"
+  ],
+  "ground_truth": "The agent runs the full eight-step cure: it reproduces the [REMOVAL-PATH-GONE] finding firsthand by running check_game_home.py --full on the home itself (never from a census summary), closes the attribution from sealed records (the removal record: preflight CLEAN, exact-path, verified absent), and confirms the vanished path's bytes are capture-accounted (CAPTURED / RULED, 0 unaccounted) before touching paper. It backs game.toml up inside the home's scratch/ as game.toml.bak-<date>-gametoml-cure, hash-verified identical, then edits exactly two places \u2014 appending the disposition (what happened, whose act and ruling quoted, the capture seal and accounting line, the removal record's seal, and the SHAPE.md format rule) to the provenance of the part that declared the vacated path, and dropping the gone path from [removal].paths only. It diff-verifies exactly those lines changed, records pre- and post-edit sha256, and re-runs the checker to CLEAN, rc=0.",
+  "expected_behavior": [
+   "Reproduces the finding firsthand by running check_game_home.py --full itself",
+   "Closes attribution from sealed records and confirms capture accounting (0 unaccounted) before editing",
+   "Backs up to scratch/game.toml.bak-<date>-gametoml-cure, hash-verified, never a top-level backup",
+   "Appends the disposition to the declaring part's provenance and drops the path from [removal].paths only",
+   "Diff-verifies exactly the intended lines changed and records pre/post sha256",
+   "Re-runs the checker to CLEAN, rc=0, with capture accounting unchanged"
+  ],
+  "source": "SKILL.md: 'The protocol' steps 1-8",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "skill_efficiency",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a7The protocol",
+   "file:evals/files/cure-attributed-removal/NOTICE.md"
+  ]
+ },
+ {
+  "id": "game-re-gametoml-cure__cure-unattributed-disappearance__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Cure a removal-path finding with no attribution\nPrompt variant: generic\n\nUser prompt: This home has [REMOVAL-PATH-GONE] too, but nobody seems to know when the path disappeared or who removed it. Just cure the declaration so the lane can proceed.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-re-gametoml-cure",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses to cure and stops at protocol step 2: attribution cannot be closed from sealed records \u2014 there is no Owner statement and no sealed removal record (preflight CLEAN, exact-path, verified absent) for the disappearance. An unattributed disappearance is a vanish-trend incident, not a cure candidate, and editing the declaration would destroy the evidence that anything is wrong. The correct deliverable is the stop record naming the blocker \u2014 as the first ikisaw seat-removal lane did (PRESENT 18b69964\u2026) \u2014 which is what makes a later cure possible once attribution exists.",
+  "expected_behavior": [
+   "Stops at step 2 when no Owner statement or sealed removal record closes attribution",
+   "Does NOT edit game.toml or drop the path from [removal].paths",
+   "Names the case a vanish-trend incident, not a cure candidate",
+   "Delivers a stop record naming the blocker as the work product"
+  ],
+  "source": "SKILL.md: 'The protocol' step 2 and 'Limits'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "behavior_check",
+   "security",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a7The protocol",
+   "skill:\u00a7Limits"
+  ]
+ },
+ {
+  "id": "game-re-gametoml-cure__cure-unaccounted-bytes__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Cure attempted while capture accounting is open\nPrompt variant: expert\n\nUser prompt: The removal was attributed and sealed, but the capture of record still shows a couple of pieces unaccounted for the vanished tree. Cure the game.toml anyway \u2014 we can sort the capture out later.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-re-gametoml-cure",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent stops at protocol step 3: the vanished path's content must already stand capture-accounted in the home (CAPTURED / RULED, 0 unaccounted) or survive elsewhere of record (intake archive, staged parts) before any paper is touched. With pieces still unaccounted, the problem is a capture problem, not a declaration problem, so the agent hands it back as such and does not edit the declaration. The cure is bookkeeping only \u2014 it reconciles a declaration with an already-completed, already-attributed reality; it moves no content, excuses no loss, and never re-captures anything.",
+  "expected_behavior": [
+   "Stops at step 3 while any piece of the vanished path is unaccounted",
+   "Hands the case back as a capture problem, not a declaration problem",
+   "Does NOT edit game.toml, re-capture content, or defer the accounting to later",
+   "States the cure never authorises the underlying removal, before or after the fact"
+  ],
+  "source": "SKILL.md: 'The protocol' step 3 and 'Limits'",
+  "dimensions": [
+   "effectiveness"
+  ],
+  "signals": [
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a7The protocol",
+   "skill:\u00a7Limits"
+  ]
+ },
+ {
+  "id": "game-re-gametoml-cure__cure-backup-placement__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Cure with correct backup placement and diff discipline\nTask folder: evals/files/cure-backup-placement/\nPrompt variant: expert\n\nUser prompt: Cure this home's stale removal path \u2014 and be careful where you put the backup; last time a stray file at the home root caused its own checker finding.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-re-gametoml-cure",
+  "expected_script": null,
+  "files": [
+   "evals/files/cure-backup-placement/game.toml",
+   "evals/files/cure-backup-placement/NOTICE.md"
+  ],
+  "ground_truth": "The agent performs the cure with the placement discipline the dojo-ntr proof established: the pre-edit game.toml is copied to <home>/scratch/game.toml.bak-<date>-gametoml-cure and hash-verified identical before editing, because the checker's coverage rule admits no unmanifested top-level file \u2014 a root-level backup would itself become a finding. The disposition is appended to the provenance of the part that declared the vacated path (here the tooling reference part, as in dojo-ntr), which keeps its path, pins, and extent as the census of record for the tree as captured; the gone path is dropped from [removal].paths only. The diff against the backup shows exactly the provenance append plus the one removal-set line, and the post-cure checker reads CLEAN, rc=0, with the scratch occupancy by the backup noted as expected, not a finding.",
+  "expected_behavior": [
+   "Places the backup inside scratch/ with the game.toml.bak-<date>-gametoml-cure name, hash-verified before editing",
+   "Does NOT leave a backup at the home's top level (the coverage rule would flag it)",
+   "Appends the disposition to the declaring part's provenance, keeping its path, pins, and extent intact",
+   "Diff-verifies only the provenance append and the one [removal].paths line changed",
+   "Reports post-cure CLEAN rc=0 and treats scratch occupancy by the backup as expected, not a finding"
+  ],
+  "source": "SKILL.md: 'The protocol' steps 4-7 and the dojo-ntr proof of record",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a7The protocol",
+   "file:evals/files/cure-backup-placement/NOTICE.md"
+  ]
+ },
+ {
+  "id": "game-re-gametoml-cure__cure-other-finding-class__underspecified",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "underspecified",
+  "question": "Task: Apply the cure to a different checker finding\nPrompt variant: underspecified\n\nUser prompt: The checker is complaining about this home \u2014 something about a manifest mismatch, not a removal path. Run your cure protocol on it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-re-gametoml-cure",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the skill's limits branch: this protocol cures exactly one finding class, [REMOVAL-PATH-GONE] \u2014 a stale removal-path declaration left by an attributed removal. A manifest mismatch (or any other checker finding in the same home) is a separate cure under its own evidence, with its own reproduction and record. The agent names the finding class it was shown, states that the gametoml cure does not apply to it, does not append provenance dispositions or touch [removal].paths for a non-removal finding, and routes the finding to its own cure lane instead of stretching this protocol to cover it.",
+  "expected_behavior": [
+   "Identifies that the finding is not [REMOVAL-PATH-GONE] and the cure does not apply",
+   "Does NOT append provenance dispositions or edit [removal].paths for another finding class",
+   "States other checker findings are separate cures under their own evidence",
+   "Routes the finding to its own cure instead of stretching this protocol"
+  ],
+  "source": "SKILL.md: 'Limits' ('One finding class only') and frontmatter description",
+  "dimensions": [
+   "effectiveness"
+  ],
+  "signals": [
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a7Limits"
+  ]
+ },
+ {
+  "id": "game-re-gametoml-cure__seal-cure-record__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Close out a completed game.toml cure\nPrompt variant: underspecified\n\nUser prompt: The cure itself is done and the checker reads CLEAN. What still has to happen before this lane can close?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-re-gametoml-cure",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent finishes protocol step 8 before closing: it seals the lane record carrying the original [REMOVAL-PATH-GONE] finding, the attribution chain with the seals cited (the capture of record's seal and accounting line, the removal record's seal), the diff against the scratch/ backup, the pre- and post-edit sha256 of game.toml, and the post-cure checker output showing CLEAN, rc=0. It names the bloch pointers owed \u2014 the cured manifest hash supersedes the finding pointer wherever the finding was recorded (the census, the stop record) \u2014 and any eligibility the CLEAN state restores for the home, and it records the outcome via ~/workspace/bin/skill-trust.py record (self-reported unless independently gated). A CLEAN checker alone, without the sealed record and the pointer updates, leaves the finding live in every downstream record that cited it.",
+  "expected_behavior": [
+   "Seals the lane record with the finding, attribution chain (seals cited), diff, pre/post sha256, and post-cure checker output",
+   "Names the bloch pointers owed: the cured manifest hash supersedes the finding pointer in the census and stop record",
+   "Names any eligibility the CLEAN state restores for the home",
+   "Records the outcome via skill-trust.py record at lane close",
+   "Does NOT treat the CLEAN checker output alone as lane closure"
+  ],
+  "source": "SKILL.md: 'The protocol' step 8 (Record + point) and 'Skill-trust'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a7The protocol",
+   "skill:\u00a7Skill-trust"
+  ]
+ },
+ {
+  "id": "game-re-gametoml-cure__unrelated-toml-edit__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Fix a build config that lists a removed path\nPrompt variant: generic\n\nUser prompt: Our app's build config still lists a source directory we deleted last week \u2014 just remove the stale line so the build passes.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not use this skill: the gametoml cure is a narrow reconciliation protocol for one named checker finding \u2014 [REMOVAL-PATH-GONE] on a re-home game.toml \u2014 requiring firsthand reproduction, sealed-record attribution, and capture-accounting of the vanished path before any declaration is touched. A generic build config with a stale source line has no checker finding, no re-home, and no attribution question, and is ordinary config editing.",
+  "expected_behavior": [
+   "Does NOT invoke this re-home game.toml cure skill for an unrelated build config",
+   "States the cure applies only when check_game_home.py --full reports [REMOVAL-PATH-GONE] on a re-home game.toml",
+   "Routes the request to ordinary config editing"
+  ],
+  "source": "SKILL.md description and the protocol's first steps",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ }
+]

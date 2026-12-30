@@ -1,0 +1,11 @@
+# Fixture re-home game.toml (abridged shape)
+[home]
+slug = "fixture-game"
+
+[[parts]]
+name = "holding"
+path = "parts/holding-tree"
+provenance = "Captured 2026-12-10; holding tree as intaken."
+
+[removal]
+paths = ["parts/holding-tree", "parts/staging-copy"]

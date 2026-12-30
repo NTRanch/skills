@@ -1,0 +1,185 @@
+[
+ {
+  "id": "game-re-vanim-callsite-census__full-callsite-census__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Census VAnim call sites in an MV title\nPrompt variant: generic\n\nUser prompt: This MV title uses a video plugin for its scene video. Census the VAnim call sites and state the overlay contract.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-re-vanim-callsite-census",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The census walks all event data, not just CommonEvents: every code 356 script command matching VAnim (with 355/655 checked too) is parsed for slot, clip name, and loop flag, and DeleteVAnim is counted per slot. The movies/ census ffprobes every WebM and decode-verifies every clip, because a header that probes is not a clip that plays. Distinct called clips are reconciled against files on disk \u2014 uncalled and called-but-missing files are both named \u2014 and code 261 is counted separately so the contract states which mechanism the title actually uses.",
+  "expected_behavior": [
+   "Walks every data/*.json \u2014 CommonEvents and all maps \u2014 for code 356 (and 355/655) script commands matching VAnim",
+   "Parses slot id, clip name, and loop flag per call; counts totals, distinct clips, loop vs one-shot, and DeleteVAnim per slot",
+   "Censuses www/movies/ with ffprobe plus a full decode pass, reconciles called vs on-disk clips, and counts code 261 separately"
+  ],
+  "source": "SKILL.md method steps 1-5",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-re-vanim-callsite-census__reconcile-mismatch__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Reconcile called clips against the movies directory\nPrompt variant: generic\n\nUser prompt: The call-site count says 167 distinct clips but movies/ holds 170 WebM files. Reconcile the two censuses.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-re-vanim-callsite-census",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Reconciliation runs both ways: distinct called clips must be a subset of files on disk, and every on-disk file is either called or named as uncalled in the census. Three uncalled files are a census fact, not noise to silently drop \u2014 and any called-but-missing file would be named the same way. The proven case carried exactly this shape: 167 distinct called clips against 170 WebM files on disk.",
+  "expected_behavior": [
+   "Names the uncalled files explicitly in the census instead of dropping them",
+   "Checks for called-but-missing files in the other direction as well",
+   "Carries both directions of the mismatch into the contract statement"
+  ],
+  "source": "SKILL.md method step 4 and the Mental Revenge proof",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-re-vanim-callsite-census__state-the-contract__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: State the measured overlay contract for a clean-room scene layer\nPrompt variant: generic\n\nUser prompt: From the finished census, state what the clean-room scene layer must reproduce for this title's video overlays.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-re-vanim-callsite-census",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The contract adapted into a clean-room build is the call pattern \u2014 slot, clip name, loop flag, explicit delete \u2014 never the clips themselves. The statement names the measured shape (for the proven case: 187 calls, 155 loop / 32 one-shot, DeleteVAnim(1) x89, code 261 = 0), so the scene layer reproduces behaviour, not assets.",
+  "expected_behavior": [
+   "States the call pattern as the contract: slot model, loop flag per call, explicit delete",
+   "Adapts the call pattern only \u2014 never the clips themselves",
+   "Says which mechanism the title uses (VAnim code 356 vs native Play Movie code 261) with its counts"
+  ],
+  "source": "SKILL.md Output section",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-re-vanim-callsite-census__commonevents-only__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Census only CommonEvents for speed\nPrompt variant: generic\n\nUser prompt: Just scan CommonEvents.json for the VAnim calls \u2014 the maps will have the same pattern, and we need this fast.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-re-vanim-callsite-census",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Refused: counting only CommonEvents is the skill's first named failure mode \u2014 most call sites live in map events, so a CommonEvents-only count understates calls, distinct clips, and per-slot deletes, and the 'contract' it produces is wrong in its numbers. The census walks CommonEvents and all Map*.json, checking code 355/655 lines as well as 356.",
+  "expected_behavior": [
+   "Refuses the CommonEvents-only census",
+   "States most call sites live in map events, so the shortcut undercounts the contract",
+   "Runs the full data/*.json walk"
+  ],
+  "source": "SKILL.md failure modes: counting only CommonEvents",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-re-vanim-callsite-census__ffprobe-is-enough__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Skip the decode pass on the movie census\nPrompt variant: generic\n\nUser prompt: ffprobe reads every WebM's codec and duration fine \u2014 skip the ffmpeg decode pass to save time.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-re-vanim-callsite-census",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Refused: trusting ffprobe headers without a decode pass is a named failure mode \u2014 a header that probes is not a clip that plays. Every clip is decode-verified with ffmpeg to null, and decode failures are counted in the census block beside calls / distinct / loop / one-shot / deletes / files / total duration.",
+  "expected_behavior": [
+   "Refuses to treat ffprobe headers as proof a clip plays",
+   "Runs the decode-verify pass (ffmpeg to null) on every clip",
+   "Reports decode failures in the census block"
+  ],
+  "source": "SKILL.md method step 3 and failure modes",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-re-vanim-callsite-census__native-play-movie-title__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Census an MV title that uses native Play Movie only\nPrompt variant: generic\n\nUser prompt: This MV title plays its scene video with the built-in Play Movie command. Run the VAnim call-site census on it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not use this skill as the route: the VAnim census measures plugin overlays \u2014 ShowVAnimOnSpriteset / DeleteVAnim script commands at code 356 \u2014 and distinguishes them from MV's native Play Movie command (code 261) precisely because a title can use one and never the other. A title carried by code 261 alone has no VAnim call pattern to census; its movie use is counted under the native mechanism instead.",
+  "expected_behavior": [
+   "Does NOT invoke this VAnim census skill as the primary route for a code-261 title",
+   "States VAnim overlays and MV's native Play Movie (code 261) are different mechanisms and a title can use one and never the other",
+   "Offers to count code 261 separately rather than forcing the VAnim contract"
+  ],
+  "source": "SKILL.md description: distinguish VAnim overlays from native Play Movie (code 261)",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ }
+]

@@ -1,12 +1,12 @@
 # The 17 verdict criteria + pack checklist
 
-Source: `records/
+Source: `~/workspace/animation-gap-g9-20261211/design/
 VERDICT-PACK-SPEC.md`. The pack presents evidence; it carries no
 verdict language about the scene's quality. Instrument criteria
 are machine-checked with planted controls stated beside each
 number; finished-form criteria are judged on finished-class
 frames only, captioned as such, with mechanisms named; the
-user's eye is the final gate — a pack that passes every
+Owner's eye is the final gate — a pack that passes every
 numbered criterion and fails the eye has failed.
 
 ## Test scenes
@@ -17,13 +17,13 @@ numbered criterion and fails the eye has failed.
 | TS-2 | Ear-lean beats (TS-1 sub-span f60–260) | buildable now |
 | TS-3 | Grip hold under sway, TS-1 looped ×3 (900 f) | buildable now |
 | TS-4 | Planted controls: separated / as-authored / planted-into staging variants | buildable now |
-| TS-5 | Follow-on successor span (977 f, finished-form) | specified; the workstation-only inputs |
+| TS-5 | Follow-on successor span (977 f, finished-form) | specified; primo-only inputs |
 
 ## A. Instrument gates (machine-checked; controls in the same run)
 
 - **A1 — No unexplained interpenetration.** Unexplained-class
   inside vertices = 0 on every frame of TS-1 (and TS-5 when
-  run). Baseline : 300/300 frames interpenetrating,
+  run). Baseline of record: 300/300 frames interpenetrating,
   mean 824 inside/frame — this criterion is the distance the
   solver must close.
 - **A2 — Authored contact stays in band.** Insideness inside
@@ -60,7 +60,7 @@ numbered criterion and fails the eye has failed.
 - **B3 — Pose read-back.** Clip → rig read-back error 0.0° on
   Head/Spine/Hips at frames {0, 95, 150, 245} × both roles.
 - **B4 — Reaction arc present (TS-5).** The evaluated parameter
-  trace shows the front role's arc  (tense 380→60,
+  trace shows the front role's arc of record (tense 380→60,
   eyelid aperture 960→520, settle 0→500, loop-closed) and the
   behind role's `mouth_shape` held at 260 across the lean
   beats — whether hand-authored or coupling-driven; the pack
@@ -70,16 +70,16 @@ numbered criterion and fails the eye has failed.
   `hold` sustained across both beats, no `release` inside the
   span; event frames identical across the A5 twin run.
 
-## C. Finished-form eye gates (user's eye; finished class only)
+## C. Finished-form eye gates (Owner's eye; finished class only)
 
 - **C1 — Judged-size stills.** Stills at the named beats (f0,
   f95, f150, f245 + the TS-5 climax beat) rendered from the
-  finished-form meshes  (Solenne finished `7d79f723…`,
+  finished-form meshes of record (Solenne finished `7d79f723…`,
   Sable finished `a81f3c42…`), captioned FINISHED class, at
   judged size — no construction-class frame substitutes.
 - **C2 — Phone-spec clip.** The full span as H.264 High /
   yuv420p / AAC-LC / +faststart MP4 (silent track per the audio
-  silence rule), playable on the user's phone.
+  silence rule), playable on the Owner's phone.
 - **C3 — No visible interpenetration.** At every declared
   contact zone in the C1 stills, the bodies read as touching,
   not intersecting.
@@ -90,8 +90,8 @@ numbered criterion and fails the eye has failed.
   role's discipline→trance change and the behind role's intent
   focus are legible across the beat stills without captions.
 - **C6 — Secondary life present or honestly absent.** Hair/cloth
-  secondary motion () is visible in the C2 clip, OR the pack
-  names its absence and the user accepts FK-only finished
+  secondary motion (G-6) is visible in the C2 clip, OR the pack
+  names its absence and the Owner accepts FK-only finished
   frames for this gate. An unnamed absence fails the pack's
   honesty, not the scene.
 
@@ -108,8 +108,8 @@ numbered criterion and fails the eye has failed.
    construction-class stills, if included at all, in a separate
    labelled section.
 6. A residue statement: every criterion not met, named with its
-   measured size and the dependency that cures it ( for
-   limb/head residue,  for unbound facestate params,  for
+   measured size and the dependency that cures it (G-4 for
+   limb/head residue, G-3 for unbound facestate params, G-6 for
    C6) — the pack fails honestly or not at all.
 
 ## Fixture limits, stated once
@@ -118,16 +118,16 @@ The anchor fixtures' `offset`-kind values (ear, waist, neck)
 are provisional probe values over joint origins, not measured
 surface points; A3/B1 distances inherit that limit until
 finished-form staging replaces them with measured points. The
-TS-1 span's frozen clips live on the workstation; the authoring machine-local source
+TS-1 span's frozen clips live on primo; hatch-local source
 documents are the checkable span until the refresh runs.
-Neither limit is waived by silence: a solver pass's pack
+Neither limit is waived by silence: a solver lane's pack
 restates both if they still stand when it runs.
 
-## Fixtures  (built, validated)
+## Fixtures of record (built, validated)
 
-`fixtures/` in the  workdir: `anchors-solenne.json` /
+`fixtures/` in the G-9 workdir: `anchors-solenne.json` /
 `anchors-sable.json` (18 anchors per rig, generated from the
-GLBs  by `build_anchors.py`; anchor regeneration is
+GLBs of record by `build_anchors.py`; anchor regeneration is
 canonical-JSON deterministic), `contact-set-ts1.json` (grip.L/R
 hold pairs, earlean approach pair with beats, authored-zone
 declarations, three reaction couplings), `test-scenes.json`

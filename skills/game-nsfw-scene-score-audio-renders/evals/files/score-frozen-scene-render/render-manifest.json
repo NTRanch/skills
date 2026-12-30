@@ -1,0 +1,16 @@
+{
+  "format": "render-manifest/1",
+  "scene": "frozen-scene-A",
+  "stems": [
+    "voice",
+    "sfx",
+    "music"
+  ],
+  "cues": [
+    {
+      "cue": "cue-01",
+      "event_ref": "evt-01",
+      "stem": "voice"
+    }
+  ]
+}

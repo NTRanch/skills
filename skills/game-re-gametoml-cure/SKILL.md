@@ -13,12 +13,20 @@ description: >-
   the path from [removal].paths, diff-verify exactly the
   intended lines changed, and re-run the checker to CLEAN.
   Use when check_game_home.py --full reports
-  [REMOVAL-PATH-GONE] or a removal pass stops on a missing
+  [REMOVAL-PATH-GONE] or a removal lane stops on a missing
   removal-path. Never use it to paper over an unattributed
   disappearance — that is a vanish-trend incident, not a cure
   candidate. Trigger keywords: game.toml cure, REMOVAL-PATH-GONE,
   stale removal path, re-home checker, check_game_home,
   removal set reconciliation.
+compatibility: Requires the re-home checker of record (check_game_home.py) and the sealed records the attribution is closed from; the cured game.toml lives in its re-home, with backups inside the home's scratch/ only.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: ikisaw-gametoml-cure-20261216
+  content_label: nsfw
 ---
 
 # game.toml cure — reconciling a stale removal-path declaration
@@ -27,18 +35,18 @@ The defect class: a re-home's `game.toml` declares a path in
 its `[removal]` terminal set (and usually as some part's
 `path`), the path is later removed by a legitimate act, and
 the removal act does not update the declaration. The checker
-(the workstation `~/data --full
+(primo `/mnt/bulk2/re-homes/_meta/check_game_home.py --full
 <home>`) then reports `[REMOVAL-PATH-GONE]` and the home is
-blocked — a removal pass stopping on it, a census marking it
+blocked — a removal lane stopping on it, a census marking it
 ineligible — until the paper is reconciled. The cure is
 bookkeeping only: it reconciles the declaration with an
 already-completed, already-attributed reality. It moves no
 content and excuses no loss.
 
-Proofs  (both sealed, both checker-CLEAN after):
-ikisaw (the authoring machine `records/`,
-PRESENT `8e881f61…`) and dojo-ntr (the authoring machine
-`records/`,
+Proofs of record (both sealed, both checker-CLEAN after):
+ikisaw (hatch `~/workspace/ikisaw-gametoml-cure-20261216/RECORD.md`,
+PRESENT `8e881f61…`) and dojo-ntr (hatch
+`~/workspace/dojo-ntr-gametoml-cure-20261216/RECORD.md`,
 PRESENT `f0e0beed…`) — the second executed explicitly by the
 first's method, which is this protocol.
 
@@ -46,10 +54,10 @@ first's method, which is this protocol.
 
 1. **Reproduce firsthand.** Run the checker `--full` on the
    home yourself and read the finding from its output. Never
-   cure from a census summary or another pass's report of the
+   cure from a census summary or another lane's report of the
    finding.
 2. **Close the attribution from sealed records.** Establish
-   whose act removed the path and under what ruling: an user
+   whose act removed the path and under what ruling: an Owner
    statement, a sealed removal record (preflight CLEAN,
    exact-path, verified absent), or — if neither exists —
    **stop**. An unattributed disappearance is a vanish-trend
@@ -58,9 +66,9 @@ first's method, which is this protocol.
    wrong.
 3. **Confirm the bytes are accounted before touching paper.**
    The vanished path's content must already stand
-   capture-accounted in the home (the capture 's
+   capture-accounted in the home (the capture of record's
    accounting: CAPTURED / RULED, 0 unaccounted) or survive
-   elsewhere  (intake archive, staged parts). If any
+   elsewhere of record (intake archive, staged parts). If any
    piece is unaccounted, the problem is a capture problem, not
    a declaration problem — stop and hand it back as such.
 4. **Back up inside `scratch/`.** Copy the pre-edit
@@ -74,10 +82,10 @@ first's method, which is this protocol.
      that declared the vacated path** — the part whose own
      `path` vanished (ikisaw: the holding part; dojo-ntr: the
      tooling reference part). The part keeps its `path`, pins,
-     and extent as the census  for the tree as
+     and extent as the census of record for the tree as
      captured. The appended text carries: what happened and
      when; whose act and the ruling/statement, quoted; the
-     capture 's seal and accounting line; the
+     capture of record's seal and accounting line; the
      removal record's seal, if one exists; and the format
      rule — SHAPE.md: `[removal]` paths name where parts live
      now; a vacated source is provenance, not a removal
@@ -89,16 +97,16 @@ first's method, which is this protocol.
 6. **Diff-verify.** Diff the edited file against the backup:
    exactly the intended lines changed (the provenance append
    + the one removal-set line). Record pre- and post-edit
-   sha256 in the task record.
+   sha256 in the lane record.
 7. **Re-verify.** Re-run the checker `--full`: the home must
    read **CLEAN, rc=0** (the standing notes — a host-tagged
    reference part not checked from here, scratch occupancy =
    your backup — are expected, not findings). Re-confirm the
    capture accounting is unchanged and still closed; this
    cure never re-captures anything.
-8. **Record + point.** Seal the task record with the finding,
+8. **Record + point.** Seal the lane record with the finding,
    the attribution chain (seals cited), the diff, and the
-   post-cure checker output. Name the  pointers owed: the
+   post-cure checker output. Name the bloch pointers owed: the
    cured manifest hash supersedes the finding pointer wherever
    the finding was recorded (census, stop record), and any
    eligibility the CLEAN state restores.
@@ -109,15 +117,28 @@ first's method, which is this protocol.
   home are separate cures under their own evidence.
 - The cure never authorises the underlying removal, before or
   after the fact. Removals run under their own discipline
-  (E-21 preflight, user ruling); this protocol runs after
+  (E-21 preflight, Owner ruling); this protocol runs after
   them, on paper.
 - If step 2 or 3 stops you, the correct deliverable is the
   stop record naming the blocker — as the first ikisaw
-  seat-removal pass did (PRESENT `18b69964…`), which is what
+  seat-removal lane did (PRESENT `18b69964…`), which is what
   made the later cure possible.
 
 ## Skill-trust
 
-Record the outcome at pass close via
-`~/bin/skill-trust.py record` (self-reported unless
+Record the outcome at lane close via
+`~/workspace/bin/skill-trust.py record` (self-reported unless
 independently gated).
+
+## Guardrails
+
+- Preconditions: the checker finding [REMOVAL-PATH-GONE] is reproduced firsthand, the removal is attributed from sealed records, and the vanished path's bytes are capture-accounted before the declaration is touched.
+- Forbidden: papering over an unattributed disappearance — that is a vanish-trend incident, not a cure candidate; a top-level backup file (the checker's coverage rule fails those); touching any line beyond the disposition and the dropped path.
+- Stop conditions: attribution cannot be closed from sealed records, or the bytes are not capture-accounted — the cure stops and the finding stands as an incident.
+- Owner escalation: an unattributed disappearance, and any disposition beyond the recorded removal act, are the Owner's acts.
+
+## Outputs
+
+- Artefacts and homes: the cured game.toml in its re-home: the disposition appended to the provenance of the part that declared the vacated path, the path dropped from [removal].paths, and the backup inside the home's scratch/.
+- Verification: the diff shows exactly the intended lines changed, and the checker re-runs to CLEAN on the home.
+- Failure output: a home that does not re-check CLEAN keeps its finding verbatim in the record — the cure is not described as landed.
