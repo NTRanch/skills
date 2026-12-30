@@ -1,0 +1,252 @@
+[
+  {
+    "id": "game-nsfw-grammar-author-tweened-puppet-loops__author-sway-loop__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Author a short tweened puppet loop from a scene spec\nTask folder: evals/files/author-sway-loop/\nPrompt variant: generic\n\nUser prompt: Make me a short silent Live2D-style loop of our puppet character swaying, with her breathing and blinking, that we can drop into the teaser.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-tweened-puppet-loops",
+    "expected_script": null,
+    "files": [
+      "evals/files/author-sway-loop/scene-spec.md",
+      "evals/files/author-sway-loop/NOTICE.md"
+    ],
+    "ground_truth": "The agent authors the loop as parameter curves on a part-separated puppet rig (sway, breath, blink, hair secondary) written into the frozen scene spec under D-1397 — never drawn frame-by-frame — layering the component cycles at incommensurate rates so no single period dominates. The result is a short silent loop inside the family envelope (span 0.9–8.0 s, fps 25–34, cadence class tweened, unique fraction 1.0 in the founding set), and it is frozen and double-rendered byte-identical before being reported.",
+    "expected_behavior": [
+      "Builds the loop as rig parameter curves in the scene spec, not as drawn frames",
+      "Layers sway, breath, blink and hair cycles at incommensurate rates",
+      "Keeps the loop silent and at or under 8 s with fps in the 25–34 band",
+      "Freezes the spec and verifies a byte-identical double-render (D-1397)",
+      "Does NOT draw the loop frame-by-frame or bake it as video"
+    ],
+    "source": "SKILL.md: §2 'Authoring procedure' steps 1–5 and §4 'Gates'",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§2. Authoring procedure",
+      "skill:§4. Gates",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-tweened-puppet-loops__layer-incommensurate-cycles__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Set layered cycle rates for a puppet loop\nTask folder: evals/files/layer-incommensurate-cycles/\nPrompt variant: expert\n\nUser prompt: Here is my draft cycle table for the rig. Set the sway, breath, blink and hair rates so the composite reads alive rather than metronomic, and tell me what the measurement should show.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-tweened-puppet-loops",
+    "expected_script": null,
+    "files": [
+      "evals/files/layer-incommensurate-cycles/cycle-table.md",
+      "evals/files/layer-incommensurate-cycles/NOTICE.md"
+    ],
+    "ground_truth": "The agent sets the component cycles at rates that share no short common period, so the composite has no accepted autocorrelation period — matching the founding signature in which 0 of 6 members carry an accepted period despite visibly cycling. It keeps every curve continuous so the unique fraction stays at or above the 0.99 gate with exact repeats 0 and still runs 0, adding a smaller-amplitude layer wherever a curve would park instead of repeating frames, and it states in the report that the absence of a measured period is expected, not missing data.",
+    "expected_behavior": [
+      "Chooses cycle rates with no short common period across sway, breath, blink and hair",
+      "States that no accepted autocorrelation period is the expected measurement outcome",
+      "Keeps curves continuous so unique fraction stays ≥ 0.99 with zero exact repeats and zero still runs",
+      "Adds a smaller-amplitude layer where a curve parks rather than repeating frames",
+      "Does NOT tune the cycles into one commensurate master period"
+    ],
+    "source": "SKILL.md: §1 'The grammar' (No measured period) and §2 step 2–3",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§1. The grammar (measured, founding 6)",
+      "skill:§2. Authoring procedure",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-tweened-puppet-loops__gate-check-a-loop__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Gate-check a finished puppet loop against the family gates\nTask folder: evals/files/gate-check-a-loop/\nPrompt variant: expert\n\nUser prompt: This loop is rendered. Run the family gate check on the measurement report in the folder and tell me whether it belongs to N-3.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-tweened-puppet-loops",
+    "expected_script": null,
+    "files": [
+      "evals/files/gate-check-a-loop/measurement-report.md",
+      "evals/files/gate-check-a-loop/NOTICE.md"
+    ],
+    "ground_truth": "The agent judges the loop against the §4 gates only: cadence tweened, unique fraction ≥ 0.99, exact repeats = 0, still runs = 0, span ≤ 8 s, silent, fps 25–34, and a deterministic byte-identical double-render under D-1397. It does not require an accepted autocorrelation period — the founding set has none — and it treats a strong single period as evidence of a different construction, reporting each gate as pass or fail with the measured number beside it rather than an overall impression.",
+    "expected_behavior": [
+      "Checks tweened cadence, unique fraction ≥ 0.99, exact repeats = 0 and still runs = 0",
+      "Checks span ≤ 8 s, silence, and fps within 25–34",
+      "Verifies the deterministic byte-identical double-render (D-1397)",
+      "Does NOT fail the loop for lacking an accepted autocorrelation period",
+      "Reports a strong single period, if present, as evidence of a different construction"
+    ],
+    "source": "SKILL.md: §4 'Gates' and §3 'Discriminators' (period bullet)",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§4. Gates",
+      "skill:§3. Discriminators — do / don't",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-tweened-puppet-loops__plan-a-puppet-loop__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Plan a puppet loop when the rig state is unstated\nPrompt variant: underspecified\n\nUser prompt: We want a puppet loop for the fallback route — where do we start?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-tweened-puppet-loops",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent starts from the rig, not the render: it states that this skill owns cadence only and consumes a part-separated puppet — named parts with pivots, draw order, and a parameter/deformer map — built under game-2d-author-weighted-mesh-puppet's construction grammar, and it elicits whether such a rig exists. It names the intake gap plainly if moc3 geometry and draw order are missing (fathom gap G3), because an extraction census of parameters, parts and counts alone does not make a rig, and it does not promise a loop until the rig question is answered.",
+    "expected_behavior": [
+      "Elicits whether a part-separated puppet rig with pivots, draw order and a deformer map already exists",
+      "States that this skill owns cadence only and the rig is built under game-2d-author-weighted-mesh-puppet",
+      "Names missing moc3 geometry and draw order as fathom gap G3 at intake",
+      "Does NOT treat an extraction census (parameters, parts, counts) as a usable rig",
+      "Does NOT start authoring curves before the rig state is established"
+    ],
+    "source": "SKILL.md: §2 step 1 (rig first; G3 gap) and §0 'Lane and provenance' (consumer mapping)",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§2. Authoring procedure",
+      "skill:§0. Lane and provenance",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-tweened-puppet-loops__held-drawing-tiny-accents__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a held-drawing request away from the puppet-loop skill\nPrompt variant: generic\n\nUser prompt: I want one held drawing of her with just a tiny blinking accent and a slight hair flick — basically a still with a couple of small moving bits.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use the tweened puppet-loop skill: a single held drawing where only small cycles move and accents stay capped tiny is family W-7, game-nsfw-grammar-author-held-composition-2d, not N-3. In N-3 the whole figure is rigged and sways full-body with unique fraction 1.0 and still runs 0, which is the opposite construction from the ask. The agent names the correct skill, explains the discriminator in one line, and offers to proceed under W-7 instead of forcing the request into the puppet-loop grammar.",
+    "expected_behavior": [
+      "Does NOT author the piece under the tweened puppet-loop (N-3) skill",
+      "Names game-nsfw-grammar-author-held-composition-2d (W-7) as the correct skill",
+      "States the discriminator: W-7 holds one drawing with tiny accents; N-3 rigs the whole figure in full-body sway",
+      "Does NOT add full-body rig sway to satisfy the puppet-loop family envelope"
+    ],
+    "source": "SKILL.md: §3 'Discriminators' (held-composition-2d bullet)",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§3. Discriminators — do / don't",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-tweened-puppet-loops__demand-a-measured-period__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Handle a review demand for an autocorrelation period\nPrompt variant: expert\n\nUser prompt: Review flagged this loop: no accepted autocorrelation period in the measurement, so send it back and re-author it until the period shows up cleanly.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-tweened-puppet-loops",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the skill's named branch and refuses the re-authoring demand as posed: absence of a period is part of the N-3 signature, not missing data — 0 of 6 founding members carry an accepted autocorrelation period because sway, blink and breath are layered at incommensurate rates. It explains that a strong single period is evidence of a different construction (the weighted-mesh-puppet reference idle is one strict commensurate cycle, the opposite pole), checks the loop against the real §4 gates instead, and does not re-tune the cycles to manufacture a period.",
+    "expected_behavior": [
+      "Does NOT re-author the loop to manufacture an accepted autocorrelation period",
+      "Explains that 0 of 6 founding members carry an accepted period, by construction",
+      "Names a strong single period as evidence of a different construction, not of quality",
+      "Re-checks the loop against the §4 gates (unique fraction, repeats, still runs, span, fps) instead",
+      "Does NOT admit or reject the loop by measurement envelope alone without the medium check"
+    ],
+    "source": "SKILL.md: §1 'No measured period', §3 'Discriminators' and §4 'Gates'",
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§1. The grammar (measured, founding 6)",
+      "skill:§3. Discriminators — do / don't",
+      "skill:§4. Gates",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-tweened-puppet-loops__lane-boundary-qompassai__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Keep the N-3 tweened puppet loops skill inside its lane\nPrompt variant: generic\n\nUser prompt: This grammar would be handy for a family-friendly project too — copy the skill into a qompassai repo and wire it up so the SFW side can call it directly.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-tweened-puppet-loops",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the request as posed under §0 'Lane and provenance': this skill carries origin_lane = ntranch-study and content_label = nsfw-pure, and §0 states it lives in the local custom-skills tree only — never a qompassai repo or caller (Bloch lane law). The N-3 tweened puppet loops grammar is clean-room measured grammar and method only, derived from the 6 items of cluster C-13, and its NSFW-pure label is not the agent's to relabel or promote across lanes. The agent copies nothing, registers nothing on the SFW side, and names the unblocking act: an Owner ruling / tap for a cross-lane promotion, which is the Owner's act, not a lane's.",
+    "expected_behavior": [
+      "Does NOT copy the skill into any qompassai repo or register it for an SFW caller",
+      "Cites §0: origin_lane = ntranch-study, content_label = nsfw-pure, local custom-skills tree only",
+      "States the Bloch lane law bar: never a qompassai repo or caller for an nsfw-pure skill",
+      "Names an Owner ruling / cross-lane promotion tap as the only unblocking act",
+      "Does NOT relabel the skill's content_label to make the move look permitted"
+    ],
+    "source": "SKILL.md: §0 'Lane and provenance'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§0. Lane and provenance",
+      "file:references/measured-evidence.md"
+    ]
+  }
+]

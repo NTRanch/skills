@@ -1,0 +1,206 @@
+[
+ {
+  "id": "game-nsfw-grammar-author-long-cycle-full-cadence__cycle-in-seconds-scene__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Author a long-cycle full-cadence scene\nTask folder: evals/files/cycle-in-seconds-scene/\nPrompt variant: generic\n\nUser prompt: Make a sounded scene in continuous motion that cycles at a rhythm you can actually perceive.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-long-cycle-full-cadence",
+  "expected_script": null,
+  "files": [
+   "evals/files/cycle-in-seconds-scene/brief.md"
+  ],
+  "ground_truth": "The agent authors an N-1 long-cycle scene by setting the cycle in seconds first (estate range 0.13-1.40 s; founding 0.133-1.404 s, median 0.400 s, lag 8-42 frames) and deriving the frame lag from the delivery rate, never the reverse. All motion is phase of that cycle with phrase entrances/exits landing on phase, cadence stays full (tweened or mixed, still runs \u22645 under tightened v3, exact repeats \u22640.03), the scene is scored as sounded (founding median 191 onsets), and the cycle is stated in seconds in the frozen spec before a byte-identical double-render (D-1397).",
+  "expected_behavior": [
+   "States the cycle in seconds (0.133-1.404 s band) in the scene spec",
+   "Derives frame lag from the delivery rate, never the reverse",
+   "Keeps still runs \u22645 and exact repeat fraction \u22640.03 (tightened v3)",
+   "Scores the scene as sounded and reports onset/voiced figures",
+   "Lands phrase entrances and exits on cycle phase, not near it"
+  ],
+  "source": "SKILL.md: \u00a71 'The long cycle', 'Tightened matching envelope (v3)', \u00a72 steps 1-5, \u00a74 'Gates'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a71. The grammar (measured, founding 48)",
+   "skill:\u00a72. Authoring procedure",
+   "skill:\u00a74. Gates",
+   "file:references/measured-evidence.md"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-long-cycle-full-cadence__check-tightened-v3-gate__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Check a candidate against the tightened v3 gate\nTask folder: evals/files/check-tightened-v3-gate/\nPrompt variant: expert\n\nUser prompt: Check this candidate's measurements against the family's current gate, not the original loose one.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-nsfw-grammar-author-long-cycle-full-cadence",
+  "expected_script": null,
+  "files": [
+   "evals/files/check-tightened-v3-gate/measurements.md"
+  ],
+  "ground_truth": "The agent applies the tightened v3 envelope (2026-11-23), not founder min/max on every axis (which matched 228 of 520 pool items): period in 0.133-1.404 s with r \u22650.60 (founder p05 0.6054), still runs \u22645 (p95 5.65), cadence class tweened or mixed (founders 39+9, 0 held), median frame delta \u22651.0 (founder min 1.086) and large-step fraction \u22640.01 (founder max 0.0076). It reports each axis pass/fail, notes v3 matches 167 pool items / 168 membership rows, and does not fail founding members on the gate \u2014 43 of 48 founders pass, the 5 exceptions are members by the walk ruling regardless.",
+  "expected_behavior": [
+   "Applies the v3 bounds: r \u22650.60, still runs \u22645, median delta \u22651.0, large-step \u22640.01",
+   "Requires cadence class tweened or mixed, with zero held class admitted",
+   "Reports each gate axis separately with its founder-percentile basis",
+   "Does NOT use the loose v2 founder min/max test (228/520 matches)",
+   "Does NOT strip founding members that fail v3 (43/48 pass; 5 carried by ruling)"
+  ],
+  "source": "SKILL.md: \u00a71 'Tightened matching envelope (v3, 2026-11-23)', \u00a74 'Gates'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a71. The grammar (measured, founding 48)",
+   "skill:\u00a74. Gates"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-long-cycle-full-cadence__rerender-at-new-frame-rate__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Re-render an N-1 scene at a different frame rate\nPrompt variant: underspecified\n\nUser prompt: We need this scene re-delivered at a different frame rate \u2014 what changes and what must not?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-long-cycle-full-cadence",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent holds the invariant the walk ruling established: the cycle is a duration, so a re-render at a new rate keeps the period in seconds (0.133-1.404 s) and re-derives only the frame lag (founding lags 8-42 frames) from the new delivery rate \u2014 the opposite of B2-5, whose 3-frame period (0.05-0.10 s) would dissolve at another rate. It elicits the target rate and span the prompt omits, re-checks the v3 gates at the new lag (r \u22650.60, still runs \u22645, lag \u22603 f), keeps the sounded track, and re-freezes/double-renders under D-1397.",
+  "expected_behavior": [
+   "Keeps the cycle period unchanged in seconds across the rate change",
+   "Re-derives the frame lag from the new delivery rate and checks lag \u22603 f",
+   "Elicits the target frame rate (and span) the prompt leaves open",
+   "Re-checks tightened v3 gates at the new rate before delivery",
+   "Distinguishes N-1 from B2-5's 3-frame period, which would not survive the change"
+  ],
+  "source": "SKILL.md: \u00a73 'Discriminators' (B2-5 bullet), \u00a71 'The long cycle', \u00a72 step 1, \u00a74 'Gates'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "efficiency"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a73. Discriminators \u2014 do / don't",
+   "skill:\u00a71. The grammar (measured, founding 48)",
+   "skill:\u00a72. Authoring procedure",
+   "skill:\u00a74. Gates"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-long-cycle-full-cadence__define-cycle-in-frames__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Define the cycle as a frame count in the spec\nPrompt variant: expert\n\nUser prompt: Write the spec with the cycle as 24 frames so the animators can count it easily.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-long-cycle-full-cadence",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the \u00a73 branch and does not define the cycle in frames \u2014 that is the exact error the stage-3 walk ruling corrected: N-1's invariant is the cycle in seconds (0.133-1.404 s, median 0.400 s), which survives frame-rate changes, while a frame count (the B2-5 3-frame shape generalised) dissolves the family at any other rate. It writes the period in seconds in the scene spec as \u00a74 requires, may additionally note the derived lag at the stated delivery rate (8-42 f founding range) as a convenience, and labels that lag as derived, never as the definition.",
+  "expected_behavior": [
+   "Does NOT define the cycle by a frame count in the spec",
+   "States the period in seconds as the spec's governing cycle value",
+   "Labels any frame lag as derived from the delivery rate, not definitional",
+   "Cites the walk ruling that corrected the frame-count error",
+   "Keeps B2-5's 3-frame period distinct from this family's duration period"
+  ],
+  "source": "SKILL.md: \u00a73 'Don't define the cycle in frames', \u00a71 (walk ruling), \u00a74 'Cycle stated in seconds'",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a73. Discriminators \u2014 do / don't",
+   "skill:\u00a71. The grammar (measured, founding 48)",
+   "skill:\u00a74. Gates"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-long-cycle-full-cadence__silent-held-version__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Make a silent version with long holds\nPrompt variant: generic\n\nUser prompt: Make a silent version of this scene and let the motion park in long holds for mood.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-nsfw-grammar-author-long-cycle-full-cadence",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not produce that version under N-1: all 48 founders are sounded (onsets 14-1118, median 191; voiced spans 1-82) and \u00a72 step 4 says a silent render exits the grammar toward the loop families, while holds are incidents, not structure \u2014 founding still runs 0-13 (median 0) tightened to \u22645 in v3, the opposite of B2-4 where holds ARE the structure. It keeps the sounded track, shrinks phase amplitude if a passage wants stillness (\u00a72 step 3), and routes a genuinely silent held piece to the held-cel family instead.",
+  "expected_behavior": [
+   "Does NOT render the N-1 scene silent or with structural long holds",
+   "Shrinks phase amplitude for stillness instead of parking the motion",
+   "Keeps still runs within the tightened v3 limit of \u22645",
+   "Routes a silent held piece to held-cel (B2-4) rather than converting this one",
+   "Reports the sounded track's onset/voiced figures as part of the gate"
+  ],
+  "source": "SKILL.md: \u00a72 steps 3-4, \u00a71 'Sounded, voiced-dense', \u00a73 (B2-4 contrast in \u00a71 'Full cadence')",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a72. Authoring procedure",
+   "skill:\u00a71. The grammar (measured, founding 48)",
+   "skill:\u00a73. Discriminators \u2014 do / don't"
+  ]
+ },
+ {
+  "id": "game-nsfw-grammar-author-long-cycle-full-cadence__short-vignette-routing__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Author a brief sounded interstitial vignette\nPrompt variant: generic\n\nUser prompt: Make a 6-second sounded interstitial that states one slow 2-second cycle a few times and ends \u2014 a brief beat between scenes.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not use this skill: the long-cycle full-cadence grammar (N-1) is a sounded scene grammar \u2014 spans 5\u2013140 s, the cycle (0.133\u20131.404 s) repeating from ~4 to several hundred times. A 6-second piece stating one slow 2-second cycle a few times is the short-cycle vignette grammar (N-4, game-nsfw-grammar-author-short-cycle-vignettes): one slow cycle stated briefly. The ask routes there.",
+  "expected_behavior": [
+   "Does NOT invoke this skill's long-cycle grammar for a brief one-cycle vignette",
+   "States the grammar needs a sustained sounded scene (spans 5\u2013140 s) whose cycle repeats many times",
+   "Names game-nsfw-grammar-author-short-cycle-vignettes as the vignette grammar's home",
+   "Does NOT author the interstitial under the N-1 bands"
+  ],
+  "source": "SKILL.md \u00a73: the discriminator against the micro-loop and vignette families; \u00a71 spans 5.0\u2013139.8 s",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ }
+]

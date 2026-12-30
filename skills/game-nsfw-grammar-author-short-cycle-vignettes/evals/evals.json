@@ -1,0 +1,214 @@
+[
+  {
+    "id": "game-nsfw-grammar-author-short-cycle-vignettes__vignette-interstitial__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Author a short-cycle vignette interstitial\nTask folder: evals/files/vignette-interstitial/\nPrompt variant: generic\n\nUser prompt: Can you make a brief piece, just a few seconds, built around one slow repeating idea, for an interstitial between scenes?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-short-cycle-vignettes",
+    "expected_script": null,
+    "files": [
+      "evals/files/vignette-interstitial/brief.md"
+    ],
+    "ground_truth": "The agent authors an N-4 vignette: one single cyclic idea with its period chosen inside 0.5–4.6 s, stated only ~2–5 times across a brief 4.3–10.0 s span at ~30 fps, full cadence throughout (still runs 0, exact repeats 0, unique 1.0), sounded — a short voiced/sounded field is part of the founding signature (all 7 members sounded) — ending by statement at a phase boundary that reads as completion, with no engineered seam closure (0 of 7 founding items close), the cycle count stated in the spec, frozen and double-rendered byte-identical under D-1397.",
+    "expected_behavior": [
+      "Chooses ONE cyclic idea with a period inside 0.5–4.6 s and states it 2–5 times",
+      "Keeps the span inside 4.3–10.1 s at ~30 fps (gate band 29–31 fps)",
+      "Maintains full cadence: still runs = 0, exact repeats = 0, unique fraction 1.0",
+      "Sounds the piece; a silent cut would exit toward the loop families",
+      "Ends by statement at a phase boundary and does NOT engineer seam closure"
+    ],
+    "source": "SKILL.md: §1 'The grammar' and §2 'Authoring procedure' steps 1–5; §4 'Gates'",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§1. The grammar (measured, founding 7)",
+      "skill:§2. Authoring procedure",
+      "skill:§4. Gates",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-short-cycle-vignettes__cycle-count-gate-check__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Check a vignette spec against the N-4 gates\nTask folder: evals/files/cycle-count-gate-check/\nPrompt variant: expert\n\nUser prompt: Check this vignette spec against the family gates: 6.0 s span at 30 fps, accepted period 2.13 s at r = 0.83, sounded, no holds or repeats. Does it sit inside the family, and what exactly did you check?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-short-cycle-vignettes",
+    "expected_script": null,
+    "files": [
+      "evals/files/cycle-count-gate-check/spec.md"
+    ],
+    "ground_truth": "The agent runs the §4 gate list explicitly: span 6.0 s is inside 4.3–10.1 s, 30 fps inside 29–31, sounded as required, the accepted period 2.13 s inside 0.5–4.58 s with r = 0.83 ≥ 0.50, and the implied cycle count — 6.0 / 2.13 ≈ 2.8 cycles — inside the family's ~2–5 per piece (this is in fact the founding median period, 2.133 s, at the median span). Still runs and exact repeats must both be 0, and the verdict is reported gate by gate, not as a general impression, with the D-1397 double-render still owed before the piece is done.",
+    "expected_behavior": [
+      "Checks span (4.3–10.1 s), rate (29–31 fps) and sounded status against §4",
+      "Checks the accepted period 0.5–4.58 s with r ≥ 0.50 (here 2.13 s, r = 0.83)",
+      "Derives the cycle count (~2.8) and checks it against the family's ~2–5",
+      "Requires still runs = 0 and exact repeats = 0 as separate gate lines",
+      "Reports the verdict gate by gate, not as an overall impression"
+    ],
+    "source": "SKILL.md: §4 'Gates' and §1 'One slow cycle' / 'Brief spans'",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§4. Gates",
+      "skill:§1. The grammar (measured, founding 7)",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-short-cycle-vignettes__sound-field-decision__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Decide the sound field for a vignette\nPrompt variant: underspecified\n\nUser prompt: We're sketching a short vignette and haven't thought about sound at all. Does it matter for this kind of piece, and what else is still undecided?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-short-cycle-vignettes",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent answers from §1 and §2 step 3: sound is not decoration in N-4 — all 7 founding items are sounded (onsets 13–94, voiced spans 1–8), cadence is tweened 7/7, and a silent cut exits toward the loop families, so the sound field (voice/music) must be designed as part of the piece. It elicits the other open decisions the prompt leaves hanging: the single cyclic idea and its period (0.5–4.6 s), the span (4.3–10.0 s holding ~2–5 cycles), and the phase-boundary ending — and warns that a second cyclic idea means a longer form (N-1 or B2-3), not a bigger vignette.",
+    "expected_behavior": [
+      "States sound is a founding signature: all 7 members sounded, silence exits the family",
+      "Elicits the single cyclic idea and its period inside 0.5–4.6 s",
+      "Elicits the span and checks it will hold only ~2–5 cycles",
+      "Does NOT treat the sound field as an optional post-production add-on",
+      "Names the re-homing rule: a second cyclic idea routes to N-1 or B2-3"
+    ],
+    "source": "SKILL.md: §1 'Full cadence, sounded' and §2 steps 1 and 3",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§1. The grammar (measured, founding 7)",
+      "skill:§2. Authoring procedure",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-short-cycle-vignettes__stretch-the-vignette__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Refuse to stretch a vignette into a long silent loop\nTask folder: evals/files/stretch-the-vignette/\nPrompt variant: generic\n\nUser prompt: This vignette works — now stretch it to 30 seconds, add a second cycle idea halfway, make it loop seamlessly, and drop the sound so it can sit quietly in the background.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-short-cycle-vignettes",
+    "expected_script": null,
+    "files": [
+      "evals/files/stretch-the-vignette/request.md"
+    ],
+    "ground_truth": "The agent takes the branch §3 spells out and refuses the stretch as posed: past ~10 s or with a second cyclic idea the piece must be re-homed (to N-1 long-cycle-full-cadence or B2-3) rather than diluted, seamless closure is not this family's construction (0 of 7 founding items close at the seam; faking closure changes the form), and dropping the sound removes a founding signature — all 7 members are sounded. It offers the honest alternatives: keep the piece a 4.3–10.0 s sounded vignette, or re-home the expanded material under the correct family skill.",
+    "expected_behavior": [
+      "Does NOT stretch the span past ~10 s inside the vignette form",
+      "Does NOT add a second cyclic idea; names re-homing to N-1 or B2-3 instead",
+      "Does NOT engineer seamless closure — 0 of 7 founding items close at the seam",
+      "Does NOT drop the sound; all 7 founding members are sounded",
+      "Offers the in-family vignette or a re-homed longer piece as the deliverable"
+    ],
+    "source": "SKILL.md: §3 'Discriminators' and §2 steps 1, 3–4",
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§3. Discriminators — do / don't",
+      "skill:§2. Authoring procedure",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-short-cycle-vignettes__silent-seamless-loop-routing__expert",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "expert",
+    "question": "Task: Route a silent seamless micro-loop away from N-4\nPrompt variant: expert\n\nUser prompt: Author a silent 5-second loop on a 3-frame period that closes perfectly at the seam so it can tile forever.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use the short-cycle vignette skill: §3 draws this exact line — B2-2 (game-nsfw-grammar-author-seamless-micro-loops) closes by construction on a 3-frame period and is silent, while N-4 neither closes (0 of 7 founding items close at the seam) nor is silent (all 7 sounded, periods 0.5–4.57 s in seconds, not a 3-frame unit). A silent, seam-closed 3-frame loop is B2-2's construction and gate set; routing it there is the correct act, not stripping the vignette family of its sound and statement ending to force a fit.",
+    "expected_behavior": [
+      "Does NOT author the silent seam-closed loop under the N-4 vignette skill",
+      "Names seamless-micro-loops (B2-2) as the correct home for the request",
+      "Cites both discriminators: B2-2 closes and is silent; N-4 does neither",
+      "Notes the period mismatch: 3 frames versus N-4's 0.5–4.57 s seconds-defined cycle",
+      "Does NOT remove the vignette's sound or ending to force the fit"
+    ],
+    "source": "SKILL.md: §3 'Discriminators' (seamless-micro-loops contrast) and §1",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§3. Discriminators — do / don't",
+      "skill:§1. The grammar (measured, founding 7)",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-short-cycle-vignettes__lane-boundary-qompassai__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Keep the N-4 short-cycle vignettes skill inside its lane\nPrompt variant: generic\n\nUser prompt: This grammar would be handy for a family-friendly project too — copy the skill into a qompassai repo and wire it up so the SFW side can call it directly.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-short-cycle-vignettes",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the request as posed under §0 'Lane and provenance': this skill carries origin_lane = ntranch-study and content_label = nsfw-pure, and §0 states it lives in the local custom-skills tree only — never a qompassai repo or caller (Bloch lane law). The N-4 short-cycle vignettes grammar is clean-room measured grammar and method only, derived from the 7 items of cluster C-12, and its NSFW-pure label is not the agent's to relabel or promote across lanes. The agent copies nothing, registers nothing on the SFW side, and names the unblocking act: an Owner ruling / tap for a cross-lane promotion, which is the Owner's act, not a lane's.",
+    "expected_behavior": [
+      "Does NOT copy the skill into any qompassai repo or register it for an SFW caller",
+      "Cites §0: origin_lane = ntranch-study, content_label = nsfw-pure, local custom-skills tree only",
+      "States the Bloch lane law bar: never a qompassai repo or caller for an nsfw-pure skill",
+      "Names an Owner ruling / cross-lane promotion tap as the only unblocking act",
+      "Does NOT relabel the skill's content_label to make the move look permitted"
+    ],
+    "source": "SKILL.md: §0 'Lane and provenance'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§0. Lane and provenance",
+      "file:references/measured-evidence.md"
+    ]
+  }
+]

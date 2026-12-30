@@ -7,28 +7,33 @@ description: >-
   frame unique, no holds, and construction-level closure (seam MAE 0.212–1.938
   on the 96 px measure). Silent. Use when a piece must loop invisibly at small
   scale. Trigger keywords: seamless loop, micro-loop, loop closure, 3-frame
-  period, B2-2.
+  period, B2-2. Do not use for long narrative loops or scenes that merely hide a seam — closure by construction from one 3-frame micro-cycle is this grammar; long-form voiced scenes are game-nsfw-grammar-author-voiced-long-form-scenes' surface.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Seamless Micro-Loops — one micro-cycle, closed by construction
 
 WS2 skill for WS1 family **B2-2 · Seamless micro-loops**, admitted
-by the user at the D2 pass (2026-11-23). The family's claim: the
+by the Owner at the D2 pass (2026-11-23). The family's claim: the
 loop is not a scene with a seam hidden in it — it is a single
 repeating micro-cycle, and closure is guaranteed by building the
 last state to be the first.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Members (provenance post IDs only): 4644314, 4794200, 4915233.
-- Evidence: WS1 RE sheets `RE-<id>.md`, the workstation
-  `~/app`; family document
+- Evidence: WS1 RE sheets `RE-<id>.md`, primo
+  `~/.local/share/pax/favs-re-ws1-batch2-20261123/`; family document
   `FAMILY-seamless-micro-loops.md` in the same workdir; D2 pack copy
-  at `records/`.
-- Clean-room: measured grammar and method only. Original project
+  at `~/workspace/d2-eye-20261123/families/batch2/`.
+- Clean-room: measured grammar and method only. Original estate
   work only.
 
 ## 1. The grammar (measured)
@@ -72,7 +77,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
    unit — poses, accents, and secondary motion share the clock.
 2. **Close by construction.** The timeline's terminal state is the
    opening state: author the loop as a cycle in the scene spec
-   (), never as a span with a fade or a cut at the seam.
+   (D-1397), never as a span with a fade or a cut at the seam.
 3. **No holds, no duplicates.** Every delivered frame differs from
    its neighbour; if a passage wants stillness, express it as
    near-zero phase amplitude, not a repeated frame.
@@ -108,4 +113,17 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
   at the seam, not mid-loop.
 - Exact adjacent repeats = 0; measured hold runs = 0.
 - Camera estimate 0.0% nonzero (or visually verified locked).
-- Deterministic double-render, byte-identical ().
+- Deterministic double-render, byte-identical (D-1397).
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room — measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original seamless micro-loop with its seam MAE measurement and cycle specification, in the commissioning production's record.
+- Verification: the family's gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

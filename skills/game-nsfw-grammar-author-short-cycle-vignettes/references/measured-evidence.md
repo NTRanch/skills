@@ -1,7 +1,7 @@
 # N-4 Short-cycle full-cadence vignettes — measured evidence
 
-Per-member digest from the stage-3 wave measurements (`features.jsonl`, the workstation
-`~/app`). Founding members admitted by user
+Per-member digest from the stage-3 wave measurements (`features.jsonl`, primo
+`~/.local/share/pax/favs-mass-re-20261123/`). Founding members admitted by Owner
 ruling 9 at the stage-3 walk (2026-11-23): cluster C-12 (7 items). Wave caveats
 as in the N-1 evidence file. Period seconds are lag_frames / fps.
 

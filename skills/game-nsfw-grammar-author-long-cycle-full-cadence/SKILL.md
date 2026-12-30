@@ -9,13 +9,19 @@ description: >-
   ≤ 0.03. The cycle is defined in seconds, not frames — it survives frame-rate
   changes. Use when a scene's motion must cycle at a human-perceptible period
   without holds. Trigger keywords: long-cycle, full cadence, cycle in seconds,
-  N-1, B2-5 sibling.
+  N-1, B2-5 sibling. Do not use for short vignettes or micro-loops — a sounded scene whose cycle is a perceptible duration (0.133–1.404 s) over 5–140 s is this grammar; brief one-cycle statements are game-nsfw-grammar-author-short-cycle-vignettes' surface.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Long-Cycle Full-Cadence — the cycle is a duration, not a frame count
 
 Stage-3 family **N-1 · Long-cycle full-cadence**, admitted by the
-user at the stage-3 admission walk (2026-11-23, ruling 1) as a
+Owner at the stage-3 admission walk (2026-11-23, ruling 1) as a
 NEW sibling of B2-5 (`game-nsfw-grammar-author-full-cadence-scenes`). B2-5's measured
 invariant is a 3-frame micro-cycle — 0.05–0.10 s at delivery
 rates. This family's 48 founding items share B2-5's whole
@@ -25,19 +31,19 @@ lags of 8–42 frames. The walk's ruling: the cycle in seconds is
 the invariant; a 3-frame rule would dissolve the family at any
 frame rate but the founding one.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Founding members: the 48 items of clusters C-03, C-06, C-14,
   C-15, C-17, C-28 (provenance post IDs in the evidence file).
   Note: the walk record's "51 items" is an arithmetic slip —
   the cluster member lists sum to 48 (see APPLY.md in the
-  programme dir). Clearance: user walk rulings (record:
-  `records/`).
-- Evidence: stage-3 wave measurements (`features.jsonl`), the workstation
-  `~/app`; classification
+  programme dir). Clearance: Owner walk rulings (record:
+  `~/workspace/stage3-walk-20261123/WALK.md`).
+- Evidence: stage-3 wave measurements (`features.jsonl`), primo
+  `~/.local/share/pax/favs-mass-re-20261123/`; classification
   record `CLASSIFY.md`, apply record `APPLY.md`,
   assignments in `assignments-v2.jsonl`; N-1 tightening pass
   (2026-11-23): `APPLY-V3.md`, assignments in
@@ -46,11 +52,11 @@ frame rate but the founding one.
   [references/ADAPTATION-PACK.md](references/ADAPTATION-PACK.md)
   — the v3 discriminator verbatim, the assignments-v7 census
   (N-1: 181 memberships, 63 primaries, 48/48 founders primary),
-  the founder calibration table, and  authoring guidance.
+  the founder calibration table, and D-1397 authoring guidance.
   The pack extends this skill; where they differ, the pack's
   cited artifacts govern.
-- Clean-room: measured grammar and method only. Project scenes
-  use project rigs under  (code-as-animation).
+- Clean-room: measured grammar and method only. Estate scenes
+  use estate rigs under D-1397 (code-as-animation).
 - Measurement caveats as in the stage-3 tool record: motion/form
   only, never content; camera phase-correlation is
   foreground-contaminated; f0/onset figures are heuristics.
@@ -102,7 +108,7 @@ C-14/C-15 hold tail, C-03's weakest periods), not its centre.
 
 ## 2. Authoring procedure
 
-1. **Set the cycle in seconds first** (project range: 0.13–1.40 s;
+1. **Set the cycle in seconds first** (estate range: 0.13–1.40 s;
    pick the period the beat needs, then derive the frame lag
    from the delivery rate — never the reverse).
 2. **Author all motion as phase of the cycle**: poses, accents,
@@ -115,7 +121,7 @@ C-14/C-15 hold tail, C-03's weakest periods), not its centre.
 4. **Score the scene as sounded**: voice/onset density is part
    of the founding signature (median 191 onsets); a silent
    render exits the grammar toward the loop families.
-5. **Freeze and double-render** ().
+5. **Freeze and double-render** (D-1397).
 
 ## 3. Discriminators — do / don't
 
@@ -146,4 +152,17 @@ C-14/C-15 hold tail, C-03's weakest periods), not its centre.
   large-step fraction ≤ 0.01 (v3 founder-envelope conditions).
 - Sounded track present; onset/voiced figures reported.
 - Cycle stated in seconds in the scene spec.
-- Deterministic double-render, byte-identical ().
+- Deterministic double-render, byte-identical (D-1397).
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room — measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original long-cycle full-cadence scene with its cycle stated in seconds, gate measurements, and sounded-track figures, in the commissioning production's record.
+- Verification: the family's gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

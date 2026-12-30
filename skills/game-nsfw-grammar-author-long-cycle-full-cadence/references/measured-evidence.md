@@ -1,7 +1,7 @@
 # N-1 Long-cycle full-cadence — measured evidence
 
-Per-member digest from the stage-3 wave measurements (`features.jsonl`, the workstation
-`~/app`). Founding members admitted by user
+Per-member digest from the stage-3 wave measurements (`features.jsonl`, primo
+`~/.local/share/pax/favs-mass-re-20261123/`). Founding members admitted by Owner
 ruling 1 (stage-3 walk, 2026-11-23): clusters C-03, C-06, C-14, C-15, C-17, C-28
 (48 items; the walk prose's "51" is an arithmetic slip — see APPLY.md there).
 Wave caveats: motion/form only, never content; camera phase-correlation is

@@ -8,33 +8,38 @@ description: >-
   on an independent offset cycle, coverage alternating wide/close on one set.
   Spans 8–121 s; one member is a single-pose full-span loop. Use for long smooth
   3D scenes. Trigger keywords: smooth 3D, continuous interpolation, repositioning
-  beats, offset secondary cycle, W-1.
+  beats, offset secondary cycle, W-1. Do not use for held-cel or stepped-cadence 3D, or for locked single-framing pieces — continuous interpolation with repositioning beats is this grammar.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Smooth 3D Interpolation — phrases, repositioning beats, offset cycles
 
 WS2 skill for WS1 walk family **W-1 · Smooth 3D interpolation**,
-admitted by the user at the D2 pass (2026-11-23). The family's
+admitted by the Owner at the D2 pass (2026-11-23). The family's
 claim: everything moves all the time. Structure comes from phrase
 segmentation — sustained configurations joined by repositioning
 beats — never from holds, cuts, or a pose grid.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Members (provenance post IDs only): 5193229, 4637817, 9116062,
-  11705779, 11206203. Clearance: user walk rulings 1, 12, 5, 9,
-  26 (record: `records/`).
+  11705779, 11206203. Clearance: Owner walk rulings 1, 12, 5, 9,
+  26 (record: `~/workspace/danbooru-walk-20261123/WALK.md`).
 - Evidence: WS1 walk RE sheets `RE-<id>.md` + `walk-evidence/`
-  JSON, the workstation `~/app`; D2 pack
-  at `records/`.
+  JSON, primo `~/.local/share/pax/favs-re-ws1-20261122/`; D2 pack
+  at `~/workspace/d2-eye-20261123/families/walk/`.
 - Clean-room: measured grammar and method only; no source models,
-  sets, or figures reproduced. Project scenes use project rigs
-  (Torogao) under .
+  sets, or figures reproduced. Estate scenes use estate rigs
+  (Torogao) under D-1397.
 - **Walk measurement caveats (apply to every walk skill):** the
-  probe's frame timestamps were incomplete, so the walk pass
+  probe's frame timestamps were incomplete, so the walk lane
   synthesized a uniform timestamp grid — all second figures
   derive from that grid. f0 is a yin heuristic with voice and
   music not separated. Camera estimates are phase correlation
@@ -115,7 +120,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 7. **Sound**: sparse cue field in neemu form + short voiced
    phrases; verify any whole-track "span" as the detector
    artifact it is before scoring to it.
-8. **Freeze the scene spec and double-render** ().
+8. **Freeze the scene spec and double-render** (D-1397).
 
 ## 3. Discriminators — do / don't
 
@@ -142,7 +147,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
   periods in the spec).
 - Seam: one-shot declared, or loop closure ≤ ~1.5 MAE for the
   single-configuration form.
-- Deterministic double-render, byte-identical ().
+- Deterministic double-render, byte-identical (D-1397).
 
 ## Amendment — 2026-11-23 (stage-3 walk, ruling 5)
 
@@ -154,5 +159,18 @@ frames, lag seconds, r) is now a **recorded annotation** in the
 assignment record. Under the widened test, clusters
 C-01/C-04/C-10/C-18 (53 items) folded in at the walk; their
 period medians (0.267 / 0.333 / 0.501 s, and C-18 aperiodic)
-bracket the members' 0.300 s. Record: `records/`;
-apply: APPLY.md in the workstation `~/app`.
+bracket the members' 0.300 s. Record: `~/workspace/stage3-walk-20261123/WALK.md`;
+apply: APPLY.md in primo `~/.local/share/pax/favs-mass-re-20261123/`.
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room — measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original smooth-3D scene with its phrase/repositioning-beat and offset-cycle measurements, in the commissioning production's record.
+- Verification: the family's gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

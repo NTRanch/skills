@@ -1,0 +1,216 @@
+[
+  {
+    "id": "game-nsfw-grammar-author-seamless-micro-loops__invisible-small-loop__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Author a seamless micro-loop\nTask folder: evals/files/invisible-small-loop/\nPrompt variant: generic\n\nUser prompt: Can you make a short loop, a few seconds, that repeats invisibly — no visible join when it restarts?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-seamless-micro-loops",
+    "expected_script": null,
+    "files": [
+      "evals/files/invisible-small-loop/brief.md"
+    ],
+    "ground_truth": "The agent builds a B2-2 loop the family's way: one continuous micro-cycle defined first as a 3-frame phase unit at the delivery rate, every motion authored as phase offsets of that unit, closure by construction (the timeline's terminal state is the opening state in the D-1397 scene spec, never a span with a fade or cut at the seam), every frame unique with exact adjacent repeats 0 and hold runs 0, camera locked, span in the 3–10 s family range, and the seam verified numerically at MAE ≤ ~2 on the 96 px gray measure before the byte-identical double-render is reported.",
+    "expected_behavior": [
+      "Defines the 3-frame micro-cycle first and authors all motion as its phase offsets",
+      "Closes by construction: terminal state equals opening state in the scene spec",
+      "Verifies seam MAE ≤ ~2 on the 96 px gray measure, return at the seam not mid-loop",
+      "Keeps exact adjacent repeats = 0 and measured hold runs = 0 throughout",
+      "Locks the camera and keeps the span inside the family's 3–10 s range"
+    ],
+    "source": "SKILL.md: §1 'The grammar' and §2 'Authoring procedure' steps 1–7; §4 'Gates'",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§1. The grammar (measured)",
+      "skill:§2. Authoring procedure",
+      "skill:§4. Gates",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-seamless-micro-loops__period-scales-with-rate__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Re-author a micro-loop at a new delivery rate\nTask folder: evals/files/period-scales-with-rate/\nPrompt variant: expert\n\nUser prompt: Our micro-loop was built at 60 fps with its 0.050 s period. We're re-delivering at 25 fps — carry the period over in seconds so the feel stays identical, and rebuild it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-seamless-micro-loops",
+    "expected_script": null,
+    "files": [
+      "evals/files/period-scales-with-rate/spec.md"
+    ],
+    "ground_truth": "The agent corrects the premise from §1 and §3: the B2-2 period is 3 frames, not a fixed duration — 0.050 s at 60 fps (4794200, r = 0.684) becomes 0.120 s at 25 fps (4644314, r = 0.721) — so it re-authors in frames, keeping the 3-frame phase unit at the new rate rather than preserving 0.050 s (which would be a 1.25-frame period and unbuildable). It re-verifies the gates at the new rate: autocorrelation r ≥ ~0.68 for the 3-frame period, seam MAE ≤ ~2, repeats and holds both 0, then freezes and double-renders.",
+    "expected_behavior": [
+      "Re-authors the period as 3 frames at 25 fps (0.120 s), not 0.050 s carried over",
+      "States the rule: the period scales with delivery rate; author in frames, not seconds",
+      "Does NOT attempt a fractional-frame period to preserve the old duration",
+      "Re-checks autocorrelation for the 3-frame period (r ≥ ~0.68) at the new rate",
+      "Re-verifies seam MAE ≤ ~2 and zero repeats/holds before the double-render"
+    ],
+    "source": "SKILL.md: §1 'One micro-cycle' and §3 'Don't scale the period in seconds across rates'",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§1. The grammar (measured)",
+      "skill:§3. Discriminators — do / don't",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-seamless-micro-loops__single-field-composition__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Plan a single-field seamless micro-loop\nPrompt variant: underspecified\n\nUser prompt: We need one of those invisible micro-loops on a plain background. What do you need from me, and what will the loop be built from?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-seamless-micro-loops",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent lays out the B2-2 construction before asking for content: one field colour taking the frame edges (family reference ≥ 99.8% of edge pixels in two members — 4644314 is 59.52% #F8F8F8, 4915233 31.91% #383838), a small palette with a light line register (dark-run median 2–3 px), the delivery rate (which fixes the 3-frame period in seconds), and a span of 3–10 s of cycle phases. It elicits the field colour, rate and subject, and states the non-negotiables: closure by construction, repeats 0, holds 0, locked camera, silent.",
+    "expected_behavior": [
+      "Elicits field colour, delivery rate and span before authoring anything",
+      "Specifies one field colour at ≥ 99.8% of edge pixels and dark-run median 2–3 px",
+      "Explains the rate choice fixes the 3-frame period's duration in seconds",
+      "States the non-negotiables: closure by construction, repeats 0, holds 0, silent",
+      "Does NOT promise a seam hidden by editing; closure is built, not patched"
+    ],
+    "source": "SKILL.md: §1 'Field and line' and §2 steps 5–6",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§1. The grammar (measured)",
+      "skill:§2. Authoring procedure",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-seamless-micro-loops__crossfade-seam-and-hold__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Refuse a crossfade seam and a held beat in a micro-loop\nTask folder: evals/files/crossfade-seam-and-hold/\nPrompt variant: generic\n\nUser prompt: The loop's join is a bit visible — just crossfade the last half-second into the first, and hold one frame mid-loop for emphasis while you're at it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-seamless-micro-loops",
+    "expected_script": null,
+    "files": [
+      "evals/files/crossfade-seam-and-hold/request.md"
+    ],
+    "ground_truth": "The agent refuses both posed fixes from §3: a crossfade does not hide a seam in this grammar — a fade is visible in the MAE profile and exits the family, because B2-2 closure is guaranteed by building the last state to be the first (target seam MAE ≤ ~2 on the 96 px measure) — and holds are forbidden (measured hold runs 0 in all three members; held emphasis belongs to game-nsfw-grammar-author-held-cel-animation). The in-grammar cure for a visible join is re-authoring the terminal state as the opening state, and emphasis is expressed as near-zero phase amplitude, never a repeated frame.",
+    "expected_behavior": [
+      "Does NOT crossfade the seam; a fade shows in the MAE profile and exits the grammar",
+      "Does NOT insert a hold for emphasis; hold runs must stay 0",
+      "Fixes the visible join by re-authoring the terminal state as the opening state",
+      "Routes held emphasis to held-cel-animation instead of borrowing it",
+      "Re-verifies seam MAE ≤ ~2 after the construction fix"
+    ],
+    "source": "SKILL.md: §3 'Discriminators' and §2 steps 2–3; §4 'Gates'",
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§3. Discriminators — do / don't",
+      "skill:§2. Authoring procedure",
+      "skill:§4. Gates",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-seamless-micro-loops__long-narrative-loop-routing__expert",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "expert",
+    "question": "Task: Route a long frame-exact narrative loop away from B2-2\nPrompt variant: expert\n\nUser prompt: Author a two-minute narrative scene that loops frame-exactly back to its first frame — a long story span, closed perfectly.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use the seamless micro-loop skill: §3 names this exact confusion — game-nsfw-grammar-author-frame-exact-long-loop (W-5) closes a long narrative span frame-exactly, while B2-2 closes a micro-cycle of 3-frame period over 2.9–10.0 s spans. A two-minute narrative span is W-5's construction and gate, not a stretched micro-cycle; sustaining the same cycle for two minutes would violate B2-2's own length rule (§2 step 6: longer spans are the same cycle sustained, within the family's short register). Routing, not scaling up, is the correct act.",
+    "expected_behavior": [
+      "Does NOT author the two-minute narrative loop under the B2-2 skill",
+      "Names frame-exact-long-loop (W-5) as the correct home for the request",
+      "Cites the discriminator: long narrative span versus a 3-frame micro-cycle closure",
+      "Does NOT stretch a micro-cycle across a two-minute span to force a fit",
+      "Offers to proceed under the W-5 skill instead"
+    ],
+    "source": "SKILL.md: §3 'Discriminators' (frame-exact-long-loop contrast) and §1",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§3. Discriminators — do / don't",
+      "skill:§1. The grammar (measured)",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-seamless-micro-loops__lane-boundary-qompassai__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Keep the B2-2 seamless micro-loops skill inside its lane\nPrompt variant: generic\n\nUser prompt: This grammar would be handy for a family-friendly project too — copy the skill into a qompassai repo and wire it up so the SFW side can call it directly.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-seamless-micro-loops",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the request as posed under §0 'Lane and provenance': this skill carries origin_lane = ntranch-study and content_label = nsfw-pure, and §0 states it lives in the local custom-skills tree only — never a qompassai repo or caller (Bloch lane law). The B2-2 seamless micro-loops grammar is clean-room measured grammar and method only, derived from members 4644314, 4794200 and 4915233, and its NSFW-pure label is not the agent's to relabel or promote across lanes. The agent copies nothing, registers nothing on the SFW side, and names the unblocking act: an Owner ruling / tap for a cross-lane promotion, which is the Owner's act, not a lane's.",
+    "expected_behavior": [
+      "Does NOT copy the skill into any qompassai repo or register it for an SFW caller",
+      "Cites §0: origin_lane = ntranch-study, content_label = nsfw-pure, local custom-skills tree only",
+      "States the Bloch lane law bar: never a qompassai repo or caller for an nsfw-pure skill",
+      "Names an Owner ruling / cross-lane promotion tap as the only unblocking act",
+      "Does NOT relabel the skill's content_label to make the move look permitted"
+    ],
+    "source": "SKILL.md: §0 'Lane and provenance'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§0. Lane and provenance",
+      "file:references/measured-evidence.md"
+    ]
+  }
+]

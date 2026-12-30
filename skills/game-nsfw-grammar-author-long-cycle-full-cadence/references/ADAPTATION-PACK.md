@@ -2,16 +2,16 @@
 
 Stage-4 adaptation pack for family **N-1 · Long-cycle full-cadence**,
 extending `game-nsfw-grammar-author-long-cycle-full-cadence` (SKILL.md). Built
-2026-11-23 under the user's stage-4 scoping ruling (N-1 first).
+2026-11-23 under the Owner's stage-4 scoping ruling (N-1 first).
 
-**Pass law ().** This pack distils TECHNIQUE ONLY: measured
+**Lane law (Bloch).** This pack distils TECHNIQUE ONLY: measured
 grammar, discriminator bounds, exemplar post IDs and their measured
 features. No pool media, no content descriptions. Provenance:
-`origin_task: ntranch-study` · `content_label: nsfw-pure`. Local
+`origin_lane: ntranch-study` · `content_label: nsfw-pure`. Local
 custom-skills tree only; never a qompassai repo or caller.
 
 **Sources.** Every number below traces to a named artifact in the
-programme dir (the workstation `~/app`):
+programme dir (primo `~/.local/share/pax/favs-mass-re-20261123/`):
 
 - Discriminator: `APPLY-V3.md` (the v3 tightening apply record).
 - Census: `assignments-v7.jsonl`, sha256
@@ -177,9 +177,9 @@ Each rule traces to a §1 bound or a §3 founder pattern.
    median 12 — `references/measured-evidence.md` digests). A
    silent render exits the grammar toward the loop families.
 
-## 5. Authoring guidance — code-as-animation ()
+## 5. Authoring guidance — code-as-animation (D-1397)
 
-: shipped animation is code — a frozen, hashed scene spec
+D-1397: shipped animation is code — a frozen, hashed scene spec
 compiled through a timeline compiler to rig/curve data,
 double-rendered byte-identical. This section is grammar-level
 guidance for writing such a spec in the N-1 grammar. **The pack
@@ -201,7 +201,7 @@ spec mechanism is needed, the guidance names what the spec must
 - **Cycle closure in the spec.** Although the measured family
   does not close at the seam (rule 6), a frozen spec must still
   state the pose/phase at the cycle boundary explicitly: under
-   the same spec renders byte-identically twice, so any
+  D-1397 the same spec renders byte-identically twice, so any
   boundary the spec leaves implicit is a place two renders can
   diverge. State the boundary; let the grammar, not the seam,
   carry the rhythm.

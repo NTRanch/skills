@@ -1,12 +1,12 @@
 # B2-3 Voiced long-form scenes — measured evidence
 
-Per-member digest from the WS1 RE sheets (the workstation
-`~/app<id>.md`).
+Per-member digest from the WS1 RE sheets (primo
+`~/.local/share/pax/favs-re-ws1-batch2-20261123/RE-<id>.md`).
 Conventions as in the batch-2 sheets. Onsets are spectral-flux
 detections; the decay-duration proxy is a 12 dB fall or the next
 onset. Voiced-span detection is a band-energy and flatness
 heuristic — edges approximate. Full 48-row cue tables live in the
-the workstation sheets; this file carries the family-level aggregates.
+primo sheets; this file carries the family-level aggregates.
 
 | Post | Raster / rate | Frames / span | Local period | Hold runs (longest) | Seam |
 | --- | --- | --- | --- | --- | --- |

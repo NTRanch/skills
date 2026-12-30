@@ -9,13 +9,18 @@ description: >-
   (long close-framing pair, void-set short, closing 4:3 short), not a cadence.
   Use when commissioning or reviewing a set of pieces on one figure from
   multiple animators. Trigger keywords: character set, multi-animator, set
-  discipline, W-3.
+  discipline, W-3. Do not use for a single-animator piece or as a cadence grammar — this is a set discipline across multiple hands on one figure, and it carries no shared timing law.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Multi-Animator 3D Set — a set discipline, not a cadence
 
 WS2 skill for WS1 walk family **W-3 · Multi-animator 3D set**,
-admitted by the user at the D2 pass (2026-11-23) with the assistant's
+admitted by the Owner at the D2 pass (2026-11-23) with Pax's
 caveat recorded at admission: **this is a character set, not a
 shared grammar.** This skill is written to that caveat. It does
 not invent a family timing law the measurements don't support;
@@ -23,21 +28,21 @@ what it codifies is the discipline of producing a coherent *set*
 — and the three construction types the corpus's pieces actually
 use.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Members (provenance post IDs only): 11811164, 11711694,
   12471724, 11998440 — one figure across three production hands.
-  Clearance: a single user character ruling, 2026-11-23
-  (record: `records/`).
+  Clearance: a single Owner character ruling, 2026-11-23
+  (record: `~/workspace/danbooru-walk-20261123/WALK.md`).
 - Evidence: WS1 walk RE sheets `RE-<id>.md` + `walk-evidence/`
-  JSON, the workstation `~/app`; D2 pack
-  at `records/`.
+  JSON, primo `~/.local/share/pax/favs-re-ws1-20261122/`; D2 pack
+  at `~/workspace/d2-eye-20261123/families/walk/`.
 - Clean-room: measured grammar and method only; the figure is a
-  provenance fact, never an authoring asset. Project sets use
-  project characters (identity lock, ).
+  provenance fact, never an authoring asset. Estate sets use
+  estate characters (identity lock, D-1410).
 - Walk measurement caveats: synthesized uniform timestamp grid;
   f0 yin heuristic, voice/music not separated; camera estimates
   foreground-contaminated.
@@ -88,7 +93,7 @@ the set's loop piece. Use when the set needs a loopable entry.
 
 1. Hold the figure and the render register constant across the
    set — that constancy *is* the set's identity; it is verified
-   by eye ( thumbnail recognizability), not by timing
+   by eye (D-1410 thumbnail recognizability), not by timing
    metrics.
 2. Assign each piece a construction type from the menu; do not
    blend types inside a piece.
@@ -117,6 +122,19 @@ the set's loop piece. Use when the set needs a loopable entry.
   verified (exact repeats ≤ ~6, hold runs ≤ 1).
 - Type C only: seam MAE ≤ ~1.
 - Across the set: figure identity verified by eye against the
-  locked reference (); render register constant.
+  locked reference (D-1410); render register constant.
 - Deterministic double-render per piece, byte-identical
-  ().
+  (D-1397).
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room — measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original multi-animator character set (the construction-menu pieces on one figure) with its set-coherence review, in the commissioning production's record.
+- Verification: the family's gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

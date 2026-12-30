@@ -8,30 +8,35 @@ description: >-
   cycles (5 f, 16 f) run underneath. The interface is part of the composition.
   Use when authoring or reviewing pixel-art scenes staged as a fixed frame with
   independently timed layers. Trigger keywords: pixel staging, pixel art scene, staged
-  panels, interface composition, retained pixel grid, B1-3.
+  panels, interface composition, retained pixel grid, B1-3. Do not use for camera-moving or grid-breaking pixel work — one fixed pixel composition staged in layers is this grammar; free pixel micro-motion is game-nsfw-grammar-author-pixel-art-micro-loops' surface.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Pixel Staging — the fixed pixel frame, staged in layers
 
 WS2 skill for WS1 family **B1-3 · Pixel staging**, admitted by the
-user at the D2 pass (2026-11-23). The family's claim: nothing moves
+Owner at the D2 pass (2026-11-23). The family's claim: nothing moves
 the camera and nothing breaks the grid — interest is produced by
 *staging*: states change on a slow authored clock inside a fixed
 pixel composition, while small idle cycles keep the frame alive.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Members (provenance post IDs only): 2528513, 8477205, 8665422,
   8665423.
-- Evidence: WS1 RE sheets `RE-<id>.md`, the workstation
-  `~/app`; family document
+- Evidence: WS1 RE sheets `RE-<id>.md`, primo
+  `~/.local/share/pax/favs-re-ws1-20261122/`; family document
   `FAMILY-pixel-staging.md` in the same workdir; D2 pack copy at
-  `records/`.
+  `~/workspace/d2-eye-20261123/families/batch1/`.
 - Clean-room: measured grammar and method only; no source frames,
-  sprites, or layouts reproduced. Original project work only.
+  sprites, or layouts reproduced. Original estate work only.
 
 ## 1. The grammar (measured)
 
@@ -88,7 +93,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
    a still, it won't stage.
 2. **Fix the value system.** Discrete ramps only (stepped shades,
    no gradients); dark boundaries at the family's register
-   (median 3–6 px dark runs at the task's measure).
+   (median 3–6 px dark runs at the lane's measure).
 3. **Set the idle clock.** One short local cycle (family range
    5–16 f) for the element that must stay alive. Everything not on
    the idle clock is held.
@@ -102,7 +107,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 6. **End by state return.** Close on a reprise of an earlier state
    (exact, near, or partial — declare which), or on a held terminal
    exposure. Do not force a seamless tile.
-7. **Freeze the scene spec** () and double-render.
+7. **Freeze the scene spec** (D-1397) and double-render.
 
 ## 3. Discriminators — do / don't
 
@@ -128,13 +133,13 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 - Closure class matches the declared shape (near-close ≲ 1.6 MAE
   at the 96 px gray measure for full reprises; partial reprises
   declared as such).
-- Deterministic double-render, byte-identical ().
+- Deterministic double-render, byte-identical (D-1397).
 
 ---
 
 ## Unified atmospheric light — the SiNiSistar 2 bar (added 2026-11-27)
 
-From the Niflheim art bar (user, 2026-11-17, /),
+From the Niflheim art bar (Owner, 2026-11-17, D-1676/D-1677),
 transposed to this grammar: illustrated portraits over painterly
 pixel-art environments read as ONE volume under a single unified
 atmospheric light and palette — the portrait, the menu, and the
@@ -145,5 +150,18 @@ form at this bar: bracketed minimal menus, portrait + menu over a
 living world view (the staged layers of §1–§3 keep moving beneath
 it). Transposition law from the ruling: fantasy adventure, not
 horror; strictly SFW presentation. Reference copy and motion
-references live in the RE library on the workstation; the user's eye is
+references live in the RE library on primo; the Owner's eye is
 the gate.
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room — measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original pixel-staging piece with its stage-clock timings and idle-cycle measurements, in the commissioning production's record.
+- Verification: the family's gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

@@ -1,7 +1,7 @@
 # B2-2 Seamless micro-loops — measured evidence
 
-Per-member digest from the WS1 RE sheets (the workstation
-`~/app<id>.md`).
+Per-member digest from the WS1 RE sheets (primo
+`~/.local/share/pax/favs-re-ws1-batch2-20261123/RE-<id>.md`).
 Conventions as in the batch-2 sheets: 16-wide palette bins, 3 px
 sampling grid, dark-run percentiles over 1–12 px runs, seam MAE on
 the 96 px gray raster. All members silent, camera-locked (0.0%

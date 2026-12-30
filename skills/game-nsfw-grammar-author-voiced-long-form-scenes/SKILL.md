@@ -8,33 +8,38 @@ description: >-
   cue sheet (onset, frame, decay proxy, spectral class, centroid, flatness).
   Use when authoring or reviewing a minute-scale voiced scene. Trigger keywords:
   long-form scene, voiced spans, neemu cue sheet, narrative scene, onset field,
-  B2-3.
+  B2-3. Do not use for short loops or cycling pieces — a non-cycling narrative scene of 41–109 s with a scored cue field is this grammar; short cyclic work belongs to the loop families.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Voiced Long-Form Scenes — narrative span, cue-sheet sound
 
 WS2 skill for WS1 family **B2-3 · Voiced long-form scenes**,
-admitted by the user at the D2 pass (2026-11-23). The family's
+admitted by the Owner at the D2 pass (2026-11-23). The family's
 claim: at scene scale the structure is narrative, not cyclic —
 what repeats is local (a 3-frame or 23-frame motion candidate),
 never the span. The sound is a scored cue field, and the WS1 cue
 tables are the neemu raw material for writing one.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Members (provenance post IDs only): 3351581, 3351617, 5562642,
   7491914, 8294856, 11686434.
-- Evidence: WS1 RE sheets `RE-<id>.md`, the workstation
-  `~/app`; family document
+- Evidence: WS1 RE sheets `RE-<id>.md`, primo
+  `~/.local/share/pax/favs-re-ws1-batch2-20261123/`; family document
   `FAMILY-voiced-long-form.md` in the same workdir; D2 pack copy at
-  `records/`.
+  `~/workspace/d2-eye-20261123/families/batch2/`.
 - Clean-room: measured grammar and method only; no dialogue,
-  voices, or audio content reproduced. Original project work only.
-- Audio analysis was silent (files only); any project render under
-  this skill is likewise auditioned by the user's ear only.
+  voices, or audio content reproduced. Original estate work only.
+- Audio analysis was silent (files only); any estate render under
+  this skill is likewise auditioned by the Owner's ear only.
 
 ## 1. The grammar (measured)
 
@@ -112,7 +117,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
    say so in the spec; do not present a black-state seam as a
    loop.
 7. **Freeze the spec (picture + cue sheet) and double-render**
-   picture; the audio render is a file for the user's ear, never
+   picture; the audio render is a file for the Owner's ear, never
    played back by tooling.
 
 ## 3. Discriminators — do / don't
@@ -143,7 +148,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 - Voiced spans listed with durations; phrase placement tied to
   named picture beats.
 - Deterministic double-render of picture, byte-identical
-  (); audio delivered as file only.
+  (D-1397); audio delivered as file only.
 
 ## Amendment — 2026-11-23 (stage-3 walk, ruling 2)
 
@@ -158,5 +163,18 @@ condition. Voice, span, and onset density remain the family's
 identity. Under the widened test, clusters C-05/C-08/C-16/C-25
 (33 items) and C-11/C-21/C-23 (15 items) folded in at the walk;
 the §4 gate "hold-run count reported" stands as a reporting
-requirement, not a threshold. Record: `records/`;
-apply: APPLY.md in the workstation `~/app`.
+requirement, not a threshold. Record: `~/workspace/stage3-walk-20261123/WALK.md`;
+apply: APPLY.md in primo `~/.local/share/pax/favs-mass-re-20261123/`.
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room — measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original voiced long-form scene with its neemu cue sheet (onset, frame, decay proxy, spectral class) and span measurements, in the commissioning production's record.
+- Verification: the family's gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

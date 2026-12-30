@@ -7,13 +7,18 @@ description: >-
   tweened, every frame unique, no holds, no measured period (the rig cycles,
   the record shows no autocorrelation period). Use for Live2D-style rig loops
   and the 2D puppet route. Trigger keywords: puppet loop, Live2D loop, rig
-  cycle, tweened loop, N-3.
+  cycle, tweened loop, N-3. Do not use for drawn, held-cel, or sounded loops — silent tweened rig cycles are this grammar; a single held drawing with layered cycles is game-nsfw-grammar-author-held-composition-2d's surface.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Tweened Puppet Loops — the rig cycles, the drawing is held by parts
 
 Stage-3 family **N-3 · Tweened puppet loops**, admitted by the
-user at the stage-3 admission walk (2026-11-23, ruling 3
+Owner at the stage-3 admission walk (2026-11-23, ruling 3
 revised). Like N-2, this family was admitted **by medium at an
 eye pass**: C-13's exemplars are tweened 2D puppet / Live2D-style
 loops (full-body sway dance, blink/breath rig pieces), a
@@ -21,21 +26,21 @@ construction the measurement envelope alone could not separate
 from drawn work. The grammar below is the measured signature of
 that construction.
 
-## 0. Pass and provenance
+## 0. Lane and provenance
 
-- `origin_task = ntranch-study` · `content_label = nsfw-pure`. Local
-  custom-skills tree only; never a qompassai repo or caller (
-  project policy).
+- `origin_lane = ntranch-study` · `content_label = nsfw-pure`. Local
+  custom-skills tree only; never a qompassai repo or caller (Bloch
+  lane law).
 - Founding members: the 6 items of cluster C-13 (provenance post
-  IDs in the evidence file). Clearance: user walk rulings
-  (record: `records/`); exemplar
-  sheets in `records/`.
-- Evidence: stage-3 wave measurements (`features.jsonl`), the workstation
-  `~/app`; apply record
+  IDs in the evidence file). Clearance: Owner walk rulings
+  (record: `~/workspace/stage3-walk-20261123/WALK.md`); exemplar
+  sheets in `~/workspace/stage3-walk-20261123/sheets/`.
+- Evidence: stage-3 wave measurements (`features.jsonl`), primo
+  `~/.local/share/pax/favs-mass-re-20261123/`; apply record
   `APPLY.md`; assignments in `assignments-v2.jsonl`.
 - Clean-room: measured grammar and method only. Consumer mapping:
-  the 2D puppet route (Lana demo teaser/fallback route and the engine
-  2D emitters); shipped animation is code () — rig
+  the 2D puppet route (Lana demo teaser/fallback route and lumen
+  2D emitters); shipped animation is code (D-1397) — rig
   parameter curves from a frozen spec, not baked video.
 
 ## 1. The grammar (measured, founding 6)
@@ -63,7 +68,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 
 1. **Build the rig first**: the loop is parameter curves on a
    puppet rig (sway, breath, blink, hair secondary), authored
-   in the scene spec () — never drawn frame-by-frame.
+   in the scene spec (D-1397) — never drawn frame-by-frame.
    The rig this skill consumes is a **part-separated puppet**:
    named parts with pivots, draw order, and a parameter/
    deformer map, built under `game-2d-author-weighted-mesh-puppet`'s
@@ -81,7 +86,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
    frames.
 4. **Keep it short and silent** (founding ≤ 8 s); longer puppet
    material is a scene, not this loop family.
-5. **Freeze and double-render** ().
+5. **Freeze and double-render** (D-1397).
 
 ## 3. Discriminators — do / don't
 
@@ -112,4 +117,17 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 - Span ≤ 8 s; silent; fps 25–34.
 - No accepted period required — and a strong single period is
   evidence of a different construction.
-- Deterministic double-render, byte-identical ().
+- Deterministic double-render, byte-identical (D-1397).
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room — measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original tweened puppet loop with its rig-cycle specification and cadence measurements, in the commissioning production's record.
+- Verification: the family's gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

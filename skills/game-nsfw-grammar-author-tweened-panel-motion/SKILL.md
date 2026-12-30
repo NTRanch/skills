@@ -8,13 +8,18 @@ description: >-
   Warm figure ramps mix soft modeling with dark boundaries. Use when authoring or
   reviewing a piece whose foreground tweens while its graphic layer changes state on
   its own clock. Trigger keywords: tweened panel motion, panel layer, exposure layer,
-  graphic beats over motion, shared clock triptych, B1-4.
+  graphic beats over motion, shared clock triptych, B1-4. Do not use for drawing-substitution foregrounds — the foreground tweens here while a graphic layer carries the beats; substitution work is the drawn pose cadence family's surface.
+compatibility: Requires the estate workspace on hatch — the WS1 measured evidence and D2 family pack of record (~/workspace/d2-eye-20261123/) and the walk records of record; authoring runs on estate routes only (torogao/lumen), never an external engine.
+metadata:
+  origin_lane: ntranch-study
+  category: animation-motion
+  content_label: nsfw-pure
 ---
 
 # Tweened Panel Motion — smooth foreground, graphic layer on its own clock
 
 WS2 skill for WS1 family **B1-4 · Tweened panel motion**, admitted
-by the user at the D2 pass (2026-11-23). The family's defining
+by the Owner at the D2 pass (2026-11-23). The family's defining
 contrast: the foreground *interpolates* — the opposite of B1-1's
 drawing substitution — while the beats are carried by a graphic
 layer (panel, icon, exposure state) timed independently of the
@@ -26,12 +31,12 @@ motion underneath.
   custom-skills tree only; never a qompassai repo or caller (Bloch
   lane law).
 - Members (provenance post IDs only): 8926342, 8927034, 9099617.
-- Evidence: WS1 RE sheets `RE-<id>.md`, on the workstation
-  `~/app`; family document
+- Evidence: WS1 RE sheets `RE-<id>.md`, primo
+  `~/.local/share/pax/favs-re-ws1-20261122/`; family document
   `FAMILY-tweened-panel-motion.md` in the same workdir; D2 pack copy
-  at `families/batch1/` in the D2 pack (2026-11-23).
+  at `~/workspace/d2-eye-20261123/families/batch1/`.
 - Clean-room: measured grammar and method only; no source frames,
-  layouts, or audio reproduced. Original project work only.
+  layouts, or audio reproduced. Original estate work only.
 
 ## 1. The grammar (measured)
 
@@ -85,7 +90,7 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 2. **Design the graphic layer as a separate score.** Panel states,
    a recurring icon/accent, exposure/dim states, blackouts — each
    with its own timing, written into the scene spec as its own
-   track.
+   track (D-1397).
 3. **Place the graphic beats against the motion, not on it.** A
    held graphic beat over moving foreground (family reference:
    ~1.6 s), a blackout that separates setup from changed state, a
@@ -131,10 +136,23 @@ Per-member numbers: [references/measured-evidence.md](references/measured-eviden
 - Audio sync check (where audio exists): dropout/cue times match
   the graphic beats they mirror within ~0.15 s (member reference:
   8.1 s dropout vs 7.97 s dim).
-- Deterministic double-render, byte-identical.
+- Deterministic double-render, byte-identical (D-1397).
 
 ## Intake addendum 2026-12-24 — Stagger distribution across panel elements
 
-Technique adapted clean-room from anime.js's stagger primitive (MIT; engine-independent), link intake 2026-12-24; SFW counterpart in `game-motion-apply-design`. Record: link intake 2026-12-24.
+Technique adapted clean-room from anime.js's stagger primitive (MIT; engine-independent), link intake 2026-12-24; SFW counterpart in `game-motion-apply-design`. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 When a panel beat moves a set of like elements together — repeated motifs, strand groups, letterforms, particle dressing — distribute the motion, never key the set in unison and never hand-key each element. Name the origin (first, last, centre, or a named index) in the beat record: centre-out reads as bloom or impact, end-in as gathering. Distribute one parameter only — delay, or one value such as rotation or scale — evenly from the origin, with the per-step increment derived from the beat's duration budget. Every element keeps the beat's easing curve; per-element curves dissolve the gesture. Gate at half speed: if the origin and direction of travel cannot be named by eye, fix the distribution, not the elements.
+
+## Guardrails
+
+- Preconditions: the piece's family membership has been checked against the family's measured evidence of record, and every character in it is an established adult under the estate's character canon.
+- Forbidden: reproducing source frames, designs, sets, or audio from any studied member (clean-room — measured grammar and method only); inventing a family law the measured evidence does not carry; authoring in an external engine.
+- Stop conditions: a gate measurement falls outside the family's own numbers — the piece is re-authored against the grammar or recorded as not of this family; it is never passed on resemblance.
+- Owner escalation: admitting a new family member, merging families, or changing a family's measured bands is the Owner's act at a walk pass.
+
+## Outputs
+
+- Artefacts and homes: the original tweened panel-motion piece with its graphic-layer beat timings and foreground measurements, in the commissioning production's record.
+- Verification: the family's gates, measured against the family's own numbers in references/measured-evidence.md, with the measurements recorded beside the piece.
+- Failure output: a gate miss is recorded with its measured numbers — the piece is not called done and does not ship as this family's work.

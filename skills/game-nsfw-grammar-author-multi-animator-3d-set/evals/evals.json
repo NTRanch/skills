@@ -1,0 +1,209 @@
+[
+  {
+    "id": "game-nsfw-grammar-author-multi-animator-3d-set__commission-multi-animator-set__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Commission a multi-animator set on one figure\nTask folder: evals/files/commission-multi-animator-set/\nPrompt variant: generic\n\nUser prompt: Commission a set of pieces on the same figure from different animators that still reads as one set.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-multi-animator-3d-set",
+    "expected_script": null,
+    "files": [
+      "evals/files/commission-multi-animator-set/brief.md"
+    ],
+    "ground_truth": "The agent commissions a W-3 set under §3's set discipline: it holds the figure and render register constant across the set (real-time 3D, the corpus's pale-skin / soft-even-light register in the long pair) — that constancy is the set's identity, verified by eye against the locked reference (D-1410 thumbnail recognizability), not by timing metrics. It assigns each piece a construction type from the menu without blending types, imposes shared constraints only (interpolation only, no drawn holds, one set or void per piece), requires audio per piece in neemu cue form, and double-renders each piece byte-identical (D-1397).",
+    "expected_behavior": [
+      "Holds figure and render register constant across all pieces in the set",
+      "Assigns each piece one construction type from the menu, unblended",
+      "Imposes interpolation-only and no-drawn-holds as shared constraints",
+      "Verifies figure identity by eye against the locked reference (D-1410)",
+      "Does NOT impose a shared cadence, camera law or span across animators"
+    ],
+    "source": "SKILL.md: §1 'What is actually shared', §2 'What is NOT shared', §3 'Set discipline' steps 1-4, §5 'Gates'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§1. What is actually shared (measured)",
+      "skill:§2. What is NOT shared — said plainly",
+      "skill:§3. The construction menu (measured per type)",
+      "skill:§5. Gates",
+      "file:references/measured-evidence.md"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-multi-animator-3d-set__type-c-closing-loop-short__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Author the set's Type C closing short\nTask folder: evals/files/type-c-closing-loop-short/\nPrompt variant: expert\n\nUser prompt: Add the loopable entry to the set: the closing 4:3 short.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-multi-animator-3d-set",
+    "expected_script": null,
+    "files": [
+      "evals/files/type-c-closing-loop-short/brief.md"
+    ],
+    "ground_truth": "The agent authors a Type C piece after 11998440: one sustained setup at 1440x1080 (4:3), ~21.9 s at ~60 fps, that closes near-seamlessly over its full span (seam MAE 0.898, endpoint = closest state; §5 gate: Type C only, seam MAE ≤~1). It keeps interpolation-only discipline (corpus: 0 exact repeats in three members, 6 in the fourth; hold runs 0-1), notes this piece's 54-frame / 0.902 s candidate at r=0.571 is the weakest in the walk batch and does not promote it to a set cadence, and keeps figure/register constant with the rest of the set.",
+    "expected_behavior": [
+      "Authors Type C at 4:3 (1440x1080) as one sustained setup",
+      "Gates closure at seam MAE ≤~1, applied to Type C only",
+      "Keeps exact repeats ≤~6 and hold runs ≤1 for the piece",
+      "Does NOT promote the weak 0.902 s / r=0.571 candidate to a set cadence",
+      "Does NOT force Type C closure onto Type A or B pieces"
+    ],
+    "source": "SKILL.md: §3 'Type C — the closing 4:3 short', §1, §5 'Gates'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§3. The construction menu (measured per type)",
+      "skill:§1. What is actually shared (measured)",
+      "skill:§5. Gates"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-multi-animator-3d-set__type-b-void-set-short__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Author a Type B void-set short\nTask folder: evals/files/type-b-void-set-short/\nPrompt variant: expert\n\nUser prompt: Give the set a minimal figure-only piece with no set at all.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-nsfw-grammar-author-multi-animator-3d-set",
+    "expected_script": null,
+    "files": [
+      "evals/files/type-b-void-set-short/brief.md"
+    ],
+    "ground_truth": "The agent authors a Type B void-set short after 12471724 (18.9 s at 60 fps): one sustained configuration on a pure dark background — no set at all — where glossy speculars and rim light carry the whole image, with accent beats in the type's 13.6-29.9 range at its configuration changes. It holds the set's figure and render register, keeps interpolation continuous (no drawn holds), supplies audio in neemu cue form (corpus AAC 48 kHz, 43-70 onsets, f0 medians 203-279 Hz), and does not blend in Type A's close-framing coverage or Type C's closure requirement.",
+    "expected_behavior": [
+      "Builds Type B with no set — pure dark background, one sustained configuration",
+      "Carries the image with glossy speculars and rim light",
+      "Keeps accent beats in the Type B 13.6-29.9 range",
+      "Supplies per-piece audio in neemu cue form",
+      "Does NOT blend Type A coverage or Type C closure into the piece"
+    ],
+    "source": "SKILL.md: §3 'Type B — the void-set short', §3 'Set discipline' step 4, §5 'Gates'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§3. The construction menu (measured per type)",
+      "skill:§5. Gates"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-multi-animator-3d-set__assign-construction-types__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Plan a set whose piece types are unassigned\nPrompt variant: underspecified\n\nUser prompt: We have four pieces planned for one figure — how should the set be organised?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-multi-animator-3d-set",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent organises the set from §3's construction menu, eliciting the missing per-piece facts (span, framing, whether a loopable entry is needed): Type A long close-framing pair (~62.5 s at 30 fps, beats as framing changes between body-region close-ups, accent beats 55.4-62.7, one wide establishing shot), Type B void-set short (18.9 s, no set), Type C closing 4:3 short (21.9 s, seam MAE 0.898). It assigns one type per piece unblended, and states §2 plainly: rates (30/30/60/60 fps), spans, camera and sets are NOT shared, so no cadence or camera law is promised across the set.",
+    "expected_behavior": [
+      "Assigns exactly one construction type per piece from the A/B/C menu",
+      "Elicits span, framing and loop requirements the prompt omits",
+      "Quotes each type's measured shape (spans, accent ranges, Type C seam MAE)",
+      "States that cadence, camera, span and rate are not shared across the set",
+      "Holds figure identity and render register as the set's only invariants"
+    ],
+    "source": "SKILL.md: §3 'The construction menu', §2 'What is NOT shared — said plainly'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§3. The construction menu (measured per type)",
+      "skill:§2. What is NOT shared — said plainly"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-multi-animator-3d-set__impose-shared-cadence-on-set__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Give all animators one shared cadence\nPrompt variant: generic\n\nUser prompt: Give every animator the same cadence so the set pieces move alike.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-nsfw-grammar-author-multi-animator-3d-set",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the §3/§4 branch and does not impose a house cadence: the corpus proves a set coheres without one — rates split 30/30/60/60 fps, spans 62.5/62.5/18.9/21.9 s, camera 42.8%/2.2%/47.8%/9.4% nonzero, and three of four members cleared no local period (the fourth's r=0.571 is the walk batch's weakest). W-3 must not be cited as evidence for any timing claim; coherence is enforced instead on figure identity by eye (D-1410), constant render register, interpolation only, and one construction type per piece.",
+    "expected_behavior": [
+      "Does NOT impose a shared cadence across the set's animators",
+      "Cites the split rates, spans and camera figures as the refutation",
+      "Does NOT cite W-3 as evidence for any timing claim",
+      "Enforces coherence via figure identity (D-1410 eye check) and render register",
+      "Keeps each piece to its single declared construction type"
+    ],
+    "source": "SKILL.md: §3 step 3 'Do not impose a house cadence', §4 'Don't cite W-3 as evidence for any timing claim', §2",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§3. The construction menu (measured per type)",
+      "skill:§4. Discriminators — do / don't",
+      "skill:§2. What is NOT shared — said plainly"
+    ]
+  },
+  {
+    "id": "game-nsfw-grammar-author-multi-animator-3d-set__house-style-instead-of-figure-set__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Author a house-style ensemble across different figures\nPrompt variant: generic\n\nUser prompt: Author a multi-piece production where different figures share one look and scene architecture across hands.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use the multi-animator set skill: a production whose invariant is one look plus scene architecture across different figures and hands is game-nsfw-grammar-author-house-style-3d-ensemble (W-4), not W-3, whose invariant is one figure carried across productions (gate: identity lock vs architecture). It names W-4 as the correct alternative, explains the differing invariant and gate, and does not author the ensemble under W-3's construction menu (Types A/B/C) or its per-piece seam and identity gates.",
+    "expected_behavior": [
+      "Does NOT apply the W-3 set skill to a house-style ensemble request",
+      "Names game-nsfw-grammar-author-house-style-3d-ensemble (W-4) as the correct alternative",
+      "Explains the invariant difference: one figure (W-3) vs look + architecture (W-4)",
+      "Does NOT assign W-3 construction types A/B/C to the W-4 production"
+    ],
+    "source": "SKILL.md: §4 'Discriminators' (W-4 bullet) and §0/§3 'Set discipline'",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§4. Discriminators — do / don't",
+      "skill:§0. Lane and provenance",
+      "skill:§3. The construction menu (measured per type)"
+    ]
+  }
+]

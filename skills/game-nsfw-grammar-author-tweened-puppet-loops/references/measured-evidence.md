@@ -1,7 +1,7 @@
 # N-3 Tweened puppet loops — measured evidence
 
-Per-member digest from the stage-3 wave measurements (`features.jsonl`, the workstation
-`~/app`). Founding members admitted by user
+Per-member digest from the stage-3 wave measurements (`features.jsonl`, primo
+`~/.local/share/pax/favs-mass-re-20261123/`). Founding members admitted by Owner
 ruling 3 (revised) at the stage-3 walk (2026-11-23): cluster C-13 (6 items),
 admitted by medium at the exemplar eye pass. Wave caveats as in the N-1
 evidence file.

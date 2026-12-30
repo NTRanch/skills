@@ -1,7 +1,7 @@
 # N-2 Pixel-art micro-loops — measured evidence
 
-Per-member digest from the stage-3 wave measurements (`features.jsonl`, the workstation
-`~/app`). Founding members admitted by user
+Per-member digest from the stage-3 wave measurements (`features.jsonl`, primo
+`~/.local/share/pax/favs-mass-re-20261123/`). Founding members admitted by Owner
 ruling 3 (revised) at the stage-3 walk (2026-11-23): clusters C-07 + C-27
 (13 items), admitted by medium at the exemplar eye pass; the numbers below are
 the measurable signature, not the admission instrument. Wave caveats as in the

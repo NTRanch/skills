@@ -12,14 +12,11 @@ description: >-
   programme; the SFW procedure (routes, style families, gates) is the
   sibling skill's, this one carries the canon and §3 law that differs.
   Trigger keywords: nsfw avatar, adult character portrait, canon character
-  sheet, corpus character avatar.
+  sheet, corpus character avatar. Do not use for SFW avatars — the SFW sibling (media-image-generate-anime-avatars) carries those; this skill is the NSFW-lane canon and §3 layer only.
+compatibility: Requires the estate workspace on hatch and the estate-local generation routes of record (wai txt2img origination, iris face/eyes, primo-local Qwen edit) via the SFW sibling skill's procedure; NTRanch tree only.
 metadata:
   category: image-generation
   content_label: nsfw
-  evidence:
-    strength: self-reported
-    supporting-families: 1
-    maturity: provisional
 ---
 
 # Anime avatars, NSFW — canon characters, adults only, local routes
@@ -109,3 +106,16 @@ whose faces may be generated, and under what canon discipline.
 - **Minor-coded register for an adult character's NSFW avatar** — §3.
 - **Any hosted generation route** — the sibling's refusal stands here
   unchanged.
+
+## Guardrails
+
+- Preconditions: the character's §3 determination of record is cited and the keeper/intake anchor is hash-identified before any generation.
+- Forbidden: generating a character whose adult status is unestablished or who is excluded by a §3 determination; replacing the keeper anchor with a lookalike regeneration; minor-coded registers for an adult character's NSFW avatar; any hosted or paid generation route; real-person photo restyle.
+- Stop conditions: the determination or canon gate cannot be satisfied — no generation runs, and the refusal is recorded.
+- Owner escalation: anchor re-approval, new §3 determinations, and the judged-size eye verdict are the Owner's acts.
+
+## Outputs
+
+- Artefacts and homes: the avatar/portrait/character-sheet set for the established adult character, derived from the keeper anchor, in the commissioning production's NTRanch staging home, with the generation record (determination citation, anchor hash, route, seed/parameters).
+- Verification: the determination gate and canon gate of §4 — determination cited, anchor hash-matched — plus the Owner's eye at judged size.
+- Failure output: a refusal or gate miss is recorded with its named reason (the §5 failure modes) — no image ships on a failed gate.
