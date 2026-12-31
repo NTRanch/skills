@@ -76,7 +76,10 @@ Lovense publishes several unrelated API families. Strobe uses exactly one.
 
 ## The command protocol (all Standard API routes share it)
 
-- `POST https://{domain}:{httpsPort}/command` (or http port),
+- `POST https://127-0-0-1.lovense.club:30010/command` — the PC
+  Remote endpoint of record; on any other Remote setup, POST to
+  `https://<domain>:<httpsPort>/command` using the domain and
+  httpsPort the Remote app itself reports (or http port),
   `application/json`. Header `X-platform`: your app name — it is
   DISPLAYED on the Lovense Remote screen. Strobe sends `Strobe`.
 - Commands: `GetToys`, `GetToyName`, `Function`, `Pattern` (apiVer 2),

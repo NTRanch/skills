@@ -37,7 +37,10 @@ PC 1.5.8+.
 
 ## Local command endpoint
 
-`POST https://{domain}:{httpsPort}/command` (http port likewise),
+`POST https://127-0-0-1.lovense.club:30010/command` — the PC Remote
+endpoint of record; on any other Remote setup the form is
+`https://<domain>:<httpsPort>/command` with the domain and httpsPort
+from the Remote app's own callback payload above (http port likewise),
 `application/json`, JSON response. Header `X-platform` (app name,
 displayed on the Remote screen) is marked REQUIRED on most commands in
 the docs. (Third-party write-ups call it optional in practice; follow

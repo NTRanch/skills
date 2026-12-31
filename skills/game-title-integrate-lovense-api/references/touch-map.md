@@ -14,7 +14,7 @@ paths_read:
 paths_written:
   - strobe-bridge code and its LovenseBridge state machine in the Strobe repo (machine: primo, per project)
 processes_services:
-  - Lovense Remote app on the user's LAN — Game Mode LAN endpoint POST https://{domain}:{httpsPort}/command (PC Remote domain 127-0-0-1.lovense.club, httpsPort 30010 of record); the app token is displayed on the Remote screen, never recorded here
+  - Lovense Remote app on the user's LAN — Game Mode LAN endpoint POST https://127-0-0-1.lovense.club:30010/command (PC Remote of record; other Remote setups report their own domain and httpsPort); the app token is displayed on the Remote screen, never recorded here
 sibling_skills:
   - game-title-develop-strobe (SK-0440)
   - ai-mcp-mcp-skill-over-mcp-async-operate-ache (SK-0032)
