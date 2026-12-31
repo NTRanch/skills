@@ -30,7 +30,7 @@ binaries:
   - cargo
   - nix
 paths_read:
-  - $HOME/.GH/NTRanch/ache/mcp/target/debug/ache (machine: hatch or primo (mirror trees exist on both))
+  - /opt/ache/bin/ache (machine: primo)
   - /opt/ache/bin/ache-gui (machine: primo)
   - /opt/ache/config/device-config/supplemental.json (machine: primo)
   - /opt/ache/specs/agent-card.json (machine: primo)

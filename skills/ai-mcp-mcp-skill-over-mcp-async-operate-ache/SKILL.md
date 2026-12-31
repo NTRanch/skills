@@ -295,9 +295,9 @@ server — none of them links around the gate:
 - **Companion environment (no config file):**
   - `ACHE_SERVER` — path of the ache server binary the
     companion launches and speaks MCP to over stdio. Default:
-    `$HOME/.GH/NTRanch/ache/mcp/target/debug/ache` — point it
-    at the release binary for real use; a debug-path default
-    silently runs a debug server.
+    `/opt/ache/bin/ache` — the installed build. Do not point
+    it at a `target/debug` build for real use; that silently
+    runs a debug server.
   - `ACHE_COMPANION_ASSETS` — directory the companion loads
     Lana's animation strips from. Default: the companion
     crate's own `assets/` directory.
