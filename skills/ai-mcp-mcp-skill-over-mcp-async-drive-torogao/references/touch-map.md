@@ -61,7 +61,7 @@ external_services:
 
 provenance:
   generated_from: bundle text (text-extracted)
-  sources: SKILL.md, references/live-census-20261219.md, skill-card.md
+  sources: SKILL.md, references/live-census-20261230.md, skill-card.md
   date: 2026-12-20
   verification: pending batch spot-verification
 

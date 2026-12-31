@@ -33,7 +33,8 @@ compatibility: >-
 The `torogao` binary package is `crates/torogao-cli` (crates.io
 name `torogao`). Run with no arguments it prints its verb line:
 `inspect|validate|export-rig|physics-preview|list-templates|instantiate-template|mcp|a2a|registry-dump`
-(read live 2026-12-19). In `mcp` mode it serves MCP. Registry
+(read live 2026-12-30, from the install of record
+`/opt/torogao/bin/torogao`). In `mcp` mode it serves MCP. Registry
 listing: `server.json` — name `io.github.NTRanch/torogao`,
 description "Torogao CLI tools: registry, MCP/A2A servers,
 scenes, writer, tutorials, toolbox, and conversion". Source
@@ -42,14 +43,16 @@ modules in `crates/torogao-cli/src/` (`mcp.rs`, `mcp_server.rs`,
 `tutorials.rs`, `tracking.rs`, `video.rs`, …) — read the
 module, never guess a verb.
 
-**Census discipline:** the agent card of record
-(`/opt/torogao/specs/agent-card.json`, gunsmith-generated
-2026-12-16 from commit `97cf6a1f`) lists **105 tools**, and a
-live modern-era stdio probe re-run 2026-12-19
-(`server/discover` + `tools/list` against
-`/opt/torogao/bin/torogao mcp`) confirms **105 tools, 0
-malformed**. Re-probe the installed binary before citing a
-count; a count from memory is not evidence. Handshake shape:
+**Census discipline:** census refreshed 2026-12-30 from
+the install of record on primo. The agent card of record
+(`/opt/torogao/specs/agent-card.json`, gunsmith 0.16.0,
+regenerated 2026-12-28 from sourceCommit `3a1535c9`) lists
+**105 tools** and version **0.7.0**, and the installed
+binary's own `registry-dump`
+(`/opt/torogao/bin/torogao registry-dump`, re-run
+2026-12-30) likewise returns **105 tools**. Re-probe the
+installed binary before citing a count; a count from memory
+is not evidence. Handshake shape:
 this server is modern-era only (2026-07-28) — a legacy
 `initialize` is refused by the era guard with the designed
 `-32022` "Unsupported protocol version" frame, by design, not
@@ -364,18 +367,22 @@ vibe: check the repo record before asserting one.
 
 ## Release / version sync (known scatter — handle explicitly)
 
-Version of record **0.6.0**. As read live in the primo mirror
-2026-12-19, the checker question — workspace == CLI ==
-server.json ×2 == CHANGELOG top == tag — answers **yes**:
-root `Cargo.toml` `[workspace.package]` is 0.6.0,
-`crates/torogao-cli/Cargo.toml` is 0.6.0, both
-`/opt/torogao/specs/server.json` version fields are 0.6.0
-(its versionNote records the 0.5.3 CLI line cut over to
-0.6.0), `CHANGELOG.md` top entry is 0.6.0 (2026-11-27), and
-tag `v0.6.0` exists (the retired first 0.6.0 line is kept as
-`archive/torogao-0.6.0-old-line`). Known scatter that
-remains, reported not hidden: `torogao-accel` is an excluded
-workspace crate hand-kept in step (0.6.0, read live), and
+Version of record **0.7.0** (install of record on primo,
+read 2026-12-30: `/opt/torogao/specs/agent-card.json`
+version and both `/opt/torogao/specs/server.json` version
+fields are 0.7.0). As read live in the primo mirror
+2026-12-30, the checker question — workspace == CLI ==
+server.json ×2 == CHANGELOG top == tag — no longer answers
+yes in full: root `Cargo.toml` `[workspace.package]` is
+0.7.0, `crates/torogao-cli/Cargo.toml` is 0.7.0, and both
+server.json version fields are 0.7.0, but `CHANGELOG.md`'s
+top entry is now torogao-model 0.2.0 (2026-12-24; a 0.7.0
+entry dated 2026-12-24 stands below it) and no `v0.7.0` tag
+was found in the mirror (tag `v0.6.0` exists; the retired
+first 0.6.0 line is kept as `archive/torogao-0.6.0-old-line`).
+Known scatter that remains, reported not hidden:
+`torogao-accel` is an excluded workspace crate hand-kept
+in step (0.7.0, read live 2026-12-30), and
 creator/garment-build crates sit at 0.1.0. A release is not
 synced until the checker question is answered in the record.
 Generic cargo publishing mechanics: `dev-rust-cargo-publish-crates`;
@@ -383,16 +390,19 @@ this skill owns only Torogao's multi-stamp sync. Pushes still
 need per-push Owner authorization (D-1304).
 
 
-## Install of record (/opt) — refreshed 2026-12-19
+## Install of record (/opt) — refreshed 2026-12-30
 
 The surface of record is the /opt install on primo.
-`/opt/torogao/bin/torogao` (sha256 `70cbad11…`), version
-0.6.0; the MCP face is `torogao mcp`, probe-verified
-2026-12-19 at **105 tools** (see Census discipline above).
+`/opt/torogao/bin/torogao` (sha256
+`a0963b417fdab938bb1ad7a8c250ba604bb016d441a0ef9b9d045d5bb50ab5ae`,
+read from the installed binary itself 2026-12-30), version
+0.7.0; the MCP face is `torogao mcp`, and the binary's
+`registry-dump` re-run 2026-12-30 returns **105 tools**
+(see Census discipline above).
 Registry pair: `/opt/torogao/specs/server.json` +
-`/opt/torogao/specs/agent-card.json` (Torogao / 0.6.0 /
-io.github.NTRanch/torogao, gunsmith 0.10.0, generated
-2026-12-16 from `97cf6a1f`). Also in `/opt/torogao/bin/`:
+`/opt/torogao/specs/agent-card.json` (Torogao / 0.7.0 /
+io.github.NTRanch/torogao, gunsmith 0.16.0, regenerated
+2026-12-28 from sourceCommit `3a1535c9`). Also in `/opt/torogao/bin/`:
 `torogao-app` (sha256 `9662114b…`, executes), `actor-mcp`
 (7 tools, handshake clean — see above), `torogao-model` and
 `torogao-model-mcp` (see above), `l2d_intake` and
@@ -403,14 +413,12 @@ holds exactly one artefact, `geofunc.env` (the geofunc
 seat's config); Torogao ships no other config artefacts.
 The retired `~/.cargo/bin/torogao` is gone; do not cite it.
 
-Checkout states (one line each, not census status): local
-`main` in the primo mirror stands at `3dc9d65d` (schisma
-title embedding landed 2026-12-19; the remote has diverged
-from it). The primo mirror checkout itself sits on branch
-`pax/avatar-transfer-adapter-20261219` at `5f9acdd1`, dirty
-(`server.json` and `.well-known/agent-card.json` modified,
-untracked scratch) — the /opt card and installed binaries
-above govern what this skill states as live.
+Checkout states (one line each, not census status, read
+2026-12-30): local `main` in the primo mirror stands at
+`e40821c0`. The primo mirror checkout itself sits on branch
+`pax/avatar-transfer-adapter-20261219` at `7568d376`, clean
+— the /opt card and installed binaries above govern what
+this skill states as live.
 
 ## Guardrails
 
