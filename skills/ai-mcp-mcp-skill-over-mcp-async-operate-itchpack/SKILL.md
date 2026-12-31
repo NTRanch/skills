@@ -18,7 +18,7 @@ description: >-
 
 # itchpack — package to the seam, never past it
 
-Sources : the workstation mirror `~/itchpack` (README
+Sources : the workstation mirror `~/.GH/NTRanch/itchpack` (README
 and `crates/itchpack-mcp/server.json`, read 2026-12-20 — census in
 `records/`); the upload route  is
 the authoring machine `~/custom-connectors/custom.ntranch/CONNECTOR.md`.
