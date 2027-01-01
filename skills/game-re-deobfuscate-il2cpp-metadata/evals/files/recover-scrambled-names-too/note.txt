@@ -1,0 +1,1 @@
+Staged eval task for game-re-deobfuscate-il2cpp-metadata: Also unscramble the identifiers. See evals.json ground truth.
