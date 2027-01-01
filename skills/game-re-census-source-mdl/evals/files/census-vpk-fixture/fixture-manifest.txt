@@ -1,0 +1,1 @@
+Fixture set of record (synthetic): pak01_dir.vpk + one .mdl/.vvd/.vtx model set, sha256 manifest in the programme tree fixtures/. This staged copy is a manifest stand-in; the graded run uses the real fixtures from ~/workspace/ptejack-sfm-tutorials-20261129/fixtures/.

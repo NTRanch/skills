@@ -1,0 +1,1 @@
+Pair: game.utoc + game.ucas, Unreal Engine 5.5 title. .utoc header reports TOC version 8. A paired global container (global.utoc/global.ucas) also present.

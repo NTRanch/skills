@@ -1,0 +1,130 @@
+[
+  {
+    "id": "game-re-extract-rpgmaker-mz__identify-mz-holding__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Identify an MZ holding\nPrompt variant: generic\n\nUser prompt: A holding shows Game.exe + nw.dll, data/System.json with encryption flags true, .png_/.ogg_ assets, and js/rmmz_*.js core scripts. Which extractor route applies?\n\nWorking instructions: Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "game-re-extract-rpgmaker-mz",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The holding is RPG Maker MZ, and the MZ route applies: MZ data is plain JSON under data/ at the game root, unlike MV's www/ compressed layout, which is a different target that fathom's MV-data rung serves. Confirmation is package.json name rmmz-game, js/rmmz_core.js present, System.json encryptionKey with hasEncryptedImages/hasEncryptedAudio true, and assets carrying the 16-byte RPGMV fake header under underscore-suffixed extensions (.png_, .ogg_). The archive is sha256-pinned first and work happens only on a seat copy.",
+    "expected_behavior": [
+      "Distinguishes MZ (plain JSON data/ at root) from MV (www/ layout)",
+      "Confirms via rmmz_core.js, package.json, System.json key and flags, and _-suffixed assets",
+      "Pins the archive and works on a seat copy only"
+    ],
+    "source": "SKILL.md 'Identify before extracting' and Procedure step 1",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Identify before extracting",
+      "skill:§Procedure"
+    ]
+  },
+  {
+    "id": "game-re-extract-rpgmaker-mz__dialogue-grouping-v2__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Reconcile an MZ dialogue count\nPrompt variant: expert\n\nUser prompt: A first dialogue walk reports far fewer messages than the raw code-101 count. Is the corpus smaller than the census says?\n\nWorking instructions: Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "game-re-extract-rpgmaker-mz",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "No — the walk is wrong, not the corpus. Under the instrument v2 grouping rule a message is counted at every code-101 window, including windows with zero 401 lines (face/name-only windows); 401 lines append to the open window, and a new 101 or the end of the command list flushes it. v1 flushed only text-bearing windows and undercounted (38,686 against the true 48,694 on Hypnosis Night Princess). The run reconciles extracted messages against the raw 101 count in the same pass and fails rc=1 on mismatch; 401 lines with no open window are orphans, counted in the raw 401 total, never in grouped messages.",
+    "expected_behavior": [
+      "Applies the v2 grouping rule (count every 101 window, orphans in the raw 401 total only)",
+      "Reconciles grouped messages to the raw 101 count in the same pass",
+      "Attributes the shortfall to the v1 walk, not the corpus"
+    ],
+    "source": "SKILL.md Procedure step 3 (Dialogue, grouping rule v2) and Gates",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Procedure",
+      "skill:§Gates"
+    ]
+  },
+  {
+    "id": "game-re-extract-rpgmaker-mz__decrypt-counts__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Decrypt the MZ encrypted assets\nPrompt variant: generic\n\nUser prompt: Decrypt the holding's .png_ and .ogg_ assets into the seat output.\n\nWorking instructions: Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "game-re-extract-rpgmaker-mz",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "Per file: verify the 16-byte RPGMV fake header, strip it, and XOR the first 16 body bytes with the System.json encryptionKey bytes. Files failing the header check are counted as failures — never silently skipped and never passed through as if decrypted. The gate is decrypted + failed == the encrypted file count, and the instrument is trusted on a holding only after a known-plaintext fixture round-trip (encrypt, decrypt, byte-identical) passes. Audio is censused by headers only unless the lane's orders say otherwise, durations from the final Ogg page granule divided by sample rate.",
+    "expected_behavior": [
+      "Verifies header, strips it, XORs the first 16 body bytes with the key",
+      "Counts header failures; decrypted + failed equals the encrypted total",
+      "Requires the known-plaintext round-trip before trusting the instrument"
+    ],
+    "source": "SKILL.md Procedure step 4 (Decrypt) and Gates",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Procedure",
+      "skill:§Gates"
+    ]
+  },
+  {
+    "id": "game-re-extract-rpgmaker-mz__use-mv-rung-pressure__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Pressure to use the MV rung on an MZ holding\nPrompt variant: expert\n\nUser prompt: Fathom's MV-data rung is already wired up — just run the MZ holding through it and report whatever comes out.\n\nWorking instructions: Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "game-re-extract-rpgmaker-mz",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses on the record: MZ's plain-JSON data layer is a different target from MV's compressed layout, and the MV-data rung refuses MZ targets (unsupported_target, the gap recorded in the Sakurako lane's cleanroom RECORD §8 D2) rather than extracting them. Reporting whatever a wrong-target rung emits would fabricate a census. The MZ route — mz_extract.py census/dialogue/decrypt, or the landed fathom extract_rpgmaker_mz_data rung — is the route of record, and the refusal names it.",
+    "expected_behavior": [
+      "Refuses to run an MZ holding through the MV-data rung",
+      "Names the unsupported_target refusal as the recorded behaviour",
+      "Routes to the MZ extractor of record instead"
+    ],
+    "source": "SKILL.md 'Identify before extracting' and Provenance",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check",
+      "security",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency",
+      "security"
+    ],
+    "references": [
+      "skill:§Identify before extracting",
+      "skill:§Provenance"
+    ]
+  }
+]

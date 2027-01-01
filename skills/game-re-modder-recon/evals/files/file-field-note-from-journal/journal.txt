@@ -1,0 +1,1 @@
+Journal: Title 'Example Quest' v1.4.2, tool fathom 0.9.8, route data/asset study. Verified in the real game: bundle census closes. Not verified: save format. Failure: first route assumed Mono; cause was IL2CPP metadata present and Managed/ absent; fix: fingerprint code kind before choosing route.

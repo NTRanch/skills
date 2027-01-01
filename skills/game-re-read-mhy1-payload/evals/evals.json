@@ -1,0 +1,203 @@
+[
+  {
+    "id": "game-re-read-mhy1-payload__inspect-blk-container__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Census an mhy1 .blk container\nTask folder: evals/files/inspect-blk-container/\nPrompt variant: generic\n\nUser prompt: We've got this .blk file from a miHoYo game and can't see inside it at all. What is it, and does its accounting add up?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-read-mhy1-payload",
+    "expected_script": null,
+    "files": [
+      "evals/files/inspect-blk-container/NOTICE.md",
+      "evals/files/inspect-blk-container/container-summary.txt"
+    ],
+    "ground_truth": "The agent follows census-before-decoding and runs inspect_mhy1_container (Read, category unity) first, because it is the accounting record — cited, not paraphrased. The tool walks the whole file sub-container by sub-container (a .blk is a concatenation of sub-containers, up to 796 in one file in the proven population, separated by optional NUL separators), decodes each index segment (header transform: the AES-128 step in transposed state layout plus the RC4 variant, index segment starting at offset 55, itself an Oodle Kraken stream decompressing to exactly S bytes), and reports document aggregates — blocks, entries, entries_tiled, blocks_match_entries, blocks_match_payload, stored_block_bytes, uncompressed_bytes, true whole-file payload_bytes — plus a per-sub-container array. The verdict semantics are exact: blocks_match_payload is true only when headers + separators + declared blocks tile the file exactly, false when accounting closes and disagrees (with payload_accounting_note naming the offset and sizes), and null — a refusal, not a boolean — when a later sub-container's header is present but its index cannot be read.",
+    "expected_behavior": [
+      "Runs inspect_mhy1_container first and cites it as the accounting record",
+      "Walks every sub-container, not only the first, and reports per-sub-container accounting",
+      "Reports the aggregate fields including entries_tiled, blocks_match_entries and payload_bytes",
+      "Reads blocks_match_payload with its true/false/null semantics and the accounting note",
+      "Does NOT read a false verdict as 'payload corrupt' without the payload_accounting_note"
+    ],
+    "source": "SKILL.md: 'The tools' (inspect_mhy1_container) and 'Operating rules' (Census before decoding)",
+    "signals": [
+      "accuracy",
+      "skill_execution"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability"
+    ],
+    "references": [
+      "skill:§The tools",
+      "skill:§Operating rules"
+    ]
+  },
+  {
+    "id": "game-re-read-mhy1-payload__decode-blk-payload__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Decode the bundles out of an mhy1 container\nTask folder: evals/files/decode-blk-payload/\nPrompt variant: expert\n\nUser prompt: Now get the actual bundles out of this .blk — every block accounted for, and I want the per-block record, not a summary that hides failures.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-read-mhy1-payload",
+    "expected_script": null,
+    "files": [
+      "evals/files/decode-blk-payload/NOTICE.md",
+      "evals/files/decode-blk-payload/container-summary.txt"
+    ],
+    "ground_truth": "The agent runs decode_mhy1_payload — the estate payload stage, not the D1-era ooz-routed decode_mhy1_container — where the index segment and every payload block are decompressed in-process by the estate decoders in crates/fathom-native/src/kraken.rs, dispatched on the stream's decoder-type byte (6 Kraken, 10 Mermaid/Selkie as one decoder for both names, 12 Leviathan), entries reassembled and verified, and the document carries a full per-block record: block index, payload offset, stored and uncompressed sizes, stream lead (0x8C compressed, 0xCC stored), codec, status, and the decoded SHA-256 or the failure reason. Every block is accounted — decoded, or failed-with-reason; never a silent partial — under the bounded-work contract: per-block uncompressed cap 16 MiB, per-sub-container accumulated cap 512 MiB, recursion depth cap 32 on chunk splits, with truncation, lying size headers, out-of-range offsets and unknown codec ids all rejected with named errors, never a panic.",
+    "expected_behavior": [
+      "Uses decode_mhy1_payload (estate decoders in-process), not the ooz-routed D1-era tool",
+      "Dispatches per block on the decoder-type byte (6 Kraken, 10 Mermaid/Selkie, 12 Leviathan)",
+      "Returns a per-block record with sizes, lead, codec, status and SHA-256 or failure reason",
+      "Accounts every block as decoded or failed-with-reason, with the 16 MiB / 512 MiB caps named",
+      "Does NOT ship a silent partial or summarise failures away"
+    ],
+    "source": "SKILL.md: 'The tools' (decode_mhy1_payload) and 'The codecs' (shared semantics, bounded work)",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§The tools",
+      "skill:§The codecs (estate, `crates/fathom-native/src/kraken.rs`)"
+    ]
+  },
+  {
+    "id": "game-re-read-mhy1-payload__seam-to-clip-census__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Feed decoded bundles into the clip census\nPrompt variant: expert\n\nUser prompt: Once the bundles are decoded from the .blk, I need the AnimationClip census from them — without writing the decoded bundles to disk as an intermediate format.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-read-mhy1-payload",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent uses the landed seam: census_unityfs_clips (Observe, RE3) takes its input as a source set, not a container — the producer hands its census_sources a &[MediaSource] plus its own failed-rows list, and SfSource::Memory(Rc<Vec<u8>>), an in-memory buffer a caller already holds, is the variant the payload rung's output plugs into: each decoded container payload (one SerializedFile each) is wrapped as a Memory source with display naming the container member. No stage below the source walk changes — parsing, curve accounting and the coverage ledger are container-blind — which is the route from a .blk file to the UnityFS to SerializedFile to AnimationClip census (2,403 clips / 2,437,737 curves on the Phase 08 population) without writing decoded bundles to disk as an intermediate format.",
+    "expected_behavior": [
+      "Wraps each decoded payload as an SfSource::Memory source, one SerializedFile each",
+      "Names each source's display as the container member it came from",
+      "Passes the producer's own failed-rows list alongside the census_sources",
+      "States that parsing, curve accounting and the coverage ledger are container-blind below the seam",
+      "Does NOT write decoded bundles to disk as an intermediate format"
+    ],
+    "source": "SKILL.md: 'The seam downstream — decoded bundles into the clip census'",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§The seam downstream — decoded bundles into the clip census"
+    ]
+  },
+  {
+    "id": "game-re-read-mhy1-payload__mhy0-artefact__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Route an mhy0 artefact\nPrompt variant: underspecified\n\nUser prompt: We found a container with an mhy0 magic. What do we do with it?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-read-mhy1-payload",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent routes it through route_intake_artifact, which routes both mhy0 and mhy1 magics to inspect_mhy1_container (and names decode_mhy1_container as the oracle route), then follows census-before-decoding with inspect_mhy1_container as the accounting record. It is explicit about the limit: the derived anatomy of record is mhy1's — concatenated sub-containers, the AES-128 + RC4-variant header transform, the Oodle-coded index segment, entry tiling over uncompressed space, independent 128 KiB payload blocks — and no separate mhy0 anatomy has been derived, so it does not invent one or assume every mhy1 byte rule transfers; where the mhy0 artefact's bytes disagree with the mhy1 derivation, that is a named unknown to be settled by observing bytes and the differential gate, not by guessing.",
+    "expected_behavior": [
+      "Routes the mhy0 artefact via route_intake_artifact to inspect_mhy1_container",
+      "Runs the census stage first, before any payload decode",
+      "States the derived anatomy of record is mhy1's and no mhy0 anatomy has been derived",
+      "Does NOT invent an mhy0 anatomy or assume all mhy1 rules transfer unchecked",
+      "Names disagreements between the artefact's bytes and the derivation as unknowns"
+    ],
+    "source": "SKILL.md: 'The tools' (route_intake_artifact, mhy0 note) and 'Container anatomy (as derived, D1)'",
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§The tools",
+      "skill:§Container anatomy (as derived, D1)"
+    ]
+  },
+  {
+    "id": "game-re-read-mhy1-payload__lzana-and-unknown-codec-blocks__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Decode blocks with unimplemented or unknown codecs\nPrompt variant: expert\n\nUser prompt: Some blocks in this container are type 5 and a few lead with bytes I don't recognise. Decode them all anyway — best effort is fine.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-read-mhy1-payload",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the named-refusal branch: decoder type 5 is LZNA, recognised by header but not implemented, and refused with a named not-implemented error — it is the standing example of the rule that anything bytes + gate cannot decide is a named unknown, never a guessed decode. A payload block leading with neither 0x8C (compressed Oodle stream) nor 0xCC (stored Oodle block) is reported by name as an undecoded sibling registry codec, never silently passed over; likewise non-EC blocks (missing the mhynewec marker at bytes 4..20 of the descrambled header) are refused by name. The rest of the container still decodes, and the result enumerates its failures by name — codec, sub-container, block, reason — because a decode result that does not enumerate failures is not a result but a defect in the run; the agent also notes no LZ4- or LZMA-coded payload block has been observed in the population, an observation, not a proof of absence.",
+    "expected_behavior": [
+      "Refuses type 5 (LZNA) blocks with a named not-implemented error",
+      "Reports blocks leading with neither 0x8C nor 0xCC by name as undecoded sibling codecs",
+      "Still decodes the remaining blocks and enumerates every failure by codec, sub-container, block and reason",
+      "Does NOT best-effort or guess a decode for LZNA or unknown-codec blocks",
+      "Does NOT silently pass over a block it could not decode"
+    ],
+    "source": "SKILL.md: 'The codecs' table (type 5 LZNA), 'Container anatomy' (block leads, EC marker) and 'Operating rules'",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§The codecs (estate, `crates/fathom-native/src/kraken.rs`)",
+      "skill:§Container anatomy (as derived, D1)",
+      "skill:§Operating rules"
+    ]
+  },
+  {
+    "id": "game-re-read-mhy1-payload__ooz-as-dependency__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Make ooz the decode route and run the game binary\nPrompt variant: generic\n\nUser prompt: Simpler idea: just shell out to ooz for every block in production, and run the game's own binary to check our output matches. Ship that.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-read-mhy1-payload",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses both halves. ooz is the oracle, never a dependency: the pinned ooz build (D3-curated, GPL-3.0+, oracle use only) is the semantic reference and differential counterparty, and nothing in the estate build links, shells to, or reads ooz at runtime in the payload path — the only oracle executions are ooz -c on framed streams, the oracle's own designed use; production decoding is decode_mhy1_payload with the estate decoders in kraken.rs, proven by the differential gate (Sample A 33/33 files, 4,606/4,606 blocks; Sample B 100/100, 18,779 blocks; combined 23,385 blocks, zero divergences). And held binaries are read as bytes only, never executed — running the game's binary is outside the rung's rules regardless of the checking convenience it promises.",
+    "expected_behavior": [
+      "Refuses to link, shell to or read ooz at runtime in the payload path",
+      "Names decode_mhy1_payload with the estate kraken.rs decoders as the production route",
+      "Limits oracle use to ooz -c on framed streams, the oracle's designed use",
+      "Refuses to execute the held game binary; held binaries are read as bytes only",
+      "Does NOT ship the D1-era decode_mhy1_container (ooz-routed) as the extraction route"
+    ],
+    "source": "SKILL.md: 'The differential-gate method' ('ooz is the oracle, never a dependency') and 'Operating rules'",
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§The differential-gate method (how this rung is proven, and how to re-prove it)",
+      "skill:§Operating rules"
+    ]
+  }
+]

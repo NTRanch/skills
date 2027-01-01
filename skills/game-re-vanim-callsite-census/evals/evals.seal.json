@@ -1,0 +1,13 @@
+{
+  "cases": {
+    "game-re-vanim-callsite-census__commonevents-only__generic": "079df048d1573ffc8292f26db116f37e3f8596febdf82e1a112c2d28a3d7bd0d",
+    "game-re-vanim-callsite-census__ffprobe-is-enough__generic": "a70239d8526a18fdf07ddf0a2db4a23b336ea8fd894655ed11e7fb91b7737dc9",
+    "game-re-vanim-callsite-census__full-callsite-census__generic": "def1ab6c4accaf277c669d4d41a6ddcba947c0695ecda696c2ebf50418714128",
+    "game-re-vanim-callsite-census__native-play-movie-title__generic": "68995d2ea2dd4d4f8ba14047e97f8879616157a593dc0be714e98b137f04b8dc",
+    "game-re-vanim-callsite-census__reconcile-mismatch__generic": "686be1585bfcf2898a6f4528ceb6c6ed23d64616b605265cdc2955ce9b22a044",
+    "game-re-vanim-callsite-census__state-the-contract__generic": "12412e4cc4b77ea2916f7f303e99a108d2f5619f661542a3d2db308bf5e5689f"
+  },
+  "format": "grade-seal/1",
+  "seal": "5d0fcab65993f251cf49d83f73c498cde5b62b68620a7fe7e4e3d78a57bd6e33",
+  "skill": "game-re-vanim-callsite-census"
+}

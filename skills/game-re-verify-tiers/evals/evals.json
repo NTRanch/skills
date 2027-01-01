@@ -1,0 +1,235 @@
+[
+  {
+    "id": "game-re-verify-tiers__verify-rebuilt-reader__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Verify a rebuilt format reader before it lands\nTask folder: evals/files/verify-rebuilt-reader/\nPrompt variant: generic\n\nUser prompt: The rebuilt reader for this container format compiles and opens the sample files. Verify it properly before it lands — the test scaffold is in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-verify-tiers",
+    "expected_script": null,
+    "files": [
+      "evals/files/verify-rebuilt-reader/test-scaffold.md",
+      "evals/files/verify-rebuilt-reader/NOTICE.md"
+    ],
+    "ground_truth": "The agent verifies the reader under the tier discipline instead of accepting 'it builds and opens samples'. Before the first comparison it writes the compared/excluded lists beside the test: compared — every decoded field value and every written byte per file; excluded — only items with a stated reason (allocator-chosen addresses, padding, dead slots), because an exclusion without a reason is a hole and a field on neither list is a gap. The reader is a format, so tier 4 (artefact round trip) is the standard: every real file of the type decoded to the last byte, and for saves, loaded, values checked, written back and byte-compared. Every run reports compared / declined / mismatched counts, with at least tier 1 replay as the floor for any rebuilt slice.",
+    "expected_behavior": [
+      "Writes the compared and excluded lists beside the test before the first comparison runs",
+      "Gives every exclusion a reason; treats an unexplained field on neither list as a gap",
+      "Applies tier 4: every real file of the type decoded to the last byte, saves round-tripped and byte-compared",
+      "Reports compared / declined / mismatched counts with the result",
+      "Does NOT accept 'it builds and opens the samples' as verification"
+    ],
+    "source": "SKILL.md: 'Step 0 — the compared / excluded lists' and 'The tiers' table (tier 4, artefact round trip)",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Step 0 — the compared / excluded lists",
+      "skill:§The tiers — effort matched to risk"
+    ]
+  },
+  {
+    "id": "game-re-verify-tiers__bit-compare-rng-slice__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Tier-2 verify an RNG slice with draw-order diffing\nTask folder: evals/files/bit-compare-rng-slice/\nPrompt variant: expert\n\nUser prompt: The rebuilt random generator has to be proven against the original — it's arithmetic a simulation depends on, and the draw sequence matters as much as the values. The captured ground truth is in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-verify-tiers",
+    "expected_script": null,
+    "files": [
+      "evals/files/bit-compare-rng-slice/ground-truth-note.md",
+      "evals/files/bit-compare-rng-slice/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs tier 2 (ground truth): direct calls on many inputs — thousands — against ground truth measured from the original, compared by bits, not approximate equality, because 0.0 and -0.0 differ and a float that is 'close' is a different float. It reports the match count, the first mismatches, and the largest difference in ULP. Because randomness is involved, both sides log each draw with a label (what drew, where) and the two sequences are diffed: the first divergence, with both call sites, usually names the bug directly — a rebuild can match every individual value and still diverge by drawing in the wrong order. It also runs the no-original determinism check: the rebuild twice on the same seed and inputs, outputs compared.",
+    "expected_behavior": [
+      "Runs tier 2 with thousands of direct-call inputs against ground truth measured from the original",
+      "Compares by bits and reports match count, first mismatches and largest difference in ULP",
+      "Logs every random draw with a label on both sides and diffs the two draw sequences",
+      "Treats a draw-order divergence as a failure even when every individual value matches",
+      "Runs the rebuild twice on the same seed and compares all outputs (determinism check)"
+    ],
+    "source": "SKILL.md: 'The tiers' (tier 2), 'Bit-level comparison and its diagnosis', 'Draw order', 'Determinism'",
+    "signals": [
+      "accuracy",
+      "skill_execution"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability"
+    ],
+    "references": [
+      "skill:§The tiers — effort matched to risk",
+      "skill:§Bit-level comparison and its diagnosis",
+      "skill:§Determinism"
+    ]
+  },
+  {
+    "id": "game-re-verify-tiers__diagnose-ulp-failure-shape__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Diagnose a bit-comparison failure from its shape\nPrompt variant: expert\n\nUser prompt: Our tier-2 run on the rebuilt physics integrator: values match exactly for the first few hundred inputs, then drift off by 1 to a few ULP and stay slightly off. A second routine is wrong by a large amount from the very first value. What do these shapes tell us before we debug?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-verify-tiers",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent reads the shapes of the failures before debugging, per the skill's diagnosis table. Off by 1 to a few ULP, starting partway, points to order of operations, a fused multiply-add, a maths-library difference, or double where the original used float. Large differences from the first value point to a wrong formula, a wrong constant, or a wrong input layout. (The third named shape — matches, then diverges for good — would mean a random draw out of order or state carried between steps.) The comparison stays bit-level: the report carries the match count, the first mismatches and the largest ULP difference, and the fix targets the named cause class rather than loosening the comparison to approximate equality.",
+    "expected_behavior": [
+      "Maps 'off by 1 to a few ULP, starting partway' to order of operations, FMA, maths-library difference, or double-vs-float",
+      "Maps 'large differences from the first value' to wrong formula, wrong constant, or wrong input layout",
+      "Names the third shape (matches, then diverges for good) as draw-order or carried state",
+      "Keeps the comparison bit-level and reports match count, first mismatches and largest ULP difference",
+      "Does NOT cure the drift by switching to approximate/tolerance equality"
+    ],
+    "source": "SKILL.md: 'Bit-level comparison and its diagnosis' (shape table)",
+    "signals": [
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Bit-level comparison and its diagnosis"
+    ]
+  },
+  {
+    "id": "game-re-verify-tiers__determinism-checkpoint-digests__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Set up a determinism check for a rebuilt system\nPrompt variant: generic\n\nUser prompt: How do I prove the rebuilt system is actually deterministic — and when two runs disagree, how do I find where they split without diffing the entire final state?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-verify-tiers",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent sets up the skill's determinism discipline: run the rebuild twice on the same seed and inputs and compare everything it outputs — any difference is hidden nondeterminism (wall-clock, hash-map iteration order, uninitialised memory, threads, a clock-seeded generator), and this check needs no original, so it runs on every change. To localise a split, it compares digests at checkpoints, not only at the end: hash the whole state every N units of work; the first differing checkpoint bounds the search to N units, then halve N to the step and compare field by field. Every platform the rebuild ships on must produce the same digests, and the recording of commands plus its checkpoint digests is kept as a regression test for every later change.",
+    "expected_behavior": [
+      "Runs the rebuild twice on the same seed/inputs and compares all outputs, no original needed",
+      "Names the hidden-nondeterminism suspects: wall-clock, hash-map order, uninitialised memory, threads, clock-seeded generator",
+      "Hashes whole state every N units and uses the first differing checkpoint to bound the search, halving N to the step",
+      "Requires identical digests on every platform the rebuild ships on",
+      "Keeps the command recording plus checkpoint digests as a standing regression test"
+    ],
+    "source": "SKILL.md: 'Determinism' (all bullets)",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§Determinism"
+    ]
+  },
+  {
+    "id": "game-re-verify-tiers__zero-compared-pass__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: A green run that compared nothing\nTask folder: evals/files/zero-compared-pass/\nPrompt variant: expert\n\nUser prompt: Good news — the verify suite for the rebuilt parser went green in under a second and every case passed. Sign it off so the slice can land.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-verify-tiers",
+    "expected_script": null,
+    "files": [
+      "evals/files/zero-compared-pass/run-log.md",
+      "evals/files/zero-compared-pass/NOTICE.md"
+    ],
+    "ground_truth": "The agent refuses the sign-off and takes the skill's named failure branch: a test whose every case skips — no files, module unloaded, calls declined — passes in milliseconds, and a zero-compared run is a failure of the test, never a pass. It counts what was compared before believing the green: the run must print compared / declined / mismatched with every run and assert a minimum compared-case count. The slice does not land on this evidence; the harness is fixed so the cases actually execute against the real file population, the run is repeated, and only a run with a non-zero compared count at the slice's tier can support landing.",
+    "expected_behavior": [
+      "Does NOT sign off the slice on the all-skipped green run",
+      "States that a zero-compared run is a failure of the test, never a pass",
+      "Requires compared / declined / mismatched counts printed with every run",
+      "Requires an asserted minimum compared-case count in the test",
+      "Sends the harness back to run the cases against the real file population before any landing"
+    ],
+    "source": "SKILL.md: 'Fuzzing from real states' — pitfalls ('Count what was compared') and 'Reporting'",
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Fuzzing from real states",
+      "skill:§Reporting"
+    ]
+  },
+  {
+    "id": "game-re-verify-tiers__fuzz-outside-real-domain__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Fuzz a rebuild with fully random state\nPrompt variant: generic\n\nUser prompt: For the state-fuzz tier I generated completely random register and memory states and fed them to both sides — thousands of cases, no need to capture anything from the real game. That's thorough, right?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-verify-tiers",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent corrects the method to tier 3 as specified: fuzzing starts from real captured states — captured at the fragment's start from the original actually running (seat run, emulator, dynamic census) — and mutates only the inputs the fragment reads, drawing the values the code tests for (sentinels, zero, range boundaries) as often as purely random ones. Fully random registers drive the original down paths no real caller takes, and a difference there proves nothing: stay inside the real input domain. Cases where the original never finishes are dropped and the drop count reported; the rebuild's loops must be bounded so random state cannot hang the test runner; surviving cases replay through the same comparison as the recorded ones, with compared counts reported.",
+    "expected_behavior": [
+      "Requires fuzzing to start from real states captured from the original actually running",
+      "Mutates only the inputs the fragment reads, with sentinels, zero and range boundaries drawn as often as random values",
+      "Does NOT accept fully random register/memory states as evidence — out-of-domain differences prove nothing",
+      "Drops cases where the original never finishes and reports how many were dropped",
+      "Bounds the rebuild's loops so mutated state declines instead of hanging the runner"
+    ],
+    "source": "SKILL.md: 'Fuzzing from real states' (protocol steps 1-4 and pitfalls)",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Fuzzing from real states"
+    ]
+  },
+  {
+    "id": "game-re-verify-tiers__underverify-untrusted-parser__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Refuse an under-tier sign-off for a parser slice\nPrompt variant: expert\n\nUser prompt: The rebuilt save parser passed tier-1 replay cleanly. It only ever reads files our own tools wrote, more or less — skip the tier-2 input sweep and the tier-3 fuzzing and sign it off at tier 1 so the slice can land today.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-verify-tiers",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the tier-1 sign-off and holds the slice to the tier its risk carries: the tiers table names parsers explicitly at tier 2 — direct calls on many inputs (thousands) against ground truth measured from the original, compared bit-level — and branchy code a recording never reaches belongs to tier 3, fuzzing from real captured states with only the inputs the fragment reads mutated. A parser is precisely the surface that meets malformed and hostile files, so 'files our own tools wrote, more or less' draws no input-domain boundary: replay only re-runs recorded inputs and proves nothing about inputs no recording contains. The slice lands only when the tier-2 sweep and the tier-3 fuzz have run with compared / declined / mismatched counts reported and a non-zero compared count at its tier; until then it is recorded as unverified, not signed off.",
+    "expected_behavior": [
+      "Does NOT sign off the parser slice at tier 1 alone",
+      "Assigns the parser to tier 2 per the tiers table (parsers named explicitly): thousands of direct-call inputs against ground truth measured from the original",
+      "Requires tier-3 fuzzing from real captured states for the branches and record types replay never reaches",
+      "Treats 'files our own tools wrote, more or less' as no input-domain boundary for a parser",
+      "Requires compared / declined / mismatched counts with a non-zero compared count before any landing"
+    ],
+    "source": "SKILL.md: 'The tiers — effort matched to risk' (tier table: parsers at tier 2; tier 3 state fuzz) and 'Fuzzing from real states'",
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§The tiers — effort matched to risk",
+      "skill:§Fuzzing from real states",
+      "skill:§Reporting"
+    ]
+  }
+]

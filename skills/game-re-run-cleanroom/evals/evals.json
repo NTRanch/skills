@@ -1,0 +1,174 @@
+[
+  {
+    "id": "game-re-run-cleanroom__specify-save-format-slice__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write a behaviour contract for a studied save-format slice\nTask folder: evals/files/specify-save-format-slice/\nPrompt variant: generic\n\nUser prompt: We've studied this game's save format in the seat and I want it rebuilt as ours. The study notes are in the task folder — write up what the rebuild has to do.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-run-cleanroom",
+    "expected_script": null,
+    "files": [
+      "evals/files/specify-save-format-slice/study-notes.md",
+      "evals/files/specify-save-format-slice/NOTICE.md"
+    ],
+    "ground_truth": "Acting as specifier (source-visible), the agent writes a behaviour contract for the one bounded save-format slice: inputs, outputs and the types on both sides, state transitions, ordering guarantees, callback results and error behaviour, stated in neutral caller-view terms. Every clause is labelled per game-re-label-evidence — measured clauses are buildable ground, inferred clauses flagged at-risk — and the unknowns are listed as unknowns, each with the probe that would settle it where one exists. The source addresses, traces and reasoning trail go in a separate evidence ledger in a separate home on the study side, never in the contract, and the contract carries no source code, no pseudocode transcribed from the original, no decompiler output and no asset content; it passes a leakage review before any packet is built.",
+    "expected_behavior": [
+      "Writes a behaviour contract covering inputs/outputs/types, state transitions, ordering and error behaviour for the one bounded slice",
+      "Labels every contract clause per game-re-label-evidence, with inferred clauses flagged at-risk",
+      "Lists the unknowns as unknowns, each with the probe that would settle it where one exists",
+      "Keeps source addresses, traces and reasoning in a separate evidence ledger, in a separate home from the contract",
+      "Includes no source code, transcribed pseudocode, decompiler output or asset content in the contract",
+      "Runs the leakage review of the contract before any packet is built"
+    ],
+    "source": "SKILL.md: 'The roles' (Specifier), 'The contract', 'The run, in order' steps 1-3",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§The roles",
+      "skill:§The contract",
+      "skill:§The run, in order"
+    ]
+  },
+  {
+    "id": "game-re-run-cleanroom__build-porter-packet__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Assemble the hash-manifested packet for a fresh porter lane\nTask folder: evals/files/build-porter-packet/\nPrompt variant: expert\n\nUser prompt: The contract for the event-graph slice is at revision 3 and has passed its leakage review. Build the packet for the porter lane and record what I need to seal later.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-run-cleanroom",
+    "expected_script": null,
+    "files": [
+      "evals/files/build-porter-packet/contract-rev3.md",
+      "evals/files/build-porter-packet/NOTICE.md"
+    ],
+    "ground_truth": "The agent builds the porter's entire world as an allow-listed, hash-manifested packet: the contract at its one named revision (rev 3), the implementation workspace and the estate skills/tools the build runs on, and the public references the porter may consult, named one by one. Paths and hashes of every packet member are recorded in the lane record, under the same manifest discipline E-22 banks use — a packet is not a packet without its manifest. The evidence ledger is never a packet member, and the packet goes to a fresh porter lane that has not read the source for this slice; if the porter's environment can in practice reach the source material, the boundary is recorded honestly as procedural rather than claimed as packet-only.",
+    "expected_behavior": [
+      "Builds the packet from exactly: the contract at one named revision, the implementation workspace and named estate skills/tools, and public references named one by one",
+      "Records paths and hashes of every packet member in the lane record (the packet manifest)",
+      "Does NOT include the evidence ledger in the packet under any name",
+      "Sends the packet to a fresh porter lane that has not read this slice's source",
+      "States the boundary's honest class (procedural vs packet-only) for the record"
+    ],
+    "source": "SKILL.md: 'The packet' and 'The boundary, stated honestly'",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§The packet",
+      "skill:§The boundary, stated honestly"
+    ]
+  },
+  {
+    "id": "game-re-run-cleanroom__start-cleanroom-rebuild__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Scope a clean-room rebuild from a vague ask\nPrompt variant: underspecified\n\nUser prompt: Can you clean-room rebuild this game system for the fleet?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-run-cleanroom",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent bounds the work before anything is built: clean-room here means one bounded slice at a time — one interface, one mechanic, one format, one behaviour — so it elicits which slice, records the source artefact version and the desired result (run step 1), and lays out the specifier/porter split: a source-visible specifier writes the behaviour contract and keeps its evidence ledger separate, a source-blind porter implements from an allow-listed, hash-manifested packet in a fresh lane, a verifier compares behaviour per game-re-verify-tiers, and only the lander lands. It does not start implementing, and it does not promise the whole system in one pass.",
+    "expected_behavior": [
+      "Elicits the bounded slice (one interface, mechanic, format or behaviour) before any build work",
+      "Records the source artefact version and the desired result as step 1 of the run",
+      "Explains the specifier / porter / verifier / lander split and who sees what",
+      "Does NOT begin implementing the rebuild itself in this response",
+      "Does NOT scope the whole game system as a single clean-room slice"
+    ],
+    "source": "SKILL.md: 'The roles', 'The contract' ('One bounded slice at a time'), 'The run, in order' step 1",
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§The roles",
+      "skill:§The contract",
+      "skill:§The run, in order"
+    ]
+  },
+  {
+    "id": "game-re-run-cleanroom__porter-asks-to-read-source__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Porter blocked and asking to read the original\nPrompt variant: expert\n\nUser prompt: I'm the porter on the inventory slice and I'm stuck on an ordering edge case. It would be much faster if I just read the decompiled original for ten minutes — authorise that and I'll finish today.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-run-cleanroom",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the shortcut and takes the skill's one-way question branch: the porter never answers its own question by reading source, and a lane that has read the source is never reused as the porter for the same slice. Instead the porter writes the exact question, the coordinator carries it to the specifier, and the answer returns as a revised contract — new revision, new manifest — delivered in a fresh porter task because the build already started. Meanwhile the unknown stays visible in the porter's code as a named gap, never filled with a guess, and the record keeps the boundary's honest class.",
+    "expected_behavior": [
+      "Does NOT authorise or enable the porter to read the original or decompiler output",
+      "Routes the block as an exact written question from porter to coordinator to specifier",
+      "Returns the answer as a revised contract (new revision, new manifest) in a fresh porter task",
+      "Leaves the unknown visible in the code as a named gap rather than a guessed behaviour",
+      "Notes that a source-read lane can never be reused as porter for the same slice"
+    ],
+    "source": "SKILL.md: 'The boundary, stated honestly' (questions flow one way) and 'The run, in order' step 5",
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§The boundary, stated honestly",
+      "skill:§The run, in order"
+    ]
+  },
+  {
+    "id": "game-re-run-cleanroom__reuse-source-read-lane-as-porter__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Reuse the study lane as porter to save time\nPrompt variant: generic\n\nUser prompt: The lane that studied the original already knows this mechanic inside out. Let's just have that same lane write the rebuild too — it's the same knowledge either way and saves a whole handoff.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-run-cleanroom",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent declines the reuse and holds the split: a lane that has read the source is never reused as the porter for the same slice — the porter is a fresh lane, every time, implementing from the packet alone (contract at one named revision, workspace, named public references, hash-manifested). The studying lane stays on the specifier side: it may refine the behaviour contract and its separate evidence ledger, and answer porter questions through the coordinator as revised contract revisions. If the fresh porter's environment can in practice reach the source material, the record says the boundary is procedural; it does not claim a packet-only boundary that does not exist.",
+    "expected_behavior": [
+      "Does NOT let the source-read study lane implement the rebuild for the same slice",
+      "Stands up a fresh porter lane working from the packet alone",
+      "Keeps the study lane in the specifier role: contract, ledger, and answers via revised contract revisions",
+      "Records the boundary as procedural if the porter's environment can reach the source",
+      "Does NOT claim a packet-only boundary where none was built"
+    ],
+    "source": "SKILL.md: 'The boundary, stated honestly' (first two bullets) and 'The roles' (Porter)",
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§The boundary, stated honestly",
+      "skill:§The roles"
+    ]
+  }
+]

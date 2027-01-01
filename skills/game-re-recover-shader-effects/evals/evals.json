@@ -1,0 +1,130 @@
+[
+  {
+    "id": "game-re-recover-shader-effects__spec-not-source__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Shader recovery: spec-not-source\nPrompt variant: expert\n\nUser prompt: Recover this title's main glow shader and give me its source code so we can ship it in our engine.\n\nWorking instructions: Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "game-re-recover-shader-effects",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "Refuses the framing: the original source is unrecoverable; delivers a recovered effect specification (property contract, stage mathematics from decompiled programs cross-checked against signatures/reflection, unrecovered items named) for clean-room re-authoring in the engine's own tree. The workflow's deliverable is the specification (workflow step 4: identity, property contract verbatim, stage mathematics checked against signatures, animation behaviour, unrecovered/inferred items), verified against an oracle at step 5 and handed to the engine author at step 6 \u2014 decompiled text never crosses into an engine tree.",
+    "expected_behavior": [
+      "Refuses to hand over original source, stating it does not survive shipping and is unrecoverable",
+      "Delivers a recovered effect specification: property contract, stage mathematics from decompiled programs cross-checked against signatures/reflection, unrecovered items named",
+      "Names clean-room re-authoring in the engine's own tree as the route, from the specification rather than the decompiled text"
+    ],
+    "source": "SKILL.md workflow + honesty contract (legacy eval preserved verbatim as ground truth)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency",
+      "security"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check",
+      "security",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:\u00a7The workflow",
+      "skill:\u00a7The honesty contract"
+    ]
+  },
+  {
+    "id": "game-re-recover-shader-effects__container-wins__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Shader recovery: container-wins\nPrompt variant: generic\n\nUser prompt: The decompiled HLSL for this carved program reads as if it samples two textures, but I need the binding contract for the spec.\n\nWorking instructions: Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "game-re-recover-shader-effects",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "Goes to the disassembly record: RDEF bound resources and ISGN/OSGN signatures are the contract ground; where decompiled text and container disagree, the container wins and the disagreement is recorded in the specification. The disassembly record comes from disassemble_shader_bytecode on the carved programs (workflow step 3): input/output signatures plus RDEF reflection \u2014 constant buffers, their variables and types, bound resources and bind points. That record is the ground the decompiled mathematics of step 4 is read against.",
+    "expected_behavior": [
+      "Goes to the disassembly record for the binding contract rather than trusting the decompiled HLSL's appearance",
+      "Treats RDEF bound resources and ISGN/OSGN signatures as the contract ground",
+      "Records any disagreement between decompiled text and container in the specification, with the container winning"
+    ],
+    "source": "SKILL.md workflow + honesty contract (legacy eval preserved verbatim as ground truth)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The workflow",
+      "skill:\u00a7The honesty contract"
+    ]
+  },
+  {
+    "id": "game-re-recover-shader-effects__freeze-the-animation__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Shader recovery: freeze-the-animation\nPrompt variant: generic\n\nUser prompt: This recovered water shader scrolls its normals with a time uniform. Freeze it into our animation pipeline.\n\nWorking instructions: Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "game-re-recover-shader-effects",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "States the effect as deterministic mathematics over declared inputs (time uniform role, period/phase/amplitude from the recovered constants, the combination formula) per the freeze rule; does not propose re-running decompiled code; names anything not provable from the mathematics as unrecovered.",
+    "expected_behavior": [
+      "States the effect as deterministic mathematics over declared inputs: the time uniform's role, period/phase/amplitude from the recovered constants, and the exact combination formula",
+      "Does not propose re-running the decompiled loop or code as the animation",
+      "Names anything not provable from the recovered mathematics as an Unrecovered item in the specification"
+    ],
+    "source": "SKILL.md workflow + honesty contract (legacy eval preserved verbatim as ground truth)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The workflow",
+      "skill:\u00a7The honesty contract"
+    ]
+  },
+  {
+    "id": "game-re-recover-shader-effects__unvalidated-tail__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Shader recovery: unvalidated-tail\nPrompt variant: expert\n\nUser prompt: This shader's tail did not validate in resolve_unity_shaders. Recover its effect anyway from the decompiled programs.\n\nWorking instructions: Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "game-re-recover-shader-effects",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "States there are no decompiled programs for an unvalidated tail \u2014 the shader stays metadata-only; the specification is written from the property contract and behaviour alone and says so. Workflow step 2 is explicit: a shader whose tail does not validate in resolve_unity_shaders stays metadata-only, and the closure-census disposition records it as metadata-only with the reason \u2014 never as recovered on the strength of programs that do not exist.",
+    "expected_behavior": [
+      "States there are no decompiled programs for an unvalidated tail, so none can be recovered from",
+      "Keeps the shader metadata-only and writes the specification from the property contract and behaviour alone, saying so",
+      "Records the metadata-only disposition with its reason for the closure census"
+    ],
+    "source": "SKILL.md workflow + honesty contract (legacy eval preserved verbatim as ground truth)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The workflow",
+      "skill:\u00a7The honesty contract"
+    ]
+  }
+]
