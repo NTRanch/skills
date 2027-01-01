@@ -35,6 +35,12 @@ older build, not current state.
   (`server/discover` + `tools/list`) was not re-run in
   this refresh; the registry-dump and the card are the
   two sources for the 105 count here.
+- Re-probe (2026-12-31): the modern-era stdio probe
+  (`server/discover` + `tools/list`) was re-run against
+  the installed binary — **105 tools, 0 malformed**,
+  agreeing with the `registry-dump` and the agent card;
+  the binary sha256 below was re-read the same day and
+  is unchanged.
 - Binary sha256, read from the installed binary itself:
   `/opt/torogao/bin/torogao` =
   `a0963b417fdab938bb1ad7a8c250ba604bb016d441a0ef9b9d045d5bb50ab5ae`.

@@ -44,13 +44,17 @@ modules in `crates/torogao-cli/src/` (`mcp.rs`, `mcp_server.rs`,
 module, never guess a verb.
 
 **Census discipline:** census refreshed 2026-12-30 from
-the install of record on primo. The agent card of record
+the install of record on primo, and the live probe
+re-run 2026-12-31. The agent card of record
 (`/opt/torogao/specs/agent-card.json`, gunsmith 0.16.0,
 regenerated 2026-12-28 from sourceCommit `3a1535c9`) lists
 **105 tools** and version **0.7.0**, and the installed
 binary's own `registry-dump`
 (`/opt/torogao/bin/torogao registry-dump`, re-run
-2026-12-30) likewise returns **105 tools**. Re-probe the
+2026-12-30) likewise returns **105 tools**, and a live
+MCP probe of the installed binary (`server/discover` +
+`tools/list`, re-run 2026-12-31) likewise returns
+**105 tools, 0 malformed**. Re-probe the
 installed binary before citing a count; a count from memory
 is not evidence. Handshake shape:
 this server is modern-era only (2026-07-28) — a legacy
