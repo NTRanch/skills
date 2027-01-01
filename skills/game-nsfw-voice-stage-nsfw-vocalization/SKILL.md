@@ -17,7 +17,8 @@ description: >-
   skill stages adult-lane vocalization on the S0–S4 scale.
 compatibility: Requires the estate workspace on hatch — references/VOCALIZATION-STAGING.md in this skill (the full operational surface) and its sources of record, the torogao-vocalization taxonomy and tuning files and the kama-programme profiles.
 metadata:
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
   category: audio-voice
 ---
 

@@ -15,7 +15,8 @@ description: >-
   brief is frozen into a spec. Do not use for SFW direction or plain bug reports.
 compatibility: Requires the estate taxonomies of record (face-state channels and named states, the S0–S4 stage scale, the kink-mechanism catalogue, full-body motion channels, contact anchors, the vox catalogue); no external tooling.
 metadata:
-  content_label: nsfw
+  domain: writing
+  content_label: adult
   category: animation-motion
 ---
 

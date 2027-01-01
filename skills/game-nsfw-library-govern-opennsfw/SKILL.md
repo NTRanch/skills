@@ -16,7 +16,8 @@ description: >
   per-file CC check, NTRanch audio. Do not use for SFW or Qompass-side audio work — this library is NTRanch lane only, and it is never registered in the ai.qompass registry or routed to Azoth.
 compatibility: Requires primo with the staged OpenNSFW library trees of record under the primo XDG data home — both packs with their INDEX.tsv, terms PDFs, and attribution files present.
 metadata:
-  content_label: nsfw
+  domain: governance
+  content_label: adult
 ---
 
 # OpenNSFW Library — NTRanch audio primitives

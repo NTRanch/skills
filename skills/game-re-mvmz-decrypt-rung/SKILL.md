@@ -14,7 +14,9 @@ description: >
 compatibility: >-
   Requires fathom on primo with the extract_rpgmaker_mv_images tool and the title's own data/System.json encryptionKey read at runtime; decryption runs on primo only and plaintext stays in the RE-tree study area.
 metadata:
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: protection-analysis
+  content_label: cryptography
 ---
 
 # MV/MZ Decrypt Rung

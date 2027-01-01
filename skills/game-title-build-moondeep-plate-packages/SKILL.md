@@ -20,7 +20,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: game-development
+  content_label: adult
 ---
 
 # Plate-Level Packages — plate-derived level packages for MoonDeep

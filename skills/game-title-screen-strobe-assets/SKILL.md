@@ -16,7 +16,8 @@ description: >
   screening, publishable-clean, asset verdict. Do not use for developing the Strobe game (game-title-develop-strobe), for publishing it (game-title-strobe-publish), or for SFW/Qompass-side asset work — this skill screens third-party assets for the publishable Strobe game only.
 compatibility: Requires Blender headless for the technical dumps and pdftotext for license PDFs; the primo trials tree it operates on is not extant at grill time — see the layout note in the body, which must be re-established by the Owner before an intake round runs.
 metadata:
-  content_label: nsfw
+  domain: research-and-evaluation
+  content_label: adult
 ---
 
 # Strobe Asset Intake — screening third-party models, rigs, and packs

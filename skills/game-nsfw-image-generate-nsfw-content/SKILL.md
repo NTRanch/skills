@@ -15,7 +15,8 @@ description: >-
   consistent across styles". Do not use for SFW content — this skill is NSFW-lane only; all-ages imagery routes to the SFW generation skills.
 compatibility: Requires the estate-local routes of record (wai txt2img, iris, the primo-local Qwen edit route, TRELLIS/Blender and Inochi2D where the family calls for them) and the character's canon record; no paid or hosted generation API exists in this skill.
 metadata:
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
   category: character-art
 ---
 

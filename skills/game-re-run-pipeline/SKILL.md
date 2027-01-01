@@ -13,7 +13,7 @@ description: >-
   start RE on a new title, or when the request is vague — "study
   this game", "make this ours", "extract and rebuild it".
 metadata:
-  content_label: sfw
+  domain: reverse-engineering
   category: re-extraction
 compatibility: Requires the estate surfaces on primo — game-re-intake, fathom and its extract lane, the reader rungs, the clean-room split, verify tiers, and the night-school tracker — plus a sealed record home per stage.
 ---

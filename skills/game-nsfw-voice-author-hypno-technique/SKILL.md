@@ -9,7 +9,8 @@ description: >
   authoring, subliminal encode, SSB-AM, binaural session, induction script, Addition D, hypno track. Do not use for SFW narration or any non-hypnosis voice work — this skill authors estate-original hypnosis audio under the adult lane and its copyright spine.
 compatibility: Requires the estate workspace on hatch — the hypno-corpus programme records of record and the Torogao tree of record (hatch mirror ~/.GH/NTRanch/torogao) whose §§4–6 build state the authoring binds to; the studied corpus itself sits on primo and is read in place, read-only.
 metadata:
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
 ---
 
 # Hypno Technique — subliminal authoring for Torogao

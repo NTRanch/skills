@@ -19,7 +19,8 @@ description: >
 compatibility: >-
   Requires the estate corpus trees and the access routes named in §2 (hatch records, primo mirrors, the neemu server of record); usable by any coding agent that follows the recorded routes — never improvised ones.
 metadata:
-  content_label: nsfw
+  domain: research-and-evaluation
+  content_label: adult
 ---
 
 # Doujin Corpus — census, screen, extraction

@@ -12,7 +12,8 @@ description: >
   ucas, unreal container, TOC version 8, oodle, ooz, chunk extraction,
   iostore rung, extract_iostore_chunks, inspect_iostore_container.
 metadata:
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: protocol-and-format-recovery
 compatibility: Requires fathom on primo (inspect_iostore_container / extract_iostore_chunks); Oodle blocks additionally require the pinned external ooz decoder behind the ooz_decoder config key — absent decoder means decoder_unavailable, never a faked decode.
 ---
 

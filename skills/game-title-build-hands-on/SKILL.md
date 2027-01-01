@@ -18,7 +18,9 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: game-development
+  language: rust
+  content_label: adult
 ---
 
 # Hands-On — teaching-game authoring (central promotion)

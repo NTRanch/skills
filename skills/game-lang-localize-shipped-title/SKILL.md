@@ -17,7 +17,8 @@ description: >
 compatibility: Requires primo (ardor group-21 loc_* tools and MCP Tasks jobs, local translation engines) and the title workspace of record.
 metadata:
   origin_lane: ntranch
-  content_label: nsfw
+  domain: game-development
+  content_label: adult
 ---
 
 # Game Localization — assessment, route, execution, QA

@@ -23,7 +23,7 @@ metadata:
     strength: independent
     supporting-families: 0
     maturity: unrated
-  content_label: sfw
+  domain: reverse-engineering
 ---
 
 # Source MDL Rung (split route)

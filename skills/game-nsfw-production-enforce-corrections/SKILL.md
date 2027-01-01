@@ -13,7 +13,8 @@ description: >-
   when a cure lane closes with a lesson nobody enforced. Do not use for a one-off incident or a code-lane software bug — a class counts at two occurrences, and fleet code classes belong to the SFW correct adaptation's stack.
 compatibility: Requires the estate workspace on hatch — the NSFW lane records, verdict records, and gate reports the class is mined from, and the owning skill or validator tree the enforcement lands in.
 metadata:
-  content_label: nsfw
+  domain: game-development
+  content_label: adult
   category: animation-motion
 ---
 

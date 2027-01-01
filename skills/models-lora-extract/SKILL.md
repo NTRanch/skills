@@ -15,7 +15,8 @@ description: >-
 compatibility: Requires Python with safetensors access to the source LoRA stack, the estate study of record on hatch (~/workspace/mlp-energy-lora-study-20261214/), and a render route for the three-arm verification; source artefacts must be model_gate PASS before load.
 metadata:
   origin_lane: mlp-energy-lora-study-20261214
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
 ---
 
 # MLP-Energy LoRA Extraction

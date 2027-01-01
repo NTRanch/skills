@@ -18,7 +18,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
 ---
 
 # Torori Catalogue — catalogue, pairs, bundles, SFX, comp

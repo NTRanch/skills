@@ -22,7 +22,8 @@ metadata:
     maturity: unrated
   origin_lane: animation-gap-g9-20261211
   category: animation-motion
-  content_label: nsfw
+  domain: research-and-evaluation
+  content_label: adult
 ---
 
 # Two-Body Verdict — the declared-anchor contact discipline

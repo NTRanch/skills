@@ -4,7 +4,8 @@ description: "Pure-Rust structural censuses for the three container formats the 
 compatibility: >-
   Requires the three census tools built from the estate workspace homes named in the body (blend-census, fbx-census, unitypackage-census); no Blender, FBX SDK, or Unity is used.
 metadata:
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: protocol-and-format-recovery
 ---
 
 # Gumroad Census Tools — .blend / FBX / .unitypackage structure

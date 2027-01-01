@@ -19,7 +19,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
 ---
 
 # Fleet Parametric Builds — spec → builder → panel → springs → gates → pin

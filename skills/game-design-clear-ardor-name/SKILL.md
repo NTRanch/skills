@@ -3,7 +3,8 @@ name: game-design-clear-ardor-name
 description: Research an Ardor title candidate across namespaces, target storefronts, trademark registers, and domains; grade evidence and record the clearance sheet through Ardor. Use before adopting or publicly using a title name. Do not use as a legal clearance — Ardor confers no trademark rights.
 compatibility: Requires network access to the public namespaces, storefronts, trademark registers and domain registries under research, plus the Ardor server of record for sheet recording.
 metadata:
-  content_label: nsfw
+  domain: research-and-evaluation
+  content_label: adult
   phi_handling: none
 ---
 

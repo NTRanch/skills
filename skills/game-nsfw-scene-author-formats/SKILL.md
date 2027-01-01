@@ -16,7 +16,8 @@ description: >-
   scene-params, contour targets, validate the spec, harness input. Do not use to render a scene — a spec that does not validate does not render, and rendering belongs to the driver lanes.
 compatibility: Requires the estate workspace on hatch — the audio-scene-build tools workspace of record (scene-core and scene-cli, built with the hatch Rust toolchain) and the taxonomy data of record.
 metadata:
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
   category: audio-scene
 ---
 

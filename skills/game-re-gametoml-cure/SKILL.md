@@ -26,7 +26,7 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ikisaw-gametoml-cure-20261216
-  content_label: nsfw
+  domain: infrastructure
 ---
 
 # game.toml cure — reconciling a stale removal-path declaration

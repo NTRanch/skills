@@ -10,7 +10,9 @@ description: >-
   pipeline. Do not use for characters outside the Light Show companion cast.
 compatibility: Requires Aseprite with its Lua scripting route and the estate workspace (the light-show-mature fleet record of record on hatch); fleet runs require explicit Owner approval.
 metadata:
-  content_label: nsfw
+  domain: art-and-media
+  language: lua
+  content_label: adult
 ---
 
 

@@ -18,7 +18,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: research-and-evaluation
+  content_label: adult
 ---
 
 # Wan Native Parity — hypothesis-lane iteration in torogao

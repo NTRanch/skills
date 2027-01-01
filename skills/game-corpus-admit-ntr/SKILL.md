@@ -20,7 +20,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: business-ops
+  content_label: adult
 ---
 
 # NTR Corpus — admission and catalogue versioning

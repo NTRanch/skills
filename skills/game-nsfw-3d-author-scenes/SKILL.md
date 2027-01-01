@@ -24,7 +24,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: cleanroom-3d-capability-20261211
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
 ---
 
 # 3D Scene Authoring — the clean-room scene route

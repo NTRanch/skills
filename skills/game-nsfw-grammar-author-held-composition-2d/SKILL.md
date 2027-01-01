@@ -13,7 +13,8 @@ compatibility: Requires the estate workspace on hatch — the WS1 measured evide
 metadata:
   origin_lane: ntranch-study
   category: animation-motion
-  content_label: nsfw-pure
+  domain: art-and-media
+  content_label: adult
 ---
 
 # Held-Composition 2D — one drawing, only the small cycles move

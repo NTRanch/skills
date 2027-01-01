@@ -11,7 +11,7 @@ description: >-
   measured, inferred, unknown, how do we know, claim provenance,
   static reading, ground truth.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
   category: re-extraction
 ---
 

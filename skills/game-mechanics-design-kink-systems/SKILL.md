@@ -14,7 +14,8 @@ description: >-
   work as a mechanic", "make the fetish playable". Do not use for writing scene prose — that is game-design-write-nsfw-dialogue's surface.
 compatibility: Requires the primo fleet tooling of record (torogao, ardor, ache, boudoir under /opt) and the estate workspace.
 metadata:
-  content_label: nsfw
+  domain: game-development
+  content_label: adult
   category: game-production
 ---
 

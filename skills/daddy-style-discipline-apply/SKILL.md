@@ -20,7 +20,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: software-development
+  content_label: adult
 ---
 
 # Daddy Style — Hands-On engineering discipline (central promotion)

@@ -17,7 +17,8 @@ description: >
 compatibility: Requires the ardor loc_ocr_image and loc_image_pipeline_job surface on primo and the estate OCR/inpaint tooling of record.
 metadata:
   origin_lane: ntranch
-  content_label: nsfw
+  domain: game-development
+  content_label: adult
 ---
 
 # Image-Text Translation — the baked-text pipeline

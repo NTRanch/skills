@@ -18,7 +18,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: game-development
+  content_label: adult
 ---
 
 # Phorge Pipeline — axes 1–11 and the T0–T9 studio template

@@ -10,7 +10,8 @@ description: >-
   Lovense APIs can and cannot do. Do not use for Strobe session design or tuning (game-title-develop-strobe) or for any non-Lovense haptics surface — this skill is the Lovense API contract for Strobe only.
 compatibility: Requires the distilled contract in references/API-REFERENCE.md in this skill (the S1 research home on primo is not extant — see the provenance note in the body) and, for live work, Lovense Remote with Game Mode LAN enabled on the user's network.
 metadata:
-  content_label: nsfw
+  domain: game-development
+  content_label: adult, privileged-ops
 ---
 # Lovense API for Strobe
 
