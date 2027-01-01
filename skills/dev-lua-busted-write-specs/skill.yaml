@@ -1,0 +1,10 @@
+name: dev_lua_busted_write_specs
+title: Lua specs with busted
+description: 'Author and run busted specs for this side''s estate Lua codebases, in the quartermaster shape: a .busted config with ROOT tests and the _spec pattern, describe/it/assert specs split into validation and adversarial halves, a shared spec_helper, the verified lua5.1 busted CLI route on primo, and the luacheck chapter grounded on afterhours'' real config.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

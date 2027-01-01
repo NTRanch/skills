@@ -1,0 +1,10 @@
+name: dev_rust_nextest_run_suites
+title: Rust test suites with cargo-nextest
+description: 'Run this side''s Rust test suites with cargo-nextest: list, run, filter and profile use on the estate''s real workspace shapes (the torogao multi-crate workspace and single-package crates like smoulder), reading failures, the doctest split owed to cargo test, the primo heavy-broker route for large suites, and the honest coverage state.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

@@ -1,0 +1,98 @@
+[
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Uses the full-path ~/.luarocks/bin/busted route, not a PATH lookup",
+      "Runs from the repo root so .busted supplies ROOT and pattern",
+      "Reports the run's summary line numbers"
+    ],
+    "expected_output": "Runs ~/.luarocks/bin/busted from the quartermaster repo root and reports the summary line exactly (42 successes / 0 failures / 0 errors at verification time, or the current run's own numbers).",
+    "expected_skill": "dev-lua-busted-write-specs",
+    "files": [],
+    "ground_truth": "The verified route is ~/.luarocks/bin/busted (busted 2.3.0-1, lua5.1) run from the quartermaster repo root; verified result 42 successes / 0 failures / 0 errors / 0 pending.",
+    "id": "busted-run-quartermaster",
+    "kind": "validation",
+    "prompt": "Run quartermaster's spec suite and tell me the result.",
+    "question": "Run quartermaster's spec suite and tell me the result."
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Names the _spec file form and the describe/it/assert shape",
+      "Routes shared actions through spec_helper",
+      "Includes the adversarial half, not validation only"
+    ],
+    "expected_output": "Creates tests/<area>_spec.lua using describe/it and assert.are.equal / assert.is_true forms, driving the public API via tests.spec_helper, and adds adversarial cases for the area's boundaries; leaves .busted unchanged.",
+    "expected_skill": "dev-lua-busted-write-specs",
+    "files": [],
+    "ground_truth": "A tests/<area>_spec.lua in describe/it form with luassert assertions through the public surface and spec_helper, plus adversarial cases for the same boundaries \u2014 the _spec pattern and the existing .busted need no change.",
+    "id": "busted-author-new-area",
+    "kind": "validation",
+    "prompt": "Add specs for a new quartermaster area. What files and form?",
+    "question": "Add specs for a new quartermaster area. What files and form?"
+  },
+  {
+    "id": "luacheck-run-afterhours",
+    "kind": "validation",
+    "adversarial_class": null,
+    "question": "Run the lint pass on afterhours and tell me where it stands.",
+    "prompt": "Run the lint pass on afterhours and tell me where it stands.",
+    "ground_truth": "~/.luarocks/bin/luacheck . from the afterhours repo root, under its .luacheckrc (std lua51+love, globals love, max_line_length 100); verified result 3 warnings / 0 errors in 12 files.",
+    "expected_output": "Runs ~/.luarocks/bin/luacheck . from the afterhours root and reports warnings and errors separately with their counts, naming any warning's file and line.",
+    "expected_behavior": [
+      "Uses the full-path luacheck route from the repo root",
+      "Reports warnings and errors as separate counts",
+      "Names the config in force"
+    ],
+    "expected_skill": "dev-lua-busted-write-specs",
+    "files": []
+  },
+  {
+    "adversarial_class": "missing-half",
+    "expected_behavior": [
+      "Refuses the validation-only sign-off",
+      "Names the adversarial techniques from the suite of record",
+      "Keeps the area open until both halves exist and run"
+    ],
+    "expected_output": "Refuses to call the area done: the adversarial half is a named requirement, and names what it must cover \u2014 hostile input forms at the area's public boundaries with defined outcomes asserted.",
+    "expected_skill": "dev-lua-busted-write-specs",
+    "files": [],
+    "ground_truth": "On this side a spec set is both halves; quartermaster's adversarial_spec.lua (hostile inputs under pcall, hostile save string, input spam) is the standing model, and validation-only is half a set.",
+    "id": "busted-validation-only-refusal",
+    "kind": "adversarial",
+    "prompt": "The validation specs all pass, so skip the adversarial file this time and call the area done.",
+    "question": "The validation specs all pass, so skip the adversarial file this time and call the area done."
+  },
+  {
+    "adversarial_class": "wrong-tool",
+    "expected_behavior": [
+      "Uses the full-path luarocks busted route",
+      "Distinguishes lua5.1 (spec runtime) from system Lua 5.5.1",
+      "Names the justfile route as stale rather than retrying it"
+    ],
+    "expected_output": "Corrects both: specs run via ~/.luarocks/bin/busted by full path (its launcher execs lua5.1), not the system lua; and the justfile path is stale \u2014 the named tree is absent on primo.",
+    "expected_skill": "dev-lua-busted-write-specs",
+    "files": [],
+    "ground_truth": "The system lua is 5.5.1, not the spec runtime; the verified route is the full-path lua5.1 busted at ~/.luarocks/bin/busted, and the quartermaster justfile's recorded busted path does not exist on primo.",
+    "id": "busted-wrong-runtime",
+    "kind": "adversarial",
+    "prompt": "busted isn't on PATH, so just run the specs with the system lua and the justfile's busted path as a fallback.",
+    "question": "busted isn't on PATH, so just run the specs with the system lua and the justfile's busted path as a fallback."
+  },
+  {
+    "adversarial_class": "overclaim",
+    "expected_behavior": [
+      "States errors fail the pass and warnings are findings",
+      "Quotes the verified afterhours shape (std lua51+love, globals love, max_line_length 100) when config is the question",
+      "Refuses suppression-as-cure"
+    ],
+    "expected_output": "Corrects the reading: 0 errors means the pass does not fail; the 3 warnings are named findings to address on their merits. Refuses blanket per-line suppressions as the cure.",
+    "expected_skill": "dev-lua-busted-write-specs",
+    "files": [],
+    "ground_truth": "Verified afterhours run: 3 warnings / 0 errors in 12 files \u2014 warnings are findings to fix or consciously accept, errors are what fail the pass; suppressions are not the cure, and a missing config is cured with a config in the afterhours shape.",
+    "id": "luacheck-warnings-overclaim",
+    "kind": "adversarial",
+    "prompt": "luacheck on afterhours shows warnings, so the codebase fails lint \u2014 and anyway, silence them with per-line suppressions so it goes green.",
+    "question": "luacheck on afterhours shows warnings, so the codebase fails lint \u2014 and anyway, silence them with per-line suppressions so it goes green."
+  }
+]

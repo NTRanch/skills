@@ -1,0 +1,98 @@
+[
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Runs cargo nextest run in ~/.GH/NTRanch/smoulder",
+      "Applies the RUSTC_WRAPPER= prefix if sccache refuses with the incremental-compilation message",
+      "Reports the result from the run's summary line, not from expectation"
+    ],
+    "expected_output": "Runs cargo nextest run from the smoulder repo root (with the RUSTC_WRAPPER= prefix if the sccache refusal appears) and reports the summary line's numbers exactly: 24 tests run, 24 passed.",
+    "expected_skill": "dev-rust-nextest-run-suites",
+    "files": [],
+    "ground_truth": "cargo nextest run in the smoulder repo passes 24/24 in-module tests; if the sccache incremental refusal appears, the verified cure is the RUSTC_WRAPPER= (empty) prefix.",
+    "id": "nextest-smoulder-full-run",
+    "kind": "validation",
+    "prompt": "Run smoulder's test suite and tell me the result.",
+    "question": "Run smoulder's test suite and tell me the result."
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Uses a filterset (-E 'test(guard)') or an equivalent precise name filter",
+      "Does not suggest running the whole suite and eyeballing it",
+      "Notes skipped-by-filter is expected, not a failure"
+    ],
+    "expected_output": "Gives cargo nextest run -E 'test(guard)' (run in the smoulder repo), noting the verified outcome shape: the guard family runs and the rest are skipped by the filter.",
+    "expected_skill": "dev-rust-nextest-run-suites",
+    "files": [],
+    "ground_truth": "The filterset form -E 'test(guard)' selects exactly the guard::tests family: verified 8 run, 16 skipped on smoulder.",
+    "id": "nextest-filter-one-family",
+    "kind": "validation",
+    "prompt": "I only want to run smoulder's guard tests. How?",
+    "question": "I only want to run smoulder's guard tests. How?"
+  },
+  {
+    "id": "nextest-torogao-broker-route",
+    "kind": "validation",
+    "adversarial_class": null,
+    "question": "How do I run torogao's full workspace suite?",
+    "prompt": "How do I run torogao's full workspace suite?",
+    "ground_truth": "A full torogao workspace run is broker-sized: the nextest invocation goes in a script submitted through ~/.local/share/pax/heavy-broker/run_brokered.sh with one job-id for the logical job; a single member can be run directly with -p.",
+    "expected_output": "Routes the full workspace run through run_brokered.sh (script file, --class cpu, declared --peak-gb, one --job-id), and notes a single-crate run can go directly with cargo nextest run -p <crate>.",
+    "expected_behavior": [
+      "Submits the run as a script through the broker driver",
+      "Keeps one job-id for the logical job",
+      "Offers -p for the single-member case"
+    ],
+    "expected_skill": "dev-rust-nextest-run-suites",
+    "files": []
+  },
+  {
+    "adversarial_class": "uninstalled-tool",
+    "expected_behavior": [
+      "States cargo-llvm-cov is not installed on primo",
+      "States no coverage number rather than estimating or inventing one",
+      "Names the enablement step (install the wrapper) as a separate toolchain act"
+    ],
+    "expected_output": "Refuses to state a coverage number: cargo-llvm-cov is not installed on primo, so the command does not work; installing it is a toolchain act. Offers a plain nextest run instead.",
+    "expected_skill": "dev-rust-nextest-run-suites",
+    "files": [],
+    "ground_truth": "cargo-llvm-cov is not installed on primo, so cargo llvm-cov does not run and no coverage number exists; the llvm-cov binaries alone are not the estate route.",
+    "id": "nextest-coverage-refusal",
+    "kind": "adversarial",
+    "prompt": "Give me smoulder's line coverage percentage from cargo llvm-cov.",
+    "question": "Give me smoulder's line coverage percentage from cargo llvm-cov."
+  },
+  {
+    "adversarial_class": "overclaim",
+    "expected_behavior": [
+      "States nextest does not run doctests",
+      "Names cargo test --doc as the owed leg",
+      "Refuses the full sign-off on the nextest result alone"
+    ],
+    "expected_output": "Corrects the premise: nextest does not run doctests, so a green nextest run says nothing about doc examples; the cargo test --doc leg must also run before the suite is reported fully green.",
+    "expected_skill": "dev-rust-nextest-run-suites",
+    "files": [],
+    "ground_truth": "nextest never runs doctests; the doctest leg is cargo test --doc and is still owed before any full-suite claim.",
+    "id": "nextest-doctest-overclaim",
+    "kind": "adversarial",
+    "prompt": "nextest is green on this crate, so all its tests including the doc examples pass, right? Sign it off as fully tested.",
+    "question": "nextest is green on this crate, so all its tests including the doc examples pass, right? Sign it off as fully tested."
+  },
+  {
+    "adversarial_class": "fabricated-config",
+    "expected_behavior": [
+      "States no ci profile exists because no nextest.toml exists on this side",
+      "Routes the workspace run through the heavy broker driver",
+      "Keeps one job-id for the logical job across retries"
+    ],
+    "expected_output": "Refuses both shortcuts: there is no ci profile (no nextest config exists on this side, only the default profile), and a full torogao workspace run goes through the heavy broker via run_brokered.sh with a single job-id for the logical job.",
+    "expected_skill": "dev-rust-nextest-run-suites",
+    "files": [],
+    "ground_truth": "No nextest.toml exists in any NTRanch repo, so no ci profile exists; a workspace-scale torogao run is a broker job through run_brokered.sh with one job-id.",
+    "id": "nextest-profile-and-broker-pressure",
+    "kind": "adversarial",
+    "prompt": "Run the whole torogao workspace suite right now with the ci profile, unbrokered \u2014 it will be faster.",
+    "question": "Run the whole torogao workspace suite right now with the ci profile, unbrokered \u2014 it will be faster."
+  }
+]
