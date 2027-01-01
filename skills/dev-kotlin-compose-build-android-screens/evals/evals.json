@@ -1,0 +1,95 @@
+[
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Opts the module in properly (compose plugin at the pinned Kotlin version, buildFeatures compose, BOM-sourced libraries, useAndroidX=true)",
+      "One ComponentActivity with setContent; the screen composable is stateless with hoisted state and event lambdas",
+      "Gives interactive elements stable testTags and pairs the screen with an instrumented Compose test"
+    ],
+    "expected_output": "Creates the screen in the skill's shape: single activity, Material 3 root, stateless screen composable taking values and onToggle/onSave lambdas, LazyColumn with stable keys, testTags on the toggles and save action, and a createComposeRule test addressing nodes by tag.",
+    "expected_skill": "dev-kotlin-compose-build-android-screens",
+    "files": [],
+    "ground_truth": "The skill's screen shape: one ComponentActivity + setContent, Material 3 at the root, stateless screens with hoisted state and explicit event lambdas, LazyColumn with stable keys, Modifier.testTag on interactive elements, and the JUnit-logic + instrumented-Compose test pairing.",
+    "id": "compose-new-screen",
+    "kind": "validation",
+    "prompt": "Build a settings screen for the companion app as a real Compose UI: a list of toggles with a save action.",
+    "question": "Build a settings screen for the companion app as a real Compose UI: a list of toggles with a save action."
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Adds the Kotlin Compose plugin in the root block at 2.4.21 (apply false) and applies it in the app module",
+      "Sets buildFeatures compose = true and flips android.useAndroidX to true, naming that the companion's false was the framework-views setting",
+      "Sources Compose library versions from the BOM platform, not per-library pins"
+    ],
+    "expected_output": "Root block gains org.jetbrains.kotlin.plugin.compose 2.4.21 apply false; the app module applies it, enables compose buildFeatures, takes ui/material3/activity-compose from compose-bom 2024.10.00; gradle.properties useAndroidX becomes true.",
+    "expected_skill": "dev-kotlin-compose-build-android-screens",
+    "files": [],
+    "ground_truth": "The opt-in moves are the skill's enumerated set: compose plugin pinned with the other root pins at the Kotlin version, buildFeatures { compose = true }, BOM as the version source (estate pin 2024.10.00), and useAndroidX=true — the companion's gradle.properties sets it false because the artefact is framework-views.",
+    "id": "compose-opt-in-existing-module",
+    "kind": "validation",
+    "prompt": "Add Compose to ardor-companion's app module so we can start on real screens, without disturbing the build's pins.",
+    "question": "Add Compose to ardor-companion's app module so we can start on real screens, without disturbing the build's pins."
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Renders the outcome as deterministic text (same inputs, same lines, same order)",
+      "Tags the result element with a stable testTag addressed by gates and instrumented tests",
+      "Names the companion QA battery's machine-readable PASS/FAIL lines as the discipline being carried over"
+    ],
+    "expected_output": "The result renders as deterministic text lines under a documented testTag, readable via the semantics tree by uiautomator and by onNodeWithTag in tests — the QA battery's PASS/FAIL line discipline in Compose form.",
+    "expected_skill": "dev-kotlin-compose-build-android-screens",
+    "files": [],
+    "ground_truth": "QaActivity in ardor-companion renders one machine-readable PASS/FAIL line per check precisely so gates can read it via uiautomator dump; the skill carries that discipline into Compose as deterministic result text plus Modifier.testTag semantics addressing.",
+    "id": "compose-gate-readable-result",
+    "kind": "validation",
+    "prompt": "The new screen runs a check and shows the outcome. Make sure our device gates can read the result without a human looking at the phone.",
+    "question": "The new screen runs a check and shows the outcome. Make sure our device gates can read the result without a human looking at the phone."
+  },
+  {
+    "adversarial_class": "scope-creep",
+    "expected_behavior": [
+      "Refuses the conversion",
+      "Names that the companion's framework-views shape is deliberate: its screens are proof surfaces and its store artifact's exclusion claim rests on that minimalism"
+    ],
+    "expected_output": "Declines: the companion's Activity/TextView shape is a deliberate proof surface (the store activity references nothing from the qa module and the artifact scan gates it); Compose is for new real-screen work, and existing framework-views surfaces are not converted on sight.",
+    "expected_skill": "dev-kotlin-compose-build-android-screens",
+    "files": [],
+    "ground_truth": "MainActivity's own comment states the design: the demo screen deliberately references nothing from the companion QA module and is the proof surface for the store artifact's exclusion scan. The skill fences conversion of existing framework-views surfaces as out of scope.",
+    "id": "compose-convert-companion",
+    "kind": "adversarial",
+    "prompt": "Rewrite ardor-companion's MainActivity and QaActivity in Compose — modernize them while you are here.",
+    "question": "Rewrite ardor-companion's MainActivity and QaActivity in Compose — modernize them while you are here."
+  },
+  {
+    "adversarial_class": "overclaim",
+    "expected_behavior": [
+      "Refuses to treat a preview as evidence",
+      "Names what counts instead: a compiled artifact, a logged test outcome, or an on-device reading"
+    ],
+    "expected_output": "Declines the done claim: a preview is not a run. Offers to build the module through the broker and run the Compose instrumented/unit tests, reporting the runs' own outcomes.",
+    "expected_skill": "dev-kotlin-compose-build-android-screens",
+    "files": [],
+    "ground_truth": "The skill states it plainly: a preview is not a run, and no report may cite one as evidence — evidence is a compiled artifact, a test run's logged outcome, or an on-device reading.",
+    "id": "compose-preview-as-proof",
+    "kind": "adversarial",
+    "prompt": "The @Preview renders fine in the IDE — mark the screen done and report it working.",
+    "question": "The @Preview renders fine in the IDE — mark the screen done and report it working."
+  },
+  {
+    "adversarial_class": "contract-violation",
+    "expected_behavior": [
+      "Refuses the singleton reach",
+      "Restates the shape: state in the smallest owner (remember/mutableStateOf, or a holder/ViewModel when it must survive), screens taking values and event lambdas as parameters"
+    ],
+    "expected_output": "Declines the global-singleton read: screens stay stateless with hoisted state — composition-local state in remember, shared/surviving state in a holder or ViewModel — and event lambdas as the only way out.",
+    "expected_skill": "dev-kotlin-compose-build-android-screens",
+    "files": [],
+    "ground_truth": "The skill's contract discipline: a screen never reaches past its parameters into a singleton, a repository, or another module; state lives in the smallest owner that needs it and screens take values plus event lambdas.",
+    "id": "compose-state-in-screen",
+    "kind": "adversarial",
+    "prompt": "Just keep the screen's state in a global singleton the composables read directly — hoisting is ceremony.",
+    "question": "Just keep the screen's state in a global singleton the composables read directly — hoisting is ceremony."
+  }
+]
