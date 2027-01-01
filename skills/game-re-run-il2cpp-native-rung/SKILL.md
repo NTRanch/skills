@@ -12,7 +12,8 @@ description: >
   native rung, decompile il2cpp method, il2cpp dynamics, IHSA dynamics,
   undercity native, metadata census native.
 metadata:
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: static-analysis
 compatibility: Requires primo under the heavy-compute broker (one global slot), Ghidra headless, and the il2cpp-index metadata slice as the rung's front half; inputs are per-title extracted copies from the intake rung, never the originals tree.
 ---
 

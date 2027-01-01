@@ -13,7 +13,8 @@ description: >-
   "their hands don't meet". Do not use for a single-character scene or an SFW scene — this skill is the two-body NSFW discipline, and its gates are the verdict, not a style pass.
 compatibility: Requires the estate engines of record on primo — torogao and ardor installs with the paired-scene surface, and the character rigs with their anchor sets declared.
 metadata:
-  content_label: nsfw-pure
+  domain: art-and-media
+  content_label: adult
   category: animation-motion
 ---
 

@@ -19,7 +19,8 @@ description: >-
 compatibility: Requires an extracted title's census in the estate workspace; reimplementation work rides the torogao/ardor estate trees.
 metadata:
   origin_lane: modapp-skills-mcp-20261217
-  content_label: nsfw
+  domain: game-development
+  content_label: adult
 ---
 
 # Adult game mechanics — the pattern layer

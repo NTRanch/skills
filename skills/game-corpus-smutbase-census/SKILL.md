@@ -15,7 +15,8 @@ description: >
 compatibility: >-
   Requires the smutbase census records (hatch ~/workspace/smutbase-census-20261102/) and, for acquired files, the custom.blender intake route on primo; usable by any coding agent that can run the two-phase census.
 metadata:
-  content_label: nsfw
+  domain: research-and-evaluation
+  content_label: adult
 ---
 
 # SmutBase Census — census, dereference

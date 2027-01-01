@@ -18,7 +18,8 @@ description: >-
 compatibility: Requires the Danbooru connector credential route (estate connector of record), primo system python3 with cv2 for the measure pipeline, and the screened-clip workspace.
 metadata:
   category: animation-motion
-  content_label: nsfw
+  domain: research-and-evaluation
+  content_label: adult, sensitive-data
 ---
 
 <!-- SPLIT AT NEXT MATERIAL EDIT — this SKILL.md exceeds the Agent Skills 500-line recommendation (723 body lines at the 2026-12-12 census). At the next material edit, split the overflow into references/ rather than growing the body (Owner ruling 2026-12-12, conventions audit §11). -->

@@ -22,7 +22,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: rembg-followons-20261216
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
 ---
 
 # Matte — the estate matting harness (D-747)

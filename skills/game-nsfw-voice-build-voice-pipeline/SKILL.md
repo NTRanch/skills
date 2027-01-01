@@ -21,7 +21,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
 ---
 
 # Voice Pipeline — pack build → ear pass → voice-record/1 ingest

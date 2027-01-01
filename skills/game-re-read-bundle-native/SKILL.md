@@ -17,7 +17,8 @@ description: >
   monoscript join, mono serialized values, ecma-335 metadata layout,
   clip-export.
 metadata:
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: protocol-and-format-recovery
 compatibility: Requires primo for the bundle-native crate runs (crate copy of record — the hatch mirror at ~/workspace/bundle-native-20261110/mirror/) with a Rust toolchain; inputs are held titles' Unity bundle artefacts only.
 ---
 

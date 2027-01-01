@@ -14,7 +14,8 @@ description: >-
   app put her under", "add a trigger". Do not use for a non-hypnosis scene, an SFW scene, or any study of an UNDETERMINED or EXCLUDED title — §3 status governs what may be studied and it fails closed.
 compatibility: Requires the estate installs of record on primo — torogao, mesmer with its consent architecture, and the session tooling the form calls for; the mesmer data home is the primo XDG home of record.
 metadata:
-  content_label: nsfw-pure
+  domain: game-development
+  content_label: adult
   category: animation-motion
 ---
 

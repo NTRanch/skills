@@ -19,7 +19,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: game-development
+  content_label: adult
 ---
 
 # MoonDeep — slice, gate, shell, and shipping (central promotion)

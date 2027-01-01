@@ -22,7 +22,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: infrastructure
+  content_label: adult, privileged-ops
 allowed-tools: Read Bash
 compatibility: >-
   Requires primo with the ache install of record under /opt/ache (ache 1.6.1 of record), an ACHE_MCP_CONFIG naming the deployment, and any physical device already onboarded by the Owner.

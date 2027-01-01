@@ -17,7 +17,8 @@ description: >-
   MISBOUND, FLAT, DRIFT, HOLLOW. Do not use for SFW or Qompass-side audio — the harness and its frozen test set are NTRanch / adult lane only.
 compatibility: Requires the audio scene harness of record on hatch (~/workspace/audio-scene-harness-20261217/, its tool and frozen testset) and the audio-scene-spec/1 specs the renders are scored against.
 metadata:
-  content_label: nsfw
+  domain: research-and-evaluation
+  content_label: adult
   category: audio-voice
 ---
 

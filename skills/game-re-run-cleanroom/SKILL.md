@@ -13,7 +13,7 @@ description: >-
   behaviour contract, behavior contract, source-blind, packet,
   independent reimplementation.
 metadata:
-  content_label: sfw
+  domain: reverse-engineering
   category: re-extraction
 ---
 

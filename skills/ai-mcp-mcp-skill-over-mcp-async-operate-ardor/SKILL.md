@@ -22,7 +22,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: game-development
+  content_label: adult, privileged-ops
 allowed-tools: Read Edit Bash
 compatibility: >-
   Requires primo with the ardor install of record under /opt/ardor (ardor 0.5.0 of record) and the ardor MCP server; asset QA additionally requires python3 for scripts/asset_report.py.

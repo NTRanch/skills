@@ -22,7 +22,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: research-and-evaluation
+  content_label: adult
 ---
 
 # Night School Study — the five-pass protocol

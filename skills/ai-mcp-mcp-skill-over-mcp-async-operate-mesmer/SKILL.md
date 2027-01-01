@@ -21,7 +21,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult, sensitive-data
 allowed-tools: Read Bash
 compatibility: >-
   Requires primo with the mesmer install of record under /opt/mesmer and the socket-activated mesmer@.service; a consent profile authored by the user herself must exist before any delivery.

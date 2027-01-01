@@ -13,7 +13,8 @@ license: Apache-2.0
 metadata:
   author: NTRanch
   category: security-crypto
-  content_label: nsfw
+  domain: research-and-evaluation
+  content_label: adult, sensitive-data
   phi_handling: none
 ---
 

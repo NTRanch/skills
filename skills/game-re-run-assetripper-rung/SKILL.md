@@ -16,7 +16,8 @@ description: >
   bundle-native, unity bundle census, hypnosis card tables, gdbox xml tables,
   unity asset export rung.
 metadata:
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: protocol-and-format-recovery
 compatibility: Requires primo under the heavy-compute broker (one global slot), the AssetRipper 2.0.0 binary for the oracle route, and the bundle-native crate for the default route; AssetRipper is GPL-3.0 — tool use against RE material only, never linked or shipped.
 ---
 

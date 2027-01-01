@@ -14,7 +14,8 @@ description: >-
   really", "pull her personality from the game", "make her playable". Do not use for asset or model extraction — this skill extracts personality and persona only.
 compatibility: Requires the studied work's script corpus in the estate workspace and the keeper/intake records of record; persona serving rides the estate persona route of record.
 metadata:
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
   category: character-art
 ---
 

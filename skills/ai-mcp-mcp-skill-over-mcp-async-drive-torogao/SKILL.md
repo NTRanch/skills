@@ -22,7 +22,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: game-development
+  content_label: adult
 allowed-tools: Read Edit Bash
 compatibility: >-
   Requires primo with the torogao install of record under /opt/torogao and the torogao MCP server (torogao 0.7.0 of record); crate work additionally requires the Rust toolchain and the primo mirror tree.

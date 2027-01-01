@@ -17,7 +17,8 @@ description: >-
   orgs' trees apart.
 compatibility: Requires the estate programme of record on hatch (ntr-games-rebuild-20261116 PIPELINE.md and CENSUS.md), an isolated clone on primo for the build work, and the fathom rung for disassembly; doctrine lives in PIPELINE.md, this skill is the procedure.
 metadata:
-  content_label: nsfw
+  domain: game-development
+  content_label: adult
 ---
 
 # Remake a Game — the D-1563 rebuild procedure

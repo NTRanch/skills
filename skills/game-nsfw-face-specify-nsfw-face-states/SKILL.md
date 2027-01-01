@@ -20,7 +20,8 @@ description: >-
   expressions. Not for SFW.
 compatibility: Requires the NTRanch adult lane (Strobe, Torogao, Hands-On, MoonDeep cast work) and the estate's proven Illustrious/WAI state recipes of record; verification rides the companion game-face-measure-face-state skill.
 metadata:
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
   category: character-art
 ---
 

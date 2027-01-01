@@ -13,7 +13,8 @@ description: >-
   mechanics ours". Do not use for pattern distillation with no build target — that is game-mechanics-apply-adult-patterns' surface.
 compatibility: Requires the primo fleet tooling of record (torogao, ardor, neemu under /opt) and the estate workspace.
 metadata:
-  content_label: nsfw
+  domain: game-development
+  content_label: adult
   category: game-production
 ---
 

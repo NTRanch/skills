@@ -15,7 +15,8 @@ description: >-
   tools.
 metadata:
   origin_lane: ntranch
-  content_label: nsfw
+  domain: reverse-engineering
+  content_label: adult
 allowed-tools: Read Bash
 compatibility: >-
   Requires primo with the neemu install of record under /opt/neemu (neemu 0.2.1 of record), launched under an explicitly named profile (core default serves 2 tools; --profile full serves 15).

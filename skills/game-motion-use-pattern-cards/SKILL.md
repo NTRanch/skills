@@ -13,7 +13,8 @@ compatibility: Requires this skill's pattern-card references; no external toolin
 metadata:
   origin_lane: ntranch-study
   category: animation-motion
-  content_label: nsfw-pure
+  domain: art-and-media
+  content_label: adult
 ---
 
 # Pattern Cards (W-8) — devices, not a family

@@ -17,7 +17,8 @@ description: >-
   this game.
 metadata:
   category: re-extraction
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: static-analysis
 ---
 
 # Modder recon — fingerprint first, route second, write it down

@@ -17,7 +17,8 @@ description: >-
   more ahegao". Do not use for SFW face work or for face-state specification without the staged arc.
 compatibility: Requires the estate workspace on hatch (the measured face-state system and calibration records of record), the torogao-ahegao/1 code family, and local edit routes only for the still-edit surface; NTRanch tree only.
 metadata:
-  content_label: nsfw-pure
+  domain: art-and-media
+  content_label: adult
   category: character-art
   version: 1.1.0
 ---

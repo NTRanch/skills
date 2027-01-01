@@ -12,7 +12,8 @@ compatibility: Requires the estate workspace on hatch — the WS1 measured evide
 metadata:
   origin_lane: ntranch-study
   category: animation-motion
-  content_label: nsfw-pure
+  domain: art-and-media
+  content_label: adult
 ---
 
 # Seamless Micro-Loops — one micro-cycle, closed by construction

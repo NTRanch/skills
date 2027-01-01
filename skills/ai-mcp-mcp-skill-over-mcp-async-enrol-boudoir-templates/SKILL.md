@@ -22,7 +22,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
 allowed-tools: Read Edit Bash
 compatibility: >-
   Requires primo with the boudoir install of record under /opt/boudoir and the catalogue home ~/.local/share/boudoir.

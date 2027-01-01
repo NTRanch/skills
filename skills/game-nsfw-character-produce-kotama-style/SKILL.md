@@ -14,7 +14,8 @@ description: >-
 compatibility: Requires the kotama-style-pipeline records of record on hatch (STYLE-SPEC, cast reference index, pipeline build record) and the estate generation route of record; a per-piece job file is required.
 metadata:
   origin_lane: kotama-style-pipeline-20261201
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
 ---
 
 # Kotama-Style Register — style grammar over identity lock

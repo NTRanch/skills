@@ -14,7 +14,8 @@ description: >-
   feels flat", "who says this line". Do not use for SFW dialogue, or for voice casting — voice admission is the Owner's ear gate.
 compatibility: Requires the primo fleet tooling of record (torogao, ardor, torori, neemu under /opt) and the estate workspace.
 metadata:
-  content_label: nsfw
+  domain: game-development
+  content_label: adult
   category: animation-motion
 ---
 

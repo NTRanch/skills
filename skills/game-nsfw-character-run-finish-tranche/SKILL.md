@@ -20,7 +20,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
 ---
 
 # Finish Tranches — the Prima pilot template, per girl

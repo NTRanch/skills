@@ -18,7 +18,7 @@ description: >
 compatibility: >-
   Requires primo (RE tree at ~/.local/share/ntranch-game-re/) and fathom's intake module (intake_declare / intake_verify_declaration / intake_preflight / intake_screen, the execute-class pair named in the fathom config's allow_tools).
 metadata:
-  content_label: sfw
+  domain: reverse-engineering
 ---
 
 # Game Intake — extraction, census, RE tree

@@ -23,7 +23,8 @@ metadata:
     maturity: unrated
   origin_lane: ntranch
   category: animation-motion
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
 ---
 
 # MoonDeep Animation — Kotama grammar in, freeze-hash admission out

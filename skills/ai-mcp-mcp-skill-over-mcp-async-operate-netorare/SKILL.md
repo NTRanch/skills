@@ -22,7 +22,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: research-and-evaluation
+  content_label: adult
 allowed-tools: Read Bash
 compatibility: >-
   Requires primo with the netorare install of record under /opt/netorare and a model artefact that has passed the GGUF intake gate; runs additionally require the gate state the server demands.

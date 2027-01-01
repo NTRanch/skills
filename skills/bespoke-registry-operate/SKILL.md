@@ -18,7 +18,8 @@ description: >-
   for SFW surfaces.
 metadata:
   origin_lane: bespoke-twin-cure-20261217
-  content_label: nsfw
+  domain: infrastructure
+  content_label: adult, privileged-ops
 allowed-tools: Read Bash
 compatibility: >-
   Requires primo with the bespoke install of record under /opt/bespoke and the primo mirror ~/.GH/NTRanch/bespoke; card acts additionally require the gunsmith route of record.

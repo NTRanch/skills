@@ -12,7 +12,7 @@ description: >-
   check, fuzz from real states, save round trip, test tiers,
   compared cases.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
   category: re-extraction
 ---
 

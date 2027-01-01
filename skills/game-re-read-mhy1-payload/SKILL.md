@@ -17,7 +17,9 @@ description: >
   mermaid, selkie, leviathan, oodle, mihoyo container, zzz blocks.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: protection-analysis
+  content_label: cryptography
 compatibility: Requires the fathom mhy1 tools on primo (inspect_mhy1_container, decode_mhy1_payload, census_unityfs_clips); no oracle is in the decode loop — ooz serves only as the differential-gate oracle of record.
 ---
 

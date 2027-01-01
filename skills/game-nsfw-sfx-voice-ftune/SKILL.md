@@ -17,7 +17,8 @@ description: >-
   scale, measured against the sheet.
 compatibility: Requires the estate-local voice routes of record and the character's locked voice of record; the generation seat is verified before any take (model snapshot present and hashed, runtime importable, output seat exists, pins recorded).
 metadata:
-  content_label: nsfw
+  domain: art-and-media
+  content_label: adult
   category: game-voice
 ---
 

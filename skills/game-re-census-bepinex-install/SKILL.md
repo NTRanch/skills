@@ -20,7 +20,8 @@ compatibility: >-
   Requires monodis and ilspycmd on PATH for the static route, and the isolated trial seat on primo for the EstateCensusDump live census; corpus binaries run only in that seat, never on a held original.
 metadata:
   origin_lane: qompass
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: static-analysis
 ---
 
 # BepInEx census — static route, version law, live dump

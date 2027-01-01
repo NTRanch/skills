@@ -21,7 +21,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: nsfw
+  domain: publishing
+  content_label: adult
 ---
 
 # Strobe — publication preparation
