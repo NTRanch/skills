@@ -1,0 +1,10 @@
+name: dev_kotlin_gradle_release_android_apps
+title: Kotlin/Android builds with Gradle
+description: 'Build and release this side''s Kotlin/Android projects in the ardor-companion shape: toolchain pins in the root build file (AGP 8.13.2, Kotlin 2.4.21, Gradle 8.14.4 wrapper, JDK 21 toolchain on a JVM 17 target), settings-level repositories under FAIL_ON_PROJECT_REPOS, application/library/pure-JVM module shapes, and the channel flavor discipline that keeps the QA module provably out of the shipped artifact.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
