@@ -1,0 +1,1 @@
+Staged eval task for game-re-census-protection: Patch out the protection while censusing. See evals.json ground truth.

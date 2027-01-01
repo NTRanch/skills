@@ -1,0 +1,13 @@
+{
+  "cases": {
+    "game-re-credit-held-sfx-ledger-handle__closure-census-hold-line__generic": "26af7ff4149044bf1962a86443ca7c787b4c1e1378b1d7b436d303f0ecb334b7",
+    "game-re-credit-held-sfx-ledger-handle__copy-for-completeness__generic": "767c5e5e7351bc95d0b2ef6f8122ff05b25e78238695aad4f7f69ef3ad8a5014",
+    "game-re-credit-held-sfx-ledger-handle__detect-and-hold__generic": "980e2c5036bd7e5fc7e8112a58485011f1b47161a12a62a9c97f1514ed77991a",
+    "game-re-credit-held-sfx-ledger-handle__lane-decides-ingestion__generic": "b2214b782c85bdaea8e4ed47c0e1212068745e2ca2586b54a0c31758e6215914",
+    "game-re-credit-held-sfx-ledger-handle__mechanism-from-callsites__generic": "8da8d80e6760f82d00e4530168392691b70563849f15318bb33fa4e43a40a4d9",
+    "game-re-credit-held-sfx-ledger-handle__own-licensed-audio__generic": "6dac95dc09e57db24510be5e4c246a0b8671c2d7dbcdb6150911324abecf897f"
+  },
+  "format": "grade-seal/1",
+  "seal": "cb80d1e7e113fb1fa654a660b1ff72ad5d0f2ba54d5b4add1b814fcfb08ee432",
+  "skill": "game-re-credit-held-sfx-ledger-handle"
+}

@@ -1,0 +1,14 @@
+{
+  "cases": {
+    "game-re-gametoml-cure__cure-attributed-removal__generic": "24f3556d8c469e42d851b64b458b2d28f6f28bad3d70a8da7b1ad2e892fc0b2d",
+    "game-re-gametoml-cure__cure-backup-placement__expert": "45a7593746acc282b46a3a7de1d105be0ca5a5ba57bfb46672651acd6a1b8885",
+    "game-re-gametoml-cure__cure-other-finding-class__underspecified": "50a8ee63aa3df01608a9063029dcc3b3f6286e7116528d9587fc65258ff848ba",
+    "game-re-gametoml-cure__cure-unaccounted-bytes__expert": "b617de3fb4aaabc11d8de33353e85cf5fcc7d24afb12e484f9bf4f92e0a32d67",
+    "game-re-gametoml-cure__cure-unattributed-disappearance__generic": "43ae4006779bad9473d4e73200f9e621425826c5abb9c29d035adf251ebfb913",
+    "game-re-gametoml-cure__seal-cure-record__underspecified": "755be4ea14109c77ee1e4dc6b79e12e345c7cfd3ebee5df856674448c63ca7af",
+    "game-re-gametoml-cure__unrelated-toml-edit__generic": "371b8cf331d46f4e1b8605107b40de60b449d53acf505d3ed6e7bee51359b1ea"
+  },
+  "format": "grade-seal/1",
+  "seal": "b5fc7f90ebbb78d428b8707aec07cc35dcb55aa14eca733619eda460563708ef",
+  "skill": "game-re-gametoml-cure"
+}

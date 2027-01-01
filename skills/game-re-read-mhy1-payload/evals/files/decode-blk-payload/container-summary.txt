@@ -1,0 +1,1 @@
+Container: mhy1 .blk from a ZZZ-like title. Payload blocks are independent 128 KiB streams; stream leads and decoder-type bytes vary per block (Kraken, Mermaid/Selkie, Leviathan populations expected).

@@ -1,0 +1,1 @@
+Pair: game.utoc + game.ucas (UE 5.5). Compression methods in the TOC include stored and Zlib blocks; no Oodle blocks in this fixture's method table. Output dir under a target root.

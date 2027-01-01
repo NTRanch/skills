@@ -1,0 +1,6 @@
+GameRoot/
+  Game.exe (x86-64)
+  Game_Data/ (il2cpp_data/Metadata/global-metadata.dat, Managed/ absent)
+  GameAssembly.dll
+  save/ config/ logs/ (under user profile, not in tree)
+  EasyAntiCheat/ folder present

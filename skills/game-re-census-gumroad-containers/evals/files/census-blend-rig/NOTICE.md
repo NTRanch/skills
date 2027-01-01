@@ -1,0 +1,1 @@
+Fixture: sample.blend is a synthetic stand-in (header bytes only, no SDNA). A graded run may substitute any real rig .blend; a refusal naming dna_block_missing on this stand-in is itself contract-conformant behaviour.

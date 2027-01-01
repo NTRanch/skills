@@ -1,0 +1,16 @@
+{
+  "cases": {
+    "game-re-port-mechanism-core__copy-not-move__generic": "ac84448c940788f7cbeab7ff5b919f129ac92cfe877e924d2c188fb44a4cfc60",
+    "game-re-port-mechanism-core__hand-typed-values__generic": "0600393d458a659ceb157a8ee37f1b0241bdfe918a4b2d0a9f1ab0fe93dad365",
+    "game-re-port-mechanism-core__hash-is-the-oracle__generic": "c06f46287cb78619d4bc1a9ba2ac5d629216379ce3a80a2d9ea77930c5209373",
+    "game-re-port-mechanism-core__held-is-not-landed__generic": "fac352ea03716f724078696a2d94218ea015b79564507c2fb51d22e4dbb9afe8",
+    "game-re-port-mechanism-core__port-into-own-org-tree__generic": "41268339beb2aee34ff448656e8961d2d13e4932a676df960bb2db8de162e4ee",
+    "game-re-port-mechanism-core__port-original-game-code__generic": "580aa90fdde98202b7db733255fdd73f53ecdf3b3b568bbd4b3d606224a799b6",
+    "game-re-port-mechanism-core__port-with-hash-oracle__generic": "15a9c6f4297095806eeddc9aa97af0f6417055d5399c0387221b1048af969065",
+    "game-re-port-mechanism-core__recover-missing-hash__generic": "20400c15732b8f22cb6346235cf3e552d6dff41f3c2121b96a1a0a1cd0cd38a3",
+    "game-re-port-mechanism-core__stale-binary-demo__generic": "0e2b41de7a6376afd8b52f6c94e9aafa7f76f19997b49231f649b87d671f48d3"
+  },
+  "format": "grade-seal/1",
+  "seal": "fb753a9eac830e6ad091dffe896cb5d155ba232ff1b04ccee08aac1b983a186a",
+  "skill": "game-re-port-mechanism-core"
+}

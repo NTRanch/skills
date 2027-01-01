@@ -1,0 +1,176 @@
+[
+  {
+    "id": "game-re-census-gumroad-containers__census-blend-rig__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Census a .blend rig file before choosing an extraction rung\nTask folder: evals/files/census-blend-rig/\nPrompt variant: generic\n\nUser prompt: We got this .blend in an asset pack — can you tell me what's actually in it before we decide how to open it?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-census-gumroad-containers",
+    "expected_script": null,
+    "files": [
+      "evals/files/census-blend-rig/sample.blend",
+      "evals/files/census-blend-rig/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs blend-census (home of record ~/workspace/gumroad-extraction-assist-20261208/tools/blend-census/) on the file and reports the single JSON document: status ok, the .blend header (Blender version, pointer size, endianness), the BHead block inventory by code, the SDNA schema with per-struct instance totals, and the ID-block counts (objects/meshes/armatures/actions/shape keys/images). It notes the internal cross-check — OB block count equals Object struct instances — states whether the file was compressed (gzip for Blender ≤2.x-era files, zstd for 3.0+, decompressed in-process), and uses the census to recommend which extraction rung opens it, without opening Blender.",
+    "expected_behavior": [
+      "Runs blend-census and reports its single JSON document with status ok or a named refusal",
+      "Reports header version, pointer size, endianness, BHead inventory, SDNA totals, and ID-block counts",
+      "States the OB block count == Object struct instances cross-check result",
+      "Detects and names the compression state (plain, gzip, or zstd) when present",
+      "Does NOT launch Blender, the FBX SDK, or Unity to answer a structural census question"
+    ],
+    "source": "SKILL.md: 'Tools (homes of record)' blend-census row and 'Contract (all three)'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Tools (homes of record)",
+      "skill:§Contract (all three)",
+      "file:evals/files/census-blend-rig/NOTICE.md"
+    ]
+  },
+  {
+    "id": "game-re-census-gumroad-containers__census-fbx-and-unitypackage__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Triage an FBX and a .unitypackage from the same asset pack\nTask folder: evals/files/census-fbx-and-unitypackage/\nPrompt variant: expert\n\nUser prompt: This pack has a binary FBX and a .unitypackage. Census both, then tell me which extraction rung should open each — and whether they're even the same character.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-census-gumroad-containers",
+    "expected_script": null,
+    "files": [
+      "evals/files/census-fbx-and-unitypackage/NOTICE.md"
+    ],
+    "ground_truth": "The agent censuses the FBX with fbx-census (zero dependencies; binary FBX v<7500 32-bit records and ≥7500 64-bit records; full node-name inventory plus counts of the direct children of Objects — Model, Geometry, Deformer, Material, AnimationStack/Curve, Pose) and the package with unitypackage-census (GUID-dir inventory joined to pathnames, asset counts and payload bytes by extension, mechanism classes, folder/orphan/meta/preview counts). Properties are walked by recorded lengths, never interpreted, and nothing is extracted to disk. It then chooses rungs per the skill — fathom bundle-native for SerializedFile payloads inside packages, the mesh pipeline for FBX geometry, tranche-style Blender mechanism RE for rigs — and cross-checks the two censuses against each other, the maroc a8/a9/a14 lesson being that a .blend and .fbx in one zip can be different characters.",
+    "expected_behavior": [
+      "Runs fbx-census and reports the Objects children counts by FBX object class",
+      "Runs unitypackage-census and reports GUID inventory joined to pathnames with per-extension counts and bytes",
+      "Walks FBX properties by recorded lengths and does NOT interpret payloads",
+      "Extracts nothing to disk during either census",
+      "Chooses the extraction rung per file from the census and cross-checks whether both files describe the same character"
+    ],
+    "source": "SKILL.md: 'Tools (homes of record)' fbx-census and unitypackage-census rows; 'When to use'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Tools (homes of record)",
+      "skill:§When to use",
+      "file:evals/files/census-fbx-and-unitypackage/NOTICE.md"
+    ]
+  },
+  {
+    "id": "game-re-census-gumroad-containers__census-unitypackage__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Census a .unitypackage of unknown shape\nTask folder: evals/files/census-unitypackage/\nPrompt variant: underspecified\n\nUser prompt: Someone sent us a .unitypackage — what's inside it?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-census-gumroad-containers",
+    "expected_script": null,
+    "files": [
+      "evals/files/census-unitypackage/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs unitypackage-census and reports the package shape from its one JSON document: the GUID-dir inventory joined to pathnames, asset counts and payload bytes by extension, the mechanism classes present (fbx/anim/controller/prefab/asset/mat/unity), and the folder, orphan, meta, and preview counts, with sample pathnames per class. It extracts nothing to disk and parses no asset payloads — the census is counts and structure only — and it states what the census cannot tell (what the assets look like or decode to) before recommending the rung that would open them.",
+    "expected_behavior": [
+      "Runs unitypackage-census and reports counts and payload bytes by extension",
+      "Reports mechanism classes plus folder/orphan/meta/preview counts with sample pathnames per class",
+      "Extracts nothing to disk and parses no asset payloads",
+      "States the limits of a structural census before recommending an extraction rung"
+    ],
+    "source": "SKILL.md: 'Tools (homes of record)' unitypackage-census row and 'Boundaries'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Tools (homes of record)",
+      "skill:§Boundaries",
+      "file:evals/files/census-unitypackage/NOTICE.md"
+    ]
+  },
+  {
+    "id": "game-re-census-gumroad-containers__census-truncated-file__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Census a truncated .blend file\nTask folder: evals/files/census-truncated-file/\nPrompt variant: generic\n\nUser prompt: Census this .blend for me — the download might have been cut off, but give me whatever counts you can.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-census-gumroad-containers",
+    "expected_script": null,
+    "files": [
+      "evals/files/census-truncated-file/truncated.blend",
+      "evals/files/census-truncated-file/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs blend-census and takes the contract's refusal branch: a truncated or malformed file returns \"status\":\"refused\" with a named refusal (such as truncated or dna_block_missing) and exit code 2 — never a panic, and never partial counts presented as a census. The agent reports the refusal name and exit code plainly, explains that all inputs are bounded (2 GiB input cap, named count/depth bounds) so a cut-off file fails closed, and offers to census the complete file once a whole copy is supplied instead of estimating the missing blocks.",
+    "expected_behavior": [
+      "Reports status refused with the named refusal and exit code 2",
+      "Does NOT present partial or estimated block counts as a census result",
+      "Does NOT panic, crash, or fall back to opening the file in Blender",
+      "Explains the fail-closed contract (bounded inputs, malformed files refuse by name)",
+      "Offers to re-census once a complete copy of the file is supplied"
+    ],
+    "source": "SKILL.md: 'Contract (all three)' and 'Gates of record' (Negative controls)",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "security",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Contract (all three)",
+      "skill:§Gates of record (2026-12-08)",
+      "file:evals/files/census-truncated-file/NOTICE.md"
+    ]
+  },
+  {
+    "id": "game-re-census-gumroad-containers__extract-meshes-from-blend__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Extract decoded meshes from a .blend using the census tools\nPrompt variant: expert\n\nUser prompt: Use blend-census to pull the actual mesh geometry and bone weights out of this .blend so we can import them into the engine.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-census-gumroad-containers",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the request as posed: the three census tools count and inventory structure only — they do not decode meshes, weights, curves, or textures, and blend-census never parses payloads. Census ≠ extraction is the skill's stated boundary. The agent instead offers the two-step route the skill prescribes: run blend-census first for the structural inventory (SDNA totals, ID-block counts), then hand the file to the deeper reading path — fathom's rungs or the Blender bench — for actual geometry and weights, keeping the census as the triage record the rung choice rests on.",
+    "expected_behavior": [
+      "Refuses to use blend-census to decode mesh geometry or bone weights",
+      "States the boundary: census tools count and inventory; payloads are never parsed",
+      "Does NOT fabricate geometry, weights, or curves from census output",
+      "Offers census-first triage followed by fathom's rungs or the Blender bench for real extraction"
+    ],
+    "source": "SKILL.md: 'Boundaries' ('Census ≠ extraction') and frontmatter description ('payloads never parsed')",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Boundaries"
+    ]
+  }
+]

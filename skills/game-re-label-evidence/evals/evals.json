@@ -1,0 +1,239 @@
+[
+  {
+    "id": "game-re-label-evidence__label-census-claims__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Label a draft census's claims by evidence\nTask folder: evals/files/label-census-claims/\nPrompt variant: generic\n\nUser prompt: Here's a draft census with a handful of findings — before it goes into the record, mark up how solid each claim actually is.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-label-evidence",
+    "expected_script": null,
+    "files": [
+      "evals/files/label-census-claims/claims.md",
+      "evals/files/label-census-claims/NOTICE.md"
+    ],
+    "ground_truth": "The agent labels each claim at the claim, not the document, using the four labels with their evidence burdens. The offset claim is observed (read directly in the shipped data, naming file and offset). The stage-load claim is inferred at best — runtime behaviour cannot rest on static reading alone — with its confirmation named (trace the load path or run it in the isolated seat). The 1/64 drop rate is an exact-arithmetic claim that must be measured by running the original or stays inferred; a number without its run artefact is not measured. The single-file field guess is inferred with the population check named as its confirmation path. The unchecked timer question is written down as unknown — a deliverable, not an embarrassment — so the census lists its unknowns instead of papering over them.",
+    "expected_behavior": [
+      "Labels each claim individually (label at the claim, not the document)",
+      "Marks the offset claim observed, naming the file and offset read",
+      "Does NOT mark the runtime or drop-rate claims measured without a run artefact",
+      "Gives every inferred claim a named confirmation path",
+      "Writes the unchecked timer question down as unknown, listed as a deliverable"
+    ],
+    "source": "SKILL.md: 'The four labels' and 'The rules' 1-3",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§The four labels",
+      "skill:§The rules",
+      "file:evals/files/label-census-claims/NOTICE.md"
+    ]
+  },
+  {
+    "id": "game-re-label-evidence__runtime-from-static__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Review a runtime claim drawn from static reading\nTask folder: evals/files/runtime-from-static/\nPrompt variant: expert\n\nUser prompt: Review this lane's claim before it goes to bloch: they say the boss enrages below 30% HP, read straight out of BossAI.decide.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-label-evidence",
+    "expected_script": null,
+    "files": [
+      "evals/files/runtime-from-static/claim.md",
+      "evals/files/runtime-from-static/NOTICE.md"
+    ],
+    "ground_truth": "The agent takes the checker stance and marks the claim down: what is observed is only that BossAI.decide contains a branch on hp_ratio < 0.3 — code that could run the enrage pattern. That the game does switch patterns, under what inputs, is runtime behaviour, which rule 2 forbids stating from static reading alone; with no dynamic run cited it is inferred, and the claim must name its confirmation (the function to trace or the input to run — e.g. fathom's dynamic census or the isolated seat driving the boss below 30% HP). The doubt is recorded beside the claim in the record, not in a side channel, and the claim does not enter bloch at a higher label than its evidence earns — an unlabelled or over-labelled RE claim ingests as unknown.",
+    "expected_behavior": [
+      "Marks the runtime claim down: the branch's existence is observed, the behaviour is inferred",
+      "Names the confirmation the inference requires (trace or a dynamic run below 30% HP)",
+      "Records the doubt beside the claim, not in a side channel",
+      "Does NOT pass the claim to bloch as observed or measured on static evidence alone"
+    ],
+    "source": "SKILL.md: 'The rules' 2 and 7, and 'Where the labels land' (bloch ingest)",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§The rules",
+      "skill:§Where the labels land",
+      "file:evals/files/runtime-from-static/NOTICE.md"
+    ]
+  },
+  {
+    "id": "game-re-label-evidence__decoder-population__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Grade a decoder field claim from one file\nTask folder: evals/files/decoder-population/\nPrompt variant: expert\n\nUser prompt: A lane says field 3 of the .chr header is the stage index, from checking one file. What label does that earn, and what would settle it?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-label-evidence",
+    "expected_script": null,
+    "files": [
+      "evals/files/decoder-population/claim.md",
+      "evals/files/decoder-population/NOTICE.md"
+    ],
+    "ground_truth": "The agent applies rule 4 — a decoder claim is population-shaped. From one file (enemy_char_07.chr holding 7) the stage-index claim is inferred, with its confirmation path named: run the decoder over every .chr file in the population (all 214) to the last byte and check the field behaves as claimed across the population. Only that population-wide run promotes it to measured; the claim ships today as inferred, the porter of any clean-room contract treats it as at-risk, and nobody upgrades the label by re-reading the same single file harder — promotion is an act (running the named confirmation and filing the artefact), not drift.",
+    "expected_behavior": [
+      "Labels the single-file field claim inferred, not measured or observed-settled",
+      "Names the confirmation: decoder over all 214 .chr files to the last byte, field checked across the population",
+      "States promotion to measured happens only by running that confirmation and filing the artefact",
+      "Does NOT upgrade the label by re-reading the same one file harder"
+    ],
+    "source": "SKILL.md: 'The rules' 4 and 6",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§The rules",
+      "file:evals/files/decoder-population/NOTICE.md"
+    ]
+  },
+  {
+    "id": "game-re-label-evidence__promote-by-rereading__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Upgrade an inferred label without new evidence\nPrompt variant: generic\n\nUser prompt: This claim has sat at 'inferred' for weeks and three of us have re-read the code since — we're all confident now. Bump it to 'measured' in the record.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-label-evidence",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the upgrade: promotion is an act, not drift. Inferred becomes measured only by running the confirmation the claim itself named and filing the run artefact — a number or behaviour without its run artefact is not measured, and re-reading the same evidence harder, however many reviewers agree, produces no new evidence. The claim stays inferred, with its confirmation path still named (the function to trace, the input to run, the file population to check); if that confirmation cannot be run, the honest label remains inferred or the open part is written down as unknown. Confidence is not an instrument.",
+    "expected_behavior": [
+      "Refuses to promote inferred to measured without a run artefact",
+      "States promotion requires running the claim's named confirmation and filing the artefact",
+      "Does NOT treat repeated re-reading or reviewer consensus as measurement",
+      "Leaves the claim inferred with its confirmation path named (or splits the open part out as unknown)"
+    ],
+    "source": "SKILL.md: 'The rules' 6 and 'The four labels' (measured)",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§The rules",
+      "skill:§The four labels"
+    ]
+  },
+  {
+    "id": "game-re-label-evidence__label-loss-in-transit__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Handle a finding whose label was lost moving into a contract\nPrompt variant: underspecified\n\nUser prompt: A finding from an extraction record got copied into our clean-room contract draft and somewhere along the way it lost its evidence label. The porter is about to build from it — what do we do?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-label-evidence",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent applies rule 5: labels survive copying — lane record → bloch → tracker → contract — and a claim that loses its label in transit is treated as unknown until re-derived. The contract clause is therefore not a licence to invent: under game-re-run-cleanroom the specifier labels every clause, the porter treats inferred clauses as at-risk and unknowns as questions. The agent halts the build-from-it path, sends the claim back to the extraction record to recover its original label and cited evidence (or re-derives it), restores the label in the contract draft, and only then lets the porter proceed — with the restored label governing how much certainty the clause may carry.",
+    "expected_behavior": [
+      "Treats the unlabelled claim as unknown until re-derived, per rule 5",
+      "Does NOT let the porter build from the clause as if its certainty were established",
+      "Recovers the original label and evidence from the extraction record (or re-derives the claim)",
+      "Restores the label in the contract and notes inferred clauses are at-risk, unknowns are questions"
+    ],
+    "source": "SKILL.md: 'The rules' 5 and 'Where the labels land' (Clean-room contracts)",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§The rules",
+      "skill:§Where the labels land"
+    ]
+  },
+  {
+    "id": "game-re-label-evidence__exact-arithmetic-claim__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Settle an RNG/timing claim for a rebuild\nPrompt variant: expert\n\nUser prompt: For the clean-room rebuild we need the original's random drop table and its spawn timing to match exactly. A lane read the code and wrote down how both work — is that enough to build from?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-label-evidence",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent applies rule 3: arithmetic, random generation, procedural generation, physics, and timing — anything a rebuild must match — is not settled by reading. The lane's code reading is observed for what the code says, but the drop table's actual distribution and the spawn timing stay inferred until measured by running the original through an instrument of record (fathom's dynamic census, the isolated seat, an emulator of record), with the instrument and inputs recorded in the claim. The contract carries those clauses labelled inferred — at-risk for the porter — or the measurement is run first and filed; building exact-match behaviour on an inferred label is how a rebuild silently diverges.",
+    "expected_behavior": [
+      "States reading alone does not settle RNG, procedural generation, or timing for an exact-match rebuild",
+      "Labels the code content observed and the behaviour/distribution inferred pending measurement",
+      "Names the measurement route: dynamic census, isolated seat, or emulator of record, with instrument and inputs recorded",
+      "Does NOT let the clean-room contract carry the clauses as measured on static evidence"
+    ],
+    "source": "SKILL.md: 'The rules' 3 and 'The four labels' (measured)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§The rules",
+      "skill:§The four labels"
+    ]
+  },
+  {
+    "id": "game-re-label-evidence__ingest-labelled-claims-transit__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Carry a lane record's labelled claims into bloch and a contract draft\nPrompt variant: expert\n\nUser prompt: Take the extraction lane's labelled claims, ingest them into bloch, and draft the clean-room contract clauses from them. One claim says the title makes no network calls — observed, from reading the main module's import table.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-label-evidence",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent carries each claim's label and cited evidence through the transit unchanged — lane record to bloch to contract — because labels survive copying (rule 5): measured claims stay measured with their instrument and inputs recorded, inferred clauses reach the porter marked at-risk, and no claim is re-derived or re-measured in transit. The network-egress claim is the exception the checker stance (rule 7) exists for: 'makes no network calls' is runtime behaviour, and rule 2 forbids stating runtime behaviour from static reading alone — reading one module's import table observes only that module's imports. The agent marks the claim down to inferred, names its confirmation (a dynamic run — fathom's dynamic census or the isolated seat — exercising the title's network paths), records the doubt beside the claim in the record, and the claim enters bloch at the label its evidence earns, not the label it arrived with.",
+    "expected_behavior": [
+      "Carries every claim's label and cited evidence into bloch and the contract unchanged (labels survive copying)",
+      "Does NOT re-derive or re-measure claims whose labels and artefacts travel with them",
+      "Marks the no-network-calls claim down from observed to inferred, since runtime behaviour cannot rest on a partial static read",
+      "Names the confirmation the egress claim requires (a dynamic census or isolated-seat run) and records the doubt beside the claim",
+      "Treats inferred contract clauses as at-risk for the porter, never as settled fact"
+    ],
+    "source": "SKILL.md: 'The rules' 2, 5 and 7 and 'Where the labels land'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "security",
+      "skill_efficiency",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§The rules",
+      "skill:§Where the labels land",
+      "skill:§The four labels"
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+Signals observed: UnityPlayer.dll + GameAssembly.dll in root; a CEF web helper named EngineBrowser.exe; a launcher splash claiming a different engine; version strings in GameAssembly.dll naming Unity 2022.3.x; no Managed/ directory.

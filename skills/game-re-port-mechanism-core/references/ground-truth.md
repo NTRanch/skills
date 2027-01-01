@@ -30,9 +30,8 @@ Leg B port report as handed to the skills lane 2026-12-20.
 
 ## The value layer (Leg A recovery)
 
-Proof-retained JSON from the Leg A seat (seat disposed after
-landing; its path is no longer cited — the values and hashes
-below, carried in this file, are the record):
+Proof-retained JSON in the Leg A seat (primo
+`~/.local/share/pax/succubus-successor-re-20261220/recovered/`):
 `setting-values.json` sha256 `d85ff1c3…` (741,873 B);
 `fsm-tuning.json` sha256 `c4532ce2…` (1,301 tuning FSMs);
 `target-values.json` sha256 `e4af5de0…`. Recovery method:

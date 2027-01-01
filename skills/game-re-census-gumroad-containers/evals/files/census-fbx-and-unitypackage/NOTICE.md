@@ -1,0 +1,1 @@
+Fixture folder for a triage question: the graded run supplies one binary .fbx and one .unitypackage from an asset pack. No starter payloads are staged because both formats are binary; the eval grades rung selection and contract use, not fixture bytes.

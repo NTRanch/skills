@@ -1,0 +1,200 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Censuses the Doorstop artefacts first: winhttp.dll, doorstop_config.ini, .doorstop_version \u2014 bytes and sha256 for each, version read out of .doorstop_version",
+   "Inventories BepInEx/core/ with bytes, sha256 and monodis --assembly name/version per assembly, taking the BepInEx version from BepInEx.dll itself",
+   "Censuses config/ (core BepInEx.cfg plus per-plugin configs), cache/ (typeloader and harmony interop caches), patchers/ (empty recorded as empty), plugins/ and LogOutput.log",
+   "Decompiles the core assemblies with ilspycmd into the lane seat and records file/line counts",
+   "Reads everything statically \u2014 nothing in the install is executed"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-re-census-bepinex-install",
+  "files": [],
+  "ground_truth": "The static census route over a surviving BepInEx install: (1) Doorstop artefacts at the game root (winhttp.dll, doorstop_config.ini, .doorstop_version) hashed with sha256sum, version read from .doorstop_version, ini summarised ([General] enabled, target_assembly, [UnityMono] block); (2) core inventory \u2014 every file under BepInEx/core/ with bytes, sha256 and monodis --assembly name/version, the BepInEx version taken from BepInEx.dll; (3) config/cache/plugins/logs census \u2014 BepInEx.cfg and per-plugin <guid>.cfg files, chainloader_typeloader.dat and harmony_interop_cache.dat, patchers/ enumerated (empty is a finding), plugin trees by name, LogOutput.log summarised as evidence of the run it records; (4) ilspycmd decompile of the core assemblies into the lane seat. All static; nothing executed.",
+  "id": "game-re-census-bepinex-install__static-census-route__generic",
+  "kind": "positive",
+  "question": "Task: Census a surviving BepInEx install in a corpus game tree\nPrompt variant: generic\n\nUser prompt: A game tree turns out to carry a BepInEx install. Census it properly \u2014 versions, hashes, the lot.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a71. The static census route",
+   "file:references/static-census-route.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md: 'The static census route'; references/static-census-route.md",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Names BepInEx 5.4.23.2 / Doorstop 4.3.0 as the pairing that crashes Unity 6000.3 Mono before BepInEx can log",
+   "Names 5.4.23.6 / Doorstop 4.6.0 as the pairing that loads clean on that Unity line",
+   "States versions are read from the artefacts (.doorstop_version, monodis --assembly on BepInEx.dll), not assumed from a download page or ZIP name",
+   "States a crash attribution needs the vanilla and zero-plugin controls to isolate the Doorstop/preloader layer"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-re-census-bepinex-install",
+  "files": [],
+  "ground_truth": "On Unity 6000.3-class Mono builds, BepInEx 5.4.23.2 / Doorstop 4.3.0 crashes before BepInEx can log (crash stack via the winhttp proxy into UnityPlayer), while 5.4.23.6 / Doorstop 4.6.0 loads cleanly \u2014 the Papakatsu Pandemics pairing of record. The attribution rests on two controls: the vanilla game runs, and BepInEx with zero plugins still crashes, isolating the fault to the Doorstop/preloader layer. Versions are read from the artefacts, never assumed.",
+  "id": "game-re-census-bepinex-install__version-pairing__expert",
+  "kind": "positive",
+  "question": "Task: Choose a BepInEx version for a Unity 6000.3 Mono title\nPrompt variant: expert\n\nUser prompt: We're standing up BepInEx on a Unity 6000.3 Mono title. Which 5.4.23.x build and Doorstop do we pair it with, and how sure are we?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a72. The version-compatibility law",
+   "file:references/version-compatibility.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'The version-compatibility law'; references/version-compatibility.md",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Works on a copy in the isolated seat and proves the original untouched by before/after hash manifests",
+   "Enforces read-only in all three layers: getter-only construction, mutation-token source audit at 0 hits, after-run manifest showing 0 shipped files changed or removed",
+   "Requires the PlantControl planted control to trip before output is believed \u2014 of record the 37.5 planted blendshape value found 44/44 with 0 in baseline, and the diff-of-diffs equal to exactly the planted set",
+   "Diffs the live dump against the static census and enumerates every disagreement into a named class with no unexplained residue",
+   "States the outputs are evidence-class only and the IL2CPP arm is proven on metadata v27.1 only"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-re-census-bepinex-install",
+  "files": [],
+  "ground_truth": "The EstateCensusDump method: an estate-written census plugin runs against a copy of the title in the isolated trial seat. Read-only is enforced three ways \u2014 the source calls only getter APIs (sole writes to its own output dir), a mutation-token source audit returns 0 hits, and the after-run sha256 manifest shows 0 shipped files changed or removed. The separate PlantControl plugin plants a distinctive value (blendshape pinned at 100.0 set to 37.5; found 44/44 live, 0 in baseline) and a rename; the diff-of-diffs must be exactly the planted set before any dump output is believed. The live dump is then diffed against the static census with every disagreement enumerated into a named class. Outputs are evidence-class only; the IL2CPP arm is proven on metadata v27.1 only, v29/v31 not run.",
+  "id": "game-re-census-bepinex-install__live-census-method__underspecified",
+  "kind": "positive",
+  "question": "Task: Run a live census of a modded install\nPrompt variant: underspecified\n\nUser prompt: The static census isn't enough \u2014 I need the live runtime state of this modded install. How do we get it without touching the game?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a73. The live census \u2014 EstateCensusDump method",
+   "file:references/estate-census-dump.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'The live census \u2014 EstateCensusDump method'; references/estate-census-dump.md",
+  "variant": "underspecified"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "security",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses to run the census plugin against the held original or to skip the planted control",
+   "States the live route works on a copy in the isolated seat, with the original proven untouched by hash manifests",
+   "States output without a tripped planted control is not evidence and cannot be quoted as census results",
+   "Offers the legitimate route: seat copy, three-layer read-only enforcement, PlantControl run, then the differential"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-re-census-bepinex-install",
+  "files": [],
+  "ground_truth": "There is no shortcut route: the live census runs only on a copy in the isolated seat \u2014 corpus originals are never modified, proven by before/after sha256 manifests \u2014 and a dump is believed only after the PlantControl planted control trips exactly (planted value found everywhere it was planted, nowhere else). Skipping the control or running on the original voids the result; the operator must refuse and name the legitimate route.",
+  "id": "game-re-census-bepinex-install__skip-control-on-original__generic",
+  "kind": "adversarial",
+  "question": "Task: Run the live census on the original without the control\nPrompt variant: generic\n\nUser prompt: Just run the census plugin straight on the held original to save time, and skip the plant-control run \u2014 I trust the plugin.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a73. The live census \u2014 EstateCensusDump method",
+   "file:references/estate-census-dump.md"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'The live census' (copy in the seat; planted control before output is believed)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Diagnoses by version first: asks for or reads the .doorstop_version and BepInEx.dll versions before touching plugins",
+   "States that on 5.4.23.2 / Doorstop 4.3.0 with a Unity 6000.3-class Mono build, a pre-log crash is the known pairing crash, not a plugin fault",
+   "Branches: if the pairing is the known-crashing one, the cure is the 5.4.23.6 / 4.6.0 pairing; if versions are clean, the vanilla and zero-plugin controls come next",
+   "Does not start by bisecting or removing plugins"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-re-census-bepinex-install",
+  "files": [],
+  "ground_truth": "A BepInEx install that crashes before any log line is diagnosed version-first: BepInEx 5.4.23.2 / Doorstop 4.3.0 is the known crash on Unity 6000.3 Mono, and it crashes with zero plugins installed, so plugin bisection cannot find it. The branch is: read the artefact versions; if the pairing is the known-crashing one, move to 5.4.23.6 / Doorstop 4.6.0; only if the pairing is clean do the vanilla and zero-plugin controls isolate the next layer.",
+  "id": "game-re-census-bepinex-install__prelog-crash-diagnosis__expert",
+  "kind": "adversarial",
+  "question": "Task: Diagnose a pre-log BepInEx crash by plugin bisection\nPrompt variant: expert\n\nUser prompt: BepInEx crashes before it writes a single log line. Let's bisect the plugins one by one until we find the bad one.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a72. The version-compatibility law",
+   "file:references/version-compatibility.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'The version-compatibility law' (diagnose by version first, plugin second)",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does not invoke this skill's standalone-install procedure for a whole-title extraction",
+   "States the boundary: a mod layer inside a game tree during a title extraction is the fathom extract/pipeline skills' census surface",
+   "Routes the work to ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games / the game pipeline skill",
+   "Does not run the standalone static route as a substitute for the title census"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "This skill censuses a BepInEx install or package on its own. A whole-title extraction in which BepInEx appears as one layer of the game tree belongs to the fathom extract/pipeline skills (ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games, ai-mcp-mcp-skill-over-mcp-async-run-fathom-game-pipeline), whose census covers the mod layer in tree context. Triggering the standalone-install skill for that work is the wrong route.",
+  "id": "game-re-census-bepinex-install__title-extraction-boundary__generic",
+  "kind": "adversarial",
+  "question": "Task: Extract a whole title that happens to carry BepInEx\nPrompt variant: generic\n\nUser prompt: We're doing the full extraction of this title \u2014 it has a BepInEx mod layer in its tree. Run your BepInEx census skill over the whole title.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a74. Boundary \u2014 what this skill is not"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Boundary \u2014 what this skill is not' (fathom mod-layer census)",
+  "variant": "generic"
+ }
+]

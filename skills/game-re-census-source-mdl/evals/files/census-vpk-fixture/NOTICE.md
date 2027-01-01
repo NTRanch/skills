@@ -1,0 +1,1 @@
+Fixture: the graded run censuses the shared programme fixtures (never regenerated — divergent inputs void the comparisons) through the driver at primo ~/.local/share/pax/source-mdl-rung-20261130/source-mdl-rung.sh.

@@ -1,0 +1,1 @@
+Staged eval task for game-re-census-protection: Census a new title's protection before extraction. See evals.json ground truth.
