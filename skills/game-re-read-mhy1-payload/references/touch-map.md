@@ -22,7 +22,7 @@ paths_written:
   - $HOME/workspace/fathom-mhy1-payload-20261216/RECORD.md (machine: hatch or primo (mirror trees exist on both))
   - $HOME/workspace/fathom-mhy1-rung-20261215/RECORD.md (machine: hatch or primo (mirror trees exist on both))
   - $HOME/workspace/zzz-re-programme-20261215/d1-mhy1-payload/RECORD.md (machine: hatch or primo (mirror trees exist on both))
-  - /opt/fathom/tools/ooz (machine: primo)
+  - $HOME/.local/opt/fathom/tools/ooz (machine: primo)
 processes_services:
   - none named in the bundle text
 sibling_skills:

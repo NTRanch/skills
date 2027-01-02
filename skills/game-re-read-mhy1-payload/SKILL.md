@@ -92,7 +92,7 @@ request; re-probe before citing any count).
   run when you need the bundles themselves.
 - **`decode_mhy1_container`** — the D1-era tool, still on main: the
   same decode with the payload stage routed through the pinned ooz
-  build (config `ooz_decoder`, default `/opt/fathom/tools/ooz`,
+  build (config `ooz_decoder`, default `~/.local/opt/fathom/tools/ooz`,
   reusing iostore's `decode_oodle_block` frame protocol). It is
   retained as the differential reference — its document is the
   oracle-side shape the estate tool is gated against — not as the

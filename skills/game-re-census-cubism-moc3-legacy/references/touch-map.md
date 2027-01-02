@@ -10,7 +10,7 @@ this map records the homes its prose names.
   fathom's `crates/fathom-native/src/cubism.rs` implements
   this census (versions 2–5 accepted, core census on all,
   extended sections gated to version 5). Repo:
-  qompassai/fathom; install of record primo `/opt/fathom`.
+  qompassai/fathom; install of record primo `~/.local/opt/fathom`.
 - **`moc3_probe.py`** — instrument of derivation (stdlib
   Python). Homes: the Hypnosis Night Princess lane seat,
   primo `~/.local/share/pax/pixelart-hypnosis-night-princess-20261220/`,
