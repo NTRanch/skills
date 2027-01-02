@@ -1,0 +1,10 @@
+name: game_adult_publish_core
+title: Adult game publish core
+description: 'Shared core for publishing an adult (18+) estate game: the interactive field sheet, the six duties every venue imposes, the agent/Owner split, and the release record shape. Use first when asked to publish, release, ship, or check release readiness for an adult game on any channel; the per-venue skills (game-adult-publish-steam, game-adult-publish-itch, game-adult-publish-erolabs, game-adult-publish-nutaku) build on this core.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

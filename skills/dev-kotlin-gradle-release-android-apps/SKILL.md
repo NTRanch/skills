@@ -3,6 +3,10 @@ name: dev-kotlin-gradle-release-android-apps
 description: "Build and release this side's Kotlin/Android projects in the ardor-companion shape: toolchain pins in the root build file (AGP 8.13.2, Kotlin 2.4.21, Gradle 8.14.4 wrapper, JDK 21 toolchain on a JVM 17 target), settings-level repositories under FAIL_ON_PROJECT_REPOS, application/library/pure-JVM module shapes, and the channel flavor discipline that keeps the QA module provably out of the shipped artifact. Use when asked to create, build, test, or produce a release artifact for a Kotlin/Android project in an NTRanch repo."
 compatibility: "Requires the committed Gradle wrapper of the project under work and a JDK 21 toolchain visible to Gradle; the Android SDK on primo is at /opt/android-sdk. Builds on primo run through the heavy broker."
 content_label: nsfw
+metadata:
+  domain: software-development
+  language: kotlin
+  content_label: adult
 ---
 
 # Kotlin/Android Builds — Gradle (NTRanch side)

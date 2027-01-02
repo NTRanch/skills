@@ -1,0 +1,10 @@
+name: game_adult_publish_erolabs
+title: Adult game publish EroLabs
+description: 'Publish an adult (18+) estate game via EroLabs, the studio''s Android route: a partnership-gated platform with no public self-serve portal, fee schedule, or content rules. Use when asked to publish, pitch, or check EroLabs readiness for an adult game with a mobile build. Read game-adult-publish-core first for the field sheet, the six duties, and the agent/Owner split.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

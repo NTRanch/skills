@@ -1,0 +1,10 @@
+name: game_adult_publish_steam
+title: Adult game publish Steam
+description: 'Publish an adult (18+) estate game to Steam: Steamworks onboarding, the Steam Direct fee, the Content Survey (general, mature, generative-AI), SteamPipe builds, and the review clocks. Use when asked to publish, release, ship, or check Steam readiness for an adult game. Read game-adult-publish-core first for the field sheet, the six duties, and the agent/Owner split.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

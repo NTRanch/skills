@@ -1,0 +1,10 @@
+name: game_adult_publish_itch
+title: Adult game publish itch.io
+description: 'Publish an adult (18+) estate game to itch.io, the studio''s standing channel: project page, mandatory adult classification, butler uploads, open revenue sharing, and the two payout modes. Use when asked to publish, release, upload, or check itch.io readiness for an adult game. Read game-adult-publish-core first for the field sheet, the six duties, and the agent/Owner split.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

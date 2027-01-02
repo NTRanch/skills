@@ -3,6 +3,10 @@ name: dev-kotlin-compose-build-android-screens
 description: "Build Jetpack Compose screens for this side's Android apps on the ardor-companion Gradle substrate: single-activity ComponentActivity with setContent, Compose BOM as the version source, the Kotlin Compose plugin at the pinned Kotlin version, Material 3, hoisted state, and the estate's machine-readable on-device proof discipline carried into semantics and Compose tests. Use when asked to create or change a Compose UI screen in a Kotlin/Android project in an NTRanch repo."
 compatibility: "Requires a module built per dev-kotlin-gradle-release-android-apps (AGP 8.13.2, Kotlin 2.4.21, compileSdk 36) and the Android SDK on primo at /opt/android-sdk. Builds on primo run through the heavy broker."
 content_label: nsfw
+metadata:
+  domain: software-development
+  language: kotlin
+  content_label: adult
 ---
 
 # Compose Screens (NTRanch side)

@@ -3,6 +3,9 @@ name: dev-rust-nextest-run-suites
 description: "Run this side's Rust test suites with cargo-nextest: list, run, filter and profile use on the estate's real workspace shapes (the torogao multi-crate workspace and single-package crates like smoulder), reading failures, the doctest split owed to cargo test, the primo heavy-broker route for large suites, and the honest coverage state. Use when asked to run, list, filter, or triage Rust tests in an NTRanch repo, or to say what a suite's result was."
 compatibility: "Requires cargo-nextest 0.9.151 at /usr/bin/cargo-nextest and cargo 1.101.0, both on primo; large suites run through the primo heavy broker."
 content_label: nsfw
+metadata:
+  domain: research-and-evaluation
+  language: rust
 ---
 
 # Rust Test Suites — cargo-nextest (NTRanch side)

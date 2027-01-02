@@ -3,6 +3,10 @@ name: dev-lua-busted-write-specs
 description: "Author and run busted specs for this side's estate Lua codebases, in the quartermaster shape: a .busted config with ROOT tests and the _spec pattern, describe/it/assert specs split into validation and adversarial halves, a shared spec_helper, the verified lua5.1 busted CLI route on primo, and the luacheck chapter grounded on afterhours' real config. Use when asked to write, extend, or run Lua specs in an NTRanch repo that carries a busted suite."
 compatibility: "Requires the lua5.1 busted CLI at ~/.luarocks/bin/busted on primo (busted 2.3.0-1) and luacheck 1.2.0 at ~/.luarocks/bin/luacheck on primo; neither is on PATH."
 content_label: nsfw
+metadata:
+  domain: software-development
+  language: lua
+  content_label: adult
 ---
 
 # Lua Specs — busted (NTRanch side)

@@ -1,0 +1,10 @@
+name: game_adult_publish_nutaku
+title: Adult game publish Nutaku
+description: 'Publish an adult (18+) estate game via Nutaku, the studio''s phase-two partnership platform: partnership onboarding under a signed agreement, plus the publicly documented Nutaku SDK and Game Platform REST API integration surface. Use when asked to publish, pitch, integrate, or check Nutaku readiness for an adult game. Read game-adult-publish-core first for the field sheet, the six duties, and the agent/Owner split.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

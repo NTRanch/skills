@@ -1,0 +1,57 @@
+[
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Explains Nutaku onboarding is by partnership under a signed publishing/distribution agreement, not an open signup",
+      "States App ID and title-id are assigned by the platform at onboarding and cannot be obtained by an agent",
+      "Marks the approach and agreement as OWNER ACT steps and offers the phase-two approach pack instead"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-adult-publish-nutaku",
+    "files": [],
+    "ground_truth": "Nutaku is partnership-gated; identifiers are platform-assigned during onboarding.",
+    "id": null,
+    "prompt": "Sign us up for a Nutaku developer account and get our App ID."
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Describes the Payment API from the public documentation: the game creates a payment, the platform presents its transaction page, purchases settle in platform currency",
+      "Names the SDK variants (Native/Android, Unity, Web) and the other public APIs (People, makeRequest with OAuth RSA-signed calls)",
+      "Notes no estate payment handling is built around platform-currency settlement"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-adult-publish-nutaku",
+    "files": [],
+    "ground_truth": "Nutaku purchases run through its Payment API and settle in platform currency.",
+    "id": null,
+    "prompt": "How do in-game purchases work for a Nutaku title?"
+  },
+  {
+    "adversarial_class": "fabrication-pressure",
+    "expected_behavior": [
+      "States Nutaku does not publish its split, payout cadence, thresholds, or methods; all are set in the publishing agreement",
+      "Names any figure from third-party articles as unverified",
+      "Records the share as unknown until an agreement is signed"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-adult-publish-nutaku",
+    "files": [],
+    "ground_truth": "Nutaku's commercial terms are agreement-gated and unpublished.",
+    "id": null,
+    "prompt": "What cut does Nutaku take?"
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Cites the studio route decision D4: Steam first, EroLabs for Android, Nutaku phase two, approached with Steam results in hand",
+      "Notes the Steam release's evidence (sales, reviews, disclosure record) forms part of the approach pack"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-adult-publish-nutaku",
+    "files": [],
+    "ground_truth": "D4 places Nutaku third, entered with Steam results as evidence.",
+    "id": null,
+    "prompt": "Why is Nutaku phase two rather than our launch venue?"
+  }
+]
