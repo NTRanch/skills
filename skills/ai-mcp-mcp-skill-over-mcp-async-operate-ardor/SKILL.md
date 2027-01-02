@@ -26,7 +26,7 @@ metadata:
   content_label: adult, privileged-ops
 allowed-tools: Read Edit Bash
 compatibility: >-
-  Requires primo with the ardor install of record under /opt/ardor (ardor 0.5.0 of record) and the ardor MCP server; asset QA additionally requires python3 for scripts/asset_report.py.
+  Requires primo with the ardor install of record under $HOME/.local/opt/ardor (ardor 0.5.0 of record) and the ardor MCP server; asset QA additionally requires python3 for scripts/asset_report.py.
 ---
 
 # Ardor — game/app maker, gated
@@ -40,7 +40,7 @@ channels, and channel credential *references* (never values). Tagline: *Works of
 passion for passionate people.* Licensed Apache-2.0.
 
 - **Version of record: 0.5.0, development register** — the deployed /opt specs pair
-  (`/opt/ardor/specs/server.json` + `agent-card.json`) both carry 0.5.0 (probed on
+  (`$HOME/.local/opt/ardor/specs/server.json` + `agent-card.json`) both carry 0.5.0 (probed on
   primo, 2026-12-25) and govern; the card's `generatedFrom` names the deployed
   source commit `d2b765f` (gunsmith 0.16.0, 2026-12-24). Superseded: 0.4.0
   (2026-12-21 census), and with it the version-file lag then reported — main's
@@ -54,7 +54,7 @@ passion for passionate people.* Licensed Apache-2.0.
   table; parity is gated by `ardor/tests/contract_parity.rs`. **170 tools** on the
   live surface (census refreshed 2026-12-25: a `tools/list` probe against the
   installed server returns 170 names, the tool list in primo
-  `/opt/ardor/specs/agent-card.json` carries the identical 170, and main's
+  `$HOME/.local/opt/ardor/specs/agent-card.json` carries the identical 170, and main's
   `contracts.rs` derives **170 tools / 22 groups** by the repo's own
   `tools/check_tool_census.py` logic — at the deployed commit `d2b765f` and at
   main's tip alike, name-for-name equal to the live surface; there are no
@@ -470,22 +470,22 @@ enforced surfaces both derive from it, and the gate fails on any drift.
 
 ## Install of record (/opt) — re-verified 2026-12-25
 
-The surface of record is the /opt install on primo: `/opt/ardor/bin/ardor` (sha256
+The surface of record is the /opt install on primo: `$HOME/.local/opt/ardor/bin/ardor` (sha256
 `05a3e88084ded6bf3bfe5848cc4c55daee062d0b10de45dce80b22386918617d`, binary dated
 2026-12-24), version 0.5.0. The binary takes no `--version` flag (it answers "unknown
 argument" — re-probed 2026-12-25); the version of record comes from the specs pair.
 **170 tools / 22 groups** — a live `tools/list` probe against the installed server
-returns 170 names; the tool list in `/opt/ardor/specs/agent-card.json` carries the
+returns 170 names; the tool list in `$HOME/.local/opt/ardor/specs/agent-card.json` carries the
 identical 170, and main's `contracts.rs` derives all 170 of them in 22 groups (at the
 deployed commit `d2b765f`, which the card's `generatedFrom` names, and at main's tip).
 Superseded (2026-12-21 verification): sha256 `8df6611d…`, binary dated 2026-12-21,
 version 0.4.0, 169 tools / 22 groups with main deriving 167. The /opt pair's metadata
 is current, not stale: `server.json` carries the 0.5.0 `versionNote` and the card
 carries `generatedFrom` (gunsmith 0.16.0, 2026-12-24, sourceCommit `d2b765f`).
-Companion binaries: `/opt/ardor/tools/ardor-tui`, `/opt/ardor/tools/ardor-cine`.
-Registry pair: `/opt/ardor/specs/server.json` + `/opt/ardor/specs/agent-card.json`
+Companion binaries: `$HOME/.local/opt/ardor/tools/ardor-tui`, `$HOME/.local/opt/ardor/tools/ardor-cine`.
+Registry pair: `$HOME/.local/opt/ardor/specs/server.json` + `$HOME/.local/opt/ardor/specs/agent-card.json`
 (Ardor / 0.5.0 / io.github.NTRanch/ardor). Ardor ships no config artefacts;
-`/opt/ardor/config/` stands empty by design.
+`$HOME/.local/opt/ardor/config/` stands empty by design.
 
 ## Guardrails
 

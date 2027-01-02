@@ -7,19 +7,19 @@ comes from the pre-grill census alone.
 
 ## Artefacts read
 
-1. **primo `/opt/neemu/specs/agent-card.json`** (read
+1. **primo `~/.local/opt/neemu/specs/agent-card.json`** (read
    2026-12-19) — name Neemu, version 0.2.0, description
    "NTRanch's media-extraction MCP server (stdio
    transport, rmcp, MCP modern era 2026-07-28): screened
    works in, faces, dialogue, acts, and torori voice cues
-   out"; supported interface url `/opt/neemu/bin/neemu`;
+   out"; supported interface url `~/.local/opt/neemu/bin/neemu`;
    no A2A endpoint. Its surface skill entry lists 13
    tools; with `neemu_export` + `neemu_list_records`
    (records-and-export entry) the card names all 15.
-2. **primo `/opt/neemu/specs/server.json`** — name
+2. **primo `~/.local/opt/neemu/specs/server.json`** — name
    `io.github.NTRanch/neemu`, version 0.2.0, cargo
    package `neemu`, stdio transport.
-3. **primo `/opt/neemu/bin/`** — `neemu` installed, with
+3. **primo `~/.local/opt/neemu/bin/`** — `neemu` installed, with
    `.bak-20261211-pre-feature-landing`,
    `.bak-20261211-pre-overnight-refresh`,
    `.bak-20261215-xdg` predecessors.

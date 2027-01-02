@@ -15,10 +15,10 @@ binaries:
   - torogao
   - torori
 paths_read:
-  - /opt/ardor/bin/ardor (machine: primo)
-  - /opt/neemu/bin/neemu (machine: primo)
-  - /opt/torogao/bin/torogao (machine: primo)
-  - /opt/torori/bin/torori (machine: primo)
+  - $HOME/.local/opt/ardor/bin/ardor (machine: primo)
+  - $HOME/.local/opt/neemu/bin/neemu (machine: primo)
+  - $HOME/.local/opt/torogao/bin/torogao (machine: primo)
+  - $HOME/.local/opt/torori/bin/torori (machine: primo)
 paths_written:
   - none named in the bundle text
 processes_services:

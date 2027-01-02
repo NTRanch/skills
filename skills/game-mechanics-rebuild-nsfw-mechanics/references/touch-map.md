@@ -18,11 +18,11 @@ binaries:
   - neemu
   - torogao
 paths_read:
-  - /opt/ardor/bin/ardor (machine: primo)
-  - /opt/bespoke/bin/bespoke (machine: primo)
-  - /opt/neemu/bin/neemu (machine: primo)
+  - $HOME/.local/opt/ardor/bin/ardor (machine: primo)
+  - $HOME/.local/opt/bespoke/bin/bespoke (machine: primo)
+  - $HOME/.local/opt/neemu/bin/neemu (machine: primo)
 paths_written:
-  - /opt/torogao/bin/torogao (machine: primo)
+  - $HOME/.local/opt/torogao/bin/torogao (machine: primo)
 processes_services:
   - none named in the bundle text
 sibling_skills:

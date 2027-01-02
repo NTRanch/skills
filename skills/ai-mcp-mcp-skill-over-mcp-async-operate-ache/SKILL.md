@@ -26,7 +26,7 @@ metadata:
   content_label: adult, privileged-ops
 allowed-tools: Read Bash
 compatibility: >-
-  Requires primo with the ache install of record under /opt/ache (ache 1.6.1 of record), an ACHE_MCP_CONFIG naming the deployment, and any physical device already onboarded by the Owner.
+  Requires primo with the ache install of record under $HOME/.local/opt/ache (ache 1.6.1 of record), an ACHE_MCP_CONFIG naming the deployment, and any physical device already onboarded by the Owner.
 ---
 
 <!-- SPLIT AT NEXT MATERIAL EDIT — this SKILL.md exceeds the Agent Skills 500-line recommendation (516 body lines at the 2026-12-12 census). At the next material edit, split the overflow into references/ rather than growing the body (Owner ruling 2026-12-12, conventions audit §11). -->
@@ -449,7 +449,7 @@ tests and smoke run against mock and fixture providers only.
 ## Install of record (/opt) — 2026-12-08; hash refreshed 2026-12-21
 
 The surface of record is the /opt install on primo, not a
-seat or cargo-bin copy: `/opt/ache/bin/ache` (sha256
+seat or cargo-bin copy: `$HOME/.local/opt/ache/bin/ache` (sha256
 `b26d43c03d291eed855b47a2d7fffeb2adc50048dc2983e69a2dd15c7858b035`,
 binary dated 2026-12-15), version 1.6.1 (specs pair probed
 2026-12-21: server.json + agent-card.json both 1.6.1, the
@@ -459,12 +459,12 @@ Superseded: the 2026-12-08 install record — sha256
 verified 2026-12-08 by modern-era handshake from the /opt
 path: 16 tools (the lovense_* and ache_* sets this skill
 names). The binary was replaced on 2026-12-15; version
-and tool set are unchanged. `/opt/ache/bin/ache-gui` is the
+and tool set are unchanged. `$HOME/.local/opt/ache/bin/ache-gui` is the
 GUI binary (a headless winit display failure is expected
 behaviour, not a load failure). Config of record:
-`/opt/ache/config/device-config/supplemental.json`;
-registry pair: `/opt/ache/specs/server.json` +
-`/opt/ache/specs/agent-card.json` (card version joins the
+`$HOME/.local/opt/ache/config/device-config/supplemental.json`;
+registry pair: `$HOME/.local/opt/ache/specs/server.json` +
+`$HOME/.local/opt/ache/specs/agent-card.json` (card version joins the
 server.json pair: Ache / 1.6.1 / io.github.NTRanch/ache).
 
 ## Guardrails
@@ -477,7 +477,7 @@ server.json pair: Ache / 1.6.1 / io.github.NTRanch/ache).
 ## Outputs
 
 - **Artefacts:** the session's tool results and gate verdicts, and the device census record where onboarding or census work was commissioned.
-- **Homes:** the ache deployment's own state/config homes of record (/opt/ache config of record; the deployment's state dir) — no session data is written into skill or record trees.
+- **Homes:** the ache deployment's own state/config homes of record ($HOME/.local/opt/ache config of record; the deployment's state dir) — no session data is written into skill or record trees.
 - **Formats:** the server's structured tool results (ache.rumble/v1, ache.game/v1 shapes) for machine consumers.
 - **Verification:** the decide() gate's verdict on record for every gated act; a stop's effect is verified by the server's reported state, not assumed.
 - **Failure output:** the gate refusal or typed error, verbatim — a refused act is reported as refused, never retried under a different name.

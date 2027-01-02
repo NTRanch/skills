@@ -19,7 +19,7 @@ no binary invoked, no service started.
   SCOPE.md derivation snapshot: skill-trust registry
   updated 2026-12-20T03:16:00Z, **622 skills**.
 
-## Installed — primo `/opt/bespoke`
+## Installed — primo `~/.local/opt/bespoke`
 
 - `bin/bespoke` built 2026-12-18 20:28 PT, sha256
   `82f0e6a92d01f14ac1f95b6de9aa9af7acb36ad0bc12f33865db115524b6cf7a`;

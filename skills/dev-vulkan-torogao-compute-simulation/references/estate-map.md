@@ -7,7 +7,7 @@ Tools, MCPs, and paths this skill touches (Owner rule
 
 - **torogao** (NSFW engine): repo `NTRanch/torogao`; primo
   mirror `~/.GH/NTRanch/torogao` (primo); deployed primo
-  `/opt/torogao/bin` (torogao 0.7.0, 105 tools).
+  `~/.local/opt/torogao/bin` (torogao 0.7.0, 105 tools).
 - Compute home: `crates/torogao-render3d` — `src/h264.rs`,
   `src/backend/video.rs` (A1 decode), `src/contactao.rs` +
   `shaders/contact_ao.comp` (B1), `src/aobake.rs` +

@@ -22,7 +22,7 @@ metadata:
   content_label: adult, privileged-ops
 allowed-tools: Read Bash
 compatibility: >-
-  Requires primo with the bespoke install of record under /opt/bespoke and the primo mirror ~/.GH/NTRanch/bespoke; card acts additionally require the gunsmith route of record.
+  Requires primo with the bespoke install of record under ~/.local/opt/bespoke and the primo mirror ~/.GH/NTRanch/bespoke; card acts additionally require the gunsmith route of record.
 ---
 
 # Bespoke — the NSFW registry twin, as cured
@@ -44,12 +44,12 @@ semantics differ, this skill says so.
 
 - Version **0.10.0** on every live surface: main's
   Cargo.toml, main's `.well-known/agent-card.json`, and
-  the installed primo `/opt/bespoke/specs/server.json` +
+  the installed primo `~/.local/opt/bespoke/specs/server.json` +
   `agent-card.json` (generator "bespoke 0.10.0",
   sourceCommit `29c58a1`, generated 2026-12-18). The
   mirror CHECKOUT's Cargo.toml reads 0.2.0 — that is the
   stale checkout, not the system.
-- Install of record: primo `/opt/bespoke/bin/bespoke`
+- Install of record: primo `~/.local/opt/bespoke/bin/bespoke`
   (built 2026-12-18 20:28 PT, sha256 `82f0e6a9…`;
   `bespoke.bak-20261217-pre-cures` and later backups stand
   beside it). The deployed card lists **20 tools**,
@@ -243,7 +243,7 @@ The registry surface above is five subcommands of a
 25-subcommand binary. The rest is bespoke's core job as
 the NTRanch fleet skill/agent-card manager. Surface
 probed firsthand 2026-12-20 via primo-ssh against primo
-`/opt/bespoke/bin/bespoke` (usage line, plus the
+`~/.local/opt/bespoke/bin/bespoke` (usage line, plus the
 read-only `census`, `drift`, `skills`, `events`,
 `catalogue` and `skills-list` probes); full probe record
 in `references/beyond-registry-probe-20261220.md`. The

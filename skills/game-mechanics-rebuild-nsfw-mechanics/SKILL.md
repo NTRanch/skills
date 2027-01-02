@@ -63,10 +63,10 @@ summary was written.
 ## 5. The lessons (RE of record) + tooling
 
 Tooling of record (verified live on primo 2026-12-16): torogao
-`/opt/torogao/bin/torogao` (105 tools, census of record), ardor
-`/opt/ardor/bin/ardor` (156; maker surface), neemu
-`/opt/neemu/bin/neemu` (15; extraction), bespoke
-`/opt/bespoke/bin/bespoke` (census + `skill-verify` validation route
+`$HOME/.local/opt/torogao/bin/torogao` (105 tools, census of record), ardor
+`$HOME/.local/opt/ardor/bin/ardor` (156; maker surface), neemu
+`$HOME/.local/opt/neemu/bin/neemu` (15; extraction), bespoke
+`$HOME/.local/opt/bespoke/bin/bespoke` (census + `skill-verify` validation route
 for this lane).
 
 - **Event graphs are the mechanics layer.** RPG Maker MV games are

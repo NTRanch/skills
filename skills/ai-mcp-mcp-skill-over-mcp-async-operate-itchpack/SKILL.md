@@ -49,7 +49,7 @@ the human act — never applied** by itchpack or by this skill.
 
 ## The three tools (MCP face mirrors the CLI one-for-one)
 
-Installed on the workstation at `/opt/itchpack/bin/itchpack-mcp`. The MCP
+Installed on the workstation at `~/.local/opt/itchpack/bin/itchpack-mcp`. The MCP
 face (`itchpack-mcp`, rmcp, modern era only, behind an era guard)
 mirrors the three CLI commands one-for-one; refusals are `isError`
 results carrying the CLI's exact stderr text.

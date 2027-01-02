@@ -17,12 +17,12 @@ binaries:
   - torogao
 paths_read:
   - $XDG_DATA_HOME/boudoir (machine: per-machine binding)
-  - /opt/ache/bin/ache (machine: primo)
-  - /opt/ardor/bin/ardor (machine: primo)
-  - /opt/bespoke/bin/bespoke (machine: primo)
-  - /opt/boudoir/bin/boudoir (machine: primo)
+  - $HOME/.local/opt/ache/bin/ache (machine: primo)
+  - $HOME/.local/opt/ardor/bin/ardor (machine: primo)
+  - $HOME/.local/opt/bespoke/bin/bespoke (machine: primo)
+  - $HOME/.local/opt/boudoir/bin/boudoir (machine: primo)
 paths_written:
-  - /opt/torogao/bin/torogao (machine: primo)
+  - $HOME/.local/opt/torogao/bin/torogao (machine: primo)
 processes_services:
   - none named in the bundle text
 sibling_skills:

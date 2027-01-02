@@ -30,14 +30,14 @@ binaries:
 paths_read:
   - $XDG_DATA_HOME/mesmer (machine: per-machine binding)
   - $XDG_STATE_HOME/mesmer (machine: per-machine binding)
-  - /opt/mesmer/bin/ (machine: primo)
-  - /opt/mesmer/config/ (machine: primo)
-  - /opt/mesmer/specs/ (machine: primo)
+  - $HOME/.local/opt/mesmer/bin/ (machine: primo)
+  - $HOME/.local/opt/mesmer/config/ (machine: primo)
+  - $HOME/.local/opt/mesmer/specs/ (machine: primo)
 paths_written:
   - $HOME/.GH/NTRanch/mesmer (machine: hatch or primo (mirror trees exist on both))
-  - /opt/mesmer/bin/mesmer (machine: primo)
-  - /opt/mesmer/specs/agent-card.json (machine: primo)
-  - /opt/mesmer/specs/server.json (machine: primo)
+  - $HOME/.local/opt/mesmer/bin/mesmer (machine: primo)
+  - $HOME/.local/opt/mesmer/specs/agent-card.json (machine: primo)
+  - $HOME/.local/opt/mesmer/specs/server.json (machine: primo)
 processes_services:
   - mesmer@.service
 sibling_skills:

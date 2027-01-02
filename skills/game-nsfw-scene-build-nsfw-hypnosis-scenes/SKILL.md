@@ -64,7 +64,7 @@ model, triggers, and emergence authored — and its verification run.
    aftercare; every installed trigger registers its removal procedure
    at installation; mesmer's `decide()` envelope is fail-closed
    (`MESMER-DISCLOSURE-FAILED`, no widening in session, total
-   revocation). Route: mesmer `/opt/mesmer/bin/mesmer` (socket
+   revocation). Route: mesmer `~/.local/opt/mesmer/bin/mesmer` (socket
    `$XDG_RUNTIME_DIR/mesmer.sock`, data `MESMER_DATA_DIR` /
    `MESMER_STATE_DIR`, homes at primo `~/.local/share/mesmer`).
 3. **Null-calibrated verification** — a hidden audio layer must beat
@@ -77,10 +77,10 @@ model, triggers, and emergence authored — and its verification run.
 ## 5. The lessons (RE of record) + tooling
 
 Tooling of record (verified live on primo 2026-12-16): torogao
-`/opt/torogao/bin/torogao` (session/clip surface, `subliminal.rs`
-converters in torogao-cli), mesmer `/opt/mesmer/bin/mesmer` (15
-tools, socket-activated), neemu `/opt/neemu/bin/neemu` (extraction of
-screened works), bespoke `/opt/bespoke/bin/bespoke` (census +
+`~/.local/opt/torogao/bin/torogao` (session/clip surface, `subliminal.rs`
+converters in torogao-cli), mesmer `~/.local/opt/mesmer/bin/mesmer` (15
+tools, socket-activated), neemu `~/.local/opt/neemu/bin/neemu` (extraction of
+screened works), bespoke `~/.local/opt/bespoke/bin/bespoke` (census +
 `skill-verify` for this lane).
 
 - **Suggestion grammar is compositional: [verb] × [target] ×
@@ -163,7 +163,7 @@ screened works), bespoke `/opt/bespoke/bin/bespoke` (census +
 - **Audio stratum measurement:** mechanism beats are first-class SFX
   entries — the M1–M8 silent, file-only battery on a 10 s grid,
   synthetic positive control first. Sibling: torori
-  `/opt/torori/bin/torori` for the sound surface.
+  `~/.local/opt/torori/bin/torori` for the sound surface.
   (hypnosis-video-corpus-20261128/AUDIO-STRATUM-SPEC.md, 2026-11-29.)
 
 ## 6. Exit conditions

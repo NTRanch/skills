@@ -19,14 +19,14 @@ metadata:
   content_label: adult
 allowed-tools: Read Bash
 compatibility: >-
-  Requires primo with the neemu install of record under /opt/neemu (neemu 0.2.1 of record), launched under an explicitly named profile (core default serves 2 tools; --profile full serves 15).
+  Requires primo with the neemu install of record under ~/.local/opt/neemu (neemu 0.2.1 of record), launched under an explicitly named profile (core default serves 2 tools; --profile full serves 15).
 ---
 
 # Neemu — media extraction, gated
 
 ## What neemu is (live evidence, 2026-12-19)
 
-- Purpose (primo `/opt/neemu/specs/agent-card.json` +
+- Purpose (primo `~/.local/opt/neemu/specs/agent-card.json` +
   mirror README, read 2026-12-19): "NTRanch's
   media-extraction MCP server: screened works in, faces,
   dialogue, acts, and torori voice cues out, for the
@@ -85,11 +85,11 @@ profile), not merely unlisted.
 
 ## Install, launch, roots (primo)
 
-- Install of record: primo `/opt/neemu/bin/neemu`
+- Install of record: primo `~/.local/opt/neemu/bin/neemu`
   (predecessors `.bak-20261211-*`, `.bak-20261215-xdg`
   beside it). Specs pair: primo
-  `/opt/neemu/specs/{server.json,agent-card.json}`.
-- Invocation (agent card): command `/opt/neemu/bin/neemu`,
+  `~/.local/opt/neemu/specs/{server.json,agent-card.json}`.
+- Invocation (agent card): command `~/.local/opt/neemu/bin/neemu`,
   stdio. Launch flags: `[--home <dir>] [--profile <spec>]`.
 - Registry root resolution, in order: `--home <dir>` →
   `$NEEMU_HOME` → `$XDG_DATA_HOME/neemu` →

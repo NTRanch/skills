@@ -7,7 +7,7 @@ Tools, MCPs, and paths this skill touches (Owner rule
 
 - **torogao** (NSFW engine): repo `NTRanch/torogao`; primo
   mirror `~/.GH/NTRanch/torogao` (primo); deployed primo
-  `/opt/torogao/bin` (0.7.0, 105 tools).
+  `~/.local/opt/torogao/bin` (0.7.0, 105 tools).
 - Scene home: `crates/torogao-render3d` (render graph,
   pipelines, the A1 decoder's graph inputs); Spine atlas
   texturing on torogao main (`ac6ab879`).

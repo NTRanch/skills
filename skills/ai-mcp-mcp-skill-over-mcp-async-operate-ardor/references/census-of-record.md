@@ -5,12 +5,12 @@
 Live artefacts read on primo (read-only, via primo-ssh) in
 this act:
 
-- `/opt/ardor/bin/ardor` — sha256
+- `~/.local/opt/ardor/bin/ardor` — sha256
   `05a3e88084ded6bf3bfe5848cc4c55daee062d0b10de45dce80b22386918617d`,
   dated 2026-12-24. It still answers `--version` with
   "unknown argument" (probed 2026-12-25); version comes
   from the specs pair.
-- `/opt/ardor/specs/server.json` + `agent-card.json` — both
+- `~/.local/opt/ardor/specs/server.json` + `agent-card.json` — both
   version **0.5.0**. The card's
   `capabilities.extensions[0].params.tools` list carries
   **170 tool names**; its `generatedFrom` reads
@@ -58,12 +58,12 @@ at 0.3.0 → reading 0.5.0.
 Live artefacts read on primo (read-only, via primo-ssh) in
 this act:
 
-- `/opt/ardor/bin/ardor` — sha256
+- `~/.local/opt/ardor/bin/ardor` — sha256
   `8df6611d1fba55a6f2daec4eb702077110fe85f6c65a92bccb66985abbeb49bf`,
   dated 2026-12-21. It still answers `--version` with
   "unknown argument" (probed 2026-12-21); version comes
   from the specs pair.
-- `/opt/ardor/specs/server.json` + `agent-card.json` — both
+- `~/.local/opt/ardor/specs/server.json` + `agent-card.json` — both
   version **0.4.0**; the card's
   `capabilities.extensions[0].params.tools` list carries
   **169 tool names**. The pair no longer carries a
@@ -104,13 +104,13 @@ sha256 `27e0c8c8…` → `8df6611d…`; binary dated
 
 Live artefacts read on primo (read-only, via primo-ssh) in this act:
 
-- `/opt/ardor/specs/agent-card.json` — version 0.3.0; its
+- `~/.local/opt/ardor/specs/agent-card.json` — version 0.3.0; its
   `capabilities.extensions[0].params.tools` list carries
   **156 tool names**.
-- `/opt/ardor/specs/server.json` — version 0.3.0, registry name
+- `~/.local/opt/ardor/specs/server.json` — version 0.3.0, registry name
   `io.github.NTRanch/ardor`. Its versionNote still claims
   "138 tools in 20 contract groups" — stale; do not cite.
-- `/opt/ardor/bin/ardor` — sha256
+- `~/.local/opt/ardor/bin/ardor` — sha256
   `27e0c8c8d98869904a1ef6b71a34caea6085835adfd92c2b8acfa7a1eb79dec2`,
   dated 2026-12-15. It answers `--version` and `--help` with
   "unknown argument"; version comes from the specs pair.

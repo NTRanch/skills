@@ -18,13 +18,13 @@ paths_read:
   - $HOME/workspace/avatar-transfer-adapters-20261219/bespoke.md (machine: hatch or primo (mirror trees exist on both))
   - $HOME/workspace/bin/lane-close-check (machine: hatch or primo (mirror trees exist on both))
   - $HOME/workspace/bin/primo-ssh (machine: hatch or primo (mirror trees exist on both))
-  - /opt/bespoke/specs/ (machine: primo)
+  - $HOME/.local/opt/bespoke/specs/ (machine: primo)
 paths_written:
   - $HOME/.GH/NTRanch/bespoke (machine: hatch or primo (mirror trees exist on both))
   - $HOME/workspace/modification-app-pipeline-20261217/RECORD-CURE-BESPOKE.md (machine: hatch or primo (mirror trees exist on both))
-  - /opt/bespoke (machine: primo)
-  - /opt/bespoke/bin/bespoke (machine: primo)
-  - /opt/bespoke/specs/server.json (machine: primo)
+  - $HOME/.local/opt/bespoke (machine: primo)
+  - $HOME/.local/opt/bespoke/bin/bespoke (machine: primo)
+  - $HOME/.local/opt/bespoke/specs/server.json (machine: primo)
 processes_services:
   - none named in the bundle text
 sibling_skills:

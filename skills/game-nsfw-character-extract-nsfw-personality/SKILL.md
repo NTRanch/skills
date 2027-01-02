@@ -70,10 +70,10 @@ persona, identity-locked, with every gap named rather than filled.
 ## 5. The lessons (RE of record) + tooling
 
 Tooling of record (verified live on primo 2026-12-16): neemu
-`/opt/neemu/bin/neemu` (15 tools; extraction of screened works),
-torogao `/opt/torogao/bin/torogao` (character/expression surface),
-bespoke `/opt/bespoke/bin/bespoke` (census of record for this lane),
-torori `/opt/torori/bin/torori` (voice/audio evidence).
+`$HOME/.local/opt/neemu/bin/neemu` (15 tools; extraction of screened works),
+torogao `$HOME/.local/opt/torogao/bin/torogao` (character/expression surface),
+bespoke `$HOME/.local/opt/bespoke/bin/bespoke` (census of record for this lane),
+torori `$HOME/.local/opt/torori/bin/torori` (voice/audio evidence).
 
 - **P1. The provenance ledger is the persona spec's form.** Per-field
   status ∈ {EVIDENCED, INFERRED, PROPOSED, NO-DATA} with source/quote

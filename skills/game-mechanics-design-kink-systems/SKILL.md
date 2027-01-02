@@ -60,7 +60,7 @@ no format exists" where that is the truth), and its gates pass.
    (ADAPT-MODIFIED, corpus-wide law).
 3. **Ache gate law** — any haptic output passes ache's pure `decide()`
    (master-off default, synchronous stop, over-ceiling refused whole,
-   never clamped) via `/opt/ache/bin/ache`.
+   never clamped) via `~/.local/opt/ache/bin/ache`.
 4. **Adversarial sim gates** — kink simulations carry conservation /
    threshold tests with planted failure cases, not tuning alone
    (Hands-On lesson, §5).
@@ -68,10 +68,10 @@ no format exists" where that is the truth), and its gates pass.
 ## 5. The lessons (RE of record) + tooling
 
 Tooling of record (verified live on primo 2026-12-16): torogao
-`/opt/torogao/bin/torogao` (105 tools, census of record), ardor
-`/opt/ardor/bin/ardor` (156), ache `/opt/ache/bin/ache` (16), boudoir
-`/opt/boudoir/bin/boudoir` (10; catalogue at primo
-`~/.local/share/boudoir`), bespoke `/opt/bespoke/bin/bespoke`
+`~/.local/opt/torogao/bin/torogao` (105 tools, census of record), ardor
+`~/.local/opt/ardor/bin/ardor` (156), ache `~/.local/opt/ache/bin/ache` (16), boudoir
+`~/.local/opt/boudoir/bin/boudoir` (10; catalogue at primo
+`~/.local/share/boudoir`), bespoke `~/.local/opt/bespoke/bin/bespoke`
 (census + `skill-verify` validation route for this lane).
 
 - **Classify on four axes, not tags.** The catalogue's 36 `mech-*`
@@ -132,7 +132,7 @@ Tooling of record (verified live on primo 2026-12-16): torogao
   Per-route opt-in flags read by ending evaluation; pre-play content
   toggles; hidden accumulators that rewrite behaviour at thresholds;
   timed instruction overlays; command-paced scene scripts. Route:
-  boudoir `game-pattern-template/1` via `/opt/boudoir/bin/boudoir`,
+  boudoir `game-pattern-template/1` via `~/.local/opt/boudoir/bin/boudoir`,
   instantiated in ardor. (Boudoir catalogue templates, AGW harvest
   2026-12-01.)
 - **One signature kink per character, identity-locked** (D-802):

@@ -413,18 +413,18 @@ independently gated).
 ## Install of record (/opt) — 2026-12-08
 
 The surface of record is the /opt install on primo:
-`/opt/torori/bin/torori` (sha256 `95044330…`), version
+`~/.local/opt/torori/bin/torori` (sha256 `95044330…`), version
 1.0.2, built from NTRanch/torori main `7d79ee0`. Torori
 opens sessions with `server/discover`, not initialize
 (an initialize gets the designed era-guard refusal).
 Verified 2026-12-08 from the /opt path: core profile
 **5 tools**, `--profile full` **19 tools**. The binary
 resolves its `data/` tree relative to its own location
-(`/opt/torori/data/`) — keep the install whole. Config:
+(`~/.local/opt/torori/data/`) — keep the install whole. Config:
 none shipped (an operator-local torori.toml is not an
 estate artefact). Registry pair:
-`/opt/torori/specs/server.json` +
-`/opt/torori/specs/agent-card.json` (Torori / 1.0.2 /
+`~/.local/opt/torori/specs/server.json` +
+`~/.local/opt/torori/specs/agent-card.json` (Torori / 1.0.2 /
 io.github.NTRanch/torori); the card's invocation was
 corrected by the 2026-12-08 documentation pass — it
 previously named the retired `~/.cargo/bin/torori`.

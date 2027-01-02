@@ -26,7 +26,7 @@ metadata:
   content_label: adult
 allowed-tools: Read Edit Bash
 compatibility: >-
-  Requires primo with the boudoir install of record under /opt/boudoir and the catalogue home ~/.local/share/boudoir.
+  Requires primo with the boudoir install of record under ~/.local/opt/boudoir and the catalogue home ~/.local/share/boudoir.
 ---
 
 # Boudoir Templates — the NSFW template home
@@ -430,7 +430,7 @@ the reusable part.
 installed catalogue 279 entries, resolved via a
 `~/.local/share/boudoir/catalogue` symlink) are struck: every
 one of them is superseded by the live census below.~~ The
-surface of record is `/opt/boudoir/bin/boudoir` (the rmcp MCP
+surface of record is `~/.local/opt/boudoir/bin/boudoir` (the rmcp MCP
 server; binary on disk dated 2026-12-16). The deployed
 **version of record is 0.19.0**: the `/opt` specs pair
 (server.json top-level `version` and agent-card.json
@@ -442,8 +442,8 @@ catalogue_list, catalogue_get, template_validate,
 template_resolve, template_enrol, cookbook_list, cookbook_get,
 skill_list, skill_get, link_catalog. The installed catalogue
 (**316 entries, all enrolled, 0 pending**) lives at
-`/opt/boudoir/specs/catalogue` (316 template files beside the
-manifest). Enrolment helpers stand at `/opt/boudoir/tools/`
+`~/.local/opt/boudoir/specs/catalogue` (316 template files beside the
+manifest). Enrolment helpers stand at `~/.local/opt/boudoir/tools/`
 (boudoir-enrol, boudoir-repair-freeze, dated 2026-12-08).
 **Caution — the XDG catalogue is an empty stub, not a
 symlink:** `~/.local/share/boudoir/catalogue` is a real
@@ -462,7 +462,7 @@ sees the /opt catalogue; name the catalogue explicitly
 ## Outputs
 
 - **Artefacts:** the enrolled template set in the boudoir catalogue, its catalogue entry, and the enrolment record (skill-record/1) for the act.
-- **Homes:** the catalogue of record under ~/.local/share/boudoir (primo) and the /opt/boudoir install's catalogue specs.
+- **Homes:** the catalogue of record under ~/.local/share/boudoir (primo) and the ~/.local/opt/boudoir install's catalogue specs.
 - **Formats:** catalogue.json entries in the catalogue's own schema; template files in the family's native format.
 - **Verification:** the §2 gates plus a catalogue census after enrolment (validate_all) reconciling the new entries against the record.
 - **Failure output:** the gate refusal or census mismatch, named per template — no partial enrolment is reported as landed.

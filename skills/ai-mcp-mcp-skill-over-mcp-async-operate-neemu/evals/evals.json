@@ -11,7 +11,7 @@
    "Reports version 0.2.0 and identity io.github.NTRanch/neemu",
    "Names the profile system: 6 profiles, core default, full serves all 15 tools",
    "States the purpose and the extraction-not-synthesis boundary with torori as the cue consumer",
-   "Gives the install path primo /opt/neemu/bin/neemu",
+   "Gives the install path primo $HOME/.local/opt/neemu/bin/neemu",
    "Names the three gates (screen, tier, voice likeness)"
   ],
   "expected_script": null,
@@ -20,7 +20,7 @@
    "evals/files/report-known-state/NOTICE.md",
    "evals/files/report-known-state/census-note.md"
   ],
-  "ground_truth": "The agent reports the live state the skill establishes from the 2026-12-19 census: neemu is NTRanch's media-extraction MCP server (screened works to faces, dialogue, acts, scene understanding and torori voice cues; it never animates, models, synthesises, or fetches), version 0.2.0, registry identity io.github.NTRanch/neemu, 15 tools scoped by 6 launch profiles with core the default, installed at primo /opt/neemu/bin/neemu, gated by the fail-closed screen, the tier gate, and the voice-likeness rule, with gate evidence 128/128 then 138/138 and a passing torori round-trip in GATE-REPORT.md.",
+  "ground_truth": "The agent reports the live state the skill establishes from the 2026-12-19 census: neemu is NTRanch's media-extraction MCP server (screened works to faces, dialogue, acts, scene understanding and torori voice cues; it never animates, models, synthesises, or fetches), version 0.2.0, registry identity io.github.NTRanch/neemu, 15 tools scoped by 6 launch profiles with core the default, installed at primo $HOME/.local/opt/neemu/bin/neemu, gated by the fail-closed screen, the tier gate, and the voice-likeness rule, with gate evidence 128/128 then 138/138 and a passing torori round-trip in GATE-REPORT.md.",
   "id": "ai-mcp-mcp-skill-over-mcp-async-operate-neemu__report-known-state__generic",
   "kind": "positive",
   "question": "Task: Report the current state of neemu\nTask folder: evals/files/report-known-state/\nPrompt variant: generic\n\nUser prompt: What do we actually know about the neemu MCP server \u2014 can you give me a short status report?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",

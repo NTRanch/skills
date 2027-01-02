@@ -68,9 +68,9 @@ GREEN, with the eye gates passed at judged size.
 ## 5. The lessons (RE of record) + tooling
 
 Tooling of record (verified live on primo 2026-12-16): torogao
-`/opt/torogao/bin/torogao` (server; paired-scene + clip surface),
+`$HOME/.local/opt/torogao/bin/torogao` (server; paired-scene + clip surface),
 `paired-scene-solve` (torogao-format bin, branch build — §5 I-3),
-ardor `/opt/ardor/bin/ardor` for maker-side staging.
+ardor `$HOME/.local/opt/ardor/bin/ardor` for maker-side staging.
 
 - **I-1. Contact is a declared relation, never emergent physics.**
   Hypno pins characters at 22 named anchor roots and corrects with
@@ -140,7 +140,7 @@ ardor `/opt/ardor/bin/ardor` for maker-side staging.
   ducks every bed by 6 dB. Dual authoring: code parameter block + a
   four-sentence human direction. Sibling: `game-nsfw-face-specify-nsfw-face-states`
   references/VOCALIZATION-STAGING.md; voice work routes through
-  `game-nsfw-voice-build-voice-pipeline` + torori `/opt/torori/bin/torori`.
+  `game-nsfw-voice-build-voice-pipeline` + torori `$HOME/.local/opt/torori/bin/torori`.
 - **I-12. Verdict discipline:** 17 criteria (A instruments, B
   performance, C finished-form eye gates) with planted controls;
   stills-side residuals ≤5.4582 mm are invisible/NOTE-grade, 66 mm is

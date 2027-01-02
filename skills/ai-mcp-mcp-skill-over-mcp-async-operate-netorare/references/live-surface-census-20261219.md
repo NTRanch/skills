@@ -7,11 +7,11 @@ No service was started; the only binary executions were
 
 ## Binary
 
-- Path: primo `/opt/netorare/bin/netorare`
+- Path: primo `~/.local/opt/netorare/bin/netorare`
 - `--version`: `netorare 0.7.0`, exit code 0 (clean bounded probe).
 - `--help` (per the L06 grill): `netorare: unknown argument: --help`.
 - sha256: `6a01962ed4792d53b5c59b62cdfeb26fbfe0bfa8f089da1118f1960d902e2769`
-- `/opt/netorare/bin/` backups: `netorare.bak-20261216-pre-events-cure`,
+- `~/.local/opt/netorare/bin/` backups: `netorare.bak-20261216-pre-events-cure`,
   `netorare.bak-20261215-xdg`, `netorare.bak-20261215-104840`
   (the 2026-12-15 Tasks-landing install, sha256 `9d123656…` per
   `~/workspace/mcp-tasks-landing-20261215/RECORD.md`),
@@ -46,7 +46,7 @@ No service was started; the only binary executions were
   `unscanned | hard-excluded | not-a-gguf`.
 - `job_list` reads run records under `NETORARE_JOBS_DIR`.
 
-## Specs pair (primo `/opt/netorare/specs/`)
+## Specs pair (primo `~/.local/opt/netorare/specs/`)
 
 - `agent-card.json` + `server.json`: Netorare / 0.7.0 /
   `io.github.NTRanch/netorare`, generated 2026-12-16 by
@@ -88,9 +88,9 @@ cancel; engine outcome stands).
 
 ## Install tree
 
-- `/opt/netorare/config/`: empty (by design). `/opt/netorare/tools/`:
+- `~/.local/opt/netorare/config/`: empty (by design). `~/.local/opt/netorare/tools/`:
   empty.
-- `/opt/netorare/tracker/`: a games tracker (`TRACKER.md`,
+- `~/.local/opt/netorare/tracker/`: a games tracker (`TRACKER.md`,
   `.bak-20261214-*` revisions, `games/` per-title files) —
   not part of the server surface; recorded in the skill's
   install section as an unrecorded second surface whose

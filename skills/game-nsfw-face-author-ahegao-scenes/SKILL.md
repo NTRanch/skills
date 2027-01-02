@@ -71,9 +71,9 @@ and passed — not merely extreme.
 ## 5. The lessons (RE of record) + tooling
 
 Tooling of record (verified live on primo 2026-12-16): torogao
-`/opt/torogao/bin/torogao` (expression/material surface; `mat.*`
-channels), torori `/opt/torori/bin/torori` (voice/SFX coupling),
-bespoke `/opt/bespoke/bin/bespoke` (`skill-verify` route for this lane).
+`$HOME/.local/opt/torogao/bin/torogao` (expression/material surface; `mat.*`
+channels), torori `$HOME/.local/opt/torori/bin/torori` (voice/SFX coupling),
+bespoke `$HOME/.local/opt/bespoke/bin/bespoke` (`skill-verify` route for this lane).
 
 - **A-1. Face state is eight channels, one stage.** The taxonomy:
   eyelid aperture, pupil, brow, mouth shape, flush, tear/sweat,

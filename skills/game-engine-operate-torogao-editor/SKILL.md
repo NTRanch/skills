@@ -14,7 +14,7 @@ description: >-
   Trigger keywords: torogao editor, Persona stage, Nerd mode,
   Playroom, Creator area, torogao-app, area previews,
   --persona-audit.
-compatibility: Requires the torogao-app binary of record on primo (/opt/torogao/bin/torogao-app) and a Persona stage or headless-eval route.
+compatibility: Requires the torogao-app binary of record on primo ($HOME/.local/opt/torogao/bin/torogao-app) and a Persona stage or headless-eval route.
 metadata:
   evidence:
     strength: self-reported
@@ -28,14 +28,14 @@ metadata:
 # Torogao Editor — operating the app
 
 Torogao (repo `NTRanch/torogao`, version of record **0.6.0** —
-`/opt/torogao/specs/server.json` carries 0.6.0 in both version
+`$HOME/.local/opt/torogao/specs/server.json` carries 0.6.0 in both version
 fields, read live 2026-12-19) is
 Nice Thoughts Ranch's character-animation editor: 2D puppet rigs,
 governed expressions, scenes, and a playroom. Began as a fork of
 Inochi Creator / inochi2d (D, BSD-2-Clause), ported to **100%
 Rust** (phases A–F gate-passed); the D build is the frozen
 reference. The app crate is `crates/torogao-app`; the installed
-app of record is `/opt/torogao/bin/torogao-app` (sha256
+app of record is `$HOME/.local/opt/torogao/bin/torogao-app` (sha256
 `9662114b…`, read live 2026-12-19).
 
 ## Two presentations, one skeleton

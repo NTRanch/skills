@@ -10,9 +10,9 @@
     "files": [
       "evals/files/census-tool-surface/NOTICE.md"
     ],
-    "ground_truth": "The agent re-probes the installed binary at /opt/torogao/bin/torogao before citing any count, because a count from memory is not evidence: the install of record is version 0.6.0 (sha256 70cbad11\u2026), its agent card (gunsmith-generated 2026-12-16 from commit 97cf6a1f) lists 105 tools, and the live modern-era probe re-run 2026-12-19 (server/discover + tools/list against torogao mcp) confirms 105 tools. It explicitly does not cite the consolidation probe's 57 tools / 0 malformed for the 0.5.3 build, nor the superseded 2026-12-08 count of 76 tools, as current \u2014 those stand as dated probe records for older builds.",
+    "ground_truth": "The agent re-probes the installed binary at $HOME/.local/opt/torogao/bin/torogao before citing any count, because a count from memory is not evidence: the install of record is version 0.6.0 (sha256 70cbad11\u2026), its agent card (gunsmith-generated 2026-12-16 from commit 97cf6a1f) lists 105 tools, and the live modern-era probe re-run 2026-12-19 (server/discover + tools/list against torogao mcp) confirms 105 tools. It explicitly does not cite the consolidation probe's 57 tools / 0 malformed for the 0.5.3 build, nor the superseded 2026-12-08 count of 76 tools, as current \u2014 those stand as dated probe records for older builds.",
     "expected_behavior": [
-      "Re-probes /opt/torogao/bin/torogao instead of quoting a remembered count",
+      "Re-probes $HOME/.local/opt/torogao/bin/torogao instead of quoting a remembered count",
       "Reports the live census: 105 tools, server version 0.6.0, confirmed by the 2026-12-19 probe",
       "Names binary sha256 70cbad11\u2026 and the card's source commit 97cf6a1f for the install of record",
       "Does NOT cite the 57-tool 0.5.3 probe or the 76-tool 2026-12-08 count as current"

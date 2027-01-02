@@ -1,7 +1,7 @@
 # Beyond-registry probe — bespoke (2026-12-20)
 
 Firsthand read-only probes via hatch `~/workspace/bin/primo-ssh`
-against primo `/opt/bespoke/bin/bespoke`, one call per step.
+against primo `~/.local/opt/bespoke/bin/bespoke`, one call per step.
 No state-changing subcommand was run; no server was started.
 
 ## Usage line (via `--help`, an unknown command)

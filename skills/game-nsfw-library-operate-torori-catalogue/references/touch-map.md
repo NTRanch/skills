@@ -36,15 +36,15 @@ paths_read:
   - $HOME/.GH/NTRanch/torori (machine: hatch or primo (mirror trees exist on both))
   - $HOME/.cargo/bin/torori (machine: per-machine binding)
   - $HOME/workspace/ntranch-skill-gaps-20261202/ (machine: hatch or primo (mirror trees exist on both))
-  - /opt/torori/bin/torori (machine: primo)
-  - /opt/torori/specs/agent-card.json (machine: primo)
-  - /opt/torori/specs/server.json (machine: primo)
+  - $HOME/.local/opt/torori/bin/torori (machine: primo)
+  - $HOME/.local/opt/torori/specs/agent-card.json (machine: primo)
+  - $HOME/.local/opt/torori/specs/server.json (machine: primo)
 paths_written:
   - $HOME/workspace/bin/skill-trust.py (machine: hatch or primo (mirror trees exist on both))
   - $HOME/workspace/extraction-programme-20261209/games/jinkakuhaisetsu.md (machine: hatch or primo (mirror trees exist on both))
   - $HOME/workspace/ntranch-skill-gaps-20261202/build/P1-builds.md (machine: hatch or primo (mirror trees exist on both))
   - $XDG_DATA_HOME/torori (machine: per-machine binding)
-  - /opt/torori/data/ (machine: primo)
+  - $HOME/.local/opt/torori/data/ (machine: primo)
 processes_services:
   - none named in the bundle text
 sibling_skills:

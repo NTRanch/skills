@@ -70,10 +70,10 @@ with voice casting named per character.
 ## 5. The lessons (RE of record) + tooling
 
 Tooling of record (verified live on primo 2026-12-16): torogao
-`/opt/torogao/bin/torogao` (drama/dialogue formats), ardor
-`/opt/ardor/bin/ardor` (maker dialogue surface), torori
-`/opt/torori/bin/torori` (19 tools; voice/SFX), neemu
-`/opt/neemu/bin/neemu` (script extraction from screened works).
+`$HOME/.local/opt/torogao/bin/torogao` (drama/dialogue formats), ardor
+`$HOME/.local/opt/ardor/bin/ardor` (maker dialogue surface), torori
+`$HOME/.local/opt/torori/bin/torori` (19 tools; voice/SFX), neemu
+`$HOME/.local/opt/neemu/bin/neemu` (script extraction from screened works).
 
 - **D1. Speaker attribution is a mechanism, not a reading task.** The
   estate's attribution extract assigns lines from structural evidence

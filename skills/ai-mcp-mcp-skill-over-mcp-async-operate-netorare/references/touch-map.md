@@ -28,17 +28,17 @@ binaries:
 paths_read:
   - $HOME/workspace/gguf-intake-gate-20261129/REPORT.md (machine: hatch or primo (mirror trees exist on both))
   - $HOME/workspace/mcp-tasks-candidacy-20261219/CENSUS.md (machine: hatch or primo (mirror trees exist on both))
-  - /opt/netorare/bin/ (machine: primo)
-  - /opt/netorare/config/ (machine: primo)
-  - /opt/netorare/specs/ (machine: primo)
-  - /opt/netorare/specs/agent-card.json (machine: primo)
-  - /opt/netorare/specs/server.json (machine: primo)
-  - /opt/netorare/tools/ (machine: primo)
-  - /opt/netorare/tracker/ (machine: primo)
+  - $HOME/.local/opt/netorare/bin/ (machine: primo)
+  - $HOME/.local/opt/netorare/config/ (machine: primo)
+  - $HOME/.local/opt/netorare/specs/ (machine: primo)
+  - $HOME/.local/opt/netorare/specs/agent-card.json (machine: primo)
+  - $HOME/.local/opt/netorare/specs/server.json (machine: primo)
+  - $HOME/.local/opt/netorare/tools/ (machine: primo)
+  - $HOME/.local/opt/netorare/tracker/ (machine: primo)
 paths_written:
   - $HOME/.GH/NTRanch/netorare (machine: hatch or primo (mirror trees exist on both))
   - $HOME/workspace/mcp-tasks-landing-20261215/RECORD.md (machine: hatch or primo (mirror trees exist on both))
-  - /opt/netorare/bin/netorare (machine: primo)
+  - $HOME/.local/opt/netorare/bin/netorare (machine: primo)
 processes_services:
   - none named in the bundle text
 sibling_skills:

@@ -15,11 +15,11 @@ binaries:
   - torogao
   - torori
 paths_read:
-  - /opt/neemu/bin/neemu (machine: primo)
-  - /opt/torogao/bin/torogao (machine: primo)
-  - /opt/torori/bin/torori (machine: primo)
+  - $HOME/.local/opt/neemu/bin/neemu (machine: primo)
+  - $HOME/.local/opt/torogao/bin/torogao (machine: primo)
+  - $HOME/.local/opt/torori/bin/torori (machine: primo)
 paths_written:
-  - /opt/bespoke/bin/bespoke (machine: primo)
+  - $HOME/.local/opt/bespoke/bin/bespoke (machine: primo)
 processes_services:
   - none named in the bundle text
 sibling_skills:

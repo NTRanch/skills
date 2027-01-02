@@ -17,11 +17,11 @@ binaries:
   - torori
 paths_read:
   - $XDG_DATA_HOME/mesmer (machine: primo)
-  - /opt/bespoke/bin/bespoke (machine: primo)
-  - /opt/mesmer/bin/mesmer (machine: primo)
-  - /opt/neemu/bin/neemu (machine: primo)
-  - /opt/torogao/bin/torogao (machine: primo)
-  - /opt/torori/bin/torori (machine: primo)
+  - $HOME/.local/opt/bespoke/bin/bespoke (machine: primo)
+  - $HOME/.local/opt/mesmer/bin/mesmer (machine: primo)
+  - $HOME/.local/opt/neemu/bin/neemu (machine: primo)
+  - $HOME/.local/opt/torogao/bin/torogao (machine: primo)
+  - $HOME/.local/opt/torori/bin/torori (machine: primo)
 paths_written:
   - none named in the bundle text
 processes_services:

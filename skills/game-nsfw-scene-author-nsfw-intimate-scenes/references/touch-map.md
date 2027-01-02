@@ -17,10 +17,10 @@ binaries:
   - torogao
   - torori
 paths_read:
-  - /opt/ardor/bin/ardor (machine: primo)
-  - /opt/torogao/bin/torogao (machine: primo)
+  - $HOME/.local/opt/ardor/bin/ardor (machine: primo)
+  - $HOME/.local/opt/torogao/bin/torogao (machine: primo)
 paths_written:
-  - /opt/torori/bin/torori (machine: primo)
+  - $HOME/.local/opt/torori/bin/torori (machine: primo)
 processes_services:
   - none named in the bundle text
 sibling_skills:

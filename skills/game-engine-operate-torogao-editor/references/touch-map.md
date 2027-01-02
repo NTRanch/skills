@@ -15,8 +15,8 @@ paths_read:
   - none named in the bundle text
 paths_written:
   - $HOME/.GH/NTRanch/torogao (machine: hatch or primo (mirror trees exist on both))
-  - /opt/torogao/bin/torogao-app (machine: primo)
-  - /opt/torogao/specs/server.json (machine: primo)
+  - $HOME/.local/opt/torogao/bin/torogao-app (machine: primo)
+  - $HOME/.local/opt/torogao/specs/server.json (machine: primo)
 processes_services:
   - none named in the bundle text
 sibling_skills:

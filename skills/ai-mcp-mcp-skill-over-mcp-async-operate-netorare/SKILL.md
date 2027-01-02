@@ -26,7 +26,7 @@ metadata:
   content_label: adult
 allowed-tools: Read Bash
 compatibility: >-
-  Requires primo with the netorare install of record under /opt/netorare and a model artefact that has passed the GGUF intake gate; runs additionally require the gate state the server demands.
+  Requires primo with the netorare install of record under ~/.local/opt/netorare and a model artefact that has passed the GGUF intake gate; runs additionally require the gate state the server demands.
 ---
 
 # Netorare — the fleet's alignment front desk (routing + law)
@@ -52,7 +52,7 @@ procedures for gated acts are not improvised from this
 skill — each run still needs its own Owner ruling (see §4).
 
 Version: **0.7.0 (development register)**, as installed at
-`/opt/netorare/bin/netorare` on primo and read back by
+`~/.local/opt/netorare/bin/netorare` on primo and read back by
 `--version` and a stdio `server/discover` + `tools/list`
 probe on 2026-12-19 (see the install section). Protocol:
 rmcp, modern MCP era only (`2026-07-28`); the discover
@@ -260,7 +260,7 @@ work around.
 ## Install of record (/opt) — refreshed 2026-12-19
 
 The surface of record is the /opt install on primo:
-`/opt/netorare/bin/netorare` (sha256
+`~/.local/opt/netorare/bin/netorare` (sha256
 `6a01962ed4792d53b5c59b62cdfeb26fbfe0bfa8f089da1118f1960d902e2769`),
 version **0.7.0**. Verified 2026-12-19 firsthand:
 `--version` prints `netorare 0.7.0` and exits clean
@@ -270,14 +270,14 @@ short-lived stdio `server/discover` + `tools/list` probe
 returned serverInfo `netorare 0.7.0`, **13 tools** (the §2
 census), and the tasks / events / ui extensions of §2b.
 The current binary is the 2026-12-16 events-cure build:
-`/opt/netorare/bin/` also holds
+`~/.local/opt/netorare/bin/` also holds
 `netorare.bak-20261216-pre-events-cure` (the pre-cure
 binary), `netorare.bak-20261215-xdg`,
 `netorare.bak-20261215-104840` (the 2026-12-15 Tasks-landing
 install, sha256 `9d123656…`), and
 `netorare.bak-20261211-pre-feature-landing`. Registry pair:
-`/opt/netorare/specs/server.json` +
-`/opt/netorare/specs/agent-card.json` (Netorare / 0.7.0 /
+`~/.local/opt/netorare/specs/server.json` +
+`~/.local/opt/netorare/specs/agent-card.json` (Netorare / 0.7.0 /
 io.github.NTRanch/netorare), generated 2026-12-16 by
 gunsmith 0.13.0 from `d2d510b` — that commit is the cards'
 generation provenance, **not** an established build commit
@@ -287,9 +287,9 @@ describes the 0.4.0 gate-stack build under a 0.7.0 package
 version; the gate-stack rules it describes are live in
 0.7.0 (§1.7–1.9), but the note itself wants regeneration
 on the server side — this skill does not edit primo specs.
-Netorare ships no config artefacts; `/opt/netorare/config/`
-stands empty by design, and `/opt/netorare/tools/` is also
-empty. `/opt/netorare/tracker/` is **not** part of the
+Netorare ships no config artefacts; `~/.local/opt/netorare/config/`
+stands empty by design, and `~/.local/opt/netorare/tools/` is also
+empty. `~/.local/opt/netorare/tracker/` is **not** part of the
 server surface: it holds a games tracker (`TRACKER.md`,
 dated `.bak-20261214-*` revisions, a `games/` directory of
 per-title files) — a programme artefact homed inside the

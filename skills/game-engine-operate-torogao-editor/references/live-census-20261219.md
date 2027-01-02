@@ -6,11 +6,11 @@ app window was started.
 
 ## Version and install
 
-- Version of record **0.6.0**: `/opt/torogao/specs/server.json`
+- Version of record **0.6.0**: `~/.local/opt/torogao/specs/server.json`
   carries 0.6.0 in both version fields; its versionNote
   records the 0.5.3 CLI line cut over to 0.6.0. (The
   pre-refresh skill's "0.5.3" was stale.)
-- Installed app: `/opt/torogao/bin/torogao-app`, sha256
+- Installed app: `~/.local/opt/torogao/bin/torogao-app`, sha256
   `9662114b…` (31,890,656 B, 2026-12-14 build).
 - App crate: `crates/torogao-app` in primo
   `~/.GH/NTRanch/torogao`; sources include `persona.rs`,

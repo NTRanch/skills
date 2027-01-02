@@ -19,9 +19,9 @@
 - Owner ruling (MEMORY.md, 2026-12-01): boudoir is the NSFW template home.
 - Audit: `~/workspace/skill-card-audit-20261201/AUDIT.md` §3 M11, §6 N10.
 - Live census (2026-12-19, GQ-05 refresh; primo read-only reads):
-  `/opt/boudoir/specs/catalogue/catalogue.json` (316 entries, all
+  `~/.local/opt/boudoir/specs/catalogue/catalogue.json` (316 entries, all
   enrolled; labels nsfw 174 / nsfw-pure 79 / sfw 63; family census
-  in SKILL.md §4), `/opt/boudoir/specs/server.json` + `agent-card.json`
+  in SKILL.md §4), `~/.local/opt/boudoir/specs/server.json` + `agent-card.json`
   (both version 0.19.0; server.json versionNote still describes
   0.18.0), primo mirror `~/.GH/NTRanch/boudoir` local `main`
   @ `e6d31cd` (Cargo.toml 0.19.0, catalogue 316 — agrees with /opt)

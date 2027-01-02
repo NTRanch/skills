@@ -14,9 +14,9 @@ binaries:
   - torogao
   - torori
 paths_read:
-  - /opt/bespoke/bin/bespoke (machine: primo)
-  - /opt/torogao/bin/torogao (machine: primo)
-  - /opt/torori/bin/torori (machine: primo)
+  - ~/.local/opt/bespoke/bin/bespoke (machine: primo)
+  - ~/.local/opt/torogao/bin/torogao (machine: primo)
+  - ~/.local/opt/torori/bin/torori (machine: primo)
 paths_written:
   - none named in the bundle text
 processes_services:

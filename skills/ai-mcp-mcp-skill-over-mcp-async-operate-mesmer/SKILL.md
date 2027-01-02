@@ -25,7 +25,7 @@ metadata:
   content_label: adult, sensitive-data
 allowed-tools: Read Bash
 compatibility: >-
-  Requires primo with the mesmer install of record under /opt/mesmer and the socket-activated mesmer@.service; a consent profile authored by the user herself must exist before any delivery.
+  Requires primo with the mesmer install of record under ~/.local/opt/mesmer and the socket-activated mesmer@.service; a consent profile authored by the user herself must exist before any delivery.
 ---
 
 # Mesmer — consent-gated hypnosis composer, gated
@@ -43,7 +43,7 @@ request and seed yield the byte-identical package.
 
 Version: **0.2.0 (development register)** — the version string
 lives in `Cargo.toml` and in the registry pair at
-`/opt/mesmer/specs/` (`server.json` + `agent-card.json`, both
+`~/.local/opt/mesmer/specs/` (`server.json` + `agent-card.json`, both
 0.2.0, generated 2026-12-16 by gunsmith 0.8.0 from source
 commit `e7b1a35`). Earlier 1.0.0 / 1.1.0 stamps in the tree's
 history (and in `REPORT.md`, the explicitly unpublished
@@ -53,7 +53,7 @@ are not the current line.
 
 Deployment: socket-activated systemd user service on primo
 (`mesmer.socket` / `mesmer@.service`), binary
-`/opt/mesmer/bin/mesmer`, socket
+`~/.local/opt/mesmer/bin/mesmer`, socket
 `/run/user/1000/mesmer.sock` (`%t/mesmer.sock`, 0600,
 owner-only; no network listener), modern MCP era only
 (`2026-07-28`), rmcp 3.8.0. Data dir via `MESMER_DATA_DIR`
@@ -74,7 +74,7 @@ composer targets the formats that skill's Torogao build
 landed; the technique parameters themselves stay there.
 
 Sources of record (refreshed 2026-12-19, GQ-05): the live
-registry pair on primo (`/opt/mesmer/specs/agent-card.json`
+registry pair on primo (`~/.local/opt/mesmer/specs/agent-card.json`
 and `server.json`, both 2026-12-16, gunsmith 0.8.0,
 sourceCommit `e7b1a35`) and the primo mirror
 `~/.GH/NTRanch/mesmer` — branch `main`, HEAD `764c7f9`
@@ -183,7 +183,7 @@ one as optional:
 
 ## Tool surface — 15 tools, as registered
 
-Census of record: primo `/opt/mesmer/specs/agent-card.json`
+Census of record: primo `~/.local/opt/mesmer/specs/agent-card.json`
 (2026-12-16, gunsmith 0.8.0, sourceCommit `e7b1a35`),
 corroborated by the dispatch table in `src/tools.rs`. No
 other tool exists; do not invent one. (The draft surface in
@@ -317,7 +317,7 @@ codes:
 - The service is socket-activated: connecting to
   `/run/user/1000/mesmer.sock` spawns a
   per-connection `mesmer@.service` process (unit ExecStart
-  `/opt/mesmer/bin/mesmer`, verified live 2026-12-19;
+  `~/.local/opt/mesmer/bin/mesmer`, verified live 2026-12-19;
   `mesmer.socket` enabled and active). There is no
   daemon to keep warm and no network listener to secure;
   access control is the socket's filesystem permissions.
@@ -364,29 +364,29 @@ title is mesmer canon.
 ## Install of record (/opt) — refreshed 2026-12-19 (GQ-05)
 
 The build of record is the /opt install on primo:
-`/opt/mesmer/bin/mesmer` (sha256
+`~/.local/opt/mesmer/bin/mesmer` (sha256
 `bfc9fc748a9e92757fc7f5bab0bc56d8e3fe10f0304c0cbcd31dc51a20725c6e`,
 6,549,856 bytes, dated 2026-12-15), version **0.2.0**.
-Backups in `/opt/mesmer/bin/` name the two post-2026-12-08
+Backups in `~/.local/opt/mesmer/bin/` name the two post-2026-12-08
 build generations: `mesmer.bak-20261211-pre-feature-landing`
 and `mesmer.bak-20261215-xdg` (the XDG / state-dir build is
 the current generation). Registry pair:
-`/opt/mesmer/specs/agent-card.json` **and**
-`/opt/mesmer/specs/server.json` — both 0.2.0, generated
+`~/.local/opt/mesmer/specs/agent-card.json` **and**
+`~/.local/opt/mesmer/specs/server.json` — both 0.2.0, generated
 2026-12-16 by gunsmith 0.8.0 from sourceCommit `e7b1a35`;
 the card lists the **15 tools** of record and the
-socket-activated invocation at `/opt/mesmer/bin/mesmer`.
+socket-activated invocation at `~/.local/opt/mesmer/bin/mesmer`.
 (The earlier claim "mesmer ships no server.json" was
 false and is removed; `server.json` declares both
 `MESMER_DATA_DIR` and `MESMER_STATE_DIR`.) No config
-artefacts in `/opt/mesmer/config/` by design; runtime
+artefacts in `~/.local/opt/mesmer/config/` by design; runtime
 state lives in `~/.local/share/mesmer` (data) and
 `~/.local/state/mesmer` (disclosure log).
 
 Deployment state, verified live 2026-12-19 (read-only):
 `mesmer.socket` is enabled and active, listening on
 `/run/user/1000/mesmer.sock` (0600); `mesmer@.service`
-ExecStarts `/opt/mesmer/bin/mesmer` with
+ExecStarts `~/.local/opt/mesmer/bin/mesmer` with
 `MESMER_DATA_DIR=%h/.local/share/mesmer` and
 `MESMER_STATE_DIR=%h/.local/state/mesmer`. The 2026-12-08
 socket-activation proof (per-connection spawn of the /opt

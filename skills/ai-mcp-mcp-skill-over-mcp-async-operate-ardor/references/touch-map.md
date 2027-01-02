@@ -185,14 +185,14 @@ binaries:
 paths_read:
   - $HOME/.GH/NTRanch/ardor (machine: hatch or primo (mirror trees exist on both))
   - $XDG_DATA_HOME/ardor (machine: per-machine binding)
-  - /opt/ardor/config/ (machine: primo)
-  - /opt/ardor/specs/agent-card.json (machine: primo)
-  - /opt/ardor/specs/server.json (machine: primo)
-  - /opt/ardor/tools/ardor-cine (machine: primo)
-  - /opt/ardor/tools/ardor-tui (machine: primo)
+  - $HOME/.local/opt/ardor/config/ (machine: primo)
+  - $HOME/.local/opt/ardor/specs/agent-card.json (machine: primo)
+  - $HOME/.local/opt/ardor/specs/server.json (machine: primo)
+  - $HOME/.local/opt/ardor/tools/ardor-cine (machine: primo)
+  - $HOME/.local/opt/ardor/tools/ardor-tui (machine: primo)
 paths_written:
   - $HOME/workspace/pure-onyx-level-art-20261204/PLATE-STACK-FORMAT.md (machine: hatch or primo (mirror trees exist on both))
-  - /opt/ardor/bin/ardor (machine: primo)
+  - $HOME/.local/opt/ardor/bin/ardor (machine: primo)
 processes_services:
   - none named in the bundle text
 sibling_skills:
