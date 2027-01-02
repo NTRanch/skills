@@ -296,7 +296,7 @@ server — none of them links around the gate:
 - **Companion environment (no config file):**
   - `ACHE_SERVER` — path of the ache server binary the
     companion launches and speaks MCP to over stdio. Default:
-    `/opt/ache/bin/ache` — the installed build. Do not point
+    `$HOME/.local/opt/ache/bin/ache` — the installed build. Do not point
     it at a `target/debug` build for real use; that silently
     runs a debug server.
   - `ACHE_COMPANION_ASSETS` — directory the companion loads

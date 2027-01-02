@@ -26,7 +26,7 @@ metadata:
   content_label: adult
 allowed-tools: Read Edit Bash
 compatibility: >-
-  Requires primo with the torogao install of record under /opt/torogao and the torogao MCP server (torogao 0.7.0 of record); crate work additionally requires the Rust toolchain and the primo mirror tree.
+  Requires primo with the torogao install of record under ~/.local/opt/torogao and the torogao MCP server (torogao 0.7.0 of record); crate work additionally requires the Rust toolchain and the primo mirror tree.
 ---
 
 # Torogao CLI — the tool/server surface
@@ -35,7 +35,7 @@ The `torogao` binary package is `crates/torogao-cli` (crates.io
 name `torogao`). Run with no arguments it prints its verb line:
 `inspect|validate|export-rig|physics-preview|list-templates|instantiate-template|mcp|a2a|registry-dump`
 (read live 2026-12-30, from the install of record
-`/opt/torogao/bin/torogao`). In `mcp` mode it serves MCP. Registry
+`~/.local/opt/torogao/bin/torogao`). In `mcp` mode it serves MCP. Registry
 listing: `server.json` — name `io.github.NTRanch/torogao`,
 description "Torogao CLI tools: registry, MCP/A2A servers,
 scenes, writer, tutorials, toolbox, and conversion". Source
@@ -47,11 +47,11 @@ module, never guess a verb.
 **Census discipline:** census refreshed 2026-12-30 from
 the install of record on primo, and the live probe
 re-run 2026-12-31. The agent card of record
-(`/opt/torogao/specs/agent-card.json`, gunsmith 0.16.0,
+(`~/.local/opt/torogao/specs/agent-card.json`, gunsmith 0.16.0,
 regenerated 2026-12-28 from sourceCommit `3a1535c9`) lists
 **105 tools** and version **0.7.0**, and the installed
 binary's own `registry-dump`
-(`/opt/torogao/bin/torogao registry-dump`, re-run
+(`~/.local/opt/torogao/bin/torogao registry-dump`, re-run
 2026-12-30) likewise returns **105 tools**, and a live
 MCP probe of the installed binary (`server/discover` +
 `tools/list`, re-run 2026-12-31) likewise returns
@@ -191,7 +191,7 @@ against.
 
 Co-located members of the /opt torogao install (Owner ruling
 2026-12-16), with their own registry pair at
-`/opt/torogao/specs/torogao-model/` (name
+`~/.local/opt/torogao/specs/torogao-model/` (name
 `io.github.NTRanch/torogao-model`, version **0.1.0**,
 gunsmith-generated 2026-12-16 from `dc8f4550`):
 
@@ -207,7 +207,7 @@ gunsmith-generated 2026-12-16 from `dc8f4550`):
 
 ## l2d_intake — Live2D/Cubism intake pipeline
 
-`/opt/torogao/bin/l2d_intake` (sha256 `28bb7ef1…`, 2026-12-16
+`~/.local/opt/torogao/bin/l2d_intake` (sha256 `28bb7ef1…`, 2026-12-16
 build; crate `torogao-l2d-intake`) is the front end of the
 image-to-Live2D workflow: it judges whether an anchor image
 is suitable for intake, and — only as filed candidates —
@@ -268,7 +268,7 @@ such file or directory (os error 2)`).
 
 ## puppet_contract — the puppet-build contract gate
 
-`/opt/torogao/bin/puppet_contract` (sha256 `638e61e8…`,
+`~/.local/opt/torogao/bin/puppet_contract` (sha256 `638e61e8…`,
 2026-12-16 build; `crates/torogao-rig/src/bin/puppet_contract.rs`)
 is the M6 no-regression gate for puppet builds (image-to-
 Live2D evaluation, Owner ruling 2026-12-15), landed in the
@@ -329,21 +329,21 @@ build — do not cite it as a live partial.
 
 ## geofunc_probe
 
-`/opt/torogao/bin/geofunc_probe` (sha256 `03bc45df…`,
+`~/.local/opt/torogao/bin/geofunc_probe` (sha256 `03bc45df…`,
 2026-12-18 build) is the geometry-function probe, with spec
-artefacts at `/opt/torogao/specs/geofunc/` and a Python
-sidecar at `/opt/torogao/tools/geofunc/` (plus
+artefacts at `~/.local/opt/torogao/specs/geofunc/` and a Python
+sidecar at `~/.local/opt/torogao/tools/geofunc/` (plus
 `geofunc-venv`). Ownership settled (M-3 determination,
 2026-12-20, engine separation doctrine): torogao owns
 this copy in its own tree; lumen owns a separate copy
-under `/opt/lumen/bin` (different sha256 by construction
+under `~/.local/opt/lumen/bin` (different sha256 by construction
 — the sources differ only in the crate-name and `use`
 lines). Neither engine consumes the other's artefact or
 pin; parity is identical verb sets + the same gate
 discipline in each tree, not hash equality. (This
 closes the L03 open census item of 2026-12-19.)
 Torogao's own deployment cure for this bundle — a
-DEPLOY.md-class record for the `/opt/torogao` layout —
+DEPLOY.md-class record for the `~/.local/opt/torogao` layout —
 remains owed in this tree, unchanged.
 
 ## render3d rung gates
@@ -373,8 +373,8 @@ vibe: check the repo record before asserting one.
 ## Release / version sync (known scatter — handle explicitly)
 
 Version of record **0.7.0** (install of record on primo,
-read 2026-12-30: `/opt/torogao/specs/agent-card.json`
-version and both `/opt/torogao/specs/server.json` version
+read 2026-12-30: `~/.local/opt/torogao/specs/agent-card.json`
+version and both `~/.local/opt/torogao/specs/server.json` version
 fields are 0.7.0). As read live in the primo mirror
 2026-12-30, the checker question — workspace == CLI ==
 server.json ×2 == CHANGELOG top == tag — no longer answers
@@ -398,22 +398,22 @@ need per-push Owner authorization (D-1304).
 ## Install of record (/opt) — refreshed 2026-12-30
 
 The surface of record is the /opt install on primo.
-`/opt/torogao/bin/torogao` (sha256
+`~/.local/opt/torogao/bin/torogao` (sha256
 `a0963b417fdab938bb1ad7a8c250ba604bb016d441a0ef9b9d045d5bb50ab5ae`,
 read from the installed binary itself 2026-12-30), version
 0.7.0; the MCP face is `torogao mcp`, and the binary's
 `registry-dump` re-run 2026-12-30 returns **105 tools**
 (see Census discipline above).
-Registry pair: `/opt/torogao/specs/server.json` +
-`/opt/torogao/specs/agent-card.json` (Torogao / 0.7.0 /
+Registry pair: `~/.local/opt/torogao/specs/server.json` +
+`~/.local/opt/torogao/specs/agent-card.json` (Torogao / 0.7.0 /
 io.github.NTRanch/torogao, gunsmith 0.16.0, regenerated
-2026-12-28 from sourceCommit `3a1535c9`). Also in `/opt/torogao/bin/`:
+2026-12-28 from sourceCommit `3a1535c9`). Also in `~/.local/opt/torogao/bin/`:
 `torogao-app` (sha256 `9662114b…`, executes), `actor-mcp`
 (7 tools, handshake clean — see above), `torogao-model` and
 `torogao-model-mcp` (see above), `l2d_intake` and
 `puppet_contract` (see above), and `geofunc_probe` (see
-above). `/opt/torogao/tools/rig-check` (sha256 `b6acb217…`)
-is the second torogao-cli binary. `/opt/torogao/config/`
+above). `~/.local/opt/torogao/tools/rig-check` (sha256 `b6acb217…`)
+is the second torogao-cli binary. `~/.local/opt/torogao/config/`
 holds exactly one artefact, `geofunc.env` (the geofunc
 seat's config); Torogao ships no other config artefacts.
 The retired `~/.cargo/bin/torogao` is gone; do not cite it.
@@ -435,7 +435,7 @@ this skill states as live.
 ## Outputs
 
 - **Artefacts:** op-log entries for every applied change; built or edited artefacts in the torogao tree and the /opt install of record; census and gate reports where a verb produces them.
-- **Homes:** primo /opt/torogao (install of record) and the primo mirror tree for source changes; nothing is landed from a seat copy without the sync step of record.
+- **Homes:** primo ~/.local/opt/torogao (install of record) and the primo mirror tree for source changes; nothing is landed from a seat copy without the sync step of record.
 - **Formats:** the server's own structured results (server.json / agent-card.json shapes) for machine consumers; Markdown records for human readers.
 - **Verification:** the named contract gates for the surface touched (puppet_contract for puppet builds, rig-check for rigs), run and quoted — a green claim without the run is not a pass.
 - **Failure output:** the gate's refusal or the typed error, recorded verbatim — never a paraphrase and never a silent retry loop.

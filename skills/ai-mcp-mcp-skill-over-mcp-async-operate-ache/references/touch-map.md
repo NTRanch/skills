@@ -30,13 +30,13 @@ binaries:
   - cargo
   - nix
 paths_read:
-  - /opt/ache/bin/ache (machine: primo)
-  - /opt/ache/bin/ache-gui (machine: primo)
-  - /opt/ache/config/device-config/supplemental.json (machine: primo)
-  - /opt/ache/specs/agent-card.json (machine: primo)
-  - /opt/ache/specs/server.json (machine: primo)
+  - $HOME/.local/opt/ache/bin/ache (machine: primo)
+  - $HOME/.local/opt/ache/bin/ache-gui (machine: primo)
+  - $HOME/.local/opt/ache/config/device-config/supplemental.json (machine: primo)
+  - $HOME/.local/opt/ache/specs/agent-card.json (machine: primo)
+  - $HOME/.local/opt/ache/specs/server.json (machine: primo)
 paths_written:
-  - /opt/ache/bin/ache (machine: primo)
+  - $HOME/.local/opt/ache/bin/ache (machine: primo)
 processes_services:
   - none named in the bundle text
 sibling_skills:

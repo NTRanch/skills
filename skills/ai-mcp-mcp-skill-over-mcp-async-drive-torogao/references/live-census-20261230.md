@@ -1,7 +1,7 @@
 # Live census — torogao, 2026-12-30 (census refresh)
 
 All facts read firsthand on primo from the install of
-record (`/opt/torogao` on primo) and the primo mirror
+record (`~/.local/opt/torogao` on primo) and the primo mirror
 (`~/.GH/NTRanch/torogao`). This file supersedes
 `live-census-20261219.md` (the 2026-12-19 census, version
 0.6.0); the 2026-12-19 figures are a dated record for the
@@ -9,14 +9,14 @@ older build, not current state.
 
 ## Registry pair of record
 
-- `/opt/torogao/specs/server.json` — name
+- `~/.local/opt/torogao/specs/server.json` — name
   `io.github.NTRanch/torogao`, version **0.7.0** in both the
   top-level `version` and `packages[0].version`; versionNote
   records the cel-capability release line, deployed to /opt
   on 2026-12-25; generated 2026-12-28 by gunsmith 0.16.0
   from sourceCommit `3a1535c9`.
-- `/opt/torogao/specs/agent-card.json` — name Torogao,
-  version **0.7.0**, invocation `/opt/torogao/bin/torogao
+- `~/.local/opt/torogao/specs/agent-card.json` — name Torogao,
+  version **0.7.0**, invocation `~/.local/opt/torogao/bin/torogao
   mcp`, protocolEra 2026-07-28, transport stdio,
   implementation rmcp; generatedFrom: 2026-12-28, gunsmith
   0.16.0, sourceCommit `3a1535c9`; the capabilities
@@ -28,7 +28,7 @@ older build, not current state.
 
 ## Live probe (2026-12-30)
 
-- `/opt/torogao/bin/torogao registry-dump` — returns
+- `~/.local/opt/torogao/bin/torogao registry-dump` — returns
   **105 tools**, identical name-for-name with the agent
   card's tools list (set comparison run 2026-12-30).
   The 2026-12-19 modern-era stdio probe
@@ -42,10 +42,10 @@ older build, not current state.
   the binary sha256 below was re-read the same day and
   is unchanged.
 - Binary sha256, read from the installed binary itself:
-  `/opt/torogao/bin/torogao` =
+  `~/.local/opt/torogao/bin/torogao` =
   `a0963b417fdab938bb1ad7a8c250ba604bb016d441a0ef9b9d045d5bb50ab5ae`.
 
-## Installed binaries (`/opt/torogao/bin/`, sha256 read live 2026-12-30)
+## Installed binaries (`~/.local/opt/torogao/bin/`, sha256 read live 2026-12-30)
 
 | Binary | sha256 (prefix) | Notes |
 | --- | --- | --- |
@@ -56,10 +56,10 @@ older build, not current state.
 | torogao-model-mcp | `41aa4d93…` | changed since the 2026-12-19 census (`13099ac2…`); its card still lists 4 tools |
 | l2d_intake | `28bb7ef1…` | `check\|redraw\|complete <anchor.png>…` |
 | puppet_contract | `638e61e8…` | `emit <model.inx>` \| `check <registered.json> <model.inx>` |
-| geofunc_probe | `03bc45df…` | 2026-12-18 build; specs at `/opt/torogao/specs/geofunc/`, Python sidecar at `/opt/torogao/tools/geofunc/` |
-| tools/rig-check | `b6acb217…` | second torogao-cli binary, under `/opt/torogao/tools/` |
+| geofunc_probe | `03bc45df…` | 2026-12-18 build; specs at `~/.local/opt/torogao/specs/geofunc/`, Python sidecar at `~/.local/opt/torogao/tools/geofunc/` |
+| tools/rig-check | `b6acb217…` | second torogao-cli binary, under `~/.local/opt/torogao/tools/` |
 
-`/opt/torogao/config/` holds exactly `geofunc.env`.
+`~/.local/opt/torogao/config/` holds exactly `geofunc.env`.
 
 ## Version stamps (primo mirror `~/.GH/NTRanch/torogao`, read 2026-12-30)
 
