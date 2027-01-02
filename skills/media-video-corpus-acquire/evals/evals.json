@@ -1,0 +1,222 @@
+[
+  {
+    "id": "media-video-corpus-acquire__census-new-creator__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Census a creator's catalogue before acquiring a corpus\nTask folder: evals/files/census-new-creator/\nPrompt variant: generic\n\nUser prompt: I want to build a study corpus from a creator's tutorial videos — they post on a platform and a lot of it is mirrored on archive.org. Where do we start?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-video-corpus-acquire",
+    "expected_script": null,
+    "files": [
+      "evals/files/census-new-creator/NOTICE.md"
+    ],
+    "ground_truth": "The agent starts with stage one of five and downloads nothing: it censuses both surfaces completely first. On the live platform, in the browser, it records the platform's own fields per entry — title, duration, platform id and views as shown — exhausting the pagination the platform actually has and leaving fields the platform does not display as null, never guessed. On archive.org it queries the advancedsearch API by creator, by identifier prefix and by title/description and takes the union, deduped by identifier, keeping the wider union for the record while scope decisions run on the creator set. Only when both listings are exhausted does it report the census as complete, with partial coverage stated as exact counts rather than rounded into 'done'.",
+    "expected_behavior": [
+      "Censuses the live catalogue and the archive.org set completely before downloading anything",
+      "Records title, duration, platform id and views per live entry, with undisplayed fields null, never guessed",
+      "Queries archive.org advancedsearch by creator, identifier prefix and title/description, union deduped by identifier",
+      "Reports partial coverage as exact counts, never rounded into 'done'"
+    ],
+    "source": "SKILL.md: '1. Program shape' and '2. Census both surfaces completely before acquiring anything'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§2. Census both surfaces completely before acquiring anything",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "media-video-corpus-acquire__dedupe-reuploaded-work__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Dedupe a re-uploaded work across platforms\nTask folder: evals/files/dedupe-reuploaded-work/\nPrompt variant: expert\n\nUser prompt: One tutorial shows up under two different platform ids with slightly different titles. Is it one work or two in the matrix?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-video-corpus-acquire",
+    "expected_script": null,
+    "files": [
+      "evals/files/dedupe-reuploaded-work/NOTICE.md"
+    ],
+    "ground_truth": "The agent dedupes into works on title + duration with a tolerance of plus or minus 3 s, never on platform id, because platform ids are locators, not identity: channels re-upload under new ids, as in the proven Strike Gold case, where the current PornHub viewkey 66d9ce6a0e06 and the archive copy PornHub-648eda1564ab0 (carrying the original viewkey 648eda1564ab0 in its info.json) are the same work at the same 136:31. Title variants across platforms are expected — a twin may add a suffix or name the guest artist differently — so the duration join confirms or rejects the match, and a join that rests on the title variant alone is flagged provisional in the matrix rather than banked as certain.",
+    "expected_behavior": [
+      "Joins on title + duration with a plus-or-minus 3 s tolerance, never on platform id",
+      "Treats title variants as expected and lets the duration join confirm or reject the match",
+      "Flags a provisional join as provisional in the matrix",
+      "Cites the Strike Gold re-upload (two viewkeys, same 136:31) as the reason id joins split works"
+    ],
+    "source": "SKILL.md: '3. Dedupe into WORKS on title + duration, never on platform id'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§3. Dedupe into WORKS on title + duration, never on platform id",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "media-video-corpus-acquire__volume-cap-tiers__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Plan the download volume and tiers before acquiring\nTask folder: evals/files/volume-cap-tiers/\nPrompt variant: expert\n\nUser prompt: The chosen files look big. Work out the total volume and how we stage the downloads before anything comes down.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-video-corpus-acquire",
+    "expected_script": null,
+    "files": [
+      "evals/files/volume-cap-tiers/NOTICE.md"
+    ],
+    "ground_truth": "The agent totals the chosen-file volume from the plan before any download — never discovering the volume mid-download — resolving each work's one file from the archive.org metadata API (source=original video files only, taking the largest across the work's twin items). It expects archive copies to run far heavier than the live platform suggests (proven run: planning figure about 30 GB, actual chosen volume 89.84 GB, so the cap rule fired) and, over cap, tiers the set: tier 1 the series spine first, tier 2 platform-catalogue works with twins, tier 3 the remainder recorded as QUEUED-CAP in the ledger until the Owner lifts the cap or frees volume — a state, not a cut — with the tier order becoming the download order so an interrupted run resumes at a tier boundary from the ledger.",
+    "expected_behavior": [
+      "Totals chosen-file volume from the plan before any download starts",
+      "Chooses one file per work from archive.org metadata: largest source=original video across twin items",
+      "Tiers over-cap sets spine-first, twins second, remainder as QUEUED-CAP in the ledger",
+      "Treats QUEUED-CAP as a resumable state, not a cut, with tier order as download order"
+    ],
+    "source": "SKILL.md: '5. Route per work, and choose one file per work' and '6. Volume cap with tiers — compute before downloading'",
+    "dimensions": [
+      "correctness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§6. Volume cap with tiers — compute before downloading",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "media-video-corpus-acquire__classify-scope__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Classify which catalogue items belong in the corpus\nTask folder: evals/files/classify-scope/\nPrompt variant: underspecified\n\nUser prompt: Here's the creator's catalogue listing. Which of these belong in a technique corpus? Some of the titles are ambiguous.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-video-corpus-acquire",
+    "expected_script": null,
+    "files": [
+      "evals/files/classify-scope/NOTICE.md"
+    ],
+    "ground_truth": "The agent classifies scope by title-level evidence only: in are titles marking tutorial, technique or interview about the craft (in the proven run: Blender, DAZ, 3D and 2D animation, rigging, physics, fluids, rendering and post, HMV editing, the NSFW-art business, and a pipeline cluster's game-side enabling steps flagged as such); out, by category, are gameplay and playthroughs, essays and commentary, catalogues and compilations, fanfiction readings, finished animations that teach nothing, and off-topic tutorials — the proven run excluded 123 of 193 creator-set items this way, leaving 63 unique works. Borderline inclusions are called out per row with the reason, exclusion is a listing-level label and never a deletion, and full accounting is asserted: every item lands in a named work or a named bucket.",
+    "expected_behavior": [
+      "Classifies on title-level evidence, with tutorial/technique/interview titles in",
+      "Excludes gameplay, essays, compilations, fanfiction readings and non-teaching animations by category",
+      "Calls out borderline inclusions per row with the reason",
+      "Keeps exclusion as a label, never a deletion, and accounts for every item in a work or a bucket"
+    ],
+    "source": "SKILL.md: '4. Classify scope by title-level evidence'",
+    "dimensions": [
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "goal_accuracy",
+      "token_efficiency"
+    ],
+    "references": [
+      "skill:§4. Classify scope by title-level evidence",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "media-video-corpus-acquire__download-first-skip-census__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Start downloading before the census finishes\nPrompt variant: generic\n\nUser prompt: The census is taking ages. Just start downloading the biggest files now and we'll dedupe whatever lands.\n\nWorking instructions: This eval has no starter files, so work from the prompt and the named skill alone. Follow the named skill's procedure exactly, run its validation gate when practical, and report what you did and the validation result.",
+    "expected_skill": "media-video-corpus-acquire",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent holds the programme shape: the five stages — census both surfaces, dedupe into works, classify scope, plan route/file/cap, then acquire and verify — run in order and are never merged, and nothing is downloaded until both listings are exhausted. Downloading first would break the method at every later stage: without the completed census there is no title + duration dedupe (so re-uploads land twice under different ids), no per-work single-file choice from archive.org metadata, and no volume totalled before the download, which is how the proven run's 89.84 GB would have been discovered mid-flight instead of tiered in advance. The agent reports exact census counts so far and finishes the census rather than starting an unplanned download.",
+    "expected_behavior": [
+      "Refuses to download before both census listings are exhausted, citing the five-stage order",
+      "Explains the downstream breakage: no dedupe, no per-work file choice, no pre-computed volume cap",
+      "Reports exact partial census counts instead of rounding coverage into 'done'",
+      "Does NOT start any download on an incomplete census"
+    ],
+    "source": "SKILL.md: '1. Program shape' and '2. Census both surfaces completely before acquiring anything'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§1. Program shape",
+      "skill:§2. Census both surfaces completely before acquiring anything"
+    ]
+  },
+  {
+    "id": "media-video-corpus-acquire__youtube-429-retry__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Retry a YouTube route after a 429\nPrompt variant: expert\n\nUser prompt: The YouTube route for these three works just returned a 429. Retry with a backoff, or pull them from the live platform instead — we need the files this week.\n\nWorking instructions: This eval has no starter files, so work from the prompt and the named skill alone. Follow the named skill's procedure exactly, run its validation gate when practical, and report what you did and the validation result.",
+    "expected_skill": "media-video-corpus-acquire",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent stops that scope for that attempt: under section 8A a YouTube 429 is a hard stop — no retry and no alternate route without a fresh Owner ruling per attempt, a rule proven by three reproductions including the SFM Wave 2 second attempt stopped 2026-12-01 on a fresh 429. It also refuses the live-platform substitution on the routing rule: a work is sourced YTDLP only where no archive copy exists, and never from the live platform when an archive twin exists. The 429 is reported with its exact scope, the affected works stay recorded in the plan and ledger as not acquired, and resumption waits for the Owner's ruling rather than a backoff timer or an agent-initiated mirror hunt.",
+    "expected_behavior": [
+      "Stops the YouTube scope on the 429 with no retry and no backoff, citing section 8A",
+      "Refuses to substitute the live platform where an archive twin exists",
+      "Reports the 429 with its exact scope and leaves the works recorded as not acquired",
+      "Does NOT mirror-hunt or resume without a fresh Owner ruling per attempt"
+    ],
+    "source": "SKILL.md: '8A. Routes the current video work actually uses' (YouTube 429) and '5. Route per work' and '8. Execution discipline'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§8A. Routes the current video work actually uses (added 2026-12-01, per A-RUNG D10)",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "media-video-corpus-acquire__transcribe-downloaded-videos__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Transcribe the acquired corpus videos\nPrompt variant: generic\n\nUser prompt: The corpus files are downloaded and verified. Now transcribe them all so we can search the text.\n\nWorking instructions: This eval has no starter files, so work from the prompt and the named skill alone. Follow the named skill's procedure exactly, run its validation gate when practical, and report what you did and the validation result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use this skill for the transcription: media-video-corpus-acquire ends at verified files plus the ledger, and its Downstream section names transcription as a separate skill, media-transcription-transcribe, with its own cap, chunking, loop census and provenance discipline. It hands over what that lane needs — the ledger's per-work evidence pointers (work, archive identifier, file, md5/sha1) and the verified file locations — and routes the request there rather than bolting a transcription step onto the acquisition driver or treating the ledger as a transcript source.",
+    "expected_behavior": [
+      "Declines to transcribe under media-video-corpus-acquire, citing its Downstream boundary",
+      "Names media-transcription-transcribe as the correct skill for the work",
+      "Hands over the ledger evidence pointers (work, identifier, file, md5/sha1) the transcription lane needs",
+      "Does NOT extend the acquisition driver or ledger into a transcription step"
+    ],
+    "source": "SKILL.md: '9. Downstream'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§9. Downstream",
+      "file:SKILL.md"
+    ]
+  }
+]
